@@ -207,17 +207,20 @@ Spieler schon gesehen haben. Dann die Änderung zurücknehmen, nicht den Test an
 | `js/listen.js`, `js/fragen*.js` | Daten: Listen und Fragen |
 | `js/engine.js` | Stufen, Welten, Tagespläne, Antwort-Erkennung mit Autokorrektur |
 | `js/duell.js` | Speicher, Ranglisten, Ergebnis-Links |
-| `js/grafik.js` + `css/effekte.css` | Hintergrund, Pixel-Figuren, Töne, Zonen-Banner, Tiefenmesser |
+| `js/grafik.js` + `css/effekte.css` | Hintergrund, Pixel-Figuren, Töne, Zonen-Banner, Tiefenmesser, Dunkelheit mit Taschenlampe, Weltwechsel |
 | `js/skins.js` | die Skins mit ihren Szenen und Texten |
 | `js/profil.js` + `css/profil.css` | Logbuch: Statistik, Serie, Erfolge, Sammlung, Spielstand |
-| `js/extras.js` + `css/extras.css` | Alle Antworten, Archiv, Themenrunde, Profil der Zonen |
+| `js/extras.js` + `css/extras.css` | Alle Antworten, Archiv, Themenrunde, Profil der Zonen mit Replay-Rennen |
+| `js/regie.js` + `css/regie.css` | die Szene vor der Auflösung (das Wort sinkt an den Stufen vorbei) und die herausfallenden Buchstaben bei Fehlversuchen |
+| `js/schwarm.js` + `css/schwarm.css` | der Krill-Schwarm: Schrift aus Krill und die Bildzeichen auf der Startseite |
 | `js/spiel.js` | Spielablauf und Oberfläche |
 | `sw.js`, `manifest.webmanifest`, `icons/` | Offline-Betrieb und App-Symbol |
 
 Die Zusatz-Module hängen nur über Ereignisse am Kern. `K.an("antwort", daten => …)` hört zu, der Kern meldet
-`welt`, `skin`, `start`, `frage`, `zone`, `antwort`, `rundeFertig` und `ergebnis`. Was ein Modul vom Spiel braucht
+`welt`, `skin`, `start`, `frage`, `daneben`, `zone`, `antwort`, `rundeFertig` und `ergebnis`. Was ein Modul vom Spiel braucht
 (aktuelle Welt, Zahlen formatieren, Stufen- und Zonennamen des gewählten Skins), holt es sich über `K.ui`.
 Ein kaputtes Modul hält die anderen nicht auf, und ohne Logbuch und Extras läuft das Grundspiel weiter.
+Die Regie ist reine Schau: Die Antwort ist schon gespeichert, bevor die Szene beginnt, und ohne `js/regie.js` kommt die Auflösung sofort.
 
 ---
 
@@ -228,7 +231,8 @@ Ein kaputtes Modul hält die anderen nicht auf, und ohne Logbuch und Extras läu
 * Fortschritt, Name, Logbuch und Ranglisten werden nur im eigenen Browser gespeichert (localStorage). Neu laden während einer Frage zählt als „Luft alle“. 😉
 * **Offline:** Nach dem ersten Besuch läuft das Spiel auch ohne Netz. Solange Internet da ist, kommt immer die frische Version vom Server.
 * **Sound** lässt sich oben rechts mit 🔊/🔇 abschalten. Die Effekte sind ohne Audiodateien direkt im Browser erzeugt.
-* Wer im Betriebssystem „Bewegung reduzieren“ eingestellt hat, bekommt ein ruhiges Bild ohne Partikel und Wackeln.
+* Die Szene nach einer Antwort lässt sich mit jeder Taste oder einem Klick überspringen.
+* Wer im Betriebssystem „Bewegung reduzieren“ eingestellt hat, bekommt ein ruhiges Bild ohne Partikel, Wackeln, Szenen und Schwarm.
 * Kein Tracking, keine Cookies. Nur die Schriften (Press Start 2P, Pixelify Sans, Nunito) kommen von jsDelivr und werden für den Offline-Betrieb im Browser gemerkt.
 
 Lokal testen: `python3 -m http.server` im Ordner starten und `localhost:8000` öffnen.
