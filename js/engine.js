@@ -24,14 +24,15 @@ window.K = window.K || {};
   /* ---------------- Welten ----------------
      Jede Welt hat eigene Fragen, eigenen Tagesplan, eigene Stufen-Namen und eigenen Look.
      plaene: ab welchem Tag welche Fragen-Version gilt. Neue Fragen (Feld v) kommen erst mit einem
-     neuen Plan-Eintrag ins Spiel – so bleiben schon gespielte Tage für immer gleich. */
+     neuen Plan-Eintrag ins Spiel – so bleiben schon gespielte Tage für immer gleich.
+     schone: n (optional) = Fragen aus den n Tagen vor dem Planwechsel kommen im ersten Durchlauf zuletzt. */
   K.WELTEN = {
     meer: {
       id: "meer", name: "Krilliarde", logo: "KRILLIARDE", einheit: "m", icon: "🌊", tagKuerzel: "t",
       plaene: [
         { ab: 1, v: 1, seed: "krilliarde" },    // 18.12.2026: Startfragen
         { ab: 2, v: 2, seed: "krilliarde-v2" }, // 19.12.2026: großer Ausbau, weniger Länder
-        { ab: 3, v: 3, seed: "krilliarde-v3" }  // 20.12.2026: Themenpakete (js/fragen-v3-*.js)
+        { ab: 4, v: 3, seed: "krilliarde-v3", schone: 14 }  // 21.12.2026: Themenpakete (js/fragen-v3-*.js)
       ],
       stufen: K.STUFEN,
       zonen: [
@@ -53,7 +54,7 @@ window.K = window.K || {};
       id: "mine", name: "Krillmirade", logo: "KRILLMIRADE", einheit: "Blöcke", icon: "⛏️", tagKuerzel: "m",
       plaene: [
         { ab: 1, v: 1, seed: "krillmirade" },
-        { ab: 3, v: 2, seed: "krillmirade-v2" } // 20.12.2026: zweites Fragenpaket (js/fragen-mine-v2-*.js)
+        { ab: 4, v: 2, seed: "krillmirade-v2", schone: 14 } // 21.12.2026: zweites Fragenpaket (js/fragen-mine-v2-*.js)
       ],
       stufen: {
         plankton: { name: "Erdklumpen",                pts: 10,  emoji: "🟫", farbe: "#d2935f", text: "Das hätte jeder gesagt." },
@@ -424,7 +425,17 @@ window.K = window.K || {};
     const d = nr - p.ab + 1; // Tag innerhalb dieses Plans
     const proZyklus = Math.max(1, Math.floor(pool.length / K.FRAGEN_PRO_TAG));
     const z = Math.floor((d - 1) / proZyklus), pos = (d - 1) % proZyklus;
-    const reihe = reihenfolge(pool, rng(hash(p.seed + "-zyklus-" + z)));
+    let reihe = reihenfolge(pool, rng(hash(p.seed + "-zyklus-" + z)));
+    // Plan mit „schone: n“: Was in den n Tagen vor dem Planwechsel schon dran war, kommt im ersten
+    // Durchlauf zuletzt – sonst sähe man direkt nach neuen Fragen die von gestern wieder.
+    if (z === 0 && p.schone) {
+      if (!p._kuerzlich) {
+        p._kuerzlich = new Set();
+        for (let t = Math.max(1, p.ab - p.schone); t < p.ab; t++) K.tagesFragen(t, weltId).forEach(f => p._kuerzlich.add(f.id));
+      }
+      const alt = p._kuerzlich;
+      reihe = reihe.filter(f => !alt.has(f.id)).concat(reihe.filter(f => alt.has(f.id)));
+    }
     return entzerre(reihe.slice(pos * K.FRAGEN_PRO_TAG, (pos + 1) * K.FRAGEN_PRO_TAG));
   };
   // opt.kats: nur Fragen aus diesen Kategorien (Themenrunde). Zu wenige? Dann wird mit dem Rest aufgefüllt.

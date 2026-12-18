@@ -33,11 +33,25 @@ const FEST = {
   meer1: ["1wloxkf", "10tmsb1", "1a2a7rr", "dkawzo", "1jcfhwg", "bvabcb", "1tqztl7"],
   meer2: ["1m9lf5a", "1n7diev", "1r1hywv", "z11wax", "22ex12", "92pc7a", "10ahdfc"],
   mine1: ["1ixqcmb", "dw0qmy", "10pzixg", "1s0am0c", "b41v9l", "1nr7b0l", "19w0984"],
-  mine2: ["1nfu589", "e8vg7i", "1lxzdlq", "1riqjo0", "17ngwsu", "ux74kg", "114bbgm"]
+  mine2: ["1nfu589", "e8vg7i", "1lxzdlq", "1riqjo0", "17ngwsu", "ux74kg", "114bbgm"],
+  meer3: ["1f6rj3h", "ywkaw7", "1ntazh6", "mrhtg1", "1gp035w", "4nm14w", "1c0u1xc"],
+  mine3: ["nwztm8", "1rxxvoc", "1h52wc8", "z2b10f", "1l7lgok", "bpq940", "1jp7uoe"],
+  // ab Tag 4 (21.12.2026): Krilliarde-Version 3 und Krillmirade-Version 2
+  meer4: ["vri3n7", "15m1ace", "1juh4cl", "7s69cy", "grffxc", "19e0uc8", "k4q9dv"],
+  meer5: ["1gfd6j", "jswllz", "ljz11a", "tzzp8k", "1igxkho", "l0etz5", "1mo3uxw"],
+  mine4: ["1mwvuf7", "sqn4p1", "l830y1", "pa88na", "1jt01gq", "nsezpu", "crs141"],
+  mine5: ["1bqyda7", "180iy3", "ip8sxj", "s908z9", "10j3wgf", "1layyg6", "11zd4zw"]
 };
-for (const w of ["meer", "mine"]) for (const tag of [1, 2]) {
+for (const w of ["meer", "mine"]) for (const tag of [1, 2, 3, 4, 5]) {
   test(`Tagesplan ${w} #${tag} ist unverändert`, () => gleich(K.tagesFragen(tag, w).map(f => f.id), FEST[w + tag]));
 }
+test("neuer Plan bringt die Fragen der letzten Tage nicht gleich wieder", () => {
+  for (const w of ["meer", "mine"]) K.welt(w).plaene.filter(p => p.schone).forEach(p => {
+    const alt = new Set();
+    for (let t = Math.max(1, p.ab - p.schone); t < p.ab; t++) K.tagesFragen(t, w).forEach(f => alt.add(f.id));
+    for (let t = p.ab; t < p.ab + 7; t++) K.tagesFragen(t, w).forEach(f => wahr(!alt.has(f.id), `${w} #${t}: „${f.text}“ war gerade erst dran`));
+  });
+});
 test("Tagespläne sind reproduzierbar und haben 7 verschiedene Fragen", () => {
   for (const w of ["meer", "mine"]) for (let tag = 1; tag <= 400; tag++) {
     const a = K.tagesFragen(tag, w).map(f => f.id), b = K.tagesFragen(tag, w).map(f => f.id);
@@ -169,6 +183,24 @@ test("kaputte Links werden abgelehnt", () => {
   const r = K.empfange(b64(JSON.stringify({ v: 1, g: "t1", e: [["ab", "x", "ppppppp", []], ["abcdefgh", "<b>Max</b>", "ppppppp", ["a"]], 5, null] })));
   wahr(r && r.g === "t1");
   gleich(r.neu, ["<b>Max</b>"]); // wird beim Anzeigen maskiert (esc), nicht beim Speichern
+});
+test("kaputter Speicher legt Rundenstand und Rangliste nicht lahm", () => {
+  speicher.clear();
+  speicher.set("krilliarde:tag:1", JSON.stringify({ antworten: [null, { stufe: "gibtsnicht", anzeige: 5 }, { stufe: "krill", anzeige: "X" }], fertig: 1 }));
+  const fs = K.liesFortschritt("tag:1");
+  gleich(fs.antworten.map(a => a.stufe), ["nix", "nix", "krill"]);
+  gleich(fs.antworten.map(a => a.anzeige), ["", "", "X"]);
+  gleich(fs.fertig, true);
+  gleich(K.liesFortschritt("tag:2"), null);
+  speicher.set("krilliarde:tag:3", JSON.stringify("Unsinn"));
+  gleich(K.liesFortschritt("tag:3"), null);
+  speicher.set("krilliarde:gruppe:t1", JSON.stringify({ leute: { abcdefgh: { n: 7, s: 12345, w: "x" }, bcdefghi: { n: "Max", s: "kkxk", w: [1, null] }, cdefghij: null } }));
+  const erg = K.ergebnisse("t1");
+  const max = erg.find(p => p.n === "Max");
+  wahr(max, "gültiger Eintrag fehlt");
+  gleich([max.s, max.w], ["kknk", ["1", ""]]);
+  wahr(!erg.some(p => p.id === "abcdefgh" || p.id === "cdefghij"), "kaputter Eintrag wurde übernommen");
+  wahr(erg.every(p => typeof p.m === "number" && p.m >= 0), "Tiefe muss eine Zahl sein");
 });
 
 console.log(`\n${ok} Tests bestanden, ${kaputt} fehlgeschlagen`);

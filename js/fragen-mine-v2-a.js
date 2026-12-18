@@ -1,5 +1,5 @@
 /* =========================================================================
-   KRILLMIRADE – Fragen-Version 2 (gilt im Tagesplan ab Tag #3 = 20.12.2026)
+   KRILLMIRADE – Fragen-Version 2 (gilt im Tagesplan ab Tag #4 = 21.12.2026)
    Themenpaket: Mobs, Blöcke & Items
    Deutsche Namen zuerst, englische als Alias (Lohe|Blaze). Format wie in fragen.js.
    ========================================================================= */

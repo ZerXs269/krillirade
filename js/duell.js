@@ -97,6 +97,22 @@ window.K = window.K || {};
     return K.WELTEN[w] ? w : "meer";
   };
   K.fortschrittKey = g => ({ t: "tag:", m: "mtag:", d: "duell:" })[g[0]] + g.slice(1);
+  // Gespeicherter Rundenstand in der Form, die das Spiel erwartet – oder null.
+  // Kaputte Einträge (z. B. von Hand geänderter Speicher) zählen als „keine Antwort“, statt das Spiel lahmzulegen.
+  K.liesFortschritt = function (key) {
+    const fs = speicher.lies(key);
+    if (!fs || typeof fs !== "object" || !Array.isArray(fs.antworten)) return null;
+    fs.antworten = fs.antworten.slice(0, 50).map(a => {
+      a = a && typeof a === "object" ? a : {};
+      a.eingabe = typeof a.eingabe === "string" ? a.eingabe : "";
+      a.anzeige = typeof a.anzeige === "string" ? a.anzeige : "";
+      a.stufe = K.STUFEN[a.stufe] ? a.stufe : "nix";
+      return a;
+    });
+    fs.fertig = !!fs.fertig;
+    if (typeof fs.offen !== "number") fs.offen = -1;
+    return fs;
+  };
 
   K.gruppe = function (g) {
     const gr = speicher.lies("gruppe:" + g);
@@ -131,8 +147,8 @@ window.K = window.K || {};
 
   /* ---------------- Ergebnisse ---------------- */
   K.eigenesErgebnis = function (g) {
-    const st = speicher.lies(K.fortschrittKey(g));
-    if (!st || !st.fertig || !Array.isArray(st.antworten)) return null;
+    const st = K.liesFortschritt(K.fortschrittKey(g));
+    if (!st || !st.fertig) return null;
     const me = K.ich();
     return {
       id: me.id, n: me.name, ich: true,
@@ -147,7 +163,13 @@ window.K = window.K || {};
     Object.keys(gr.leute).forEach(id => {
       if (id === me.id) return;
       const p = gr.leute[id];
-      liste.push({ id, n: p.n, s: p.s, w: p.w, ich: false });
+      if (!p || typeof p !== "object" || typeof p.s !== "string") return; // kaputter Eintrag im Speicher
+      liste.push({
+        id, ich: false,
+        n: sauber(p.n, 20) || "Unbekannt",
+        s: p.s.slice(0, 50).replace(/[^pbsrtkn]/g, "n"),
+        w: (Array.isArray(p.w) ? p.w : []).slice(0, 50).map(v => sauber(v, 40))
+      });
     });
     const eigen = K.eigenesErgebnis(g);
     if (eigen) liste.push(eigen);

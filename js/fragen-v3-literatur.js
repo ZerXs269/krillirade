@@ -1,5 +1,5 @@
 /* =========================================================================
-   KRILLIARDE – Fragen-Version 3 (gilt im Tagesplan ab Tag #3 = 20.12.2026)
+   KRILLIARDE – Fragen-Version 3 (gilt im Tagesplan ab Tag #4 = 21.12.2026)
    Themenpaket: Serien, Fernsehen, Literatur & Kunst
    Format wie in fragen.js. Neue Fragen später NICHT hier dazwischen schieben,
    sondern mit neuer Version anhängen (siehe README „Tagespläne bleiben stabil“).

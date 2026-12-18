@@ -57,7 +57,7 @@
     ["start", "duell", "spiel", "ergebnis"].forEach(x => $(x).classList.toggle("versteckt", x !== id));
     window.scrollTo(0, 0);
   }
-  function summe(antworten) { return antworten.reduce((s, a) => s + K.STUFEN[a.stufe].pts, 0); }
+  function summe(antworten) { return antworten.reduce((s, a) => s + (K.STUFEN[a && a.stufe] || K.STUFEN.nix).pts, 0); }
   function namensListe(namen) {
     namen = namen.map(n => n || "Unbekannt");
     if (namen.length <= 1) return namen.join("");
@@ -138,7 +138,7 @@
     const jetzt = K.heuteNummer();
     if (jetzt !== heute) { if (tagNr === heute) tagNr = jetzt; heute = jetzt; setzeUrl(); }
     const w = W(), g = K.tagGruppe(welt, tagNr);
-    const fs = speicher.lies(K.fortschrittKey(g));
+    const fs = K.liesFortschritt(K.fortschrittKey(g));
     const datum = K.datumVon(tagNr);
     const archiv = tagNr < heute ? " (Archiv)" : "";
     const kopf = `${w.t.tag} <b>#${tagNr}</b> · ${datum}${archiv}`;
@@ -162,7 +162,7 @@
       : "";
     // ✓ an den Welt-Tabs, wenn der heutige Tagesgang dort schon erledigt ist
     document.querySelectorAll(".welt-tab").forEach(b => {
-      const f = speicher.lies(K.fortschrittKey(K.tagGruppe(b.dataset.welt, tagNr)));
+      const f = K.liesFortschritt(K.fortschrittKey(K.tagGruppe(b.dataset.welt, tagNr)));
       b.classList.toggle("erledigt", !!(f && f.fertig));
     });
     duellListe();
@@ -200,7 +200,7 @@
     const w = W();
     const fragen = K.fragenVon(g);
     const andere = K.ergebnisse(g).filter(p => !p.ich);
-    const fs = speicher.lies(K.fortschrittKey(g));
+    const fs = K.liesFortschritt(K.fortschrittKey(g));
     const fertig = !!(fs && fs.fertig), angefangen = !!(fs && fs.antworten && fs.antworten.length);
     $("duellCode").textContent = `⚔️ ${w.name}-Duell #` + g.slice(1).toUpperCase();
     $("duellMeldung").textContent = "";
@@ -269,7 +269,7 @@
     const fragen = K.fragenVon(g);
     if (!fragen) return K.istTag(g) ? startseite() : lobby(g);
     const key = K.fortschrittKey(g);
-    const fs = speicher.lies(key) || { antworten: [], fertig: false, offen: -1 };
+    const fs = K.liesFortschritt(key) || { antworten: [], fertig: false, offen: -1 };
     // Seite neu geladen, während eine Frage lief? Die zählt dann als "Luft alle".
     let nachgeholt = false;
     if (!fs.fertig && fs.offen === fs.antworten.length && fs.offen >= 0 && fs.antworten.length < fragen.length) {
@@ -706,7 +706,7 @@
     toast("Der Link ist leider kaputt oder unvollständig 🫧");
   } else if (empfang) {
     const wer = empfang.neu.length ? namensListe(empfang.neu) : "";
-    const fs = speicher.lies(K.fortschrittKey(empfang.g));
+    const fs = K.liesFortschritt(K.fortschrittKey(empfang.g));
     const fertig = !!(fs && fs.fertig);
     wendeWeltAn(K.weltVon(empfang.g));
     if (fertig) {
