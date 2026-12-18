@@ -14,6 +14,7 @@ Es gibt zwei Welten, jede mit **eigenem Tagesgang** und eigener Rangliste:
 |---|---|---|
 | Thema | Allgemeinwissen, Games, Popkultur, Anime, Natur … | alles rund um Minecraft |
 | Täglich | Tagestauchgang (7 Fragen) | Tagesgrabung (7 Fragen) |
+| Fragen | 172 im Tagesplan (ab 19.12.2026) | 49 |
 | Look | Abtauchen in die Tiefsee | sich durch Blöcke nach unten graben |
 
 | Stufe 🌊 | Stufe ⛏️ | Tiefe |
@@ -78,8 +79,8 @@ Eine korrigierte Antwort wird bei der Auflösung angezeigt („✏️ Autokorrek
 | Datei | Inhalt |
 |---|---|
 | `js/fragen.js` | Startfragen von Krilliarde (Version 1) und Vorlagen aus den Listen in `js/listen.js` |
-| `js/fragen-neu.js` | großer Ausbau ab 19.12.2026 (Version 2): Games, Wissen, Popkultur, Anime |
-| `js/fragen-mine.js` | alle Krillmirade-Fragen |
+| `js/fragen-neu.js` | großer Ausbau ab 19.12.2026 (Version 2): 120 Fragen zu Games, Wissen, Popkultur, Anime |
+| `js/fragen-mine.js` | alle 49 Krillmirade-Fragen (Mobs, Blöcke, Items, Welt, Technik, Community) |
 
 Eine Frage sieht so aus:
 

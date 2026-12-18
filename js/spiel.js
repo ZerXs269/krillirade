@@ -549,6 +549,7 @@
       "<b>⚔️ Duell:</b> 7 Zufallsfragen nur für eure Runde. Schickt euch nach dem Spielen gegenseitig den Link – jeder Link bringt alle Ergebnisse mit, die der Absender kennt."
     ].map(x => `<li>${x}</li>`).join("");
     $("regelnLegende").innerHTML = legendeHTML();
+    $("btnRegelnZu").textContent = mine ? "Alles klar, losgraben!" : "Alles klar, abtauchen!";
     $("regeln").showModal();
   }
 
