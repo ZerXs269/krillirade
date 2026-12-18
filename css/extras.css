@@ -23,6 +23,10 @@
 .ex-leer { color: var(--mittel); }
 .ex-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 @media (max-width: 420px) {
+  .ex-gname { font-size: 16px; }
+  .ex-sp { width: 32px; height: 32px; }
+  .ex-sp svg { max-width: 32px; max-height: 32px; }
+  .ex-gkopf { gap: 6px; }
   .ex-dialog { width: calc(100% - 20px); }
   .ex-body { padding: 12px 14px 14px; }
   .ex-fuss { padding: 0 14px 14px; }
@@ -37,7 +41,7 @@
 }
 .ex-sp { flex: none; display: flex; align-items: center; width: 40px; height: 40px; justify-content: center; overflow: hidden; }
 .ex-sp svg { max-width: 40px; max-height: 40px; }
-.ex-gname { flex: 1; min-width: 0; font-family: var(--ui); font-size: 18px; font-weight: 700; line-height: 1.2; color: var(--sf); overflow-wrap: break-word; }
+.ex-gname { flex: 1; min-width: 0; font-family: var(--ui); font-size: 18px; font-weight: 700; line-height: 1.2; color: var(--sf); overflow-wrap: break-word; hyphens: auto; }
 .ex-rechts { flex: none; display: flex; flex-direction: column; align-items: flex-end; gap: 2px; }
 .ex-n { font-size: 14px; color: var(--mittel); white-space: nowrap; line-height: 1.1; }
 .ex-m { font-family: var(--ui); font-size: 15px; font-weight: 700; color: var(--sf); white-space: nowrap; }

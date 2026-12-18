@@ -1031,7 +1031,10 @@ window.K = window.K || {};
       const idx = Math.max(0, w.zonen.findIndex(z => z.ab === zone.ab));
       el.style.setProperty("--zb-farbe", farben[idx] || farben[0]);
       el.querySelector(".zb-bild").innerHTML = G.sprite(mine ? "hacke" : "krill", mine ? 3 : 2);
-      el.querySelector(".zb-name").textContent = (mine ? "⛏ " : "▼ ") + String(zone.name).toUpperCase();
+      // Richtungspfeil wie in der Kopfzeile (▼ tauchen, ⛏ graben, ► weit, ▲ hoch – je nach Skin)
+      let pfeil = mine ? "⛏" : "▼";
+      try { pfeil = (K.ui && K.ui.texte && K.ui.texte(weltId).hud) || pfeil; } catch (e) { /* Standard bleibt */ }
+      el.querySelector(".zb-name").textContent = pfeil + " " + String(zone.name);
       el.querySelector(".zb-tiefe").textContent = "ab " + Number(zone.ab).toLocaleString("de-DE") + " " + w.einheit;
       el.querySelector(".zb-text").textContent = zone.text || "";
       bannerWeg();
@@ -1065,6 +1068,10 @@ window.K = window.K || {};
     let z = null;
     try { z = K.ui && K.ui.zonen && K.ui.zonen(weltId); } catch (e) { z = null; }
     if (!Array.isArray(z) || !z.length || !z.every(x => x && isFinite(x.ab))) z = K.welt(weltId).zonen;
+    // Skins, die nach oben gehen (Rakete, Turm): höchste Zone oben, die Schiene füllt sich von unten
+    let hoch = false;
+    try { hoch = !!(K.ui && K.ui.skin && K.ui.skin(weltId).art === "hoehe"); } catch (e) { hoch = false; }
+    if (hoch && z.length > 1 && z[0].ab < z[z.length - 1].ab) z = z.slice().reverse();
     return z;
   }
   function beschrifteMesser(weltId, immer) {
