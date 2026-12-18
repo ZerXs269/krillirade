@@ -54,7 +54,8 @@ window.K = window.K || {};
     return s;
   }
   function sauber(s, max) {
-    return String(s == null ? "" : s).replace(/[\u0000-\u001f\u007f]/g, "").replace(/\s+/g, " ").trim().slice(0, max);
+    s = String(s == null ? "" : s).replace(/[\u0000-\u001f\u007f]/g, "").replace(/\s+/g, " ").trim();
+    return Array.from(s).slice(0, max).join("").trim(); // nach Zeichen kürzen, nicht mitten durch ein Emoji
   }
   function b64(str) {
     let bin = "";

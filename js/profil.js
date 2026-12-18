@@ -631,7 +631,7 @@ window.K = window.K || {};
     const schnitt = tageNr.length ? tageNr.reduce((x, n) => x + W.tage[n], 0) / tageNr.length : 0;
     const kachel = (z, name) => `<div class="lb-kachel"><b>${z}</b><span>${name}</span></div>`;
     let h = `<div class="lb-kacheln">` +
-      kachel(deZahl(tageNr.length), "Tagesgänge gespielt") +
+      kachel(deZahl(tageNr.length), tageNr.length === 1 ? "Tagesgang gespielt" : "Tagesgänge gespielt") +
       kachel(deZahl(runden), "Runden gesamt") +
       kachel(`🔥 ${s.aktuell}`, "Serie aktuell") +
       kachel(`🏅 ${s.laengste}`, "Längste Serie") +

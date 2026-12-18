@@ -32,11 +32,15 @@
   const startWelt = K.WELTEN[params.get("welt")] ? params.get("welt") : (K.WELTEN[speicher.lies("welt")] ? speicher.lies("welt") : "meer");
 
   // Ergebnis-Link von Freunden? (?d=…)
-  let empfang = null, linkKaputt = false;
+  let empfang = null, linkKaputt = false, zuFrueh = null;
   if (params.has("d")) {
     empfang = K.empfange(params.get("d"));
     linkKaputt = !empfang;
-    if (empfang && K.istTag(empfang.g)) tagNr = K.tagVon(empfang.g);
+    if (empfang && K.istTag(empfang.g)) {
+      // Tag, der hier erst morgen beginnt (Freunde in anderer Zeitzone): Ergebnis ist gemerkt, gespielt wird erst morgen
+      if (K.tagVon(empfang.g) > heute) { zuFrueh = empfang; empfang = null; }
+      else tagNr = K.tagVon(empfang.g);
+    }
   }
   if (params.has("d") || params.has("welt") || params.has("skin")) {
     try { history.replaceState(null, "", location.pathname + (tagNr !== heute ? "?tag=" + tagNr : "")); } catch (e) { /* egal */ }
@@ -93,7 +97,7 @@
   function legendeHTML() {
     return ["plankton", "besser", "schwarm", "rar", "tief", "krill"].map(k => {
       const s = st(k);
-      return `<div class="l">${G.sprite(G.spriteName(k, welt), 3)}<div><b style="color:${s.farbe}">${esc(SK.stufeName(welt, k))}</b><span>+${K.meter(K.STUFEN[k].pts)} ${welt === "mine" ? "Bl." : "m"}</span></div></div>`;
+      return `<div class="l">${G.sprite(G.spriteName(k, welt), 3)}<div><b style="color:${s.farbe}">${esc(SK.stufeName(welt, k))}</b><span>+${K.meter(K.STUFEN[k].pts).toLocaleString("de-DE")} ${welt === "mine" ? "Bl." : "m"}</span></div></div>`;
     }).join("");
   }
   function wendeWeltAn(id) {
@@ -282,17 +286,27 @@
     speicher.schreib(key, fs);
     if (!K.istTag(g)) K.merkeGruppe(g);
     S = { modus: K.istTag(g) ? "tag" : "duell", g, key, welt: K.weltVon(g), nr: K.istTag(g) ? K.tagVon(g) : null,
-          fragen, antworten: fs.antworten, idx: fs.antworten.length, m: K.meter(summe(fs.antworten)) };
+          fragen, antworten: fs.antworten, idx: fs.antworten.length, m: K.meter(summe(fs.antworten)), gesichert: fs.antworten.length };
     if (nachgeholt) {
       const nr = fs.antworten.length - 1;
       K.melde("antwort", { runde: S, frage: fragen[nr], nr, eintrag: null, stufe: "nix", eingabe: "", korrigiert: false, nachgeholt: true });
     }
     if (fs.fertig && !warFertig) K.melde("rundeFertig", { runde: S, meter: S.m });
+    if (nachgeholt) toast(`Frage ${fs.antworten.length} lief beim Verlassen weiter und zählt als „${SK.stufeName(welt, "nix")}“.`);
     if (fs.fertig) return ergebnis();
     zeige("spiel");
     zeigeFrage();
   }
-  function starteTag() { G.ton("klick", welt); starteRunde(K.tagGruppe(welt, tagNr)); }
+  function starteTag() {
+    G.ton("klick", welt);
+    // Startseite über Mitternacht offen gelassen? Dann nicht still den Tag von gestern starten.
+    if (K.heuteNummer() !== heute) {
+      const warHeute = tagNr === heute;
+      startseite();
+      if (warHeute) return toast("Ein neuer Tag hat angefangen – hier ist der von heute.");
+    }
+    starteRunde(K.tagGruppe(welt, tagNr));
+  }
   function starteEndlos(opt) {
     G.ton("klick", welt);
     const kats = opt && Array.isArray(opt.kats) && opt.kats.length ? opt.kats.slice() : null;
@@ -303,6 +317,20 @@
   function sichere(offen) {
     if (!S.key) return;
     speicher.schreib(S.key, { antworten: S.antworten, fertig: S.antworten.length >= S.fragen.length, offen });
+    S.gesichert = S.antworten.length;
+  }
+  // Dieselbe Runde in zwei Tabs: Es gilt der Stand, der schon weiter ist. Der andere Tab steigt aus,
+  // statt ihn zu überschreiben.
+  function andererTab() {
+    if (!S || !S.key) return false;
+    const fs = K.liesFortschritt(S.key);
+    return !!fs && (fs.antworten.length > S.gesichert || (fs.fertig && S.gesichert < S.fragen.length));
+  }
+  function rundeWoanders() {
+    stoppeTimer();
+    S = null;
+    startseite();
+    toast("Diese Runde läuft in einem anderen Tab weiter – dort geht es weiter.");
   }
 
   function hudAktualisieren() {
@@ -320,6 +348,7 @@
   }
 
   function zeigeFrage() {
+    if (andererTab()) return rundeWoanders();
     const f = S.fragen[S.idx];
     hudAktualisieren();
     $("frageKat").textContent = (S.modus === "duell" ? "⚔️ Duell · " : "") + f.kat;
@@ -392,6 +421,7 @@
 
   function beantwortet(eintrag, eingabe, r) {
     stoppeTimer();
+    if (andererTab()) return rundeWoanders();
     const f = S.fragen[S.idx];
     const stufe = eintrag ? eintrag.stufe : "nix";
     const zoneVorher = zone(S.m);
@@ -462,7 +492,7 @@
   }
 
   function weiter() {
-    if (performance.now() < weiterSperre) return;
+    if (!S || performance.now() < weiterSperre) return;
     G.ton("klick", welt);
     if (S.idx >= S.fragen.length) ergebnis(true); else zeigeFrage();
   }
@@ -484,7 +514,7 @@
     $("ergListe").innerHTML = S.antworten.map((a, i) => {
       const s = st(a.stufe);
       return `<li style="--i:${i}" data-i="${i}"><span class="e">${s.emoji}</span><span class="q">${esc(S.fragen[i].text)}</span>
-        <span class="m" style="color:${s.farbe}">+${K.meter(K.STUFEN[a.stufe].pts)}</span>
+        <span class="m" style="color:${s.farbe}">+${K.meter(K.STUFEN[a.stufe].pts).toLocaleString("de-DE")}</span>
         <span class="a">${a.anzeige ? esc(a.anzeige) : "—"} <small style="color:${s.farbe}">· ${esc(SK.stufeName(welt, a.stufe))}</small></span></li>`;
     }).join("");
     const gewonnen = rangliste();
@@ -558,7 +588,7 @@
       : "";
     if (S.modus === "tag") {
       const mit = welt === "mine" ? "Grab mit" : "Tauch mit";
-      return `${w.logo} #${S.nr} · ${fmt(m)}\n${emo}\n${K.zone(m, welt).name} erreicht ${w.icon}${stand}\n${mit} und vergleich dich:\n${K.link(S.g)}`;
+      return `${w.logo} #${S.nr} · ${fmt(m)}\n${emo}\n${zone(m).name} erreicht ${w.icon}${stand}\n${mit} und vergleich dich:\n${K.link(S.g)}`;
     }
     return `⚔️ ${w.logo}-Duell · ${K.ich().name}: ${fmt(m)}\n${emo}${stand}\nSchaffst du mehr?\n${K.link(S.g)}`;
   }
@@ -613,6 +643,7 @@
     $("regelnLegende").innerHTML = legendeHTML();
     $("btnRegelnZu").textContent = mine ? "Alles klar, losgraben!" : "Alles klar, abtauchen!";
     $("regeln").showModal();
+    $("regeln").scrollTop = 0; // der Fokus liegt auf dem Knopf ganz unten – trotzdem oben anfangen
   }
 
   /* ---------------- Skins ---------------- */
@@ -720,5 +751,22 @@
     }
   } else {
     startseite();
+    if (zuFrueh) {
+      const wer = namensListe(zuFrueh.neu);
+      toast(`Dieser Tag beginnt bei dir erst morgen.${wer ? ` Das Ergebnis von ${wer} ist gemerkt und steht dann in der Rangliste.` : ""}`);
+    }
   }
+
+  // Startseite offen gelassen und der Tag hat gewechselt? Dann nachziehen, sobald man wieder hinschaut.
+  function tagGewechselt() {
+    if (K.heuteNummer() !== heute && !$("start").classList.contains("versteckt")) startseite();
+  }
+  setInterval(tagGewechselt, 30000);
+  document.addEventListener("visibilitychange", () => { if (!document.hidden) tagGewechselt(); });
+  // Dieselbe Runde wird in einem anderen Tab weitergespielt
+  window.addEventListener("storage", ev => {
+    if (S && S.key && ev.key === "krilliarde:" + S.key && andererTab()) return rundeWoanders();
+    // … oder der Tagesgang auf der Startseite ist woanders weitergekommen
+    if (ev.key === "krilliarde:" + K.fortschrittKey(K.tagGruppe(welt, tagNr)) && !$("start").classList.contains("versteckt")) startseite();
+  });
 })(window.K);
