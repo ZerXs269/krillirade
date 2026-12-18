@@ -87,7 +87,7 @@ dialog.lb { max-width: 560px; max-height: calc(100dvh - 24px); overflow-y: auto;
 .lb-kacheln { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
 .lb-kachel { padding: 10px 8px; text-align: center; background: rgba(2, 12, 24, .55); border: 2px solid rgba(27, 92, 143, .7); min-width: 0; }
 body[data-welt="mine"] .lb-kachel, body[data-welt="mine"] .lb-erfolg, body[data-welt="mine"] .lb-kat, body[data-welt="mine"] .lb-samm, body[data-welt="mine"] .lb-welten, body[data-welt="mine"] .lb-tab[aria-selected="false"] { background-color: rgba(18, 13, 8, .7); border-color: rgba(122, 108, 90, .7); }
-.lb-kachel b { display: block; font-family: var(--pixel); font-size: clamp(12px, 3.6vw, 15px); line-height: 1.4; color: var(--gold); overflow-wrap: break-word; }
+.lb-kachel b { display: block; font-family: var(--ui); font-size: 23px; font-weight: 700; line-height: 1.15; color: var(--gold); overflow-wrap: break-word; }
 .lb-kachel span { display: block; font-size: 14px; color: var(--mittel); margin-top: 4px; }
 @media (min-width: 480px) { .lb-kacheln { grid-template-columns: repeat(4, 1fr); } }
 
