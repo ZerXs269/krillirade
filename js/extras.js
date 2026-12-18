@@ -362,14 +362,18 @@ window.K = window.K || {};
     if (runde.g) {
       try { liste = K.ergebnisse(runde.g); } catch (e) { liste = null; }
     }
-    if (!Array.isArray(liste) || liste.length < 2) return [{ name: "Du", m: meter, ich: true }];
-    let l = liste.map(p => ({ name: p.ich ? "Du" : (p.n || "Unbekannt"), m: nurZahl(p.m), ich: !!p.ich }));
+    const anzahl = runde.fragen ? runde.fragen.length : 0;
+    // Stufenfolge für das Replay: nur vollständige Folgen (alte Links können kürzer sein)
+    const stufenVon = p => (typeof p.s === "string" && p.s.length === anzahl && /^[pbsrtkn]+$/.test(p.s)) ? [...p.s].map(c => K.stufeVonCode(c)) : null;
+    const eigeneSt = (runde.antworten && anzahl && runde.antworten.length === anzahl) ? runde.antworten.map(a => (a && a.stufe) || "nix") : null;
+    if (!Array.isArray(liste) || liste.length < 2) return [{ name: "Du", m: meter, ich: true, st: eigeneSt }];
+    let l = liste.map(p => ({ name: p.ich ? "Du" : (p.n || "Unbekannt"), m: nurZahl(p.m), ich: !!p.ich, st: p.ich ? (eigeneSt || stufenVon(p)) : stufenVon(p) }));
     if (l.length > 8) {
       const ich = l.find(p => p.ich);
       l = l.filter(p => !p.ich).slice(0, ich ? 7 : 8);
       if (ich) l.push(ich);
     }
-    if (!l.some(p => p.ich)) l.push({ name: "Du", m: meter, ich: true });
+    if (!l.some(p => p.ich)) l.push({ name: "Du", m: meter, ich: true, st: eigeneSt });
     return l;
   }
 
@@ -413,13 +417,195 @@ window.K = window.K || {};
         <svg class="ex-conn" width="100%" height="${HOEHE}" aria-hidden="true">${linien}</svg>
         ${punkte}${labels}</div>
       <div class="ex-tfuss">Jede Zone gleich hoch – nach ${hoch ? "oben" : "unten"} wird es seltener. Angaben in ${esc(w.einheit)}.</div>`;
+    box._info = { spieler: sortiert, zonen, hoch, weltId };
     return box;
+  }
+
+  /* ---------------- 5. Replay-Rennen ---------------- */
+  const TAKT = 560, BEWEGUNG = 420;
+  const FARBEN = ["#ff7a7a", "#6bd5ff", "#9dff6b", "#ff9de0", "#ffb86b", "#b69bff"];
+  const NOTEN = [392, 440, 494, 523.25, 587.33, 659.25, 783.99];
+  const klammer = y => Math.min(HOEHE - 8, Math.max(8, y));
+  const ton = (f, start, dauer, laut, bis) => {
+    try { if (K.G.tonAn && K.G.klang) K.G.klang.note(f, start, dauer, "triangle", laut, bis); } catch (e) { /* egal */ }
+  };
+  const yMarke = (meter, info) => {
+    const y = yVon(meter, info.zonen);
+    return klammer(info.hoch ? HOEHE - y : y);
+  };
+
+  function rennenAn(box, frisch) {
+    const info = box._info;
+    if (!info || K.G.ruhig) return;
+    const fl = box.querySelector(".ex-fl"), kopf = box.querySelector(".ex-tkopf");
+    const fertig = info.spieler.filter(p => p.st);
+    const ich = info.spieler.find(p => p.ich);
+    if (!ich || !ich.st) return; // ohne eigene Stufenfolge kein Rennen
+    const N = ich.st.length;
+    const andere = fertig.filter(p => !p.ich).sort((a, b) => b.m - a.m).slice(0, 6);
+    const renner = [ich].concat(andere).sort((a, b) => b.m - a.m || (a.ich ? -1 : 0));
+    const solo = renner.length < 2;
+
+    // Bedienung am Kopf
+    const frage = document.createElement("span"); frage.className = "ex-frage";
+    const knopf = document.createElement("button");
+    knopf.type = "button"; knopf.className = "ex-replay"; knopf.textContent = "▶ Replay";
+    kopf.appendChild(frage); kopf.appendChild(knopf);
+
+    let lauf = null; // { timer, raf, buehne, ... }
+
+    function aufraeumen() {
+      if (!lauf) return;
+      clearTimeout(lauf.timer); cancelAnimationFrame(lauf.raf);
+      lauf.buehne.remove();
+      box.classList.remove("ex-renn");
+      frage.textContent = "";
+      knopf.textContent = "▶ Replay";
+      lauf = null;
+    }
+
+    function start(warten) {
+      aufraeumen();
+      const buehne = document.createElement("div");
+      buehne.className = "rn-buehne" + (solo ? " rn-solo" : "");
+      buehne.setAttribute("aria-hidden", "true");
+      const spur = solo ? [45] : renner.map((p, i) => 12 + i * (renner.length > 1 ? 74 / (renner.length - 1) : 0));
+      const breite = Math.max(200, fl.clientWidth);
+      buehne.style.setProperty("--lb", Math.max(30, Math.floor(breite * 0.74 / Math.max(1, renner.length - 1)) - 3) + "px");
+      const tokens = renner.map((p, i) => {
+        const el = document.createElement("div");
+        el.className = "rn-tok" + (p.ich ? " ich" : "");
+        el.style.left = spur[i] + "%";
+        el.style.setProperty("--c", p.ich ? "var(--gold)" : FARBEN[(i - (renner[0].ich ? 0 : 0)) % FARBEN.length]);
+        el.innerHTML = `<div class="rn-in"><span class="rn-nm">${esc(p.name)}</span><span class="rn-dot"></span><span class="rn-z">0</span></div>`;
+        buehne.appendChild(el);
+        return { p, el, z: el.querySelector(".rn-z"), cum: 0, anzeige: 0, spur: spur[i], y: 0 };
+      });
+      const krone = document.createElement("div");
+      krone.className = "rn-krone"; krone.innerHTML = `<span>👑</span>`; krone.style.opacity = "0";
+      buehne.appendChild(krone);
+      fl.appendChild(buehne);
+      box.classList.add("ex-renn");
+      knopf.textContent = "⏭ Ziel";
+      const L = lauf = { timer: 0, raf: 0, buehne, tokens, krone, rang: tokens.slice(), fuehrer: null };
+      tokens.forEach(t => { t.y = yMarke(0, info); t.el.style.transform = `translateY(${t.y}px)`; });
+      frage.textContent = `Frage 0/${N}`;
+
+      let takt = 0;
+      function beat() {
+        if (lauf !== L || !box.isConnected) return aufraeumen();
+        if (takt >= N) return ziel();
+        const i = takt++;
+        frage.textContent = `Frage ${i + 1}/${N}`;
+        const alt = L.rang.slice();
+        tokens.forEach(t => {
+          const stufe = t.p.st[i], pts = K.meter(K.STUFEN[stufe] ? K.STUFEN[stufe].pts : 0);
+          t.von = t.cum; t.cum += pts;
+          if (pts) { t.y = yMarke(t.cum, info); t.el.style.transform = `translateY(${t.y}px)`; }
+          const sf = K.ui.stufe(stufe) || {};
+          if (pts) {
+            const pop = document.createElement("span");
+            pop.className = "rn-pop"; pop.textContent = sf.emoji || "•";
+            if (sf.farbe) pop.style.setProperty("--sf", sf.farbe);
+            t.el.appendChild(pop);
+            setTimeout(() => pop.remove(), 900);
+          } else {
+            t.el.classList.remove("rn-zuck"); void t.el.offsetWidth; t.el.classList.add("rn-zuck");
+          }
+          if (solo && pts) {
+            const k = document.createElement("span");
+            k.className = "rn-kerbe"; k.textContent = sf.emoji || "•";
+            k.style.transform = `translateY(${t.y - 9}px)`;
+            buehne.appendChild(k);
+          }
+        });
+        // Rangfolge nach dem Takt (bei Gleichstand bleibt es, wie es war)
+        const neu = alt.slice().sort((a, b) => b.cum - a.cum);
+        let ueber = false;
+        neu.forEach((t, r) => {
+          if (r < alt.indexOf(t) && t.cum > t.von) {
+            ueber = true;
+            t.el.classList.remove("rn-ueber"); void t.el.offsetWidth; t.el.classList.add("rn-ueber");
+          }
+        });
+        L.rang = neu;
+        ton(NOTEN[Math.min(i, NOTEN.length - 1)], 0, .11, .03);
+        if (ueber) { ton(784, .1, .07, .03); ton(1174.7, .17, .12, .03); }
+        // Krone zur führenden Marke
+        const f = neu[0];
+        if (!solo && f.cum > 0) {
+          const wechsel = L.fuehrer && L.fuehrer !== f;
+          L.fuehrer = f;
+          krone.style.left = f.spur + "%";
+          krone.style.transform = `translateY(${Math.max(0, f.y - 38)}px)`;
+          krone.style.opacity = "1";
+          if (wechsel) { krone.classList.remove("hops"); void krone.offsetWidth; krone.classList.add("hops"); }
+        }
+        zaehle(performance.now());
+        L.timer = setTimeout(beat, TAKT);
+      }
+      // Zähler laufen zur neuen Summe (eine Schleife nur während des Takts)
+      function zaehle(t0) {
+        cancelAnimationFrame(L.raf);
+        const tick = now => {
+          if (lauf !== L) return;
+          const q = Math.min(1, (now - t0) / BEWEGUNG), e = 1 - Math.pow(1 - q, 3);
+          tokens.forEach(t => {
+            t.anzeige = Math.round((t.von || 0) + (t.cum - (t.von || 0)) * e);
+            const txt = zahl(t.anzeige);
+            if (t.z.textContent !== txt) t.z.textContent = txt;
+          });
+          if (q < 1) L.raf = requestAnimationFrame(tick);
+        };
+        L.raf = requestAnimationFrame(tick);
+      }
+      function ziel() {
+        const f = L.rang[0];
+        f.el.classList.add("rn-sieg");
+        ton(523.25, 0, .12, .03); ton(659.25, .1, .12, .03); ton(783.99, .2, .2, .03);
+        L.timer = setTimeout(gleite, solo ? 1100 : 900);
+      }
+      // Zum statischen Endzustand: Marken rücken in die Schachtlinie, dann wird getauscht
+      function gleite() {
+        if (lauf !== L) return;
+        buehne.classList.add("rn-gleit");
+        tokens.forEach(t => { t.el.style.left = "45%"; t.el.style.transform = `translateY(${yMarke(t.p.m, info)}px)`; });
+        krone.style.opacity = "0";
+        L.timer = setTimeout(aufraeumen, 380);
+      }
+      L.ziel = () => { // Klick ins Rennen: sofort zum Endzustand
+        clearTimeout(L.timer); cancelAnimationFrame(L.raf);
+        aufraeumen();
+      };
+      L.beginn = beat;
+      if (!warten) L.timer = setTimeout(beat, 650);
+    }
+
+    fl.addEventListener("click", () => { if (lauf) lauf.ziel(); });
+    knopf.addEventListener("click", () => { if (lauf) lauf.ziel(); else start(); });
+
+    if (frisch) {
+      // Startbild steht schon (alle bei 0); das Rennen beginnt, sobald das Profil im Bild ist
+      start(true);
+      const L0 = lauf;
+      if ("IntersectionObserver" in window) {
+        const io = new IntersectionObserver(es => {
+          if (!es.some(e => e.isIntersecting)) return;
+          io.disconnect();
+          if (lauf === L0 && box.isConnected) L0.timer = setTimeout(L0.beginn, 450);
+        }, { threshold: 0.6 });
+        io.observe(box);
+        box._io = io;
+      } else L0.timer = setTimeout(L0.beginn, 450);
+    }
   }
 
   K.an("ergebnis", d => {
     const host = $("ergExtras");
     if (!host || !d.runde) return;
-    host.querySelectorAll(".ex-tiefe").forEach(x => x.remove());
-    host.appendChild(tiefenprofil(d.runde, d.meter));
+    host.querySelectorAll(".ex-tiefe").forEach(x => { if (x._io) x._io.disconnect(); x.remove(); });
+    const box = tiefenprofil(d.runde, d.meter);
+    host.appendChild(box);
+    try { rennenAn(box, !!d.frisch); } catch (e) { box.classList.remove("ex-renn"); }
   });
 })(window.K);
