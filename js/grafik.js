@@ -230,7 +230,8 @@ window.K = window.K || {};
 
   /* =================== Zustand der Szene =================== */
   const szene = { welt: "meer", tZiel: 0, t: 0, W: 0, H: 0, dpr: 1, partikel: [], fx: [], kreaturen: [], wechsel: null, wackeln: 0 };
-  G.setzeTiefe = function (t) { szene.tZiel = Math.max(0, Math.min(1, t)); };
+  // sofort = ohne das weiche Nachziehen (die Regie fährt die Tiefe selbst Bild für Bild)
+  G.setzeTiefe = function (t, sofort) { szene.tZiel = Math.max(0, Math.min(1, t)); if (sofort) szene.t = szene.tZiel; };
   G.setzeWelt = function (id) {
     szene.welt = id;
     szene.partikel = [];
@@ -1163,6 +1164,11 @@ window.K = window.K || {};
     q.buffer = buf; f.type = "lowpass"; f.frequency.value = frequenz || 900; g.gain.value = laut || .2;
     q.connect(f).connect(g).connect(a.destination); q.start(t0);
   }
+  // Bausteine für eigene Klänge der anderen Module (achten selbst auf den Ton-Schalter)
+  G.klang = {
+    note(f, start, dauer, typ, laut, bis) { if (G.tonAn) try { note(f, start, dauer, typ, laut, bis); } catch (e) { /* stumm */ } },
+    rausch(start, dauer, laut, frequenz) { if (G.tonAn) try { rausch(start, dauer, laut, frequenz); } catch (e) { /* stumm */ } }
+  };
   const TONLEITER = [523.25, 659.25, 783.99, 1046.5, 1318.5, 1568, 2093];
   const NOTEN = { plankton: 2, besser: 2, schwarm: 3, rar: 4, tief: 5, krill: 7 };
   G.ton = function (name, weltId) {

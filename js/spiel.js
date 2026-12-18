@@ -334,10 +334,12 @@
     toast("Diese Runde läuft in einem anderen Tab weiter – dort geht es weiter.");
   }
 
-  function hudAktualisieren() {
-    const m = K.meter(summe(S.antworten)), alt = S.m;
+  const hudText = x => `${TX().hud} ${x.toLocaleString("de-DE")}<small> ${W().einheit}</small>`;
+  // sofort = die Regie hat den Zähler schon selbst hochlaufen lassen
+  function hudAktualisieren(sofort) {
+    const m = K.meter(summe(S.antworten)), alt = sofort ? m : S.m;
     S.m = m;
-    G.zaehle($("tiefeZahl"), alt, m, 900, x => `${TX().hud} ${x.toLocaleString("de-DE")}<small> ${W().einheit}</small>`);
+    G.zaehle($("tiefeZahl"), alt, m, 900, hudText);
     $("tiefeZone").textContent = zone(m).name;
     $("frageNr").textContent = `Frage ${Math.min(S.idx + 1, S.fragen.length)}/${S.fragen.length}`;
     $("punkte").innerHTML = S.fragen.map((_, i) => {
@@ -385,12 +387,13 @@
         sek.textContent = s;
         if (s <= 5 && s > 0) { G.ton("tick", welt); sek.classList.remove("puls"); void sek.offsetWidth; sek.classList.add("puls"); }
       }
+      if (G.luft) G.luft(rest / (K.SEKUNDEN * 1000));
       if (rest <= 0) { timer = null; return beantwortet(null); }
       timer = requestAnimationFrame(tick);
     }
     timer = requestAnimationFrame(tick);
   }
-  function stoppeTimer() { if (timer) cancelAnimationFrame(timer); timer = null; document.body.classList.remove("knapp"); }
+  function stoppeTimer() { if (timer) cancelAnimationFrame(timer); timer = null; document.body.classList.remove("knapp"); if (G.luft) G.luft(null); }
 
   const SPRUECHE_UNBEKANNT = {
     meer: ["Kenn ich nicht – nochmal!", "Hmm, nie gehört. Nächster Versuch!", "Das Sonar findet nix. Probier was anderes!", "Gibt's das? Laut meiner Liste nicht."],
@@ -414,23 +417,39 @@
       vorschlag = { eintrag: r.vorschlag, eingabe: inp.value };
     }
     $("meldung").innerHTML = txt;
+    K.melde("daneben", { runde: S, frage: S.fragen[S.idx], eingabe: inp.value, grund: r.grund });
     G.ton("falsch", welt);
     inp.classList.remove("wackeln"); void inp.offsetWidth; inp.classList.add("wackeln");
     inp.select();
   }
   let vorschlag = null;
 
-  function beantwortet(eintrag, eingabe, r) {
+  let regieLaeuft = false;
+  async function beantwortet(eintrag, eingabe, r) {
+    if (regieLaeuft) return;
     stoppeTimer();
     if (andererTab()) return rundeWoanders();
-    const f = S.fragen[S.idx];
+    const runde = S, f = S.fragen[S.idx];
     const stufe = eintrag ? eintrag.stufe : "nix";
-    const zoneVorher = zone(S.m);
+    const zoneVorher = zone(S.m), mVorher = S.m;
     S.antworten.push({ eingabe: eingabe || "", anzeige: eintrag ? eintrag.anzeige : "", stufe });
     sichere(-1);
     S.idx++;
+    $("antwort").disabled = true;
+    // Vor der Auflösung darf die Regie (js/regie.js) eine kurze Szene spielen – z. B. das Wort sinken lassen.
+    // Die Antwort ist da schon gespeichert; die Szene ist nur Schau und lässt sich überspringen.
+    let inszeniert = false;
+    if (K.regie && K.regie.vorhang && !G.ruhig) {
+      regieLaeuft = true;
+      try {
+        inszeniert = !!(await K.regie.vorhang({ runde, frage: f, nr: S.idx - 1, eintrag: eintrag || null, stufe, eingabe: eingabe || "",
+          welt, mVorher, mNachher: K.meter(summe(S.antworten)), korrigiert: !!(r && r.tippfehler) }));
+      } catch (e) { /* dann eben ohne Szene */ }
+      regieLaeuft = false;
+      if (S !== runde || $("spiel").classList.contains("versteckt")) return; // Runde inzwischen verlassen
+    }
     SK.schuss(stufe);
-    hudAktualisieren();
+    hudAktualisieren(inszeniert);
     const zoneJetzt = zone(S.m);
 
     const s = st(stufe), pts = K.STUFEN[stufe].pts;
@@ -722,6 +741,8 @@
     welt: () => welt, tagNr: () => tagNr, heute: () => heute, zustand: () => S,
     startseite, geheZuTag, starteTag, starteEndlos, neuesDuell, starteRunde, lobby, setzeWelt, waehleSkin,
     toast, esc, fmt, stufe: st, emojis, summe,
+    hudText,                                                          // HTML der Tiefenanzeige für einen Meterstand
+    regieLaeuft: () => regieLaeuft,
     skin: weltId => SK.aktuell(weltId || welt),                       // { id, name, emoji, art: "tiefe" | "weite" | "hoehe", … }
     texte: weltId => SK.text(weltId || welt),                         // Texte der Welt, vom Skin überschrieben
     stufeName: (stufe, weltId) => SK.stufeName(weltId || welt, stufe),
