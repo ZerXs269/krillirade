@@ -6,6 +6,16 @@
   <title>Krilliarde – das inoffizielle deutsche Tiefsee-Ratespiel</title>
   <meta name="description" content="Jeden Tag 7 Fragen. Je seltener deine Antwort, desto tiefer tauchst du.">
   <meta name="theme-color" content="#05223d">
+  <!-- Vorschau, wenn ein Link in WhatsApp, Discord & Co. geteilt wird -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Krilliarde">
+  <meta property="og:title" content="Krilliarde – je seltener die Antwort, desto tiefer">
+  <meta property="og:description" content="Jeden Tag 7 Fragen. Je seltener deine Antwort, desto tiefer tauchst du. Spiel mit und vergleich dich mit deinen Freunden.">
+  <meta property="og:image" content="https://zerxs269.github.io/krillirade/icons/vorschau.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:locale" content="de_DE">
+  <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E🦐%3C/text%3E%3C/svg%3E">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/press-start-2p@5/index.css">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/pixelify-sans@5/index.css">
@@ -168,7 +178,9 @@
   <script src="js/fragen-v3-geo.js"></script>
   <script src="js/fragen-v3-wissen.js"></script>
   <script src="js/fragen-v3-kultur.js"></script>
+  <script src="js/fragen-v3-literatur.js"></script>
   <script src="js/fragen-v3-games.js"></script>
+  <script src="js/fragen-v3-popkultur.js"></script>
   <script src="js/fragen-v3-alltag.js"></script>
   <script src="js/fragen-v3-natur.js"></script>
   <script src="js/fragen-mine-v2-a.js"></script>
@@ -180,5 +192,21 @@
   <script src="js/profil.js"></script>
   <script src="js/extras.js"></script>
   <script src="js/spiel.js"></script>
+  <script>
+    // Offline spielbar & installierbar (siehe sw.js). Beim lokalen Testen nur mit ?sw in der Adresse.
+    (function () {
+      var lokal = /^(localhost|127\.0\.0\.1)$/.test(location.hostname);
+      if (!("serviceWorker" in navigator) || !/^https?:$/.test(location.protocol)) return;
+      if (lokal && !/[?&]sw\b/.test(location.search)) return;
+      window.addEventListener("load", function () {
+        navigator.serviceWorker.register("sw.js").then(function () { return navigator.serviceWorker.ready; }).then(function (reg) {
+          // dem Service Worker sagen, welche Dateien diese Seite gebraucht hat
+          var urls = [location.origin + location.pathname];
+          performance.getEntriesByType("resource").forEach(function (e) { if (/^https?:/.test(e.name)) urls.push(e.name.split("#")[0]); });
+          if (reg.active) reg.active.postMessage({ merke: urls });
+        }).catch(function () { /* dann eben ohne Offline-Modus */ });
+      });
+    })();
+  </script>
 </body>
 </html>

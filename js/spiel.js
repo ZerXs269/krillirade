@@ -470,7 +470,7 @@
     $("ergEmojis").innerHTML = S.antworten.map((a, i) => `<span style="--i:${i}">${st(a.stufe).emoji}</span>`).join("");
     $("ergListe").innerHTML = S.antworten.map((a, i) => {
       const s = st(a.stufe);
-      return `<li style="--i:${i}"><span class="e">${s.emoji}</span><span class="q">${esc(S.fragen[i].text)}</span>
+      return `<li style="--i:${i}" data-i="${i}"><span class="e">${s.emoji}</span><span class="q">${esc(S.fragen[i].text)}</span>
         <span class="m" style="color:${s.farbe}">+${K.meter(K.STUFEN[a.stufe].pts)}</span>
         <span class="a">${a.anzeige ? esc(a.anzeige) : "—"} <small style="color:${s.farbe}">· ${s.name}</small></span></li>`;
     }).join("");
@@ -591,7 +591,10 @@
       "Kennt das Spiel deine Antwort nicht, kostet dich das nur Zeit – einfach nochmal probieren.",
       "<b>Autokorrektur:</b> Tippfehler, fehlende Umlaute, englische Namen und Mehrzahl werden erkannt. Knapp daneben? Dann fragt das Spiel „Meintest du …?“.",
       `<b>Mit Freunden:</b> Teil deinen Ergebnis-Link in der Gruppe. Wer ihn öffnet, bekommt dieselben Fragen und sieht danach die <b>Rangliste</b>.`,
-      "<b>⚔️ Duell:</b> 7 Zufallsfragen nur für eure Runde. Schickt euch nach dem Spielen gegenseitig den Link – jeder Link bringt alle Ergebnisse mit, die der Absender kennt."
+      "<b>⚔️ Duell:</b> 7 Zufallsfragen nur für eure Runde. Schickt euch nach dem Spielen gegenseitig den Link – jeder Link bringt alle Ergebnisse mit, die der Absender kennt.",
+      `<b>🎯 Themenrunde:</b> Such dir deine Lieblingsthemen aus und ${mine ? "grab" : "tauch"} nur dort – allein oder als Duell.`,
+      `<b>🗓️ Archiv:</b> Tag verpasst? Hol ihn nach. Für die <b>🔥 Serie</b> zählt aber nur, wer am selben Tag ${mine ? "gräbt" : "taucht"}.`,
+      "<b>📖 Logbuch:</b> Statistik, Erfolge und deine Sammlung der seltensten Antworten. Dort kannst du auch deinen Spielstand sichern und auf ein anderes Gerät mitnehmen."
     ].map(x => `<li>${x}</li>`).join("");
     $("regelnLegende").innerHTML = legendeHTML();
     $("btnRegelnZu").textContent = mine ? "Alles klar, losgraben!" : "Alles klar, abtauchen!";

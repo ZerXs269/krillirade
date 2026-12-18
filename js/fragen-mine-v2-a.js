@@ -5,4 +5,175 @@
    ========================================================================= */
 window.K = window.K || {};
 [
+  /* ================= MOBS ================= */
+  { kat: "Mobs", text: "Nenne einen Mob, der im Wasser lebt.", a: `
+    Tintenfisch|Squid; Delfin|Dolphin; Kabeljau|Cod; Lachs|Salmon; Ertrunkener|Drowned ||
+    Axolotl; Schildkröte|Turtle; Tropenfisch|Tropical Fish; Kugelfisch|Pufferfish; Wächter|Guardian ||
+    Frosch|Frog; Leuchttintenfisch|Glühtintenfisch|Glow Squid; Großwächter|Ältester Wächter|Elder Guardian ||
+    Kaulquappe|Tadpole; Nautilus ||
+    Zombienautilus` },
+
+  { kat: "Mobs", text: "Nenne einen untoten Mob.", a: `
+    Zombie; Skelett|Skeleton ||
+    Ertrunkener|Drowned; Wither-Skelett|Wither Skeleton; Wüstenzombie|Husk; Zombifizierter Piglin|Zombified Piglin|Zombie Pigman|Schweinezombie; Wither; Phantom; Eiswanderer|Stray; Zombiedorfbewohner|Zombie Villager ||
+    Sumpfskelett|Morast|Bogged; Zoglin; Skelettpferd|Skeleton Horse; Zombiepferd|Zombie Horse ||
+    Vertrockneter|Parched; Zombiedromedar|Zombiekamel|Camel Husk; Zombienautilus; Erfrorener|Frostbite; Hühnerreiter|Chicken Jockey; Skelettreiter|Skeleton Horseman ||
+    Riese|Giant; Spinnenreiter|Spider Jockey` },
+
+  { kat: "Mobs", text: "Nenne einen neutralen Mob (greift nur unter bestimmten Umständen an, etwa wenn man ihn provoziert).", a: `
+    Enderman; Wolf; Biene|Bee; Eisengolem|Iron Golem; Spinne|Spider ||
+    Eisbär|Polar Bear; Panda; Zombifizierter Piglin|Zombified Piglin|Zombie Pigman|Schweinezombie; Lama|Llama; Piglin; Ziege|Goat; Delfin|Dolphin ||
+    Höhlenspinne|Cave Spider; Kugelfisch|Pufferfish ||
+    Händlerlama|Trader Llama; Nautilus ||
+    Zombienautilus` },
+
+  { kat: "Mobs", text: "Nenne einen Mob, den es in mehreren Varianten oder Farben gibt.", a: `
+    Katze|Cat; Schaf|Sheep; Pferd|Horse; Papagei|Parrot; Axolotl ||
+    Kaninchen|Rabbit; Lama|Llama; Panda; Frosch|Frog; Fuchs|Fox; Wolf; Mooshroom|Pilzkuh; Tropenfisch|Tropical Fish; Dorfbewohner|Villager ||
+    Schwein|Pig; Kuh|Cow; Huhn|Chicken ||
+    Zombiedorfbewohner|Zombie Villager; Händlerlama|Trader Llama; Kupfergolem|Copper Golem ||
+    Shulker` },
+
+  { kat: "Mobs", text: "Nenne einen Mob, der fliegen oder schweben kann.", a: `
+    Fledermaus|Bat; Phantom; Ghast; Enderdrache|Ender Dragon ||
+    Papagei|Parrot; Biene|Bee; Lohe|Blaze; Wither; Glücklicher Ghast|Happy Ghast ||
+    Hilfsgeist|Allay ||
+    Plagegeist|Vex ||
+    Ghastlein|Ghastling` },
+
+  /* ================= BLÖCKE ================= */
+  { kat: "Blöcke", text: "Nenne eine Holzart, aus der es Holzbretter gibt (auch Nether-Hölzer und Bambus).", a: `
+    Eiche|Eichenholz|Oak ||
+    Birke|Birkenholz|Birch; Fichte|Fichtenholz|Spruce; Tropenholz|Tropenbaum|Dschungel|Dschungelholz|Jungle; Akazie|Akazienholz|Acacia; Schwarzeiche|Schwarzeichenholz|Dark Oak ||
+    Mangrove|Mangrovenholz; Kirsche|Kirschholz|Cherry; Bambus|Bamboo ||
+    Karmesin|Karmesinholz|Crimson; Wirr|Wirrholz|Warped; Blasseiche|Blasseichenholz|Pale Oak ||
+    Pappel|Pappelholz|Poplar` },
+
+  { kat: "Blöcke", text: "Nenne eine Farbe, in der es Wolle gibt.", a: `
+    Rot|Red; Blau|Blue; Grün|Green; Schwarz|Black; Weiß|White ||
+    Gelb|Yellow; Orange; Rosa|Pink; Violett|Lila|Purple; Grau|Gray|Grey; Braun|Brown ||
+    Hellblau|Light Blue; Hellgrün|Lime|Limette|Light Green ||
+    Türkis|Cyan; Hellgrau|Light Gray|Silber ||
+    Magenta` },
+
+  { kat: "Blöcke", text: "Nenne einen Block, der herunterfällt, wenn darunter nichts ist.", a: `
+    Sand; Kies|Gravel ||
+    Roter Sand|Red Sand; Trockenbeton|Betonpulver|Concrete Powder; Amboss|Anvil; Drachenei|Dragon Egg ||
+    Seltsamer Sand|Verdächtiger Sand|Suspicious Sand; Seltsamer Kies|Verdächtiger Kies|Suspicious Gravel; Spitzer Tropfstein|Tropfstein|Pointed Dripstone; Gerüst|Scaffolding ||
+    Angeschlagener Amboss|Chipped Anvil; Beschädigter Amboss|Damaged Anvil; Eiszapfen|Icicle ||
+    Schwefelspitze|Sulfur Spike` },
+
+  { kat: "Blöcke", text: "Nenne einen Block, der Schaden verursacht oder gefährlich werden kann.", a: `
+    Lava; Feuer|Fire; Kaktus|Cactus; TNT; Magmablock ||
+    Lagerfeuer|Campfire; Süßbeerstrauch|Süßbeerenstrauch|Sweet Berry Bush|Süßbeeren; Seelenfeuer|Soul Fire; Seelenlagerfeuer|Soul Campfire; Spitzer Tropfstein|Tropfstein|Pointed Dripstone; Pulverschnee|Powder Snow; Wither-Rose ||
+    Seelenanker|Respawn-Anker|Respawn Anchor; Bett|Bed; Lavakessel|Kessel mit Lava|Lava Cauldron; Bienennest|Bee Nest; Bienenstock|Beehive; Eiszapfen|Icicle; Schwefelspitze|Sulfur Spike ||
+    Sculk-Kreischer|Sculk-Schreier|Sculk Shrieker; Prüfungs-Spawner|Trial Spawner ||
+    Spawner|Monsterspawner` },
+
+  { kat: "Blöcke", text: "Nenne einen Block, für den man mindestens eine Eisenspitzhacke (oder eine bessere) braucht, damit er etwas fallen lässt.", a: `
+    Diamanterz|Diamond Ore; Golderz|Gold Ore; Obsidian ||
+    Smaragderz|Emerald Ore; Redstone-Erz|Redstone Ore; Goldblock|Block of Gold; Diamantblock|Block of Diamond|Diamond Block; Smaragdblock|Block of Emerald|Emerald Block; Antiker Schrott|Ancient Debris ||
+    Weinender Obsidian|Crying Obsidian; Netheritblock|Block of Netherite|Netherite Block; Seelenanker|Respawn-Anker|Respawn Anchor; Rohgoldblock|Block of Raw Gold; Tiefenschiefer-Diamanterz|Deepslate Diamond Ore; Tiefenschiefer-Golderz|Deepslate Gold Ore ||
+    Tiefenschiefer-Smaragderz|Deepslate Emerald Ore ||
+    Tiefenschiefer-Redstone-Erz|Deepslate Redstone Ore` },
+
+  { kat: "Blöcke", text: "Nenne einen Block, den man am schnellsten mit der Hacke abbaut.", a: `
+    Laub|Blätter|Leaves; Strohballen|Heuballen|Hay Bale ||
+    Netherwarzenblock|Nether Wart Block; Wirrwarzenblock|Warped Wart Block; Schwamm|Sponge; Sculk; Pilzlicht|Glutpilz|Shroomlight; Moosblock|Moos|Moss Block; Eichenlaub|Eichenblätter|Oak Leaves ||
+    Nasser Schwamm|Wet Sponge; Getrockneter Seetangblock|Trockener Tangblock|Dried Kelp Block|Seetangblock; Zielblock|Target Block; Sculk-Sensor; Sculk-Katalysator|Sculk Catalyst; Sculk-Kreischer|Sculk-Schreier|Sculk Shrieker; Sculk-Ader|Sculk Vein; Moosteppich|Moss Carpet; Fichtennadeln|Fichtenblätter|Spruce Leaves; Birkenlaub|Birkenblätter|Birch Leaves; Tropenbaumlaub|Dschungellaub|Dschungelblätter|Jungle Leaves; Akazienlaub|Akazienblätter|Acacia Leaves; Schwarzeichenlaub|Schwarzeichenblätter|Dark Oak Leaves; Azaleenlaub|Azaleenblätter|Azalea Leaves; Kirschlaub|Kirschblätter|Cherry Leaves; Mangrovenlaub|Mangrovenblätter|Mangrove Leaves ||
+    Kalibrierter Sculk-Sensor|Calibrated Sculk Sensor; Blühendes Azaleenlaub|Flowering Azalea Leaves; Blasseichenlaub|Pale Oak Leaves; Blassmoosblock|Blasser Moosblock|Pale Moss Block; Blassmoosteppich|Pale Moss Carpet ||
+    Strohbett|Straw Bed; Pappellaub|Poplar Leaves` },
+
+  { kat: "Blöcke", text: "Nenne einen Block, den es auch als Treppe gibt.", a: `
+    Holzbretter|Planks|Bretter|Holz; Bruchstein|Cobblestone; Stein|Stone; Steinziegel|Stone Bricks; Ziegelsteine|Ziegel|Bricks ||
+    Sandstein|Sandstone; Quarzblock|Quarz|Quartz Block; Granit|Granite; Diorit|Diorite; Andesit|Andesite; Netherziegel|Nether Bricks; Prismarin|Prismarine; Purpurblock|Purpur; Eichenholzbretter|Eichenbretter|Oak Planks; Fichtenholzbretter|Fichtenbretter|Spruce Planks; Birkenholzbretter|Birkenbretter|Birch Planks; Roter Sandstein|Red Sandstone; Wolle|Wool; Beton|Concrete ||
+    Bemooster Bruchstein|Moosiger Bruchstein|Mossy Cobblestone; Bemooste Steinziegel|Moosige Steinziegel|Mossy Stone Bricks; Polierter Granit|Polished Granite; Polierter Diorit|Polished Diorite; Polierter Andesit|Polished Andesite; Glatter Sandstein|Smooth Sandstone; Glatter Quarzblock|Smooth Quartz; Rote Netherziegel|Red Nether Bricks; Endsteinziegel|End Stone Bricks; Prismarinziegel|Prismarine Bricks; Dunkler Prismarin|Dark Prismarine; Schwarzstein|Blackstone; Tropenholzbretter|Dschungelbretter|Jungle Planks; Akazienholzbretter|Akazienbretter|Acacia Planks; Schwarzeichenholzbretter|Schwarzeichenbretter|Dark Oak Planks; Mangrovenholzbretter|Mangrovenbretter|Mangrove Planks; Kirschholzbretter|Kirschbretter|Cherry Planks; Bambusbretter|Bamboo Planks; Bambusmosaik|Bamboo Mosaic; Karmesinbretter|Crimson Planks; Wirrbretter|Warped Planks; Schlammziegel|Mud Bricks ||
+    Polierter Schwarzstein|Polished Blackstone; Polierte Schwarzsteinziegel|Polished Blackstone Bricks; Bruchtiefenschiefer|Cobbled Deepslate; Polierter Tiefenschiefer|Polished Deepslate; Tiefenschieferziegel|Deepslate Bricks; Tiefenschieferfliesen|Deepslate Tiles; Tuffstein|Tuff; Polierter Tuffstein|Polierter Tuff|Polished Tuff; Tuffsteinziegel|Tuffziegel|Tuff Bricks; Glatter roter Sandstein|Smooth Red Sandstone; Blasseichenholzbretter|Blasseichenbretter|Pale Oak Planks; Geschnittener Kupferblock|Geschnittenes Kupfer|Cut Copper; Harzziegel|Resin Bricks; Kalzit|Calcite; Polierter Kalzit|Polished Calcite; Polierte Kalzitziegel|Polished Calcite Bricks; Packeisziegel|Packed Ice Bricks; Schneeziegel|Snow Bricks ||
+    Pappelholzbretter|Pappelbretter|Poplar Planks; Zinnober|Cinnabar; Polierter Zinnober|Polished Cinnabar; Zinnoberziegel|Cinnabar Bricks; Schwefel|Sulfur; Polierter Schwefel|Polished Sulfur; Schwefelziegel|Sulfur Bricks` },
+
+  { kat: "Blöcke", text: "Nenne einen Block, der die Bewegung des Spielers verändert (bremst, beschleunigt oder lässt ihn hüpfen).", a: `
+    Eis|Ice; Spinnennetz|Cobweb; Schleimblock|Slime Block; Honigblock|Honey Block ||
+    Seelensand|Soul Sand; Packeis|Packed Ice; Blaueis|Blaues Eis|Blue Ice; Wasser|Water ||
+    Lava; Bett|Bed; Pulverschnee|Powder Snow ||
+    Süßbeerstrauch|Süßbeerenstrauch|Sweet Berry Bush ||
+    Blasensäule|Bubble Column` },
+
+  { kat: "Blöcke", text: "Nenne einen Block, der aus Kupfer besteht oder Kupfer enthält.", a: `
+    Kupferblock|Kupfer|Copper Block|Block of Copper; Kupfererz|Copper Ore ||
+    Rohkupferblock|Block of Raw Copper; Geschnittener Kupferblock|Geschnittenes Kupfer|Cut Copper; Blitzableiter|Lightning Rod; Kupfertür|Copper Door; Kupferfalltür|Copper Trapdoor; Kupferleuchte|Kupferbirne|Kupferlampe|Copper Bulb; Kupferfackel|Copper Torch; Kupferlaterne|Copper Lantern; Kupfertruhe|Copper Chest ||
+    Gemeißelter Kupferblock|Gemeißeltes Kupfer|Chiseled Copper; Kupferrost|Copper Grate; Kupfergitter|Copper Bars; Kupferkette|Copper Chain; Geschnittene Kupfertreppe|Cut Copper Stairs; Geschnittene Kupferstufe|Cut Copper Slab; Tiefenschiefer-Kupfererz|Deepslate Copper Ore; Oxidierter Kupferblock|Oxidiertes Kupfer|Oxidized Copper; Verwitterter Kupferblock|Verwittertes Kupfer|Weathered Copper; Angelaufener Kupferblock|Angelaufenes Kupfer|Exposed Copper ||
+    Gewachster Kupferblock|Gewachstes Kupfer|Waxed Copper ||
+    Kupfergolemstatue|Kupferstatue|Kupfergolem|Copper Golem Statue` },
+
+  /* ================= ITEMS ================= */
+  { kat: "Items", text: "Nenne eine Schallplatte (Music Disc).", a: `
+    Pigstep; Cat; Schallplatte 13|Music Disc 13|Disc 13|13; Blocks ||
+    Otherside; Relic|Relikt; Chirp; Far; Mall; Wait; Ward; Stal; Strad; Mellohi; Schallplatte 11|Music Disc 11|Disc 11|11 ||
+    Schallplatte 5|Music Disc 5|Disc 5|5; Creator; Precipice; Lava Chicken ||
+    Creator Spieluhr|Creator Music Box; Tears; Bounce ||
+    Flurry` },
+
+  { kat: "Items", text: "Nenne ein Rüstungsteil (bei Spielerrüstung mit Material, zum Beispiel Diamanthelm).", a: `
+    Diamanthelm|Diamond Helmet; Diamantharnisch|Diamantbrustplatte|Diamantbrustpanzer|Diamantrüstung|Diamond Chestplate; Eisenhelm|Iron Helmet; Netherithelm|Netherite Helmet; Diamantstiefel|Diamond Boots ||
+    Diamantbeinschutz|Diamanthose|Diamond Leggings; Eisenharnisch|Eisenbrustplatte|Eisenbrustpanzer|Eisenrüstung|Iron Chestplate; Eisenbeinschutz|Eisenhose|Iron Leggings; Eisenstiefel|Iron Boots; Netheritharnisch|Netheritbrustplatte|Netheritrüstung|Netherite Chestplate; Netheritbeinschutz|Netherithose|Netherite Leggings; Netheritstiefel|Netherite Boots; Lederstiefel|Leather Boots; Lederkappe|Lederhelm|Leather Cap; Elytren|Elytra ||
+    Goldhelm|Golden Helmet; Goldharnisch|Goldbrustplatte|Goldrüstung|Golden Chestplate; Goldbeinschutz|Goldhose|Golden Leggings; Goldstiefel|Golden Boots; Kettenhaube|Kettenhelm|Chainmail Helmet; Kettenhemd|Kettenbrustplatte|Kettenrüstung|Chainmail Chestplate; Kettenhose|Chainmail Leggings; Kettenstiefel|Chainmail Boots; Lederjacke|Lederbrustplatte|Lederrüstung|Leather Tunic; Lederhose|Leather Pants; Schildkrötenpanzer|Schildkrötenhelm|Turtle Shell ||
+    Kupferhelm|Copper Helmet; Kupferharnisch|Kupferbrustplatte|Kupferrüstung|Copper Chestplate; Kupferbeinschutz|Kupferhose|Copper Leggings; Kupferstiefel|Copper Boots; Wolfspanzer|Wolfsrüstung|Wolf Armor; Lederner Rossharnisch|Lederpferderüstung|Leather Horse Armor; Eiserner Rossharnisch|Eisenpferderüstung|Iron Horse Armor; Goldener Rossharnisch|Goldpferderüstung|Golden Horse Armor; Diamantener Rossharnisch|Diamantpferderüstung|Diamond Horse Armor ||
+    Netheritener Rossharnisch|Netheritpferderüstung|Netherite Horse Armor; Kupferner Rossharnisch|Kupferpferderüstung|Copper Horse Armor; Nautiluspanzer|Nautilusrüstung|Nautilus Armor` },
+
+  { kat: "Items", text: "Nenne etwas, aus dem man Farbstoff herstellen kann.", a: `
+    Knochenmehl|Bone Meal; Lapislazuli|Lapis; Kakaobohnen|Cocoa Beans|Kakao; Tintenbeutel|Ink Sac ||
+    Rote Bete|Beetroot; Löwenzahn|Dandelion; Mohn|Poppy; Rosenstrauch|Rose Bush|Rose; Sonnenblume|Sunflower; Kaktus|Cactus; Pfingstrose|Peony; Flieder|Lilac; Zierlauch|Allium; Kornblume|Cornflower; Blaue Orchidee|Blauorchidee|Orchidee|Blue Orchid; Blume|Blumen|Flower ||
+    Porzellansternchen|Azure Bluet; Margerite|Wiesenmargerite|Oxeye Daisy; Maiglöckchen|Lily of the Valley; Rote Tulpe|Tulpe|Red Tulip; Orange Tulpe|Orange Tulip; Weiße Tulpe|White Tulip; Rosa Tulpe|Pink Tulip; Wither-Rose; Meeresgurke|Seegurke|Sea Pickle ||
+    Fackellilie|Torchflower; Rosa Blütenblätter|Pink Petals; Kannenpflanze|Krugpflanze|Pitcher Plant; Wildblumen|Wildflowers; Kaktusblüte|Cactus Flower ||
+    Geschlossene Augenblüte|Closed Eyeblossom; Geöffnete Augenblüte|Offene Augenblüte|Open Eyeblossom; Goldener Löwenzahn|Golden Dandelion` },
+
+  { kat: "Items", text: "Nenne eine Zutat zum Brauen von Tränken.", a: `
+    Netherwarze|Nether Wart; Lohenstaub|Lohenpulver|Blaze Powder; Redstone-Staub|Redstone|Redstone Dust; Leuchtsteinstaub|Glowstonestaub|Glowstone Dust; Schwarzpulver|Schießpulver|Gunpowder; Zucker|Sugar ||
+    Spinnenauge|Spider Eye; Fermentiertes Spinnenauge|Fermented Spider Eye; Ghast-Träne|Ghast Tear; Magmacreme|Magma Cream; Goldene Karotte|Golden Carrot; Glitzernde Melonenscheibe|Glistering Melon Slice; Hasenpfote|Hasenfuß|Rabbit's Foot; Kugelfisch|Pufferfish ||
+    Phantomhaut|Phantommembran|Phantom Membrane; Drachenatem|Dragon's Breath; Schildkrötenpanzer|Turtle Shell ||
+    Schleimblock|Slime Block; Spinnennetz|Cobweb; Böenrute|Brisenrute|Breeze Rod ||
+    Stein|Stone; Eiskugel|Ice Ball` },
+
+  { kat: "Items", text: "Nenne ein Item, das man werfen oder abschießen kann.", a: `
+    Schneeball|Snowball; Pfeil|Arrow; Enderperle|Ender Pearl; Ei|Egg; Wurftrank|Splash Potion ||
+    Dreizack|Trident; Erfahrungsfläschchen|Flasche mit Erfahrung|Fläschchen mit Erfahrung|Bottle o' Enchanting; Windkugel|Windladung|Wind Charge; Spektralpfeil|Spectral Arrow ||
+    Feuerwerksrakete|Firework Rocket; Verweiltrank|Lingering Potion; Getränkter Pfeil|Pfeil mit Effekt|Tipped Arrow ||
+    Enderauge|Eye of Ender; Eiskugel|Ice Ball ||
+    Blaues Ei|Blue Egg; Braunes Ei|Brown Egg` },
+
+  { kat: "Items", text: "Nenne etwas, das man mit Eisenbarren herstellen kann.", a: `
+    Eisenschwert|Iron Sword; Eisenspitzhacke|Iron Pickaxe; Eimer|Bucket; Eisenharnisch|Eisenbrustplatte|Iron Chestplate; Eisenblock|Iron Block|Block of Iron ||
+    Eisenaxt|Iron Axe; Eisenschaufel|Iron Shovel; Eisenhacke|Iron Hoe; Eisenhelm|Iron Helmet; Eisenbeinschutz|Eisenhose|Iron Leggings; Eisenstiefel|Iron Boots; Schere|Shears; Kompass|Compass; Trichter|Hopper; Amboss|Anvil; Kessel|Cauldron; Schiene|Schienen|Rail; Eisentür|Iron Door; Eisengitter|Iron Bars; Schild|Shield; Lore|Minecart; Kolben|Piston ||
+    Eisenfalltür|Iron Trapdoor; Feuerzeug|Flint and Steel; Armbrust|Crossbow; Haken|Stolperdrahthaken|Tripwire Hook; Steinsäge|Stonecutter; Schmiedetisch|Smithing Table; Schmelzofen|Hochofen|Blast Furnace; Aktivierungsschiene|Activator Rail; Sensorschiene|Detector Rail; Eisenkette|Kette|Iron Chain; Sattel|Saddle; Eisenspeer|Iron Spear ||
+    Eisenklumpen|Iron Nugget; Grobwägeplatte|Heavy Weighted Pressure Plate ||
+    Leitstein|Lodestone; Werker|Crafter` },
+
+  { kat: "Items", text: "Nenne etwas, mit dem man ein Tier füttern, zähmen oder züchten kann.", a: `
+    Weizen|Wheat; Karotte|Carrot; Knochen|Bone; Weizenkörner|Samen|Weizensamen|Wheat Seeds; Apfel|Apple ||
+    Kartoffel|Potato; Goldene Karotte|Golden Carrot; Goldener Apfel|Golden Apple; Rohes Rindfleisch|Raw Beef|Rindfleisch|Fleisch; Roher Kabeljau|Raw Cod|Fisch|Kabeljau; Roher Lachs|Raw Salmon|Lachs; Zucker|Sugar; Strohballen|Heuballen|Hay Bale; Blume|Blumen|Flower; Löwenzahn|Dandelion; Rote Bete|Beetroot ||
+    Süßbeeren|Sweet Berries; Bambus|Bamboo; Seegras|Seagrass; Kaktus|Cactus; Schleimball|Slimeball; Wirrpilz|Warped Fungus; Kürbiskerne|Pumpkin Seeds; Melonenkerne|Melon Seeds; Rote-Bete-Samen|Beetroot Seeds; Rohes Schweinefleisch|Raw Porkchop|Schweinefleisch; Rohes Hühnchen|Raw Chicken; Rohes Hammelfleisch|Raw Mutton|Hammelfleisch; Steak; Verrottetes Fleisch|Faules Fleisch|Rotten Flesh; Verzauberter goldener Apfel|Notch-Apfel|Enchanted Golden Apple ||
+    Leuchtbeeren|Glühbeeren|Glow Berries; Spinnenauge|Spider Eye; Tropenfischeimer|Eimer mit Tropenfisch|Bucket of Tropical Fish; Rohes Kaninchen|Raw Rabbit; Fackelliliensamen|Torchflower Seeds; Karmesinpilz|Crimson Fungus; Schneeball|Snowball; Kugelfisch|Pufferfish; Kaninchenragout|Rabbit Stew ||
+    Kannenpflanzenkapsel|Krugpflanzenkapsel|Pitcher Pod; Hasenpfote|Rabbit's Foot; Roter Pilz|Red Mushroom` },
+
+  { kat: "Items", text: "Nenne etwas, das man im Ofen schmelzen oder garen kann.", a: `
+    Eisenerz|Iron Ore; Sand; Bruchstein|Cobblestone; Rohes Rindfleisch|Raw Beef|Rindfleisch; Rohes Schweinefleisch|Raw Porkchop|Schweinefleisch; Roheisen|Raw Iron ||
+    Golderz|Gold Ore; Kupfererz|Copper Ore; Diamanterz|Diamond Ore; Kohleerz|Coal Ore; Redstone-Erz|Redstone Ore; Lapislazulierz|Lapis Lazuli Ore; Smaragderz|Emerald Ore; Rohgold|Raw Gold; Rohkupfer|Raw Copper; Kartoffel|Potato; Kaktus|Cactus; Baumstamm|Stamm|Holz|Log; Tonklumpen|Tonball|Clay Ball; Rohes Hühnchen|Raw Chicken; Rohes Hammelfleisch|Raw Mutton|Hammelfleisch; Rohes Kaninchen|Raw Rabbit; Roher Kabeljau|Raw Cod|Kabeljau; Roher Lachs|Raw Salmon|Lachs ||
+    Netherrack; Seetang|Kelp; Meeresgurke|Seegurke|Sea Pickle; Chorusfrucht|Chorus Fruit; Nasser Schwamm|Wet Sponge; Ton|Tonblock|Clay; Gefärbte Keramik|Gefärbte Terrakotta|Keramik|Terrakotta|Terracotta; Netherquarzerz|Nether Quartz Ore; Nethergolderz|Nether Gold Ore; Antiker Schrott|Ancient Debris; Quarzblock|Quartz Block; Sandstein|Sandstone; Roter Sandstein|Red Sandstone; Roter Sand|Red Sand; Stein|Stone; Steinziegel|Stone Bricks; Netherziegel|Nether Bricks; Bruchtiefenschiefer|Cobbled Deepslate; Eisenschwert|Iron Sword; Eisenhelm|Iron Helmet; Eisenspitzhacke|Iron Pickaxe; Goldschwert|Golden Sword ||
+    Tiefenschieferziegel|Deepslate Bricks; Tiefenschieferfliesen|Deepslate Tiles; Polierte Schwarzsteinziegel|Polished Blackstone Bricks; Kettenhemd|Chainmail Chestplate; Kettenhaube|Kettenhelm|Chainmail Helmet; Goldhelm|Golden Helmet; Kupferschwert|Copper Sword; Kupferspitzhacke|Copper Pickaxe; Harzklumpen|Resin Clump; Tiefenschiefer-Eisenerz|Deepslate Iron Ore ||
+    Basalt; Laub|Blätter|Leaves` },
+
+  { kat: "Items", text: "Nenne einen Barren oder Rohstoff, den man aus Erzen gewinnt.", a: `
+    Diamant|Diamond; Eisenbarren|Iron Ingot|Eisen|Iron; Goldbarren|Gold Ingot|Gold; Kohle|Coal; Smaragd|Emerald ||
+    Redstone-Staub|Redstone|Redstone Dust; Lapislazuli|Lapis; Kupferbarren|Copper Ingot|Kupfer|Copper; Netheritbarren|Netherite Ingot|Netherit|Netherite ||
+    Netherquarz|Nether Quartz|Quarz|Quartz; Roheisen|Raw Iron; Rohgold|Raw Gold; Rohkupfer|Raw Copper ||
+    Netheritplatten|Netheritschrott|Netherite Scrap ||
+    Goldklumpen|Gold Nugget` },
+
+  { kat: "Items", text: "Nenne etwas, das es in allen 16 Farben gibt.", a: `
+    Wolle|Wool; Beton|Concrete; Glas|Gefärbtes Glas|Stained Glass; Bett|Bed ||
+    Teppich|Carpet; Keramik|Terrakotta|Terracotta; Banner; Trockenbeton|Betonpulver|Concrete Powder; Farbstoff|Dye; Schaf|Sheep ||
+    Glasscheibe|Glass Pane; Shulker-Kiste|Shulker Box; Kerze|Candle; Glasierte Keramik|Glasierte Terrakotta|Glazed Terracotta; Bündel|Bundle ||
+    Wolltreppe|Wool Stairs; Wollstufe|Wool Slab; Betontreppe|Concrete Stairs; Betonstufe|Concrete Slab; Kissen|Cushion; Geschirr|Harness; Shulker ||
+    Halsband|Collar; Feuerwerksstern|Firework Star` },
+
 ].forEach(q => { q.v = 2; K.MINE_FRAGEN.push(q); });

@@ -1,0 +1,21 @@
+{
+  "name": "Krilliarde – das Tiefsee-Ratespiel",
+  "short_name": "Krilliarde",
+  "description": "Jeden Tag 7 Fragen. Je seltener deine Antwort, desto tiefer tauchst du.",
+  "lang": "de",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#05223d",
+  "theme_color": "#05223d",
+  "categories": ["games", "education"],
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    { "name": "Krilliarde (Tiefsee)", "short_name": "Krilliarde", "url": "./?welt=meer", "icons": [{ "src": "icons/icon-192.png", "sizes": "192x192" }] },
+    { "name": "Krillmirade (Minecraft)", "short_name": "Krillmirade", "url": "./?welt=mine", "icons": [{ "src": "icons/icon-mine-192.png", "sizes": "192x192" }] }
+  ]
+}
