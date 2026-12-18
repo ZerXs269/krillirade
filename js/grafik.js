@@ -256,6 +256,7 @@ window.K = window.K || {};
       cx.setTransform(szene.dpr, 0, 0, szene.dpr, 0, 0);
       cx.imageSmoothingEnabled = false;
     });
+    baueDunkel(); baueBoden();
   }
 
   /* =================== Hintergrund-Partikel =================== */
@@ -315,8 +316,77 @@ window.K = window.K || {};
       }
     });
   }
+
+  /* Vorgerenderte Pixel-Sprites: einmal auf ein kleines Canvas gemalt, danach nur noch drawImage.
+     Muster sind rechtsbündig aufgefüllt, damit Spiegeln nie verrutscht. */
+  const rast = m => { const w = Math.max(...m.map(z => z.length)); return m.map(z => z.padEnd(w, ".")); };
+  const SPRITE_CV = new Map();
+  function spriteCv(muster, s, farben, spiegel, schluessel) {
+    const key = schluessel + ":" + s + (spiegel ? "m" : "");
+    let c = SPRITE_CV.get(key); if (c) return c;
+    const w = muster[0].length, h = muster.length;
+    c = document.createElement("canvas"); c.width = w * s; c.height = h * s;
+    const x = c.getContext("2d");
+    muster.forEach((z, j) => {
+      for (let i = 0; i < w; i++) {
+        const f = farben[z[i]]; if (!f) continue;
+        x.fillStyle = f; x.fillRect((spiegel ? w - 1 - i : i) * s, j * s, s, s);
+      }
+    });
+    SPRITE_CV.set(key, c); return c;
+  }
+
+  // Muster schauen nach rechts; "spiegel" dreht sie nach links
+  const SCHILDKROETE = [rast([
+    "......hhhhh.....", "....hhHhhHhhh...", "..hhHhhHhhHhhggg", ".hhhhhhhhhhhhggk", "..ssssssssssgg..", "..ff..ssssss.ff.", ".ff..........ff."]),
+    rast(["......hhhhh.....", "....hhHhhHhhh...", "..hhHhhHhhHhhggg", ".hhhhhhhhhhhhggk", "..ssssssssssgg..", "....ssssssss.ff.", "...ff.......f..."])];
+  const SCHILDKROETE_F = { h: "#4f8a4a", H: "#6fae5f", g: "#8aa65a", k: "#10201a", s: "#c9b97a", f: "#5e9a52" };
+  const DELFIN = rast([
+    "..........dd......", ".........ddd......", "..dddddddddddddd..", ".ddddddddddddkddd.", "dd.lllllllllllllll", "dd...ll....ddd....", "d................."]);
+  const DELFIN_F = { d: "#5b7f99", l: "#cfe3ee", k: "#0b1a24" };
+  const WAL = rast([
+    "............dddddddd..........", "..........dddddddddddd........", "d.......dddddddddddddddd......", "dd.....dddddddddddddddddddd...",
+    ".ddd.dddddddddddddddddddddddd.", "..dddddddddddddddddddddddddkdd", "...dd.dlllllllllllllllllldddd.", "......dlllllllllllllllld......",
+    ".......ddllllllllllddd........", "..............ddddd..........."]);
+  const WAL_F = { d: "#062440", l: "#134a74", k: "#7fb8dc" };
+  const LATERNE = rast(["..oo.", "oooog", "..oo."]);
+  const KALMAR = rast([
+    "....mmm....", "...mmmmm...", "..mmmmmmm..", ".ffmmmmmff.", ".fmmmmmmmf.", "..mmmmmmm..", "..mmmmmmm..", "..mmmmmmm..",
+    "..mmmmmmm..", ".mmmmmmmmm.", ".mEEmmmEEm.", ".mEEmmmEEm."]);
+  const KALMAR_ARME = [rast([".mm.mmm.mm.", ".m..m.m..m.", "m...m.m...m", ".m..m.m..m.", "m..m...m..m", ".m..m.m..m.", "m....m....m"]),
+    rast(["..mm.m.mm..", ".m..m.m..m.", ".m..m.m..m.", "m...m.m...m", ".m..m.m..m.", "m...m.m...m", ".m.m...m.m."])];
+  const KALMAR_F = { m: "#4a1830", f: "#6a2444", E: "#ffe9a0" };
+  const FLEDERMAUS = [rast(["w.......w", "ww.b.b.ww", "wwwbrbwww", ".wwbbbww.", "...b.b..."]),
+    rast(["...b.b...", ".wwbrbww.", "wwwbbbwww", "ww.....ww", "w.......w"])];
+  const FLEDERMAUS_F = { w: "#4b3f63", b: "#352c47", r: "#ff5a5a" };
+
+  const zaehleArt = art => { let n = 0; for (let i = 0; i < szene.kreaturen.length; i++) if (szene.kreaturen[i].art === art) n++; return n; };
+  const zwischen = (x, a, b) => x > a && x < b;
+
   function spawnKreatur() {
-    const t = szene.t, W = szene.W, H = szene.H, rechts = Math.random() < .5;
+    if (szene.welt === "mine") return spawnMine();
+    const t = szene.t, W = szene.W, H = szene.H, rechts = Math.random() < .5, mobil = W < 600;
+    const ra = Math.random();
+    const richt = rechts ? 1 : -1;
+    if (t < .2 && ra < .16 && !zaehleArt("schildkroete")) { // Meeresschildkröte
+      return { art: "schildkroete", b: 60, x: rechts ? -50 : W + 50, y: H * (.14 + Math.random() * .5), v: richt * (14 + Math.random() * 8), ph: Math.random() * 6, s: mobil ? 3 : 4 };
+    }
+    if (t < .12 && ra >= .16 && ra < .28 && !zaehleArt("delfin")) { // Delfin springt in Bögen
+      return { art: "delfin", b: 90, x: rechts ? -80 : W + 80, y: H * (.14 + Math.random() * .2), v: richt * (70 + Math.random() * 30), ph: Math.random() * 6, s: mobil ? 3 : 4 };
+    }
+    if (zwischen(t, .03, .24) && ra >= .28 && ra < .36 && !zaehleArt("wal")) { // große, langsame Silhouette
+      const s = mobil ? 5 : 8;
+      return { art: "wal", b: 15 * s + 20, x: rechts ? -(15 * s) : W + 15 * s, y: H * (.72 + Math.random() * .16), v: richt * (9 + Math.random() * 5), ph: Math.random() * 6, s };
+    }
+    if (zwischen(t, .13, .64) && ra >= .36 && ra < .56) { // Laternenfisch-Schwarm: leuchtende Pünktchen
+      const n = 7 + Math.floor(Math.random() * 6);
+      return { art: "laterne", b: 120, x: rechts ? -90 : W + 90, y: H * (.1 + Math.random() * .8), v: richt * (22 + Math.random() * 14), ph: Math.random() * 6, s: mobil ? 3 : 4,
+        fische: Array.from({ length: n }, () => ({ dx: Math.random() * 80, dy: (Math.random() - .5) * 50, ph: Math.random() * 6 })) };
+    }
+    if (zwischen(t, .2, .66) && ra >= .56 && ra < .6 && !zaehleArt("kalmar")) { // Riesenkalmar am Rand
+      const s = mobil ? 5 : 6, links = Math.random() < .5;
+      return { art: "kalmar", b: 90, x: links ? W * (.01 + Math.random() * .06) + 30 : W * (.9 + Math.random() * .06) - 30, y: H + 80, v: -(9 + Math.random() * 6), ph: Math.random() * 6, s };
+    }
     const r = Math.random();
     if (t < .4 && r < .6) { // Fischschwarm
       const n = 4 + Math.floor(Math.random() * 6), farbe = t < .15 ? ["#ffb347", "#ffd166", "#ff8c69"][Math.floor(Math.random() * 3)] : "#a9c6e8";
@@ -334,12 +404,21 @@ window.K = window.K || {};
     }
     return null;
   }
+  function spawnMine() {
+    const t = szene.t, W = szene.W, H = szene.H, rechts = Math.random() < .5;
+    if (zwischen(t, .03, .5) && zaehleArt("fledermaus") < (W < 600 ? 2 : 3)) {
+      return { art: "fledermaus", b: 40, x: rechts ? -30 : W + 30, y: H * (.15 + Math.random() * .6), v: (rechts ? 1 : -1) * (40 + Math.random() * 40), ph: Math.random() * 6, s: W < 600 ? 3 : 4 };
+    }
+    return null;
+  }
+
   function zeichneKreaturen(dt) {
     const cx = ctxP, W = szene.W, H = szene.H, t = szene.t;
-    if (szene.kreaturen.length < (W < 600 ? 4 : 7) && Math.random() < dt * .7) {
-      const k = spawnKreatur(); if (k) szene.kreaturen.push(k);
+    const kreaturen = szene.kreaturen;
+    if (kreaturen.length < (W < 600 ? 5 : 8) && Math.random() < dt * .7) {
+      const k = spawnKreatur(); if (k) kreaturen.push(k);
     }
-    szene.kreaturen = szene.kreaturen.filter(k => k.x > -160 && k.x < W + 160 && k.y > -80 && k.y < H + 80);
+    szene.kreaturen = szene.kreaturen.filter(k => k.x > -(k.b || 160) - 40 && k.x < W + (k.b || 160) + 40 && k.y > -(k.b || 80) && k.y < H + (k.b || 80));
     szene.kreaturen.forEach(k => {
       k.ph += dt;
       if (k.art === "schwarm") {
@@ -351,6 +430,59 @@ window.K = window.K || {};
           zeichneMuster(cx, FISCH, k.x + f.dx * (k.v > 0 ? -1 : 1), k.y + f.dy + Math.sin(k.ph * 2 + f.ph) * 3, W < 600 ? 3 : 4,
             { o: k.farbe, b: "#1b2b44" }, k.v > 0);
         });
+        cx.globalAlpha = 1;
+      } else if (k.art === "schildkroete") {
+        k.x += k.v * dt;
+        const a = Math.max(0, Math.min(1, (.22 - t) * 12)); if (a <= 0) return;
+        const c = spriteCv(SCHILDKROETE[Math.sin(k.ph * 2.2) > 0 ? 0 : 1], k.s, SCHILDKROETE_F, k.v < 0, "sk" + (Math.sin(k.ph * 2.2) > 0 ? 0 : 1));
+        cx.globalAlpha = a * .9;
+        cx.drawImage(c, Math.round(k.x - c.width / 2), Math.round(k.y + Math.sin(k.ph * .9) * 6));
+        cx.globalAlpha = 1;
+      } else if (k.art === "delfin") {
+        k.x += k.v * dt;
+        const a = Math.max(0, Math.min(1, (.14 - t) * 14)); if (a <= 0) return;
+        const c = spriteCv(DELFIN, k.s, DELFIN_F, k.v < 0, "df");
+        cx.globalAlpha = a * .9;
+        cx.drawImage(c, Math.round(k.x - c.width / 2), Math.round(k.y - Math.abs(Math.sin(k.ph * 1.3)) * 46));
+        cx.globalAlpha = 1;
+      } else if (k.art === "wal") {
+        k.x += k.v * dt;
+        const a = Math.min(1, (t - .03) * 40, (.26 - t) * 25); if (a <= 0) return;
+        const c = spriteCv(WAL, k.s, WAL_F, k.v < 0, "wal");
+        cx.globalAlpha = a * .62;
+        cx.drawImage(c, Math.round(k.x - c.width / 2), Math.round(k.y + Math.sin(k.ph * .5) * 8));
+        cx.globalAlpha = 1;
+      } else if (k.art === "laterne") {
+        k.x += k.v * dt;
+        const a = Math.min(1, (t - .13) * 20, (.68 - t) * 14); if (a <= 0) return;
+        const dir = k.v > 0 ? -1 : 1, s = k.s;
+        const c = spriteCv(LATERNE, s, { o: "#1f4160", g: "#8dfff0" }, k.v < 0, "lat");
+        cx.globalAlpha = a * .9;
+        k.fische.forEach(f => {
+          const fx = Math.round(k.x + f.dx * dir), fy = Math.round(k.y + f.dy + Math.sin(k.ph * 2 + f.ph) * 3);
+          cx.drawImage(c, fx, fy);
+          if (Math.sin(k.ph * 3 + f.ph) > -.3) { cx.fillStyle = "rgba(125,255,230,.12)"; cx.fillRect(fx - s, fy - s, s * 7, s * 5); }
+        });
+        cx.globalAlpha = 1;
+      } else if (k.art === "kalmar") {
+        k.y += k.v * dt; k.x += Math.sin(k.ph * .4) * dt * 6;
+        const a = Math.min(1, (t - .2) * 20, (.68 - t) * 14); if (a <= 0) return;
+        const s = k.s, ar = Math.sin(k.ph * 2.4) > 0 ? 0 : 1;
+        const kopf = spriteCv(KALMAR, s, KALMAR_F, false, "kal");
+        const arme = spriteCv(KALMAR_ARME[ar], s, KALMAR_F, false, "kalarm" + ar);
+        const x = Math.round(k.x - kopf.width / 2), y = Math.round(k.y);
+        cx.globalAlpha = a * .6;
+        cx.drawImage(kopf, x, y); cx.drawImage(arme, x, y + kopf.height);
+        cx.globalAlpha = a * (.5 + .3 * Math.sin(k.ph * 3)); // Augen leuchten
+        cx.fillStyle = "#ffe9a0"; cx.fillRect(x + 2 * s, y + 10 * s, 2 * s, s); cx.fillRect(x + 7 * s, y + 10 * s, 2 * s, s);
+        cx.globalAlpha = 1;
+      } else if (k.art === "fledermaus") {
+        k.x += k.v * dt;
+        const a = Math.min(1, (t - .03) * 30, (.52 - t) * 12); if (a <= 0) return;
+        const fr = Math.floor(k.ph * 9) % 2;
+        const c = spriteCv(FLEDERMAUS[fr], k.s, FLEDERMAUS_F, false, "fm" + fr);
+        cx.globalAlpha = a;
+        cx.drawImage(c, Math.round(k.x - c.width / 2), Math.round(k.y + Math.sin(k.ph * 3) * 14));
         cx.globalAlpha = 1;
       } else if (k.art === "qualle") {
         k.y += k.v * dt * (0.6 + 0.4 * Math.max(0, Math.sin(k.ph * 2)));
@@ -384,7 +516,7 @@ window.K = window.K || {};
       }
     });
     // Leuchtpunkte in der Tiefe
-    if (t > .35) {
+    if (szene.welt === "meer" && t > .35) {
       const a = Math.min(1, (t - .35) * 3), zeit = performance.now() / 1000;
       for (let i = 0; i < 18; i++) {
         const x = hash2(i, 7) * W, y = (hash2(i, 9) * H + zeit * 6 * (hash2(i, 3) - .5)) % H;
@@ -393,6 +525,108 @@ window.K = window.K || {};
         cx.fillRect(Math.round(x), Math.round(y < 0 ? y + H : y), 2, 2);
       }
     }
+  }
+
+  /* Wasseroberfläche mit Wellenkamm und Lichtreflexen (nur ganz oben) */
+  function zeichneOberflaeche(zeit) {
+    const cx = ctxP, W = szene.W, H = szene.H, t = szene.t;
+    const a = 1 - t / .16; if (a <= 0) return;
+    const ys = Math.round(H * .035 - t * H * 7);
+    if (ys > -12) {
+      if (ys > 0) { cx.fillStyle = "rgba(236,250,255,.9)"; cx.fillRect(0, 0, W, ys); }
+      for (let x = 0; x < W; x += 6) {
+        const dy = Math.round(Math.sin(x * .045 + zeit * 1.6) * 2 + Math.sin(x * .11 - zeit * 2.3));
+        cx.fillStyle = "rgba(255,255,255,.8)"; cx.fillRect(x, ys + dy, 6, 3);
+        cx.fillStyle = "rgba(170,230,255,.4)"; cx.fillRect(x, ys + dy + 3, 6, 4);
+      }
+    }
+    // Lichtreflexe im Wasser (feste Punkte, blinken, wandern langsam)
+    for (let i = 0; i < 22; i++) {
+      const w = 8 + Math.floor(hash2(i, 31) * 18), x = (hash2(i, 33) * (W + w) + zeit * (5 + hash2(i, 35) * 9)) % (W + w) - w;
+      const y = hash2(i, 37) * H * .5, b = .5 + .5 * Math.sin(zeit * (.8 + hash2(i, 39) * 1.6) + i * 2);
+      cx.fillStyle = `rgba(255,255,255,${(.05 + .16 * b) * a})`;
+      cx.fillRect(Math.round(x), Math.round(y), w, 2);
+      if (i % 3 === 0) { cx.fillStyle = `rgba(255,255,255,${.45 * b * a})`; cx.fillRect(Math.round(x + w / 2), Math.round(y) - 2, 2, 2); }
+    }
+  }
+
+  /* Meeresboden ab t > .84: Ablagerungen, Schwarze Raucher, Röhrenwürmer, Wrack und Schatzkiste.
+     Das Standbild wird einmal vorgerendert; nur Rauch, Glut und Würmer sind live. */
+  let bodenCv = null, bodenInfo = null;
+  const BODEN_OBEN = 130;
+  function baueBoden() {
+    const W = szene.W, H = szene.H; if (!W) return;
+    const hb = Math.round(H * .2), ch = hb + BODEN_OBEN, B = 4;
+    const c = bodenCv || (bodenCv = document.createElement("canvas"));
+    c.width = W; c.height = ch;
+    const x = c.getContext("2d"); x.imageSmoothingEnabled = false;
+    const oben = col => BODEN_OBEN + Math.round((rauschen(col * .09, 3) * 22 + rauschen(col * .4, 8) * 6) / B) * B;
+    const spalten = Math.ceil(W / B);
+    const FARBEN = ["#0b0f14", "#10161d", "#0d1218", "#161e27", "#090c10"];
+    for (let col = 0; col < spalten; col++) {
+      const y0 = oben(col);
+      for (let y = y0; y < ch; y += B) {
+        const h = hash2(col, y / B);
+        x.fillStyle = y === y0 ? "#233140" : FARBEN[Math.floor(h * FARBEN.length)];
+        x.fillRect(col * B, y, B, B);
+        if (h > .985) { x.fillStyle = "#3a4a5a"; x.fillRect(col * B, y, B, B); }
+      }
+    }
+    const bei = px => oben(Math.floor(px / B));
+    const rauch = [], wuermer = [];
+    // Wrack (schräg im Sand)
+    const WR = rast([
+      "........m..........", "........m..........", "........mm.....f...", ".......mmm....ff...", "..hhhhhhhhhhhhhhh..", ".hhpphhpphhpphhhhh.",
+      ".hhhhhhhhhhhhhhhhhh", "..hhssshhssshhhhhh.", "...hhhhhhhhhhhhhh..", "......hhhhhhhh....."]);
+    const wrs = 5, wx = Math.round(W * .3), wy = bei(wx + 40) - WR.length * wrs + 14;
+    x.save(); x.translate(wx + WR[0].length * wrs / 2, wy + WR.length * wrs / 2); x.rotate(-.12); x.translate(-WR[0].length * wrs / 2, -WR.length * wrs / 2);
+    x.drawImage(spriteCv(WR, wrs, { h: "#3a2b1f", m: "#2f2218", p: "#4d3a29", s: "#1a130e", f: "#46341f" }, false, "wrack"), 0, 0);
+    x.restore();
+    // Schatzkiste
+    const KI = rast(["..bbbbbbbb..", ".bbddddddbb.", "bbddddddddbb", "bgggggggggb.", "bbbbyybbbbb.", "bbbbbbbbbbb.", "bbbbbbbbbbb."]);
+    const kx = Math.round(W * .7), kis = 4;
+    x.drawImage(spriteCv(KI, kis, { b: "#5a3d24", d: "#6e4d2e", g: "#9a7830", y: "#ffd166" }, false, "kiste"), kx, bei(kx + 20) - KI.length * kis + 8);
+    // Schwarze Raucher + Röhrenwürmer an den Rändern
+    [.09, .92].forEach(f => {
+      const sx = Math.round(W * f), basis = bei(sx) + 10, hoehe = 100;
+      for (let j = 0; j < hoehe; j += B) {
+        const breite = 12 + Math.round((1 - j / hoehe) * 6) * B / 2 * 2; // unten breiter
+        const bx = sx - breite / 2 + Math.round(Math.sin(j * .09) * 2);
+        const gy = basis - j - B;
+        x.fillStyle = (j / B) % 3 ? "#1a1a21" : "#26262f"; x.fillRect(bx, gy, breite, B);
+        x.fillStyle = "#0e0e13"; x.fillRect(bx + breite - 4, gy, 4, B);
+      }
+      x.fillStyle = "#b8392a"; x.fillRect(sx - 6, basis - hoehe - 2, 12, 4);
+      x.fillStyle = "#e8622c"; x.fillRect(sx - 3, basis - hoehe - 2, 6, 2);
+      rauch.push({ x: sx, y: basis - hoehe });
+      for (let i = 0; i < 6; i++) wuermer.push({ x: sx + (f < .5 ? 16 : -16) + (i - 3) * 6 * (f < .5 ? 1 : -1), y: basis - 2 + (i % 2) * 3, h: 10 + hash2(i, Math.round(sx)) * 14 });
+    });
+    bodenInfo = { rauch, wuermer, ch };
+  }
+  function zeichneBoden(zeit) {
+    const t = szene.t; if (t <= .84 || !bodenCv || !bodenInfo) return;
+    const cx = ctxP, H = szene.H, p = Math.min(1, (t - .84) / .14), pp = p * p * (3 - 2 * p);
+    const oy = Math.round(H - bodenInfo.ch * pp);
+    cx.drawImage(bodenCv, 0, oy);
+    if (pp < .5) return;
+    const a = (pp - .5) * 2;
+    bodenInfo.wuermer.forEach((w, i) => {
+      const sw = Math.round(Math.sin(zeit * 1.4 + i) * 2);
+      cx.globalAlpha = a;
+      cx.fillStyle = "#e6dccb"; cx.fillRect(w.x + (sw >> 1), oy + w.y - w.h, 3, w.h);
+      cx.fillStyle = "#e0364b"; cx.fillRect(w.x + sw, oy + w.y - w.h - 4, 3, 5);
+    });
+    bodenInfo.rauch.forEach((r, ri) => {
+      cx.globalAlpha = a * (.5 + .5 * Math.sin(zeit * 6 + ri));
+      cx.fillStyle = "rgba(255,110,50,.35)"; cx.fillRect(r.x - 12, oy + r.y - 8, 24, 10);
+      for (let k = 0; k < 7; k++) {
+        const ph = (zeit * .3 + k / 7 + ri * .31) % 1, s = 4 + Math.round(ph * 3) * 4;
+        cx.globalAlpha = a * .5 * (1 - ph);
+        cx.fillStyle = "#2c2d36";
+        cx.fillRect(Math.round(r.x - s / 2 + Math.sin(ph * 7 + k) * 8 * ph), Math.round(oy + r.y - ph * H * .3), s, s);
+      }
+    });
+    cx.globalAlpha = 1;
   }
 
   /* =================== Krillmirade: Blockwelt =================== */
@@ -479,12 +713,42 @@ window.K = window.K || {};
     return "tief";
   }
 
+  /* Vorgerenderte Verläufe: Fackel- und Lavaglühen sowie die Dunkelheit werden einmal gemalt
+     und danach nur noch mit drawImage (und globalAlpha) aufgetragen. */
+  let glutCv = null, lavaGlutCv = null, dunkelCv = null;
+  function baueGlow() {
+    const mk = (r, g, b) => {
+      const c = document.createElement("canvas"); c.width = c.height = 128;
+      const x = c.getContext("2d"), gr = x.createRadialGradient(64, 64, 0, 64, 64, 64);
+      gr.addColorStop(0, `rgba(${r},${g},${b},1)`); gr.addColorStop(1, `rgba(${r},${g},${b},0)`);
+      x.fillStyle = gr; x.fillRect(0, 0, 128, 128); return c;
+    };
+    glutCv = mk(255, 190, 90); lavaGlutCv = mk(255, 110, 20);
+  }
+  function baueDunkel() {
+    const W = szene.W, H = szene.H; if (!W) return;
+    const c = dunkelCv || (dunkelCv = document.createElement("canvas")); c.width = W; c.height = H;
+    const x = c.getContext("2d"), mx = W / 2, my = H * .42, r0 = Math.min(W, H) * .16, r1 = Math.max(W, H) * .75;
+    const g = x.createRadialGradient(mx, my, r0, mx, my, r1);
+    g.addColorStop(0, "rgba(5,4,3,.35)"); g.addColorStop(1, "rgba(5,4,3,1)");
+    x.fillStyle = g; x.fillRect(0, 0, W, H);
+  }
+
+  // Zwischenspeicher pro Bild (feste Größe, keine neuen Arrays in der Schleife)
+  const FK = { n: 0, x: new Float32Array(32), y: new Float32Array(32) };
+  const LV = { n: 0, x: new Float32Array(64), y: new Float32Array(64), p: new Float32Array(64) };
+  const ER = { n: 0, x: new Float32Array(64), y: new Float32Array(64), p: new Float32Array(64), f: new Array(64) };
+  const TR = { n: 0, x: new Float32Array(16), y: new Float32Array(16), p: new Float32Array(16), fall: new Float32Array(16), lava: new Uint8Array(16) };
+  const ERZ_FUNKEL = { gold: "#fff3a0", redstone: "#ff8a8a", lapis: "#8aa8ff", diamant: "#d6fffd" };
+  const istLuft = b => b === "luft" || b === "luftTief";
+
   let wolkenX = 0, lavaFrame = 0, lavaZeit = 0;
   function zeichneBloecke(dt) {
     const cx = ctxB, W = szene.W, H = szene.H, t = szene.t;
     const bs = W < 520 ? 30 : 38;
     const boden0 = H * .44;
     const scroll = t * (ZEILEN * bs - H + boden0);
+    const zeit = G.ruhig ? 0 : performance.now() / 1000;
     cx.clearRect(0, 0, W, H);
     // Himmel
     const bodenY = boden0 - scroll;
@@ -506,7 +770,7 @@ window.K = window.K || {};
     const ersteZeile = Math.max(0, Math.floor((scroll - boden0) / bs) - 1);
     const letzteZeile = Math.min(ZEILEN - 1, Math.ceil((scroll - boden0 + H) / bs) + 1);
     const spalten = Math.ceil(W / bs) + 1, versatz = Math.floor((W % bs) / 2) - bs / 2;
-    const lava = [], fackeln = [];
+    FK.n = LV.n = ER.n = TR.n = 0;
     for (let row = ersteZeile; row <= letzteZeile; row++) {
       const y = Math.round(boden0 + row * bs - scroll);
       for (let col = 0; col < spalten; col++) {
@@ -516,42 +780,78 @@ window.K = window.K || {};
           cx.drawImage(T[b === "luft" ? "wand" : "wandTief"], x, y, bs, bs);
           cx.fillStyle = "rgba(0,0,0,.3)"; cx.fillRect(x, y, bs, bs);
           const unten = block(col, row + 1);
-          if (b === "luft" && row < 140 && unten !== "luft" && unten !== "luftTief" && hash2(col * 3, row * 7) < .16) fackeln.push([x, y]);
+          if (b === "luft" && row < 140 && unten !== "luft" && unten !== "luftTief" && hash2(col * 3, row * 7) < .16 && FK.n < 32) { FK.x[FK.n] = x; FK.y[FK.n++] = y; }
+          // Tropfstellen: Decke darüber, Luft darunter
+          if (TR.n < 16 && hash2(col * 5 + 1, row * 11) < .1) {
+            const oben = block(col, row - 1);
+            if (oben && !istLuft(oben) && oben !== "lava") {
+              let k = 1; while (k < 5 && istLuft(block(col, row + k))) k++;
+              const i = TR.n++;
+              TR.x[i] = x + bs * (.25 + .5 * hash2(col, row * 3)); TR.y[i] = y; TR.p[i] = hash2(col * 9, row * 4); TR.fall[i] = k * bs - 8; TR.lava[i] = row > 120 ? 1 : 0;
+            }
+          }
           continue;
         }
-        if (b === "lava") { b = "lava" + lavaFrame; lava.push([x, y]); }
+        if (b === "lava") { b = "lava" + lavaFrame; if (LV.n < 64) { LV.x[LV.n] = x; LV.y[LV.n] = y; LV.p[LV.n++] = hash2(col * 13, row * 17); } }
+        else if (ERZ_FUNKEL[b] && ER.n < 64) { ER.x[ER.n] = x; ER.y[ER.n] = y; ER.p[ER.n] = hash2(col * 7, row * 19); ER.f[ER.n++] = ERZ_FUNKEL[b]; }
         if (b) cx.drawImage(T[b], x, y, bs, bs);
       }
     }
     // Fackeln
-    const zeit = performance.now() / 1000;
-    fackeln.forEach(([x, y]) => {
+    for (let i = 0; i < FK.n; i++) {
+      const x = FK.x[i], y = FK.y[i];
       const fl = .8 + .2 * Math.sin(zeit * 9 + x);
       const fx = x + bs / 2, fy = y + bs * .45;
-      const g = cx.createRadialGradient(fx, fy, 0, fx, fy, bs * 2.6);
-      g.addColorStop(0, `rgba(255,190,90,${.38 * fl})`); g.addColorStop(1, "rgba(255,190,90,0)");
-      cx.fillStyle = g; cx.fillRect(fx - bs * 2.6, fy - bs * 2.6, bs * 5.2, bs * 5.2);
+      cx.globalAlpha = .38 * fl;
+      cx.drawImage(glutCv, fx - bs * 2.6, fy - bs * 2.6, bs * 5.2, bs * 5.2);
+      cx.globalAlpha = 1;
       cx.fillStyle = "#6b4a2a"; cx.fillRect(Math.round(fx - 2), Math.round(y + bs * .45), 4, Math.round(bs * .5));
       cx.fillStyle = `rgba(255,${200 + Math.round(40 * fl)},80,1)`; cx.fillRect(Math.round(fx - 3), Math.round(y + bs * .3), 6, 6);
       cx.fillStyle = "#fff7c2"; cx.fillRect(Math.round(fx - 1), Math.round(y + bs * .33), 2, 2);
-    });
+    }
     // Dunkelheit mit Helmlampe
     const dunkel = Math.min(.8, Math.max(0, (t - .015) * 2.2));
-    if (dunkel > 0) {
-      const mx = W / 2, my = H * .42, r0 = Math.min(W, H) * .16, r1 = Math.max(W, H) * .75;
-      const g = cx.createRadialGradient(mx, my, r0, mx, my, r1);
-      g.addColorStop(0, `rgba(5,4,3,${dunkel * .35})`); g.addColorStop(1, `rgba(5,4,3,${dunkel})`);
-      cx.fillStyle = g; cx.fillRect(0, 0, W, H);
+    if (dunkel > 0 && dunkelCv) {
+      cx.globalAlpha = dunkel; cx.drawImage(dunkelCv, 0, 0, W, H); cx.globalAlpha = 1;
     }
     // Lava leuchtet durch die Dunkelheit
-    if (lava.length) {
-      cx.globalCompositeOperation = "lighter";
-      lava.slice(0, 40).forEach(([x, y]) => {
-        const g = cx.createRadialGradient(x + bs / 2, y + bs / 2, 0, x + bs / 2, y + bs / 2, bs * 1.8);
-        g.addColorStop(0, "rgba(255,110,20,.32)"); g.addColorStop(1, "rgba(255,110,20,0)");
-        cx.fillStyle = g; cx.fillRect(x - bs * 1.3, y - bs * 1.3, bs * 3.6, bs * 3.6);
-      });
-      cx.globalCompositeOperation = "source-over";
+    if (LV.n) {
+      cx.globalCompositeOperation = "lighter"; cx.globalAlpha = .32;
+      for (let i = 0; i < LV.n && i < 40; i++) cx.drawImage(lavaGlutCv, LV.x[i] - bs * 1.3, LV.y[i] - bs * 1.3, bs * 3.6, bs * 3.6);
+      cx.globalAlpha = 1; cx.globalCompositeOperation = "source-over";
+      // Glutfunken steigen aus den Lavaseen
+      if (!G.ruhig) for (let i = 0; i < LV.n && i < 14; i++) {
+        for (let s = 0; s < 3; s++) {
+          const u = (zeit * .45 + LV.p[i] * 3 + s * .33) % 1;
+          const px = LV.x[i] + bs * (.15 + .7 * ((LV.p[i] * 7 + s * .37) % 1)) + Math.sin(u * 6 + s + LV.p[i] * 9) * 4;
+          cx.fillStyle = `rgba(255,${150 + Math.round(70 * (1 - u))},50,${(1 - u) * .9})`;
+          cx.fillRect(Math.round(px), Math.round(LV.y[i] - u * bs * 2.4), s === 1 ? 3 : 4, s === 1 ? 3 : 4);
+        }
+      }
+    }
+    // Wasser- und Lavatropfen von der Decke
+    if (!G.ruhig) for (let i = 0; i < TR.n; i++) {
+      const ph = (zeit / (2.6 + TR.p[i] * 2) + TR.p[i] * 5) % 1, x = Math.round(TR.x[i]), y0 = TR.y[i], lava = TR.lava[i];
+      if (ph < .4) { // fällt
+        const u = ph / .4, y = Math.round(y0 + 4 + u * u * TR.fall[i]);
+        cx.fillStyle = lava ? "rgba(255,150,40,.95)" : "rgba(140,205,255,.9)"; cx.fillRect(x, y, 2, 4);
+        cx.fillStyle = lava ? "#ffe08a" : "#e6f6ff"; cx.fillRect(x, y, 1, 1);
+      } else if (ph < .5) { // Spritzer
+        const u = (ph - .4) / .1, y = Math.round(y0 + 4 + TR.fall[i]);
+        cx.fillStyle = lava ? `rgba(255,170,60,${1 - u})` : `rgba(170,220,255,${1 - u})`;
+        cx.fillRect(x - 2 - Math.round(u * 4), y - Math.round(u * 4), 2, 2); cx.fillRect(x + 2 + Math.round(u * 4), y - Math.round(u * 3), 2, 2);
+      } else if (ph > .86) { // Tropfen hängt und wird dicker
+        cx.fillStyle = lava ? "rgba(255,150,40,.9)" : "rgba(140,205,255,.85)"; cx.fillRect(x, Math.round(y0), 2, 2 + Math.round((ph - .86) / .14 * 2));
+      }
+    }
+    // Erzadern funkeln
+    for (let i = 0; i < ER.n; i++) {
+      const b = Math.sin(zeit * 2.2 + ER.p[i] * 40);
+      if (b < .55) continue;
+      const px = Math.round(ER.x[i] + bs * (.2 + .6 * ((ER.p[i] * 5) % 1))), py = Math.round(ER.y[i] + bs * (.2 + .6 * ((ER.p[i] * 11) % 1)));
+      cx.fillStyle = ER.f[i];
+      cx.fillRect(px, py, 2, 2);
+      if (b > .85) { cx.fillRect(px - 2, py, 2, 2); cx.fillRect(px + 2, py, 2, 2); cx.fillRect(px, py - 2, 2, 2); cx.fillRect(px, py + 2, 2, 2); }
     }
   }
 
@@ -565,6 +865,7 @@ window.K = window.K || {};
         s: 3 + Math.floor(Math.random() * 4), farbe: opt.farben[Math.floor(Math.random() * opt.farben.length)], art: opt.art, rot: Math.random() * 6 };
       if (opt.art === "blasen") { p.vx *= .5; p.vy = -60 - Math.random() * 180; p.g = -40; p.s = 3 + Math.random() * 6; }
       if (opt.art === "brocken") { p.vy = -160 - Math.random() * 240 * opt.kraft; p.vx *= .7; p.g = 900; p.s = 4 + Math.floor(Math.random() * 6); }
+      if (opt.art === "sterne") { p.vx *= .7; p.vy = -90 - Math.random() * 200 * opt.kraft; p.g = 150; p.leben = 1.1 + Math.random() * .9; p.s = 3 + Math.floor(Math.random() * 3); }
       if (opt.art === "funken") { p.g = 60; p.leben = .6 + Math.random() * .7; p.s = 2 + Math.floor(Math.random() * 3); }
       szene.fx.push(p);
     }
@@ -599,6 +900,12 @@ window.K = window.K || {};
         cx.fillStyle = p.farbe;
         cx.fillRect(Math.round(p.x - r), Math.round(p.y - r), r * 2, 2); cx.fillRect(Math.round(p.x - r), Math.round(p.y + r - 2), r * 2, 2);
         cx.fillRect(Math.round(p.x - r), Math.round(p.y - r), 2, r * 2); cx.fillRect(Math.round(p.x + r - 2), Math.round(p.y - r), 2, r * 2);
+      } else if (p.art === "sterne") { // kleine Pixel-Sterne, blinken beim Fallen
+        const s = p.s, x = Math.round(p.x), y = Math.round(p.y), gross = Math.sin(p.rot * 1.5) > 0;
+        cx.fillStyle = p.farbe;
+        cx.fillRect(x - s, y, s * 3, s); cx.fillRect(x, y - s, s, s * 3);
+        if (gross) { cx.fillRect(x - s * 2, y, s, s); cx.fillRect(x + s * 2, y, s, s); cx.fillRect(x, y - s * 2, s, s); cx.fillRect(x, y + s * 2, s, s); }
+        cx.fillStyle = "#ffffff"; cx.fillRect(x, y, s, s);
       } else if (p.art === "funken") {
         cx.fillStyle = p.farbe;
         const s = p.s, x = Math.round(p.x), y = Math.round(p.y);
@@ -627,6 +934,23 @@ window.K = window.K || {};
     }
   }
 
+  /* =================== Skin-Szenen (siehe skins.js) =================== */
+  // Eine Skin-Szene zeichnet den kompletten Hintergrund selbst (deckend) auf die Block-Ebene.
+  // Kreaturen, Oberfläche, Meeresboden, Fledermäuse usw. laufen dann nicht; Banner, Tiefenmesser und Töne schon.
+  G.skinSzene = null;
+  G.setzeSkinSzene = function (r) {
+    G.skinSzene = r || null;
+    if (ctxB) ctxB.clearRect(0, 0, szene.W, szene.H);
+    if (ctxP) ctxP.clearRect(0, 0, szene.W, szene.H);
+    if (r && r.aktiviert) r.aktiviert();
+  };
+  // Interna für skins.js (Namen und Bedeutung bitte stabil halten)
+  G._x = { szene, T, SPRITES, zeichneMuster, hash2, rauschen, leicht };
+  // Zeichnet die Skin-Szene; wirft sie, wird sie abgeschaltet und das normale Bild kommt zurück
+  function zeichneSkin(sk, dt) {
+    try { sk.zeichne(ctxB, dt, szene.W, szene.H); return true; } catch (e) { console.error(e); G.setzeSkinSzene(null); return false; }
+  }
+
   /* =================== Hauptschleife =================== */
   let zuletzt = performance.now();
   function schleife(now) {
@@ -635,8 +959,14 @@ window.K = window.K || {};
     szene.t += (szene.tZiel - szene.t) * (1 - Math.exp(-dt * 2.4));
     if (Math.abs(szene.tZiel - szene.t) < 1e-4) szene.t = szene.tZiel;
     ctxP.clearRect(0, 0, szene.W, szene.H);
-    if (szene.welt === "meer") zeichneKreaturen(dt); else zeichneBloecke(dt);
-    zeichnePartikel(dt);
+    const zeit = performance.now() / 1000, sk = G.skinSzene;
+    if (sk && zeichneSkin(sk, dt)) {
+      if (sk.partikel) zeichnePartikel(dt);
+    } else {
+      if (szene.welt === "meer") { zeichneOberflaeche(zeit); zeichneBoden(zeit); } else zeichneBloecke(dt);
+      zeichneKreaturen(dt);
+      zeichnePartikel(dt);
+    }
     zeichneFx(dt);
     // Bildschirm wackeln
     if (szene.wackeln > .3) {
@@ -656,21 +986,155 @@ window.K = window.K || {};
     cvP = $("blasen"); ctxP = cvP.getContext("2d");
     cvB = $("bloecke"); ctxB = cvB.getContext("2d");
     cvF = $("fx"); ctxF = cvF.getContext("2d");
-    baueTexturen();
+    baueTexturen(); baueGlow();
     groesse(); fuellePartikel();
     window.addEventListener("resize", () => { groesse(); fuellePartikel(); });
     if (G.ruhig) {
       // ruhiges Bild ohne Dauer-Animation
-      const statisch = () => { szene.t = szene.tZiel; ctxP.clearRect(0, 0, szene.W, szene.H); if (szene.welt === "mine") zeichneBloecke(0); setTimeout(statisch, 500); };
+      const statisch = () => {
+        szene.t = szene.tZiel; ctxP.clearRect(0, 0, szene.W, szene.H);
+        const sk = G.skinSzene;
+        if (!(sk && zeichneSkin(sk, 0))) {
+          if (szene.welt === "mine") zeichneBloecke(0); else { zeichneOberflaeche(0); zeichneBoden(0); }
+        }
+        setTimeout(statisch, 500);
+      };
       statisch();
     } else requestAnimationFrame(schleife);
   };
+
+  /* =================== Zonenwechsel-Banner =================== */
+  const ZONENFARBE = {
+    meer: ["#8ddcf7", "#39abdf", "#5a6bd0", "#8a4bc0", "#d04b7a"],
+    mine: ["#6fd04a", "#c9a066", "#8d8d8d", "#ff7b1c", "#b0b0b0"]
+  };
+  let banner = null, bannerTimer = 0, bannerLauf = 0;
+  function bannerWeg() {
+    clearTimeout(bannerTimer); clearTimeout(bannerLauf);
+    if (banner) banner.classList.remove("an", "ruhig");
+  }
+  function bauBanner() {
+    if (banner) return banner;
+    banner = document.createElement("div");
+    banner.id = "zonenBanner"; banner.className = "zonen-banner";
+    banner.setAttribute("role", "status"); banner.setAttribute("aria-live", "polite"); banner.setAttribute("aria-atomic", "true");
+    banner.innerHTML = '<div class="zb-bild"></div><div class="zb-inhalt"><div class="zb-kopf"><span class="zb-name"></span><span class="zb-tiefe"></span></div><div class="zb-text"></div></div>';
+    document.body.appendChild(banner);
+    return banner;
+  }
+  // zone = { ab, name, text }
+  G.zonenwechsel = function (zone, weltId) {
+    if (!zone) return;
+    try {
+      const mine = weltId === "mine", w = K.welt(weltId), el = bauBanner();
+      const farben = ZONENFARBE[mine ? "mine" : "meer"];
+      const idx = Math.max(0, w.zonen.findIndex(z => z.ab === zone.ab));
+      el.style.setProperty("--zb-farbe", farben[idx] || farben[0]);
+      el.querySelector(".zb-bild").innerHTML = G.sprite(mine ? "hacke" : "krill", mine ? 3 : 2);
+      el.querySelector(".zb-name").textContent = (mine ? "⛏ " : "▼ ") + String(zone.name).toUpperCase();
+      el.querySelector(".zb-tiefe").textContent = "ab " + Number(zone.ab).toLocaleString("de-DE") + " " + w.einheit;
+      el.querySelector(".zb-text").textContent = zone.text || "";
+      bannerWeg();
+      // Der Zonen-Banner hat Vorrang (liegt über #erfolgBanner) und wartet auf nichts.
+      const zeige = () => {
+        const sp = $("spiel");
+        if (sp && sp.classList.contains("versteckt")) return; // Runde schon verlassen
+        void el.offsetWidth;
+        el.classList.add("an"); if (G.ruhig) el.classList.add("ruhig");
+        bannerTimer = setTimeout(() => el.classList.remove("an", "ruhig"), G.ruhig ? 2400 : 2900);
+        G.ton("zone", weltId);
+      };
+      bannerLauf = setTimeout(zeige, G.ruhig ? 300 : 650); // erst die Auflösung wirken lassen
+    } catch (e) { /* Banner ist nur Zierde */ }
+  };
+
+  /* =================== Tiefenmesser (rechter Rand, nur in der Runde) =================== */
+  const MAX_METER = 7000;
+  const messer = { el: null, welt: null, zonen: [], m: 0 };
+  function bauMesser() {
+    if (messer.el) return;
+    const el = messer.el = document.createElement("div");
+    el.id = "tiefenmesser"; el.setAttribute("aria-hidden", "true");
+    el.innerHTML = '<div class="tm-schiene"><div class="tm-fuell"></div><div class="tm-zonen"></div><div class="tm-marker"></div></div>';
+    document.body.appendChild(el);
+    messer.fuell = el.querySelector(".tm-fuell"); messer.marker = el.querySelector(".tm-marker"); messer.liste = el.querySelector(".tm-zonen");
+  }
+  // Einzige Quelle für die Zonen des Messers: zuerst der Kern/Skin (K.ui.zonen, Reihenfolge von oben
+  // nach unten), sonst die festen Welt-Daten. Nur Einträge mit Zahl "ab" und Namen zählen.
+  function zonenNamen(weltId) {
+    let z = null;
+    try { z = K.ui && K.ui.zonen && K.ui.zonen(weltId); } catch (e) { z = null; }
+    if (!Array.isArray(z) || !z.length || !z.every(x => x && isFinite(x.ab))) z = K.welt(weltId).zonen;
+    return z;
+  }
+  function beschrifteMesser(weltId, immer) {
+    weltId = weltId === "mine" ? "mine" : "meer";
+    const zonen = zonenNamen(weltId), schluessel = weltId + "|" + zonen.map(z => z.ab + ":" + z.name).join("|");
+    if (!immer && messer.schluessel === schluessel) return;
+    messer.welt = weltId; messer.schluessel = schluessel;
+    // "hoch": Liste beginnt oben mit der höchsten Zone (z. B. Raketen-Skin) – dann füllt sich die Schiene von unten
+    messer.hoch = zonen.length > 1 && zonen[0].ab > zonen[zonen.length - 1].ab;
+    messer.el.classList.toggle("hoch", messer.hoch);
+    messer.daten = zonen;
+    messer.liste.innerHTML = "";
+    messer.zonen = zonen.map(z => {
+      const d = document.createElement("div"); d.className = "tm-zone";
+      const n = document.createElement("span"); n.className = "tm-name"; n.textContent = String(z.name || "");
+      d.appendChild(n); messer.liste.appendChild(d); return d;
+    });
+    messer.marker.innerHTML = G.sprite(weltId === "mine" ? "hacke" : "krill", 3);
+  }
+  function setzeMesser(m, sofort) {
+    if (!messer.el || !messer.daten) return;
+    const zonen = messer.daten, n = zonen.length;
+    const auf = messer.hoch ? zonen.slice().reverse() : zonen; // aufsteigend nach "ab"
+    m = Math.max(0, Math.min(MAX_METER, Number(m) || 0));
+    let i = 0; auf.forEach((z, k) => { if (m >= z.ab) i = k; });
+    const von = auf[i].ab, bis = i + 1 < n ? auf[i + 1].ab : MAX_METER;
+    const anteil = (i + (bis > von ? Math.min(1, (m - von) / (bis - von)) : 1)) / n;
+    if (sofort) messer.el.classList.add("sofort");
+    messer.fuell.style.height = (anteil * 100).toFixed(2) + "%";
+    messer.marker.style.top = ((messer.hoch ? 1 - anteil : anteil) * 100).toFixed(2) + "%";
+    const jetzt = messer.hoch ? n - 1 - i : i;
+    messer.zonen.forEach((d, k) => { d.classList.toggle("jetzt", k === jetzt); d.classList.toggle("tief", messer.hoch ? k > jetzt : k < jetzt); });
+    messer.m = m;
+    if (sofort) { void messer.el.offsetWidth; messer.el.classList.remove("sofort"); }
+  }
+  function messerSichtbar() {
+    const sp = $("spiel"); if (!sp || !messer.el) return;
+    const inRunde = !sp.classList.contains("versteckt");
+    messer.el.classList.toggle("an", inRunde);
+    if (!inRunde) bannerWeg(); // Banner nie über Ergebnis- oder Startseite hängen lassen
+  }
+  function startMesser() {
+    bauMesser();
+    beschrifteMesser(document.body.dataset.welt);
+    setzeMesser(0, true);
+    const sp = $("spiel");
+    if (sp && window.MutationObserver) new MutationObserver(messerSichtbar).observe(sp, { attributes: true, attributeFilter: ["class"] });
+    messerSichtbar();
+  }
+  startMesser();
+  K.an("welt", d => { beschrifteMesser(d && d.welt); setzeMesser(messer.m, true); });
+  K.an("skin", d => { beschrifteMesser((d && d.welt) || document.body.dataset.welt, true); setzeMesser(messer.m, true); });
+  K.an("start", () => { beschrifteMesser(document.body.dataset.welt); setzeMesser(0, true); messer.el.classList.remove("an"); bannerWeg(); });
+  K.an("frage", d => {
+    beschrifteMesser(d.runde && d.runde.welt || document.body.dataset.welt);
+    setzeMesser(d.runde ? d.runde.m : 0, d.nr === 0);
+    messerSichtbar();
+  });
+  K.an("antwort", d => { beschrifteMesser(d.runde && d.runde.welt || document.body.dataset.welt); setzeMesser(d.runde ? d.runde.m : messer.m); messerSichtbar(); });
+  K.an("ergebnis", () => { messer.el.classList.remove("an"); bannerWeg(); });
 
   /* =================== Sound (WebAudio-Synth) =================== */
   let ac = null;
   G.tonAn = (K.speicher && K.speicher.lies("ton")) !== false;
   G.setzeTon = function (an) { G.tonAn = an; K.speicher.schreib("ton", an); };
   function audio() {
+    // Vor der ersten Nutzergeste bleibt der AudioContext gesperrt; dann eingeplante Töne würden sich
+    // stauen und beim ersten Klick alle auf einmal losplärren. Also lieber stumm bleiben.
+    const ua = navigator.userActivation;
+    if (ua && !ua.hasBeenActive) return null;
     if (!ac) { const A = window.AudioContext || window.webkitAudioContext; if (!A) return null; ac = new A(); }
     if (ac.state === "suspended") ac.resume();
     return ac;
@@ -711,6 +1175,37 @@ window.K = window.K || {};
           [523.25, 659.25, 783.99, 1046.5, 783.99, 1046.5, 1318.5].forEach((f, i) => note(f, i * .1, .26, "square", .045));
           break;
         case "wechsel": note(330, 0, .12, "triangle", .05, mine ? 165 : 660); break;
+        // Skin-Töne (skins.js)
+        case "abschuss": rausch(0, .22, .32, 1400); note(160, 0, .18, "square", .05, 55); break;
+        case "zisch": rausch(0, .5, .18, 2600); note(300, 0, .45, "sawtooth", .025, 900); break;
+        case "bogen": note(420, 0, .07, "triangle", .06, 140); rausch(0, .08, .12, 3000); break;
+        case "einschlag": rausch(0, .45, .4, 380); note(110, 0, .35, "sine", .09, 40); break;
+        case "plopp": note(520, 0, .05, "square", .035, 260); break;
+        case "donner": rausch(0, .9, .45, 260); rausch(0, .12, .35, 5000); note(70, 0, .8, "sine", .08, 30); break;
+        case "feuerwerk": rausch(0, .35, .3, 1800); for (let i = 0; i < 5; i++) note(1800 + Math.random() * 1500, .12 + i * .06, .08, "square", .02); break;
+        case "rohr": note(140, 0, .25, "sawtooth", .05, 60); rausch(.05, .3, .2, 600); note(90, .25, .2, "square", .04, 45); break;
+        case "zone": // absteigend: es geht tiefer
+          [mine ? 392 : 523.25, mine ? 330 : 440, mine ? 262 : 349.23, mine ? 196 : 261.63].forEach((f, i) => note(f, i * .13, .22, mine ? "square" : "triangle", mine ? .035 : .06, f * .92));
+          if (mine) rausch(.42, .22, .22, 420); else note(130.81, .4, .5, "sine", .06, 98);
+          break;
+        case "erfolg": // kurze, fröhliche Fanfare
+          [659.25, 783.99, 1046.5].forEach((f, i) => note(f, i * .08, .1, mine ? "square" : "triangle", mine ? .035 : .055));
+          note(1318.5, .26, .4, mine ? "square" : "triangle", mine ? .04 : .06);
+          note(2637, .3, .3, "sine", .02);
+          if (mine) rausch(0, .06, .2, 2600);
+          break;
+        case "rekord": // größer, triumphaler
+          [523.25, 659.25, 783.99, 1046.5, 1318.5].forEach((f, i) => note(f, i * .08, .14, mine ? "square" : "triangle", mine ? .04 : .06));
+          // Schlussakkord: Einzelstimmen leiser, damit die Summe nicht lauter wird als "sieg"
+          [1046.5, 1318.5, 1568].forEach(f => note(f, .46, .55, mine ? "square" : "triangle", mine ? .02 : .032));
+          note(523.25, .46, .55, "sine", .04);
+          for (let i = 0; i < 4; i++) note(2093 + i * 330, .52 + i * .07, .12, "sine", .025);
+          break;
+        case "serie": { // kleines Flämmchen-Geklimper
+          rausch(0, .1, mine ? .22 : .14, 2800);
+          [1318.5, 1568, 1760, 2093, 2637].forEach((f, i) => note(f, .05 + i * .06, .1, mine ? "square" : "sine", mine ? .022 : .035));
+          break;
+        }
         default:
           if (name.startsWith("stufe:")) {
             const s = name.slice(6), n = NOTEN[s] || 2;
