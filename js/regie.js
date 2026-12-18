@@ -160,7 +160,7 @@
     sz.yC = sz.fy + bm.h / 2 - 6 + 28;
     sz.bs = mobil ? 20 : 24;
     // Abschnitte: n Sprossen + Endstufe
-    sz.D = []; for (let j = 0; j < n; j++) sz.D.push(290 + 55 * j);
+    sz.D = []; for (let j = 0; j < n; j++) sz.D.push((stufe === "krill" ? 260 : 290) + (stufe === "krill" ? 40 : 55) * j);
     sz.Dc = besser ? 0 : (welt === "mine" ? 240 : 260);
     sz.DETACH = 180;
     sz.segStart = []; let tt = sz.DETACH; for (let j = 0; j < n; j++) { sz.segStart.push(tt); tt += sz.D[j]; }
@@ -369,19 +369,20 @@
   /* ---------- Krill-Finale ---------- */
   function finale() {
     sz.dunkelBoost = 1; sz.tFin = sz.t;
-    const x = W / 2, y = H * .38, breite = Math.min(W * .86, 620);
+    const x = W / 2, y = H * .34, breite = Math.min(W * .86, 620);
     const z = $("tiefeZahl"), zr = z ? z.getBoundingClientRect() : null;
     const ziel = zr ? { x: zr.left + zr.width / 2, y: zr.top + zr.height / 2 } : { x: W / 2, y: 30 };
     let p = null;
     try {
       if (K.schwarm && typeof K.schwarm.schreibe === "function") {
         sz.schwarmAktiv = true;
-        p = K.schwarm.schreibe("+1.000", { y: H * .38, breite, halten: 800, ziel });
+        p = K.schwarm.schreibe("+1.000", { y: H * .34, breite, rein: 520, halten: 650, raus: 600, ziel });
       }
     } catch (e) { p = null; }
     if (!p || typeof p.then !== "function") p = eigeneSchrift(x, y, breite, ziel);
     const fertig = () => { if (sz) { sz.schwarmAktiv = false; uebergabe(); } };
     p.then(fertig, fertig);
+    sz.netz = setTimeout(() => { if (sz && sz.ueT < 0) { try { if (K.schwarm && K.schwarm.stopp) K.schwarm.stopp(); } catch (e) { /* egal */ } fertig(); } }, 2000);
   }
 
   // Ersatz, falls es K.schwarm nicht gibt: Gold-Pixel schießen zur Schrift zusammen
@@ -692,9 +693,26 @@
       }
     }
   }
+  // Leuchten: runde, gerasterte Pixel-Scheibe (4x4-Bayer-Muster), einmal gerendert und wiederverwendet
+  const BAYER = [0, 8, 2, 10, 12, 4, 14, 6, 3, 11, 1, 9, 15, 7, 13, 5];
+  const SCHEIBEN = {};
+  function scheibe(r, farbe) {
+    const B = 5, n = Math.max(3, Math.round(r / B / 2) * 2 + 1), key = n + farbe;
+    if (SCHEIBEN[key]) return SCHEIBEN[key];
+    const c = document.createElement("canvas"); c.width = n * B; c.height = n * B;
+    const x = c.getContext("2d"); x.fillStyle = farbe; const m = (n - 1) / 2;
+    for (let j = 0; j < n; j++) for (let i = 0; i < n; i++) {
+      const d = Math.hypot(i - m, j - m) / (m + .5);
+      if (d >= 1) continue;
+      const h = (1 - d) * 1.15;
+      if (h * 16 > BAYER[(j % 4) * 4 + (i % 4)] + .5) x.fillRect(i * B, j * B, B, B);
+    }
+    return (SCHEIBEN[key] = c);
+  }
   function leuchten(x, y, r, farbe, a) {
-    const a0 = cx.globalAlpha; cx.fillStyle = farbe;
-    for (let i = 6; i >= 1; i--) { cx.globalAlpha = a0 * a; const q = Math.round(r * i / 6); cx.fillRect(Math.round(x - q), Math.round(y - q), q * 2, q * 2); }
+    const c = scheibe(r, farbe), a0 = cx.globalAlpha; cx.globalAlpha = a0 * a;
+    const w = c.width * (r * 2 / c.width);
+    cx.drawImage(c, Math.round(x - w / 2), Math.round(y - w / 2), Math.round(w), Math.round(w));
     cx.globalAlpha = a0;
   }
 
@@ -709,7 +727,9 @@
   }
 
   function zeichneWesen(fundPass, ueP) {
-    const s = sz, fDy = s.tFin != null ? aus((s.t - s.tFin) / 320) * H * .2 : 0;
+    const s = sz, fin = s.tFin != null, f = fin ? aus((s.t - s.tFin) / 320) : 0;
+    const nick = fin ? (() => { const n = s.t - s.tFin - 1170; return n > 0 && n < 260 ? Math.sin(Math.PI * n / 260) * 14 : 0; })() : 0;
+    const grossF = s.mobil ? 1.6 : 2;
     for (const c of s.wesen) {
       const istFund = c === s.fund || (c.typ === "biss" && c.fund);
       if (istFund !== !!fundPass) continue;
@@ -719,11 +739,17 @@
         const sp = c.face !== c.nativ;
         const rr = c.fund ? 175 : r;
         const pp = bissPose(c, rr);
-        let x = pp.x, y = pp.y + fDy, sk = 1;
-        if (fundPass && ueP > 0) { const q = aus(ueP); x = lerp(x + c.w / 2, s.kz.x, q) - c.w * (1 - q) / 2; y = lerp(y + c.h / 2, s.kz.y, q) - c.h * (1 - q) / 2; sk = 1 - q; }
-        if (s.stufe === "tief" || c.name === "tief") { const l = lampe(c, pp); leuchten(l.x, l.y, c.s * 9, "#fff3a3", .08); }
-        if (c.name === "krill" && c.fund && fundPass === true) leuchten(pp.x + c.w / 2, pp.y + c.h / 2, c.w * .8, "#ffd166", .07);
-        if (sk < 1) spriteSkaliert(c.name, x, y, c.s * sk, sp, pp.offen * sk); else spriteZeichnen(c.name, x, y, c.s, sp, pp.offen);
+        let mx = pp.x + c.w / 2, my = pp.y + c.h / 2, sc = c.s, sk = 1;
+        if (fin && c.fund) {
+          const gs = Math.min(c.s * grossF, Math.floor(W * .7 / (c.w / c.s)));
+          mx = lerp(mx, W / 2, f); my = lerp(my, H * .56, f) + nick * f; sc = lerp(c.s, gs, f);
+        }
+        if (fundPass && ueP > 0) { const q = aus(ueP); mx = lerp(mx, s.kz.x, q); my = lerp(my, s.kz.y, q); sk = 1 - q; }
+        const bw = c.w / c.s * sc * sk, bh = c.h / c.s * sc * sk;
+        if (s.stufe === "tief" || c.name === "tief") { const l = lampe(c, pp); leuchten(l.x, l.y, c.s * 7, "#fff3a3", .5); }
+        if (c.name === "krill" && c.fund && sk > .05) leuchten(mx, my, Math.max(bw, bh) * .85, "#ffd166", .3 + .08 * Math.sin(s.t / 160));
+        const sp2 = Math.max(1, Math.round(sc * sk));
+        spriteZeichnen(c.name, mx - c.w / c.s * sp2 / 2, my - c.h / c.s * sp2 / 2, sp2, sp, fin && c.fund ? 0 : pp.offen * sk);
         if (!c.fund && r > 135 && r < 160) { cx.fillStyle = "#ffffff"; cx.globalAlpha = .85; cx.fillRect(Math.round(pp.x + (c.face > 0 ? c.w : 0) - 3), Math.round(pp.y + c.h / 2 - 3), 6, 6); cx.globalAlpha = 1; }
       } else if (c.typ === "besser") {
         const p = besserPose(c, r);
@@ -749,14 +775,17 @@
       } else if (c.typ === "fund") {
         // Fund springt auf (Mine: aus dem Erzblock; Meer: kleiner Fisch/Pflanze)
         const q = ausBack(r / 180);
-        let x = c.x, y = c.y;
-        if (c.spruenge) { const j = aus(r / 260); y = lerp(c.y, c.yRuhe, j) - Math.sin(kl(r / 260, 0, 1) * Math.PI) * 70; x = c.x; }
-        y += fDy;
-        let sk = q;
-        if (fundPass && ueP > 0) { const p = aus(ueP); x = lerp(x, s.kz.x, p); y = lerp(y, s.kz.y, p); sk = q * (1 - p); }
+        let x = c.x, y = c.y, grow = 1;
+        if (c.spruenge) { const j = aus(r / 260); y = lerp(c.y, c.yRuhe, j) - Math.sin(kl(r / 260, 0, 1) * Math.PI) * 70; }
+        if (fin) {
+          const gs = Math.min(grossF, W * .7 / c.w);
+          x = lerp(x, W / 2, f); y = lerp(y, H * .56, f) + nick * f; grow = lerp(1, gs, f);
+        }
+        let sk = q * grow;
+        if (fundPass && ueP > 0) { const p = aus(ueP); x = lerp(x, s.kz.x, p); y = lerp(y, s.kz.y, p); sk = sk * (1 - p); }
         if (sk > .02) {
-          if (s.welt === "mine") leuchten(x, y, c.w * .75 * sk, s.farbe, .11 + .05 * Math.sin(r / 60));
-          spriteSkaliert(c.name, x - c.w * sk / 2, y - c.h * sk / 2, c.s * sk, false, 0);
+          if (s.welt === "mine") leuchten(x, y, c.w * .8 * sk, s.farbe, .3 + .08 * Math.sin(r / 150));
+          spriteSkaliert(c.name, x - c.w / c.s * Math.round(c.s * sk) / 2, y - c.h / c.s * Math.round(c.s * sk) / 2, c.s * sk, false, 0);
         }
       }
     }
@@ -908,7 +937,7 @@
   function aufraeumen() {
     const s = sz; if (!s) return null;
     sz = null;
-    cancelAnimationFrame(s.raf); clearTimeout(s.sicher);
+    cancelAnimationFrame(s.raf); clearTimeout(s.sicher); clearTimeout(s.netz);
     window.removeEventListener("keydown", taste, true);
     window.removeEventListener("pointerdown", zeiger, true);
     document.removeEventListener("visibilitychange", versteckt);
@@ -1002,7 +1031,7 @@
       const b = e.b[i];
       if (b.t0 > 0) { b.t0 -= dt; bewegt = true; continue; }
       if (b.weg) { b.alpha -= dt / 350; if (b.alpha <= 0) { e.b.splice(i, 1); continue; } bewegt = true; }
-      if (b.ruht) continue;
+      if (b.ruht) { if (!b.weg && now - b.ruhT < 1000) bewegt = true; continue; }
       bewegt = true;
       const s = dt / 1000;
       if (b.fegen) { b.x += b.vx * s; b.y += b.vy * s; b.r += b.vr * s; b.alpha -= dt / 240; if (b.alpha <= 0 || b.x > e.w + 40) e.b.splice(i, 1); continue; }
@@ -1020,7 +1049,7 @@
           b.sprung = 1; b.y = ziel; b.vy = -b.vy * (b.mine ? .42 : .3); b.vx *= .6; b.vr *= -.5;
           if (b.mine) staub(b.x, ziel);
         } else {
-          b.y = ziel; b.ruht = true; b.r = kl(b.r, -.9, .9); b.vy = 0;
+          b.y = ziel; b.ruht = true; b.ruhT = now; b.r = kl(b.r, -.9, .9); b.vy = 0;
           anhaeufen(b);
           if (b.mine) staub(b.x, ziel, 3);
         }
@@ -1036,7 +1065,7 @@
     c.textAlign = "center"; c.textBaseline = "middle"; c.lineJoin = "round";
     for (const b of e.b) {
       if (b.t0 > 0) continue;
-      c.save(); c.globalAlpha = Math.max(0, b.alpha); c.translate(Math.round(b.x), Math.round(b.y)); c.rotate(b.r);
+      c.save(); c.globalAlpha = Math.max(0, b.alpha) * (b.ruht && b.ruhT ? 1 - .55 * glatt((now - b.ruhT - 600) / 300) : 1); c.translate(Math.round(b.x), Math.round(b.y)); c.rotate(b.r);
       c.font = b.font; c.lineWidth = 4; c.strokeStyle = "#06121f"; c.strokeText(b.ch, 0, 0);
       c.fillStyle = b.mine ? "#e8dcc4" : "#eaf6ff"; c.fillText(b.ch, 0, 0); c.restore();
     }
