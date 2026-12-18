@@ -434,6 +434,8 @@ window.K = window.K || {};
     return klammer(info.hoch ? HOEHE - y : y);
   };
 
+  const yRenn = (meter, info) => Math.min(HOEHE - 22, Math.max(22, yMarke(meter, info)));
+
   function rennenAn(box, frisch) {
     const info = box._info;
     if (!info || K.G.ruhig) return;
@@ -443,7 +445,7 @@ window.K = window.K || {};
     if (!ich || !ich.st) return; // ohne eigene Stufenfolge kein Rennen
     const N = ich.st.length;
     const andere = fertig.filter(p => !p.ich).sort((a, b) => b.m - a.m).slice(0, 6);
-    const renner = [ich].concat(andere).sort((a, b) => b.m - a.m || (a.ich ? -1 : 0));
+    const renner = [ich].concat(andere).sort((a, b) => b.m - a.m || (b.ich ? 1 : 0) - (a.ich ? 1 : 0));
     const solo = renner.length < 2;
 
     // Bedienung am Kopf
@@ -471,12 +473,13 @@ window.K = window.K || {};
       buehne.setAttribute("aria-hidden", "true");
       const spur = solo ? [45] : renner.map((p, i) => 12 + i * (renner.length > 1 ? 74 / (renner.length - 1) : 0));
       const breite = Math.max(200, fl.clientWidth);
-      buehne.style.setProperty("--lb", Math.max(30, Math.floor(breite * 0.74 / Math.max(1, renner.length - 1)) - 3) + "px");
+      buehne.style.setProperty("--lb", Math.min(84, Math.max(30, Math.floor(breite * 0.74 / Math.max(1, renner.length - 1)) - 3)) + "px");
+      let farbNr = 0;
       const tokens = renner.map((p, i) => {
         const el = document.createElement("div");
         el.className = "rn-tok" + (p.ich ? " ich" : "");
         el.style.left = spur[i] + "%";
-        el.style.setProperty("--c", p.ich ? "var(--gold)" : FARBEN[(i - (renner[0].ich ? 0 : 0)) % FARBEN.length]);
+        el.style.setProperty("--c", p.ich ? "var(--gold)" : FARBEN[farbNr++ % FARBEN.length]);
         el.innerHTML = `<div class="rn-in"><span class="rn-nm">${esc(p.name)}</span><span class="rn-dot"></span><span class="rn-z">0</span></div>`;
         buehne.appendChild(el);
         return { p, el, z: el.querySelector(".rn-z"), cum: 0, anzeige: 0, spur: spur[i], y: 0 };
@@ -488,12 +491,12 @@ window.K = window.K || {};
       box.classList.add("ex-renn");
       knopf.textContent = "⏭ Ziel";
       const L = lauf = { timer: 0, raf: 0, buehne, tokens, krone, rang: tokens.slice(), fuehrer: null };
-      tokens.forEach(t => { t.y = yMarke(0, info); t.el.style.transform = `translateY(${t.y}px)`; });
+      tokens.forEach(t => { t.y = yRenn(0, info); t.el.style.transform = `translateY(${t.y}px)`; });
       frage.textContent = `Frage 0/${N}`;
 
       let takt = 0;
       function beat() {
-        if (lauf !== L || !box.isConnected) return aufraeumen();
+        if (lauf !== L || !box.isConnected || !box.offsetParent || document.hidden) return aufraeumen();
         if (takt >= N) return ziel();
         const i = takt++;
         frage.textContent = `Frage ${i + 1}/${N}`;
@@ -501,7 +504,7 @@ window.K = window.K || {};
         tokens.forEach(t => {
           const stufe = t.p.st[i], pts = K.meter(K.STUFEN[stufe] ? K.STUFEN[stufe].pts : 0);
           t.von = t.cum; t.cum += pts;
-          if (pts) { t.y = yMarke(t.cum, info); t.el.style.transform = `translateY(${t.y}px)`; }
+          if (pts) { t.y = yRenn(t.cum, info); t.el.style.transform = `translateY(${t.y}px)`; }
           const sf = K.ui.stufe(stufe) || {};
           if (pts) {
             const pop = document.createElement("span");
@@ -569,7 +572,7 @@ window.K = window.K || {};
       function gleite() {
         if (lauf !== L) return;
         buehne.classList.add("rn-gleit");
-        tokens.forEach(t => { t.el.style.left = "45%"; t.el.style.transform = `translateY(${yMarke(t.p.m, info)}px)`; });
+        tokens.forEach(t => { t.el.style.left = "45%"; t.el.style.transform = `translateY(${yRenn(t.p.m, info)}px)`; });
         krone.style.opacity = "0";
         L.timer = setTimeout(aufraeumen, 380);
       }

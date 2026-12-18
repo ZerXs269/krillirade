@@ -126,11 +126,14 @@
     $("btnSkin").innerHTML = `🎨 Skin: <b>${sk.emoji} ${esc(sk.name)}</b>${speicher.lies("skinsGesehen") ? "" : ' <span class="neu">NEU</span>'}`;
   }
 
+  let weltZiel = null, weltLauf = null, weltNr = 0; // Ziel einer laufenden Überblendung
   function setzeWelt(id, animiert) {
-    if (id === welt && document.body.dataset.welt === id) return Promise.resolve();
-    if (!animiert) { wendeWeltAn(id); return Promise.resolve(); }
-    G.ton("wechsel", id);
-    return new Promise(res => G.ueberblende(id === "mine" ? "#1c140c" : "#03162b", () => { wendeWeltAn(id); res(); }));
+    const da = () => id === welt && document.body.dataset.welt === id;
+    if (!animiert) { weltNr++; weltZiel = null; if (!da()) wendeWeltAn(id); return Promise.resolve(); } // sofort; eine laufende Überblendung stellt dann nichts mehr um
+    if (weltZiel) return id === weltZiel ? weltLauf : weltLauf.then(() => setzeWelt(id, true));     // läuft schon bzw. danach nachholen
+    if (da()) return Promise.resolve();
+    G.ton("wechsel", id); weltZiel = id; const nr = ++weltNr;
+    return weltLauf = new Promise(res => G.ueberblende(id === "mine" ? "#1c140c" : "#03162b", () => { if (nr === weltNr) { weltZiel = null; wendeWeltAn(id); } res(); }));
   }
 
   /* ---------------- Startseite ---------------- */
@@ -698,7 +701,7 @@
   $("btnDuell").addEventListener("click", () => neuesDuell());
   $("btnEndlos").addEventListener("click", () => starteEndlos());
   document.querySelectorAll(".welt-tab").forEach(b => b.addEventListener("click", async () => {
-    if (b.dataset.welt === welt) return;
+    if (b.dataset.welt === (weltZiel || welt)) return;
     await setzeWelt(b.dataset.welt, true);
     startseite();
   }));

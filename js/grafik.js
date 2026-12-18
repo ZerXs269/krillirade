@@ -1093,9 +1093,9 @@ window.K = window.K || {};
       l.img = l.cx.createImageData(LI.cols, LI.rows); l.d32 = new Uint32Array(l.img.data.buffer);
     });
     const lv = LI.leuchten;
-    lv.cv.width = Math.round(W * szene.dpr); lv.cv.height = Math.round(H * szene.dpr);
+    lv.cv.width = W; lv.cv.height = H; lv.cv.classList.add("pix"); // einfache Auflösung reicht: nur harte Pixel, spart bei hoher Pixeldichte viel Fläche
     lv.cv.style.width = W + "px"; lv.cv.style.height = H + "px";
-    lv.cx.setTransform(szene.dpr, 0, 0, szene.dpr, 0, 0); lv.cx.imageSmoothingEnabled = false;
+    lv.cx.setTransform(1, 0, 0, 1, 0, 0); lv.cx.imageSmoothingEnabled = false;
     fuelleMotes(); L.karteZeit = -9;
   }
   function ebeneAn(l, an) { if (l.an !== an) { l.an = an; l.cv.style.display = an ? "block" : "none"; } }
@@ -1206,7 +1206,7 @@ window.K = window.K || {};
         const f = ((j + .5) * z - H * .72) / (H * .28); if (f <= 0) continue;
         const rf = lavaF * Math.min(1, f) * .62, row = j * cols;
         for (let i = 0; i < cols; i++) {
-          const v = rf * (.8 + .2 * Math.sin(i * .35 + zeit * 2.2 + j * .1));
+          const v = rf * (G.ruhig ? 1 : .8 + .2 * Math.sin(i * .35 + zeit * 2.2 + j * .1));
           if (v > feld[row + i]) feld[row + i] = v;
         }
       }
@@ -1380,18 +1380,17 @@ window.K = window.K || {};
   // Zeit wird zu Licht: anteil = verbleibender Zeitanteil 1 → 0, null = Uhr steht
   G.luft = function (anteil) {
     try {
-      if (anteil == null || !isFinite(anteil)) { L.luftZiel = 0; L.sek = -1; }
+      if (G.ruhig || anteil == null || !isFinite(anteil)) { L.luftZiel = 0; L.sek = -1; } // ruhig: keine Blende, keine verlöschende Fackel
       else {
         const q = klemme((.32 - anteil) / .24, 0, 1);
         L.luftZiel = Math.pow(q, 1.3);
         const s = Math.floor(anteil * (K.SEKUNDEN || 25));
-        if (L.sek !== -1 && s < L.sek && anteil < .32 && szene.welt === "meer" && !G.ruhig) { // jede volle Sekunde: Bläschen vom Eingabefeld
+        if (L.sek !== -1 && s < L.sek && anteil < .32 && szene.welt === "meer") { // jede volle Sekunde: Bläschen vom Eingabefeld
           const f = $("antwort"), r = f && f.getBoundingClientRect();
           if (r && r.width) G.explosion(r.left + r.width * (.3 + Math.random() * .4), r.top, { n: 3 + Math.floor(Math.random() * 3), farben: ["rgba(205,240,255,.85)"], art: "blasen", kraft: .5 });
         }
         L.sek = s;
       }
-      if (G.ruhig && LI.ok) zeichneLicht(0, performance.now() / 1000);
     } catch (err) { /* Schau */ }
   };
 
