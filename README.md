@@ -112,10 +112,13 @@ Das Spiel ist großzügig beim Tippen:
 * Groß-/Kleinschreibung, Umlaute (`ae`/`ä`), Bindestriche, Leerzeichen und Artikel („der Rhein“) sind egal.
 * **Lautschrift:** `Filosof` = Philosoph, `Kasiopeia` = Kassiopeia, `Tunfisch` = Thunfisch, `Meier` = Mayer.
 * **Tippfehler & Buchstabendreher:** je nach Wortlänge 1 bis 3 Fehler (`Brandenbrug` → Brandenburg).
+  Kurze Wörter bis 4 Buchstaben werden nicht still korrigiert, weil ein Buchstabe daneben dort meist ein anderes
+  Wort ist (`Nemo` ist nicht Nero). Bei 4 Buchstaben kommt stattdessen die Rückfrage.
 * **Mehrzahl & Endungen:** `Spitzhacken` → Spitzhacke, `Tomaten` → Tomate.
 * **Englische Namen** zählen, wo hinterlegt (`Blaze` = Lohe, `Pickaxe` = Spitzhacke, `Dragonite` = Dragoran).
 * **Sonderzeichen-Namen** wie `C++`, `C#` oder `F#` werden richtig erkannt.
-* **Anfang reicht**, wenn er eindeutig ist (`Mecklenburg` → Mecklenburg-Vorpommern).
+* **Anfang reicht**, wenn er eindeutig ist (`Mecklenburg` → Mecklenburg-Vorpommern). Fangen zwei Antworten so an
+  (`Golden` → Golden Retriever oder Goldendoodle), wird nichts ergänzt. Gängige Kurzformen trägt man als Schreibweise ein.
 * **Ganze Sätze:** `Feuerzeug von Oma` → Feuerzeug.
 * Knapp daneben? Dann fragt das Spiel **„Meintest du …?“**. Ein Klick oder noch einmal Enter übernimmt den Vorschlag.
 
