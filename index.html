@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Krilliarde – das inoffizielle deutsche Tiefsee-Ratespiel</title>
+  <meta name="description" content="Jeden Tag 7 Fragen. Je seltener deine Antwort, desto tiefer tauchst du.">
+  <meta name="theme-color" content="#05223d">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E🦐%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/press-start-2p@5/index.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/pixelify-sans@5/index.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Das Meer: eine lange Farbsäule, die beim Abtauchen nach oben wandert -->
+  <div id="meer" aria-hidden="true">
+    <div id="saeule"></div>
+    <div id="lichtstrahlen"></div>
+    <canvas id="blasen"></canvas>
+  </div>
+
+  <main id="app">
+    <!-- START -->
+    <section id="start" class="screen">
+      <div class="logo-krill" id="logoKrill"></div>
+      <h1 class="logo">KRILLIARDE</h1>
+      <p class="unterzeile">Das inoffizielle deutsche Tiefsee-Ratespiel.<br>Je seltener deine Antwort, desto tiefer tauchst du.</p>
+
+      <div class="karte start-karte">
+        <div id="tagesInfo" class="tages-info"></div>
+        <button id="btnTag" class="btn primaer"></button>
+        <button id="btnEndlos" class="btn">Endlos-Tauchgang</button>
+        <button id="btnRegeln" class="btn link">Wie geht das?</button>
+      </div>
+
+      <div class="legende" id="legende"></div>
+    </section>
+
+    <!-- SPIEL -->
+    <section id="spiel" class="screen versteckt">
+      <header class="hud">
+        <div class="tiefe">
+          <span class="tiefe-zahl" id="tiefeZahl">0 m</span>
+          <span class="tiefe-zone" id="tiefeZone">Sonnenlichtzone</span>
+        </div>
+        <div class="fortschritt">
+          <span id="frageNr">Frage 1/7</span>
+          <div class="punkte" id="punkte"></div>
+        </div>
+      </header>
+
+      <div class="karte frage-karte">
+        <div class="kat" id="frageKat"></div>
+        <h2 class="frage" id="frageText"></h2>
+
+        <div id="eingabeBereich">
+          <div class="luft" aria-hidden="true"><div class="luft-balken" id="luftBalken"></div></div>
+          <div class="luft-text"><span>Luft</span><span id="luftSek">25</span></div>
+          <form id="antwortForm" autocomplete="off">
+            <input id="antwort" type="text" inputmode="text" autocomplete="off" autocorrect="off"
+                   autocapitalize="off" spellcheck="false" placeholder="Deine Antwort …" aria-label="Deine Antwort">
+            <button class="btn primaer" type="submit">Abtauchen ↵</button>
+          </form>
+          <div class="meldung" id="meldung" aria-live="polite"></div>
+          <button id="btnPassen" class="btn link klein" type="button">Passen</button>
+        </div>
+
+        <div id="aufloesung" class="versteckt" aria-live="polite">
+          <div class="aufl-sprite" id="auflSprite"></div>
+          <div class="aufl-stufe" id="auflStufe"></div>
+          <div class="aufl-meter" id="auflMeter"></div>
+          <div class="aufl-antwort" id="auflAntwort"></div>
+          <div class="aufl-tiefer" id="auflTiefer"></div>
+          <button id="btnWeiter" class="btn primaer">Weiter ↵</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ERGEBNIS -->
+    <section id="ergebnis" class="screen versteckt">
+      <div class="karte ergebnis-karte">
+        <div class="erg-titel" id="ergTitel"></div>
+        <div class="erg-sprite" id="ergSprite"></div>
+        <div class="erg-tiefe" id="ergTiefe"></div>
+        <div class="erg-zone" id="ergZone"></div>
+        <div class="erg-emojis" id="ergEmojis"></div>
+        <button id="btnTeilen" class="btn primaer">Ergebnis kopieren</button>
+        <div class="meldung" id="teilenMeldung" aria-live="polite"></div>
+        <ol class="erg-liste" id="ergListe"></ol>
+        <div class="naechster" id="naechster"></div>
+        <div class="erg-knoepfe">
+          <button id="btnNochmal" class="btn">Endlos-Tauchgang</button>
+          <button id="btnHome" class="btn link">Zur Startseite</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <dialog id="regeln">
+    <h2>So taucht man</h2>
+    <ul>
+      <li>Jeden Tag gibt's einen <b>Tagestauchgang</b> mit 7 Fragen – für alle gleich. Vergleicht eure Tiefe!</li>
+      <li>Pro Frage hast du <b>25 Sekunden</b> Luft.</li>
+      <li>Gib <b>irgendeine</b> passende Antwort ein. Je seltener sie ist, desto tiefer tauchst du.</li>
+      <li>Kennt das Spiel deine Antwort nicht, kostet dich das nur Zeit – einfach nochmal probieren.</li>
+      <li>Kleine Tippfehler und fehlende Umlaute sind egal.</li>
+      <li>Im <b>Endlos-Tauchgang</b> kannst du so oft spielen, wie du willst.</li>
+    </ul>
+    <div id="regelnLegende" class="legende in-dialog"></div>
+    <button class="btn primaer" id="btnRegelnZu">Alles klar, abtauchen!</button>
+  </dialog>
+
+  <footer>Inoffizielles Fan-Projekt, inspiriert von <i>Krillion</i>. Nur zum Spaß, keine Verbindung zum Original.</footer>
+
+  <script src="js/listen.js"></script>
+  <script src="js/fragen.js"></script>
+  <script src="js/engine.js"></script>
+  <script src="js/spiel.js"></script>
+</body>
+</html>
