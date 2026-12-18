@@ -17,8 +17,10 @@
   <meta property="og:locale" content="de_DE">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E🦐%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/press-start-2p@5/index.css">
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/pixelify-sans@5/index.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource-variable/pixelify-sans@5/index.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource-variable/nunito@5/index.css">
   <link rel="stylesheet" href="style.css">
   <link rel="stylesheet" href="css/effekte.css">
   <link rel="stylesheet" href="css/profil.css">
@@ -43,9 +45,11 @@
         <button class="welt-tab" role="tab" data-welt="meer" aria-selected="true">🌊 Krilliarde</button>
         <button class="welt-tab" role="tab" data-welt="mine" aria-selected="false">⛏️ Krillmirade</button>
       </div>
+      <button id="btnSkin" class="skin-knopf" type="button">🎨 Skin</button>
       <div class="logo-krill" id="logoKrill"></div>
       <h1 class="logo" id="logo">KRILLIARDE</h1>
       <p class="unterzeile" id="unterzeile">Das inoffizielle deutsche Tiefsee-Ratespiel.<br>Je seltener deine Antwort, desto tiefer tauchst du.</p>
+      <p class="witz" id="witz"></p>
 
       <div class="karte start-karte">
         <div id="startProfil" class="start-profil"></div><!-- Serie & Kurzstatistik (js/profil.js) -->
@@ -163,6 +167,13 @@
     <button class="btn primaer" id="btnRegelnZu">Alles klar, abtauchen!</button>
   </dialog>
 
+  <dialog id="skinWahl">
+    <h2 id="skinTitel">Skins</h2>
+    <p class="skin-hinweis">Nur Optik &amp; Sprüche – die Punkte bleiben für alle gleich, auch in der Rangliste.</p>
+    <div id="skinListe" class="skin-liste"></div>
+    <button class="btn" id="btnSkinZu">Zurück</button>
+  </dialog>
+
   <div id="toast" class="toast versteckt" role="status" aria-live="polite"></div>
   <canvas id="fx" aria-hidden="true"></canvas>
   <div id="blitz" aria-hidden="true"></div>
@@ -189,6 +200,7 @@
   <script src="js/engine.js"></script>
   <script src="js/duell.js"></script>
   <script src="js/grafik.js"></script>
+  <script src="js/skins.js"></script>
   <script src="js/profil.js"></script>
   <script src="js/extras.js"></script>
   <script src="js/spiel.js"></script>

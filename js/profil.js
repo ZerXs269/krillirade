@@ -715,7 +715,9 @@ window.K = window.K || {};
   function sammlungZeichnen(p, welt, el) {
     const { liste, xk, xt, info } = funde(p, welt), w = weltDaten(welt);
     const sk = K.ui.stufe("krill", welt), st = K.ui.stufe("tief", welt);
-    const nk = K.ui.stufeName("krill", welt), nt = K.ui.stufeName("tief", welt); // Stufennamen folgen dem Skin
+    // Stufennamen folgen dem Skin; ohne eigenen Skin-Namen heißt die seltenste Stufe wie die Welt („Krilliarde-Antworten“)
+    const eigen = K.ui.skin(welt).stufen || {};
+    const nk = eigen.krill ? eigen.krill.name : w.name, nt = K.ui.stufeName("tief", welt);
     const zeile = (sd, x, y, name) => `<div class="lb-samm"><div class="lb-samm-t"><span style="color:${sd.farbe}">${sd.emoji} <b>${deZahl(x)}</b> von ${deZahl(y)} ${esc(name)}-Antworten gefunden</span></div>` +
       `<span class="lb-bar" aria-hidden="true"><i style="width:${y ? Math.max(x ? 2 : 0, Math.round(x / y * 100)) : 0}%;background:${sd.farbe}"></i></span></div>`;
     let h = zeile(sk, xk, info.k, nk) + zeile(st, xt, info.t, nt);
