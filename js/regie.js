@@ -63,7 +63,7 @@
     dpr = Math.min(2, window.devicePixelRatio || 1);
     W = document.documentElement.clientWidth || innerWidth; H = innerHeight;
     cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
-    if (sz) { sz.wand = null; sz.hud = hudRechteck(); }
+    if (sz) { sz.wand = null; sz.hud = hudRechteck(); sz.fx = W / 2; sz.fy = H * .42; sz.S = H * .55; sz.yC = sz.fy + sz.wh / 2 - 6 + 28; } // Drehen/Tastatur zu: Brennpunkt mitziehen
   }
   function legeAn() {
     if (!cv) {
@@ -182,7 +182,7 @@
     window.addEventListener("keydown", taste, true);
     window.addEventListener("pointerdown", zeiger, true);
     document.addEventListener("visibilitychange", versteckt);
-    sz.sicher = setTimeout(() => ende(), 6000);
+    const dies = sz; sz.sicher = setTimeout(() => { if (sz === dies) ende(); }, 6000);
     R(0, .5, .022, 520);
     sz.last = performance.now();
     sz.raf = requestAnimationFrame(rahmen);
@@ -368,7 +368,9 @@
 
   /* ---------- Krill-Finale ---------- */
   function finale() {
+    const s = sz;
     sz.dunkelBoost = 1; sz.tFin = sz.t;
+    clearTimeout(sz.sicher); sz.sicher = setTimeout(() => { if (sz === s) ende(); }, 3600); // Notbremse ab hier neu: Finale (höchstens 2 s) plus Übergabe
     const x = W / 2, y = H * .34, breite = Math.min(W * .86, 620);
     const z = $("tiefeZahl"), zr = z ? z.getBoundingClientRect() : null;
     const ziel = zr ? { x: zr.left + zr.width / 2, y: zr.top + zr.height / 2 } : { x: W / 2, y: 30 };
@@ -380,9 +382,9 @@
       }
     } catch (e) { p = null; }
     if (!p || typeof p.then !== "function") p = eigeneSchrift(x, y, breite, ziel);
-    const fertig = () => { if (sz) { sz.schwarmAktiv = false; uebergabe(); } };
+    const fertig = () => { if (sz === s) { s.schwarmAktiv = false; uebergabe(); } };
     p.then(fertig, fertig);
-    sz.netz = setTimeout(() => { if (sz && sz.ueT < 0) { try { if (K.schwarm && K.schwarm.stopp) K.schwarm.stopp(); } catch (e) { /* egal */ } fertig(); } }, 2000);
+    sz.netz = setTimeout(() => { if (sz === s && s.ueT < 0) { try { if (K.schwarm && K.schwarm.stopp) K.schwarm.stopp(); } catch (e) { /* egal */ } fertig(); } }, 2000);
   }
 
   // Ersatz, falls es K.schwarm nicht gibt: Gold-Pixel schießen zur Schrift zusammen
@@ -531,7 +533,7 @@
     const s = sz;
     s.t += dt;
     // Ablauf-Ereignisse
-    while (s.ev.length && s.ev[0].t <= s.t) { const e = s.ev.shift(); try { e.f(); } catch (er) { /* Schau darf nie hängen */ } if (!sz) return; }
+    while (s.ev.length && s.ev[0].t <= s.t) { const e = s.ev.shift(); try { e.f(); } catch (er) { if (sz === s && s.t >= (s.tBiss || 0) && !s.schwarmAktiv && !s.schrift && s.ueT < 0) { s.ev.push({ t: s.t + 40, f: uebergabe }); s.ev.sort((a, b) => a.t - b.t); } } if (!sz) return; }
     // Fall, Tiefe
     let pT = 0, v = 0;
     if (s.besser) {
@@ -926,6 +928,7 @@
      ================================================================ */
   function taste(ev) {
     if (!sz) return;
+    if (ev.ctrlKey || ev.metaKey || ev.altKey || /^(Shift|Control|Alt|AltGraph|Meta|CapsLock|F\d+)$/.test(ev.key)) return;
     if (ev.repeat) { ev.preventDefault(); return; }
     if (performance.now() - sz.tStart < 250) return;
     ev.preventDefault(); ev.stopImmediatePropagation();
