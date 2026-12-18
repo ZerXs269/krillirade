@@ -176,11 +176,16 @@
     return { pts, st };
   }
 
-  function zielpunkte(text, breite, n, mitSchrift) {
+  function mischeHex(h, mit, a) {
+    const p = hexRgb(h), q = hexRgb(mit);
+    return "#" + [0, 1, 2].map(i => Math.round(p[i] + (q[i] - p[i]) * a).toString(16).padStart(2, "0")).join("");
+  }
+
+  function zielpunkte(text, breite, n, mitSchrift, dick) {
     const bm = textBitmap(text, mitSchrift);
     if (!bm) return null;
     const wunsch = n ? [n * .85, n * 1.15] : (handy() ? [150, 300] : [250, 450]);
-    const optionen = [[1, false], [2, true], [2, false], [3, true], [3, false]];
+    const optionen = dick && !n ? [[1, false]] : [[1, false], [2, true], [2, false], [3, true], [3, false]];
     // das dichteste Raster, das noch in die Obergrenze passt (sonst das dünnste)
     const alle = optionen.map(([k, schach]) => abtasten(bm, k, schach)).sort((p, q) => p.pts.length - q.pts.length);
     let wahl = alle[0];
@@ -210,7 +215,8 @@
   /* =================== Schrift: schreibe() =================== */
   let schrift = null; // läuft gerade eine Schrift?
 
-  function randpunkt() {
+  function randpunkt(zweiSeiten) {
+    if (zweiSeiten) { const aus = 30 + zufall() * 50; return { x: zufall() < .5 ? -aus : W + aus, y: -H * .1 + zufall() * H * 1.2 }; }
     const u = (W + H) * 2, r = zufall() * u, aus = 34 + zufall() * 50;
     if (r < W) return { x: r, y: -aus };
     if (r < W + H) return { x: W + aus, y: r - W };
@@ -225,11 +231,13 @@
       const s = schrift = {
         aufloesen, opt, text: String(text == null ? "" : text), p: [], phase: "laden", t0: performance.now(), tPhase: 0,
         halten: opt.halten != null ? Math.max(0, +opt.halten) : 900,
+        rein: opt.rein > 0 ? Math.max(150, +opt.rein) : 600,   // ms, bis die Schrift steht
+        raus: opt.raus > 0 ? Math.max(150, +opt.raus) : 700,   // ms für den Abgang
         ziel: opt.ziel && isFinite(opt.ziel.x) && isFinite(opt.ziel.y) ? { x: +opt.ziel.x, y: +opt.ziel.y } : null,
         statisch: ruhig(), ankunft: 0, funken: [], ende: false, sicher: 0, letzterAnteil: -1
       };
       leinwand();
-      s.sicher = setTimeout(() => { if (schrift === s) beende(s, true); }, Math.max(5000, s.halten + 4300));
+      s.sicher = setTimeout(() => { if (schrift === s) beende(s, true); }, Math.max(5000, s.rein + s.halten + s.raus + 4000));
       const los = ok => {
         if (schrift !== s) return;
         try { baue(s, ok); } catch (e) { beende(s, true); return; }
@@ -243,36 +251,44 @@
 
   function baue(s, mitSchrift) {
     groesse();
-    const opt = s.opt, vb = Math.max(80, Math.min(opt.breite > 0 ? opt.breite : 560, W - 24));
-    const zp = zielpunkte(s.text, vb, opt.n > 0 ? opt.n | 0 : 0, mitSchrift);
+    const opt = s.opt, hdy = handy(), vb = Math.max(80, Math.min(opt.breite > 0 ? opt.breite : 560, W - 20));
+    const zp = zielpunkte(s.text, vb, opt.n > 0 ? opt.n | 0 : 0, mitSchrift, hdy);
     if (!zp || !zp.pts.length) return;
-    // Höhe begrenzen (sehr lange Schriften nicht zu hoch werden lassen)
     let f = 1;
     if (zp.bh > H * .42) f = H * .42 / zp.bh;
-    const mx = klemme(isFinite(opt.x) ? +opt.x : W / 2, zp.bw * f / 2 + 8, Math.max(zp.bw * f / 2 + 8, W - zp.bw * f / 2 - 8));
-    const my = klemme(isFinite(opt.y) ? +opt.y : H * .38, zp.bh * f / 2 + 8, Math.max(zp.bh * f / 2 + 8, H - zp.bh * f / 2 - 8));
     const farben = Array.isArray(opt.farben) && opt.farben.length ? opt.farben.filter(c => /^#[0-9a-f]{6}$/i.test(c)) : null;
     s.farben = farben && farben.length ? farben : FARBEN[weltId()] || FARBEN.meer;
+    // Handy: kräftigere, hellere Kernfarben (die Schrift ist der Höhepunkt und muss auf einen Blick lesbar sein)
+    if (hdy) s.farben = s.farben.map(c => mischeHex(c, "#ffffff", weltId() === "mine" ? .5 : .38));
     s.zelle = zp.zelle * f;
-    s.einheit = Math.max(1, Math.max(1, Math.round(s.zelle * dpr / 2.6)));
+    // Handy: weniger, dafür größere Krill (mindestens ~2 Krill breite Striche); Desktop wie gehabt
+    s.einheit = hdy ? Math.max(2, Math.round(s.zelle * dpr * 1.5 / 5)) : Math.max(1, Math.round(s.zelle * dpr / 2.6));
+    // Die vorgegebene Breite ist die harte Gesamtbreite: Krillgröße, Zappeln und Hüpfwelle gehören dazu, Rand ≥ 10 px
+    const rand = 3.5 * s.einheit / dpr + s.zelle * .12 + 5;
+    f = Math.min(f, (vb - 2 * rand) / zp.bw);
+    s.zelle = zp.zelle * f;
+    const halbB = zp.bw * f / 2 + rand, halbH = zp.bh * f / 2 + rand;
+    const mx = klemme(isFinite(opt.x) ? +opt.x : W / 2, halbB + 10, Math.max(halbB + 10, W - halbB - 10));
+    const my = klemme(isFinite(opt.y) ? +opt.y : H * .38, halbH + 10, Math.max(halbH + 10, H - halbH - 10));
+    s.rand = rand;
     s.sp = sprites(s.einheit, s.farben);
     const nf = s.farben.length;
     const pts = zp.pts;
     pts.forEach(pt => {
       const q = {
         tx: mx + pt.x * f, ty: my + pt.y * f, c: (zufall() * nf) | 0, ph: zufall() * TAU, wirbel: (zufall() < .8 ? 1 : -.6) * (.35 + zufall() * .6),
-        del: zufall() * 380, blick: zufall() < .5 ? 0 : 1, da: false, glanz: 0, vx: 0, vy: 0, x: 0, y: 0, tot: false, adel: 0, alpha: 1
+        del: zufall() * .32 * s.rein, blick: zufall() < .5 ? 0 : 1, da: false, glanz: 0, vx: 0, vy: 0, x: 0, y: 0, tot: false, adel: 0, alpha: 1
       };
-      const r = randpunkt(); q.x = r.x; q.y = r.y;
+      const r = randpunkt(s.rein < 700); q.x = r.x; q.y = r.y;
       q.vx = (mx - q.x) * .25; q.vy = (my - q.y) * .25;
       s.p.push(q);
     });
     // ein paar Streuner, die um die Schrift kreisen und mit abziehen
-    const nStreuner = Math.round(pts.length * .1);
+    const nStreuner = hdy ? 0 : Math.round(pts.length * .1);
     for (let i = 0; i < nStreuner; i++) {
-      const r = randpunkt(), w = zufall() * TAU;
-      s.p.push({ tx: mx + Math.cos(w) * (zp.bw * f * .5 + 24 + zufall() * 40), ty: my + Math.sin(w) * (zp.bh * f * .5 + 24 + zufall() * 30),
-        c: (zufall() * nf) | 0, ph: zufall() * TAU, wirbel: .5 + zufall() * .5, del: zufall() * 380, blick: 1, da: true, glanz: 0, vx: 0, vy: 0,
+      const r = randpunkt(s.rein < 700), w = zufall() * TAU;
+      s.p.push({ tx: mx + Math.cos(w) * (zp.bw * f * .5), ty: my + Math.sin(w) * (zp.bh * f * .5 + 22 + zufall() * 26),
+        c: (zufall() * nf) | 0, ph: zufall() * TAU, wirbel: .5 + zufall() * .5, del: zufall() * .32 * s.rein, blick: 1, da: true, glanz: 0, vx: 0, vy: 0,
         x: r.x, y: r.y, tot: false, adel: 0, alpha: 1, streuner: true, kreis: w, rad: 1 });
     }
     s.mx = mx; s.my = my; s.bw = zp.bw * f; s.bh = zp.bh * f;
@@ -306,7 +322,8 @@
   function bildSchrift(dt, now) {
     const s = schrift;
     if (!s || s.phase === "laden" || s.statisch) return;
-    const t = now - s.t0, tp = now - s.tPhase, sp = s.sp, p = s.p, n = p.length;
+    const t = now - s.t0, sp = s.sp, p = s.p, n = p.length;
+    let tp = now - s.tPhase;
     let sichtbar = 0;
 
     if (s.phase === "ein") {
@@ -314,26 +331,32 @@
       for (let i = 0; i < n; i++) {
         const q = p[i];
         if (t < q.del) continue;
-        const wx = q.streuner ? s.mx + Math.cos(q.kreis + now * .0011) * (s.bw * .5 + 34) : q.tx + Math.sin(now * .011 + q.ph * 3) * s.zelle * .1;
+        const wx = q.streuner ? klemme(s.mx + Math.cos(q.kreis + now * .0011) * (s.bw * .5 - 8), 10, W - 10) : q.tx + Math.sin(now * .011 + q.ph * 3) * s.zelle * .1;
         const wy = q.streuner ? s.my + Math.sin(q.kreis + now * .0011) * (s.bh * .5 + 30) : q.ty + Math.cos(now * .009 + q.ph * 2) * s.zelle * .1;
-        const d = lenke(q, wx, wy, dt, 1500, 10, 9, 1);
-        if (!q.da && d < s.zelle * .9 + 2 && Math.hypot(q.vx, q.vy) < 200) { q.da = true; q.glanz = 1; }
+        // gegen Ende des Zustroms zieht die Feder kräftig an, damit die Schrift pünktlich steht
+        const ende = t > s.rein * .78, kurz = 600 / s.rein;
+        const d = lenke(q, wx, wy, dt, 2.0e6 / s.rein, klemme(10 * kurz, 9, 20) * (ende ? 1.6 : 1), klemme(9 * kurz, 9, 20) * (ende ? 1.8 : 1), s.rein < 700 ? .7 : 1);
+        if (!q.da && d < s.zelle * .9 + 2 && Math.hypot(q.vx, q.vy) < 260) { q.da = true; q.glanz = 1; }
         if (q.da) da++;
       }
-      if ((da >= s.nText * .88 && t > 600) || t > 1150) { s.phase = "halt"; s.tPhase = now; s.zaehler = 0; }
+      if (t >= s.rein) {
+        // Nachzügler setzen sich auf ihren Platz, die Schrift steht
+        p.forEach(q => { if (!q.streuner && Math.hypot(q.tx - q.x, q.ty - q.y) > s.zelle * 2) { q.x = q.tx + (zufall() - .5) * s.zelle; q.y = q.ty + (zufall() - .5) * s.zelle; q.vx = q.vy = 0; } if (!q.da) { q.da = true; q.glanz = 1; } });
+        s.phase = "halt"; s.tPhase = s.t0 + s.rein;
+      }
     } else if (s.phase === "halt") {
       for (let i = 0; i < n; i++) {
         const q = p[i];
         let wx, wy;
-        if (q.streuner) { wx = s.mx + Math.cos(q.kreis + now * .0011) * (s.bw * .5 + 34); wy = s.my + Math.sin(q.kreis + now * .0011) * (s.bh * .5 + 30); }
+        if (q.streuner) { wx = klemme(s.mx + Math.cos(q.kreis + now * .0011) * (s.bw * .5 - 8), 10, W - 10); wy = s.my + Math.sin(q.kreis + now * .0011) * (s.bh * .5 + 30); }
         else {
           wx = q.tx + Math.sin(now * .011 + q.ph * 3) * s.zelle * .1; wy = q.ty + Math.cos(now * .009 + q.ph * 2) * s.zelle * .1;
-          if (zufall() < .006) { q.vx += (zufall() - .5) * 110; q.vy += (zufall() - .5) * 110; } // kleines Zappeln
+          if (zufall() < .006) { q.vx += (zufall() - .5) * 70; q.vy += (zufall() - .5) * 70; } // kleines Zappeln
         }
         lenke(q, wx, wy, dt, 900, 12, 11, 0);
         q.da = true;
       }
-      if (tp >= s.halten) { starteAbgang(s, now); }
+      if (tp >= s.halten) { starteAbgang(s, s.tPhase + s.halten); tp = now - s.tPhase; }
     }
     if (s.phase === "aus") bildAbgang(s, dt, now, tp);
 
@@ -342,7 +365,7 @@
     // helle Welle (schräg über die Schrift), wiederholt sich während des Haltens
     const wb = Math.max(s.bw * .2, 40), wl = s.bw + s.bh * .6 + wb * 2;
     let wx = -1e9;
-    if (halt) { const per = 760, ph = (tp % per) / per; wx = s.mx - s.bw / 2 - wb + ph * wl; }
+    if (halt) { const per = Math.max(380, Math.min(760, s.halten * .9)), ph = (tp % per) / per; wx = s.mx - s.bw / 2 - wb + ph * wl; }
     for (let i = 0; i < n; i++) {
       const q = p[i];
       if (q.tot || (s.phase === "ein" && t < q.del)) continue;
@@ -371,7 +394,7 @@
         cx.globalAlpha = 1;
       }
     }
-    if (s.phase === "aus" && s.fertig && !s.funken.length) beende(s, true);
+    if (s.phase === "aus" && tp >= s.raus) beende(s, true);
   }
 
   function starteAbgang(s, now) {
@@ -380,11 +403,11 @@
     if (s.ziel) {
       // Reihenfolge: nahe am Ziel zuerst, mit etwas Streuung → ein geschwungenes Band entsteht
       const z = s.ziel, ord = p.map((q, i) => ({ i, k: Math.hypot(q.x - z.x, q.y - z.y) * (.8 + zufall() * .4) })).sort((a, b) => a.k - b.k);
-      ord.forEach((o, r) => { const q = p[o.i]; q.adel = r / n * 430; q.los = false; q.wirbel = .55 + zufall() * .25; });
+      ord.forEach((o, r) => { const q = p[o.i]; q.adel = r / n * .4 * s.raus; q.los = false; q.wirbel = .55 + zufall() * .25; });
     } else {
       p.forEach(q => {
         const dx = q.x - s.mx, dy = q.y - s.my, d = Math.hypot(dx, dy) || 1, sp = 330 + zufall() * 560;
-        q.adel = zufall() * 140;
+        q.adel = zufall() * .2 * s.raus;
         q.avx = dx / d * sp - dy / d * 90 * (zufall() - .3); q.avy = dy / d * sp + dx / d * 90 * (zufall() - .3);
         q.los = false;
       });
@@ -404,8 +427,9 @@
           continue;
         }
         if (!q.los) { q.los = true; q.t1 = now; }
-        const d = lenke(q, z.x, z.y, dt, 2100, 7, 3.4, 1, 520);
-        if (d < 26 + (now - q.t1) * .01 || now - q.t1 > 1300) {
+        const kz = 700 / s.raus;
+        const d = lenke(q, z.x, z.y, dt, 1.7e6 / s.raus, 9 * Math.max(.8, kz), 3.4 * kz, 1, 700 * kz);
+        if (d < 26 + (now - q.t1) * .01 || tp >= s.raus * .97) {
           q.tot = true; weg++; s.ankunft++;
           if (s.funken.length < 40 && zufall() < .6) s.funken.push({ x: z.x, y: z.y, vx: (zufall() - .5) * 220, vy: -60 - zufall() * 140, l: .16 + zufall() * .2 });
         }
@@ -422,7 +446,7 @@
         const k = Math.exp(-2.2 * dt);
         q.vx *= k; q.vy *= k;
         q.x += q.vx * dt; q.y += q.vy * dt;
-        const a = 1 - (now - q.t1) / 760;
+        const a = 1 - (now - q.t1) / (s.raus * .8);
         if (a <= 0) { q.tot = true; weg++; } else q.alpha = a > .5 ? 1 : a * 2;
       }
       if (weg >= n) s.fertig = true;
@@ -461,9 +485,16 @@
     pfeilHoch: { bau: () => spiegelY(pfeilRunter()), bob: [0, -1] },
     pfeilRechts: { bau: () => dreheRechts(pfeilRunter()), bob: [1, 0] },
     schwerter: { bau() {
-      const g = gitter(17, 17);
-      g.linie(1, 1, 11, 11, 2).linie(15, 1, 5, 11, 2).linie(9, 13, 13, 9, 1).linie(7, 13, 3, 9, 1)
-        .linie(12, 12, 15, 15, 1).linie(4, 12, 1, 15, 1).s(16, 16).s(0, 16);
+      // zwei gekreuzte Schwerter: Klinge, Parierstange, Griff, Knauf
+      const g = gitter(21, 21);
+      const schwert = sp => {
+        const X = x => sp ? 20 - x : x, dx = 9, dy = 11, l = Math.hypot(dx, dy), ux = dx / l, uy = dy / l;
+        g.linie(X(1), 0, X(10), 11, 2);
+        g.linie(X(10 - uy * 6), 11 + ux * 6, X(10 + uy * 6), 11 - ux * 6, 2);           // Parierstange
+        g.linie(X(10 + ux), 11 + uy, X(10 + ux * 5), 11 + uy * 5, 2);                    // Griff
+        g.kreis(X(10 + ux * 6.8), 11 + uy * 6.8, 1.8, true);                              // Knauf
+      };
+      schwert(0); schwert(1);
       return g;
     }, wackel: true },
     unendlich: { bau() {
@@ -567,7 +598,7 @@
     const cxm = W / 2, seite = (W - 620) / 2 - 8;
     const a = { cx: cxm, cy, rx: hdy ? W * .42 : Math.min(W * .4, 500), ry: hdy ? 80 : 105, pic: null };
     a.frei = seite >= 150;
-    if (seite >= 150) a.pic = { x: seite / 2 + 4, y: cy + 8, groesse: Math.min(seite - 20, 200) };
+    if (seite >= 150) a.pic = { x: seite / 2 + 4, y: cy + 8, groesse: Math.min(seite - 16, 240) };
     else a.pic = { x: cxm, y: cy, groesse: Math.min(W * .36, 130) };
     S.anker = a; S.dirty = false;
   }
