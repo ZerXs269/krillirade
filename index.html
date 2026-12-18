@@ -11,20 +11,26 @@
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/pixelify-sans@5/index.css">
   <link rel="stylesheet" href="style.css">
 </head>
-<body>
-  <!-- Das Meer: eine lange Farbsäule, die beim Abtauchen nach oben wandert -->
+<body data-welt="meer">
+  <!-- Hintergrund: Meer (Farbsäule, die beim Abtauchen nach oben wandert) oder Blockwelt -->
   <div id="meer" aria-hidden="true">
     <div id="saeule"></div>
     <div id="lichtstrahlen"></div>
+    <canvas id="bloecke"></canvas>
     <canvas id="blasen"></canvas>
   </div>
+  <div id="vignette" aria-hidden="true"></div>
 
   <main id="app">
     <!-- START -->
     <section id="start" class="screen">
+      <div class="welten" role="tablist" aria-label="Welt wählen">
+        <button class="welt-tab" role="tab" data-welt="meer" aria-selected="true">🌊 Krilliarde</button>
+        <button class="welt-tab" role="tab" data-welt="mine" aria-selected="false">⛏️ Krillmirade</button>
+      </div>
       <div class="logo-krill" id="logoKrill"></div>
-      <h1 class="logo">KRILLIARDE</h1>
-      <p class="unterzeile">Das inoffizielle deutsche Tiefsee-Ratespiel.<br>Je seltener deine Antwort, desto tiefer tauchst du.</p>
+      <h1 class="logo" id="logo">KRILLIARDE</h1>
+      <p class="unterzeile" id="unterzeile">Das inoffizielle deutsche Tiefsee-Ratespiel.<br>Je seltener deine Antwort, desto tiefer tauchst du.</p>
 
       <div class="karte start-karte">
         <div id="tagesInfo" class="tages-info"></div>
@@ -73,17 +79,17 @@
         </div>
       </header>
 
-      <div class="karte frage-karte">
+      <div class="karte frage-karte" id="frageKarte">
         <div class="kat" id="frageKat"></div>
         <h2 class="frage" id="frageText"></h2>
 
         <div id="eingabeBereich">
           <div class="luft" aria-hidden="true"><div class="luft-balken" id="luftBalken"></div></div>
-          <div class="luft-text"><span>Luft</span><span id="luftSek">25</span></div>
+          <div class="luft-text"><span id="luftLabel">Luft</span><span id="luftSek">25</span></div>
           <form id="antwortForm" autocomplete="off">
             <input id="antwort" type="text" inputmode="text" autocomplete="off" autocorrect="off"
                    autocapitalize="off" spellcheck="false" placeholder="Deine Antwort …" aria-label="Deine Antwort">
-            <button class="btn primaer" type="submit">Abtauchen ↵</button>
+            <button class="btn primaer" type="submit" id="btnAbsenden">Abtauchen ↵</button>
           </form>
           <div class="meldung" id="meldung" aria-live="polite"></div>
           <button id="btnPassen" class="btn link klein" type="button">Passen</button>
@@ -94,6 +100,7 @@
           <div class="aufl-stufe" id="auflStufe"></div>
           <div class="aufl-meter" id="auflMeter"></div>
           <div class="aufl-antwort" id="auflAntwort"></div>
+          <div class="aufl-korrektur" id="auflKorrektur"></div>
           <div class="aufl-tiefer" id="auflTiefer"></div>
           <button id="btnWeiter" class="btn primaer">Weiter ↵</button>
         </div>
@@ -131,29 +138,26 @@
   </main>
 
   <dialog id="regeln">
-    <h2>So taucht man</h2>
-    <ul>
-      <li>Jeden Tag gibt's einen <b>Tagestauchgang</b> mit 7 Fragen – für alle gleich. Vergleicht eure Tiefe!</li>
-      <li>Pro Frage hast du <b>25 Sekunden</b> Luft.</li>
-      <li>Gib <b>irgendeine</b> passende Antwort ein. Je seltener sie ist, desto tiefer tauchst du.</li>
-      <li>Kennt das Spiel deine Antwort nicht, kostet dich das nur Zeit – einfach nochmal probieren.</li>
-      <li>Kleine Tippfehler und fehlende Umlaute sind egal.</li>
-      <li>Im <b>Endlos-Tauchgang</b> kannst du so oft spielen, wie du willst.</li>
-      <li><b>Mit Freunden:</b> Teil deinen Ergebnis-Link in der Gruppe. Wer ihn öffnet, taucht dieselben Fragen und sieht danach die <b>Rangliste</b>. Wer am tiefsten taucht, gewinnt.</li>
-      <li><b>⚔️ Duell:</b> 7 Zufallsfragen nur für eure Runde. Schickt euch nach dem Tauchgang gegenseitig den Link – jeder Link bringt alle Ergebnisse mit, die der Absender kennt.</li>
-    </ul>
+    <h2 id="regelnTitel">So taucht man</h2>
+    <ul id="regelnListe"></ul>
     <div id="regelnLegende" class="legende in-dialog"></div>
     <button class="btn primaer" id="btnRegelnZu">Alles klar, abtauchen!</button>
   </dialog>
 
   <div id="toast" class="toast versteckt" role="status" aria-live="polite"></div>
+  <canvas id="fx" aria-hidden="true"></canvas>
+  <div id="blitz" aria-hidden="true"></div>
+  <button id="btnTon" class="ton-knopf" type="button" aria-label="Ton aus">🔊</button>
 
-  <footer>Inoffizielles Fan-Projekt, inspiriert von <i>Krillion</i>. Nur zum Spaß, keine Verbindung zum Original.</footer>
+  <footer id="fusszeile">Inoffizielles Fan-Projekt, inspiriert von <i>Krillion</i>. Nur zum Spaß, keine Verbindung zum Original.</footer>
 
   <script src="js/listen.js"></script>
   <script src="js/fragen.js"></script>
+  <script src="js/fragen-neu.js"></script>
+  <script src="js/fragen-mine.js"></script>
   <script src="js/engine.js"></script>
   <script src="js/duell.js"></script>
+  <script src="js/grafik.js"></script>
   <script src="js/spiel.js"></script>
 </body>
 </html>

@@ -11,62 +11,63 @@
    ========================================================================= */
 window.K = window.K || {};
 
+// „aus: 2“ = ab Fragen-Version 2 nicht mehr im Tagesplan (bleibt für alte Tage & Duelle erhalten)
 K.VORLAGEN = [
   /* ---- Länder ---- */
-  { kat: "Länder", text: "Nenne ein Land, das mit „B“ beginnt.", quelle: "laender", buchstabe: "B" },
-  { kat: "Länder", text: "Nenne ein Land, das mit „K“ beginnt.", quelle: "laender", buchstabe: "K" },
-  { kat: "Länder", text: "Nenne ein Land, das mit „M“ beginnt.", quelle: "laender", buchstabe: "M" },
-  { kat: "Länder", text: "Nenne ein Land, das mit „S“ beginnt.", quelle: "laender", buchstabe: "S" },
-  { kat: "Länder", text: "Nenne ein Land, das mit „T“ beginnt.", quelle: "laender", buchstabe: "T" },
-  { kat: "Länder", text: "Nenne ein Land, das mit „L“ beginnt.", quelle: "laender", buchstabe: "L" },
+  { kat: "Länder", text: "Nenne ein Land, das mit „B“ beginnt.", quelle: "laender", buchstabe: "B", aus: 2 },
+  { kat: "Länder", text: "Nenne ein Land, das mit „K“ beginnt.", quelle: "laender", buchstabe: "K", aus: 2 },
+  { kat: "Länder", text: "Nenne ein Land, das mit „M“ beginnt.", quelle: "laender", buchstabe: "M", aus: 2 },
+  { kat: "Länder", text: "Nenne ein Land, das mit „S“ beginnt.", quelle: "laender", buchstabe: "S", aus: 2 },
+  { kat: "Länder", text: "Nenne ein Land, das mit „T“ beginnt.", quelle: "laender", buchstabe: "T", aus: 2 },
+  { kat: "Länder", text: "Nenne ein Land, das mit „L“ beginnt.", quelle: "laender", buchstabe: "L", aus: 2 },
   { kat: "Länder", text: "Nenne ein Land, das auf „-ien“ endet.", quelle: "laender", endung: "ien" },
-  { kat: "Länder", text: "Nenne ein Land, das auf „-land“ endet.", quelle: "laender", endung: "land" },
-  { kat: "Länder", text: "Nenne ein Land, das auf „-a“ endet.", quelle: "laender", endung: "a" },
-  { kat: "Länder", text: "Nenne ein Land in Europa.", quelle: "laender", tag: "EU" },
-  { kat: "Länder", text: "Nenne ein Land in Asien.", quelle: "laender", tag: "AS" },
+  { kat: "Länder", text: "Nenne ein Land, das auf „-land“ endet.", quelle: "laender", endung: "land", aus: 2 },
+  { kat: "Länder", text: "Nenne ein Land, das auf „-a“ endet.", quelle: "laender", endung: "a", aus: 2 },
+  { kat: "Länder", text: "Nenne ein Land in Europa.", quelle: "laender", tag: "EU", aus: 2 },
+  { kat: "Länder", text: "Nenne ein Land in Asien.", quelle: "laender", tag: "AS", aus: 2 },
   { kat: "Länder", text: "Nenne ein Land in Afrika.", quelle: "laender", tag: "AF" },
-  { kat: "Länder", text: "Nenne ein Land in Südamerika.", quelle: "laender", tag: "SA" },
-  { kat: "Länder", text: "Nenne ein Land in Nord- oder Mittelamerika (inkl. Karibik).", quelle: "laender", tag: "NA" },
-  { kat: "Länder", text: "Nenne ein Land in Ozeanien.", quelle: "laender", tag: "OZ" },
+  { kat: "Länder", text: "Nenne ein Land in Südamerika.", quelle: "laender", tag: "SA", aus: 2 },
+  { kat: "Länder", text: "Nenne ein Land in Nord- oder Mittelamerika (inkl. Karibik).", quelle: "laender", tag: "NA", aus: 2 },
+  { kat: "Länder", text: "Nenne ein Land in Ozeanien.", quelle: "laender", tag: "OZ", aus: 2 },
   { kat: "Länder", text: "Nenne ein Land mit genau 4 Buchstaben.", quelle: "laender", laenge: 4 },
 
   /* ---- Hauptstädte ---- */
   { kat: "Hauptstädte", text: "Nenne eine Hauptstadt in Europa.", quelle: "hauptstaedte", tag: "EU" },
-  { kat: "Hauptstädte", text: "Nenne eine Hauptstadt in Afrika.", quelle: "hauptstaedte", tag: "AF" },
-  { kat: "Hauptstädte", text: "Nenne eine Hauptstadt in Asien.", quelle: "hauptstaedte", tag: "AS" },
-  { kat: "Hauptstädte", text: "Nenne eine Hauptstadt in Amerika (Nord, Mittel oder Süd).", quelle: "hauptstaedte", tag: ["NA", "SA"] },
-  { kat: "Hauptstädte", text: "Nenne eine Hauptstadt, die mit „B“ beginnt.", quelle: "hauptstaedte", buchstabe: "B" },
-  { kat: "Hauptstädte", text: "Nenne eine Hauptstadt, die mit „M“ beginnt.", quelle: "hauptstaedte", buchstabe: "M" },
-  { kat: "Hauptstädte", text: "Nenne eine Hauptstadt, die mit „S“ beginnt.", quelle: "hauptstaedte", buchstabe: "S" },
-  { kat: "Hauptstädte", text: "Nenne eine Hauptstadt, die mit „K“ beginnt.", quelle: "hauptstaedte", buchstabe: "K" },
+  { kat: "Hauptstädte", text: "Nenne eine Hauptstadt in Afrika.", quelle: "hauptstaedte", tag: "AF", aus: 2 },
+  { kat: "Hauptstädte", text: "Nenne eine Hauptstadt in Asien.", quelle: "hauptstaedte", tag: "AS", aus: 2 },
+  { kat: "Hauptstädte", text: "Nenne eine Hauptstadt in Amerika (Nord, Mittel oder Süd).", quelle: "hauptstaedte", tag: ["NA", "SA"], aus: 2 },
+  { kat: "Hauptstädte", text: "Nenne eine Hauptstadt, die mit „B“ beginnt.", quelle: "hauptstaedte", buchstabe: "B", aus: 2 },
+  { kat: "Hauptstädte", text: "Nenne eine Hauptstadt, die mit „M“ beginnt.", quelle: "hauptstaedte", buchstabe: "M", aus: 2 },
+  { kat: "Hauptstädte", text: "Nenne eine Hauptstadt, die mit „S“ beginnt.", quelle: "hauptstaedte", buchstabe: "S", aus: 2 },
+  { kat: "Hauptstädte", text: "Nenne eine Hauptstadt, die mit „K“ beginnt.", quelle: "hauptstaedte", buchstabe: "K", aus: 2 },
 
   /* ---- Deutsche Städte ---- */
-  { kat: "Städte", text: "Nenne eine deutsche Stadt, die mit „B“ beginnt.", quelle: "staedte", buchstabe: "B" },
-  { kat: "Städte", text: "Nenne eine deutsche Stadt, die mit „H“ beginnt.", quelle: "staedte", buchstabe: "H" },
-  { kat: "Städte", text: "Nenne eine deutsche Stadt, die mit „S“ beginnt.", quelle: "staedte", buchstabe: "S" },
-  { kat: "Städte", text: "Nenne eine deutsche Stadt, die mit „W“ beginnt.", quelle: "staedte", buchstabe: "W" },
+  { kat: "Städte", text: "Nenne eine deutsche Stadt, die mit „B“ beginnt.", quelle: "staedte", buchstabe: "B", aus: 2 },
+  { kat: "Städte", text: "Nenne eine deutsche Stadt, die mit „H“ beginnt.", quelle: "staedte", buchstabe: "H", aus: 2 },
+  { kat: "Städte", text: "Nenne eine deutsche Stadt, die mit „S“ beginnt.", quelle: "staedte", buchstabe: "S", aus: 2 },
+  { kat: "Städte", text: "Nenne eine deutsche Stadt, die mit „W“ beginnt.", quelle: "staedte", buchstabe: "W", aus: 2 },
   { kat: "Städte", text: "Nenne eine deutsche Stadt, die auf „-burg“ endet.", quelle: "staedte", endung: "burg" },
-  { kat: "Städte", text: "Nenne eine deutsche Stadt, die auf „-berg“ endet.", quelle: "staedte", endung: "berg" },
-  { kat: "Städte", text: "Nenne eine deutsche Stadt, die auf „-heim“ endet.", quelle: "staedte", endung: "heim" },
-  { kat: "Städte", text: "Nenne eine deutsche Stadt, die auf „-hausen“ endet.", quelle: "staedte", endung: "hausen" },
-  { kat: "Städte", text: "Nenne eine deutsche Stadt, die auf „-ingen“ endet.", quelle: "staedte", endung: "ingen" },
-  { kat: "Städte", text: "Nenne eine deutsche Stadt, die auf „-stadt“ endet.", quelle: "staedte", endung: "stadt" },
-  { kat: "Städte", text: "Nenne eine deutsche Stadt mit „Bad“ im Namen.", quelle: "staedte", praefix: "Bad " },
-  { kat: "Städte", text: "Nenne eine Stadt in Bayern.", quelle: "staedte", tag: "BY" },
-  { kat: "Städte", text: "Nenne eine Stadt in Nordrhein-Westfalen.", quelle: "staedte", tag: "NW" },
-  { kat: "Städte", text: "Nenne eine Stadt in Baden-Württemberg.", quelle: "staedte", tag: "BW" },
-  { kat: "Städte", text: "Nenne eine Stadt in Niedersachsen.", quelle: "staedte", tag: "NI" },
-  { kat: "Städte", text: "Nenne eine Stadt in Hessen.", quelle: "staedte", tag: "HE" },
-  { kat: "Städte", text: "Nenne eine Stadt in Sachsen.", quelle: "staedte", tag: "SN" },
-  { kat: "Städte", text: "Nenne eine Stadt in Thüringen.", quelle: "staedte", tag: "TH" },
-  { kat: "Städte", text: "Nenne eine Stadt in Schleswig-Holstein.", quelle: "staedte", tag: "SH" },
+  { kat: "Städte", text: "Nenne eine deutsche Stadt, die auf „-berg“ endet.", quelle: "staedte", endung: "berg", aus: 2 },
+  { kat: "Städte", text: "Nenne eine deutsche Stadt, die auf „-heim“ endet.", quelle: "staedte", endung: "heim", aus: 2 },
+  { kat: "Städte", text: "Nenne eine deutsche Stadt, die auf „-hausen“ endet.", quelle: "staedte", endung: "hausen", aus: 2 },
+  { kat: "Städte", text: "Nenne eine deutsche Stadt, die auf „-ingen“ endet.", quelle: "staedte", endung: "ingen", aus: 2 },
+  { kat: "Städte", text: "Nenne eine deutsche Stadt, die auf „-stadt“ endet.", quelle: "staedte", endung: "stadt", aus: 2 },
+  { kat: "Städte", text: "Nenne eine deutsche Stadt mit „Bad“ im Namen.", quelle: "staedte", praefix: "Bad ", aus: 2 },
+  { kat: "Städte", text: "Nenne eine Stadt in Bayern.", quelle: "staedte", tag: "BY", aus: 2 },
+  { kat: "Städte", text: "Nenne eine Stadt in Nordrhein-Westfalen.", quelle: "staedte", tag: "NW", aus: 2 },
+  { kat: "Städte", text: "Nenne eine Stadt in Baden-Württemberg.", quelle: "staedte", tag: "BW", aus: 2 },
+  { kat: "Städte", text: "Nenne eine Stadt in Niedersachsen.", quelle: "staedte", tag: "NI", aus: 2 },
+  { kat: "Städte", text: "Nenne eine Stadt in Hessen.", quelle: "staedte", tag: "HE", aus: 2 },
+  { kat: "Städte", text: "Nenne eine Stadt in Sachsen.", quelle: "staedte", tag: "SN", aus: 2 },
+  { kat: "Städte", text: "Nenne eine Stadt in Thüringen.", quelle: "staedte", tag: "TH", aus: 2 },
+  { kat: "Städte", text: "Nenne eine Stadt in Schleswig-Holstein.", quelle: "staedte", tag: "SH", aus: 2 },
 
   /* ---- Tiere ---- */
-  { kat: "Tiere", text: "Nenne ein Tier, das mit „E“ beginnt.", quelle: "tiere", buchstabe: "E" },
-  { kat: "Tiere", text: "Nenne ein Tier, das mit „F“ beginnt.", quelle: "tiere", buchstabe: "F" },
+  { kat: "Tiere", text: "Nenne ein Tier, das mit „E“ beginnt.", quelle: "tiere", buchstabe: "E", aus: 2 },
+  { kat: "Tiere", text: "Nenne ein Tier, das mit „F“ beginnt.", quelle: "tiere", buchstabe: "F", aus: 2 },
   { kat: "Tiere", text: "Nenne ein Tier, das mit „K“ beginnt.", quelle: "tiere", buchstabe: "K" },
-  { kat: "Tiere", text: "Nenne ein Tier, das mit „P“ beginnt.", quelle: "tiere", buchstabe: "P" },
-  { kat: "Tiere", text: "Nenne ein Tier, das mit „S“ beginnt.", quelle: "tiere", buchstabe: "S" },
+  { kat: "Tiere", text: "Nenne ein Tier, das mit „P“ beginnt.", quelle: "tiere", buchstabe: "P", aus: 2 },
+  { kat: "Tiere", text: "Nenne ein Tier, das mit „S“ beginnt.", quelle: "tiere", buchstabe: "S", aus: 2 },
   { kat: "Tiere", text: "Nenne ein Tier, das mit „W“ beginnt.", quelle: "tiere", buchstabe: "W" },
   { kat: "Tiere", text: "Nenne einen Vogel.", quelle: "tiere", tag: "V" },
   { kat: "Tiere", text: "Nenne ein Säugetier.", quelle: "tiere", tag: "S" },
@@ -77,21 +78,21 @@ K.VORLAGEN = [
   { kat: "Tiere", text: "Nenne ein Tier, das man auf einem Bauernhof findet.", quelle: "tiere", tag: "Hof" },
   { kat: "Tiere", text: "Nenne ein Tier, das in Afrika lebt.", quelle: "tiere", tag: "Afrika" },
   { kat: "Tiere", text: "Nenne ein Tier mit genau 3 Buchstaben.", quelle: "tiere", laenge: 3 },
-  { kat: "Tiere", text: "Nenne ein Tier mit genau 4 Buchstaben.", quelle: "tiere", laenge: 4 },
+  { kat: "Tiere", text: "Nenne ein Tier mit genau 4 Buchstaben.", quelle: "tiere", laenge: 4, aus: 2 },
 
   /* ---- Chemie ---- */
   { kat: "Chemie", text: "Nenne ein chemisches Element.", quelle: "elemente" },
   { kat: "Chemie", text: "Nenne ein chemisches Element, das auf „-ium“ endet.", quelle: "elemente", endung: "ium" },
-  { kat: "Chemie", text: "Nenne ein chemisches Element, das mit „B“ beginnt.", quelle: "elemente", buchstabe: "B" },
-  { kat: "Chemie", text: "Nenne ein chemisches Element, das mit „S“ beginnt.", quelle: "elemente", buchstabe: "S" },
+  { kat: "Chemie", text: "Nenne ein chemisches Element, das mit „B“ beginnt.", quelle: "elemente", buchstabe: "B", aus: 2 },
+  { kat: "Chemie", text: "Nenne ein chemisches Element, das mit „S“ beginnt.", quelle: "elemente", buchstabe: "S", aus: 2 },
 
   /* ---- Obst & Gemüse ---- */
   { kat: "Essen", text: "Nenne eine Obstsorte.", quelle: "obstgemuese", tag: "O" },
   { kat: "Essen", text: "Nenne eine Gemüsesorte.", quelle: "obstgemuese", tag: "G" },
   { kat: "Essen", text: "Nenne Obst oder Gemüse, das mit „K“ beginnt.", quelle: "obstgemuese", buchstabe: "K" },
-  { kat: "Essen", text: "Nenne Obst oder Gemüse, das mit „B“ beginnt.", quelle: "obstgemuese", buchstabe: "B" },
-  { kat: "Essen", text: "Nenne Obst oder Gemüse, das mit „P“ beginnt.", quelle: "obstgemuese", buchstabe: "P" },
-  { kat: "Essen", text: "Nenne Obst oder Gemüse, das mit „M“ beginnt.", quelle: "obstgemuese", buchstabe: "M" }
+  { kat: "Essen", text: "Nenne Obst oder Gemüse, das mit „B“ beginnt.", quelle: "obstgemuese", buchstabe: "B", aus: 2 },
+  { kat: "Essen", text: "Nenne Obst oder Gemüse, das mit „P“ beginnt.", quelle: "obstgemuese", buchstabe: "P", aus: 2 },
+  { kat: "Essen", text: "Nenne Obst oder Gemüse, das mit „M“ beginnt.", quelle: "obstgemuese", buchstabe: "M", aus: 2 }
 ];
 
 K.EIGENE = [
@@ -169,7 +170,7 @@ K.EIGENE = [
     Sepak Takraw; Hurling; Kabaddi; Pelota|Jai Alai; Korfball; Quadball|Quidditch; Eisstockschießen; Boßeln|Bosseln; Rhönradturnen|Rhönrad; Tauziehen; Schwingen; Gaelic Football; Australian Football; Snooker; Teqball; Speedminton|Crossminton; Bandy; Netball; Jugger; Sambo; Capoeira; Kendo; Aikido; Muay Thai|Thaiboxen; Kyudo; Orientierungslauf; Hindernislauf; Stand-up-Paddling|SUP; Drachenbootrennen|Drachenboot; Skijöring; Schlittenhunderennen; Roller Derby; Motoball; Prellball; Korbball; Unterwasserhockey; Kunstradfahren ||
     Schachboxen; Radball; Unterwasserrugby; Hornussen; Klootschießen` },
 
-  { kat: "Sport", text: "Nenne eine olympische Wintersportart oder -disziplin.", a: `
+  { kat: "Sport", text: "Nenne eine olympische Wintersportart oder -disziplin.", aus: 2, a: `
     Skifahren|Ski Alpin; Skispringen; Eishockey; Biathlon ||
     Eiskunstlauf; Langlauf|Skilanglauf; Bob|Bobfahren; Rodeln; Snowboard; Curling; Eisschnelllauf ||
     Skeleton; Nordische Kombination; Freestyle|Ski Freestyle; Shorttrack; Buckelpiste; Skicross; Halfpipe; Slopestyle; Big Air; Snowboardcross; Abfahrt; Slalom; Riesenslalom; Super-G; Eistanz; Paarlauf; Massenstart; Verfolgung; Teamsprint ||

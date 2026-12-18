@@ -1,153 +1,18 @@
 /* =========================================================================
-   KRILLIARDE – Oberfläche
+   KRILLIARDE / KRILLMIRADE – Oberfläche
    ========================================================================= */
 (function (K) {
   "use strict";
   const $ = id => document.getElementById(id);
-  const fmt = m => m.toLocaleString("de-DE") + " m";
-
-  /* ---------------- Pixel-Sprites ---------------- */
-  const SPRITES = {
-    krill: { pal: { o: "#f08c2e", y: "#ffd166", w: "#fff3c4", k: "#2b1a0e", r: "#e8590c" }, px: [
-      "r.................",
-      ".r....oooooo......",
-      "..r.ooyyyyyyoo....",
-      "...oyyywwyyyyyo...",
-      "..okyyyyyyyyyyyo..",
-      ".ooyyyyyyyyyyyyoo.",
-      "..ooooyyyyyyyoooo.",
-      "....o.ooooooo.oooo",
-      "....r.r.r.r....o.o",
-      "...r.r.r.r.......o"] },
-    plankton: { pal: { g: "#2f9e5b", G: "#a5f2a0", w: "#e8ffe6" }, px: [
-      "............",
-      "..gg........",
-      ".gGwg....g..",
-      ".gGGg...gGg.",
-      "..gg.....g..",
-      "......gg....",
-      ".....gGwg...",
-      "..g..gGGg...",
-      ".gGg..gg....",
-      "..g........."] },
-    schwarm: { pal: { d: "#2c4a6b", b: "#7f9fc0", l: "#d8e6f3", k: "#0b1622" }, px: [
-      "................",
-      ".......dddd.....",
-      "dd...ddbbbbdd...",
-      "dbd.dbbbllllbd..",
-      "dbbdbbllllllkbd.",
-      ".dbbbllllllllbd.",
-      "dbbdbbbllllllbd.",
-      "dbd.dbbbbbbbbd..",
-      "dd...ddbbbbdd...",
-      "................"] },
-    rar: { pal: { d: "#8f2f0d", b: "#ff7b39", l: "#ffb38a", w: "#fff6ee", k: "#1b0b04" }, px: [
-      "................",
-      ".......dddd.....",
-      "dd...ddbwbbdd...",
-      "dbd.dbbwllwlbd..",
-      "dbbdbbbwllwlkbd.",
-      ".dbbbbbwllwllbd.",
-      "dbbdbbbwllwlbd..",
-      "dbd.dbbwbbwbd...",
-      "dd...ddbwbdd....",
-      "................"] },
-    besser: { pal: { d: "#8a6d0b", b: "#f6d743", l: "#fff1a8", g: "#1b1b1b", k: "#1b1b1b", w: "#ffffff" }, px: [
-      "................",
-      ".......dddd.....",
-      "dd...ddbbbbdd...",
-      "dbd.dbbbllggggd.",
-      "dbbdbbllllgwkgd.",
-      ".dbbbllllggggbd.",
-      "dbbdbbbllllllbd.",
-      "dbd.dbbbbbbbbd..",
-      "dd...ddbbbbdd...",
-      "................"] },
-    tief: { pal: { d: "#1a1233", b: "#3a2d63", k: "#ff5c8a", w: "#f2f2f2", y: "#7b68b5", l: "#fff3a3", L: "#ffffff" }, px: [
-      "...........ll...",
-      "..........lLl...",
-      "...........l....",
-      ".........yy.....",
-      "....dddddy......",
-      "..ddbbbbbbdd....",
-      ".dbbbbbbbkbbd...",
-      "dbbbbbbbbbbbwd..",
-      "dbbbbbbbbbbbbbd.",
-      "dbbbbbbbbbbwbwd.",
-      ".dbbbbbbbbbbbd..",
-      "..dddddddddd...."] },
-    nix: { pal: { g: "#c9d6df", k: "#10142b" }, px: [
-      "................",
-      "..g.g.g.g...ggg.",
-      ".gggggggggggkgg.",
-      "..g.g.g.g...ggg.",
-      "................"] }
-  };
-  function sprite(name, groesse) {
-    const s = SPRITES[name]; const h = s.px.length, w = s.px[0].length;
-    let r = "";
-    s.px.forEach((zeile, y) => {
-      for (let x = 0; x < w; x++) {
-        const c = zeile[x];
-        if (c !== "." && s.pal[c]) r += `<rect x="${x}" y="${y}" width="1.02" height="1.02" fill="${s.pal[c]}"/>`;
-      }
-    });
-    const px = groesse || 6;
-    return `<svg width="${w * px}" height="${h * px}" viewBox="0 0 ${w} ${h}" shape-rendering="crispEdges" aria-hidden="true">${r}</svg>`;
-  }
-
-  /* ---------------- Speicher (siehe duell.js) ---------------- */
+  const G = K.G;
   const speicher = K.speicher;
 
-  /* ---------------- Meer-Hintergrund ---------------- */
-  const MAX_M = 7000;
-  function setzeTiefe(m) {
-    const t = Math.min(1, m / MAX_M);
-    document.documentElement.style.setProperty("--t", t.toFixed(4));
-    document.documentElement.style.setProperty("--licht", Math.max(0, 1 - t * 4).toFixed(3));
-    blasen.tiefe = t;
-  }
-  const blasen = { tiefe: 0 };
-  (function starteBlasen() {
-    const cv = $("blasen"), ctx = cv.getContext("2d");
-    let W, H, teile = [];
-    function groesse() {
-      const dpr = Math.min(2, window.devicePixelRatio || 1);
-      W = cv.clientWidth; H = cv.clientHeight;
-      cv.width = W * dpr; cv.height = H * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    }
-    function neu(unten) {
-      const blase = Math.random() < .55;
-      return { x: Math.random() * W, y: unten ? H + 10 : Math.random() * H, r: blase ? 2 + Math.random() * 5 : 1 + Math.random() * 1.5,
-               v: blase ? 18 + Math.random() * 30 : -(3 + Math.random() * 6), blase, ph: Math.random() * 6.28 };
-    }
-    groesse(); for (let i = 0; i < 46; i++) teile.push(neu(false));
-    window.addEventListener("resize", groesse);
-    let last = performance.now();
-    const ruhig = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    function schritt(now) {
-      const dt = Math.min(.05, (now - last) / 1000); last = now;
-      ctx.clearRect(0, 0, W, H);
-      const t = blasen.tiefe;
-      teile.forEach((p, i) => {
-        p.y -= p.v * dt; p.ph += dt * 1.6; p.x += Math.sin(p.ph) * .25;
-        if (p.y < -12 || p.y > H + 12) teile[i] = neu(p.v > 0);
-        const px = Math.round(p.x), py = Math.round(p.y), r = Math.round(p.r);
-        if (p.blase) {
-          ctx.fillStyle = `rgba(200,240,255,${.35 - t * .15})`;
-          ctx.fillRect(px - r, py - r, r * 2, 2); ctx.fillRect(px - r, py + r - 2, r * 2, 2);
-          ctx.fillRect(px - r, py - r, 2, r * 2); ctx.fillRect(px + r - 2, py - r, 2, r * 2);
-          ctx.fillStyle = "rgba(255,255,255,.55)"; ctx.fillRect(px - r + 2, py - r + 2, 2, 2);
-        } else {
-          // Meeresschnee: wird mit der Tiefe sichtbarer
-          ctx.fillStyle = `rgba(220,235,255,${.08 + t * .45})`;
-          ctx.fillRect(px, py, r + 1, r + 1);
-        }
-      });
-      if (!ruhig) requestAnimationFrame(schritt);
-    }
-    requestAnimationFrame(schritt);
-  })();
+  /* ---------------- Welt ---------------- */
+  let welt = "meer";                       // gerade angezeigte Welt
+  const W = () => K.welt(welt);
+  const st = (stufe, weltId) => K.welt(weltId || welt).stufen[stufe];
+  const fmt = (m, weltId) => m.toLocaleString("de-DE") + " " + K.welt(weltId || welt).einheit;
+  const emojis = (codes, weltId) => [...codes].map(c => st(K.stufeVonCode(c), weltId).emoji).join("");
 
   /* ---------------- Zustand ---------------- */
   let S = null;          // aktuelle Runde
@@ -155,11 +20,13 @@
   let weiterSperre = 0;  // verhindert, dass ein Enter zwei Schritte macht
   let countdown = null;
   let lobbyG = null;     // Duell, das gerade in der Lobby angezeigt wird
+  let letzteSekunde = 99;
 
   const heute = K.heuteNummer();
   const params = new URLSearchParams(location.search);
   const urlTag = parseInt(params.get("tag"), 10);
   let tagNr = urlTag >= 1 && urlTag <= heute ? urlTag : heute;
+  const startWelt = K.WELTEN[params.get("welt")] ? params.get("welt") : (K.WELTEN[speicher.lies("welt")] ? speicher.lies("welt") : "meer");
 
   // Ergebnis-Link von Freunden? (?d=…)
   let empfang = null, linkKaputt = false;
@@ -167,7 +34,8 @@
     empfang = K.empfange(params.get("d"));
     linkKaputt = !empfang;
     if (empfang && K.istTag(empfang.g)) tagNr = K.tagVon(empfang.g);
-    // Adresse aufräumen, damit Neuladen nicht wieder den alten Link verarbeitet
+  }
+  if (params.has("d") || params.has("welt")) {
     try { history.replaceState(null, "", location.pathname + (tagNr !== heute ? "?tag=" + tagNr : "")); } catch (e) { /* egal */ }
   }
 
@@ -175,9 +43,7 @@
     ["start", "duell", "spiel", "ergebnis"].forEach(x => $(x).classList.toggle("versteckt", x !== id));
     window.scrollTo(0, 0);
   }
-
   function summe(antworten) { return antworten.reduce((s, a) => s + K.STUFEN[a.stufe].pts, 0); }
-  function emojis(codes) { return [...codes].map(c => K.STUFEN[K.stufeVonCode(c)].emoji).join(""); }
   function namensListe(namen) {
     namen = namen.map(n => n || "Unbekannt");
     if (namen.length <= 1) return namen.join("");
@@ -186,6 +52,7 @@
   }
   const MEDAILLE = ["🥇", "🥈", "🥉"];
   const platzText = p => MEDAILLE[p.platz - 1] || p.platz + ".";
+  function esc(s) { return String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c])); }
 
   let toastTimer = null;
   function toast(txt) {
@@ -196,73 +63,118 @@
     toastTimer = setTimeout(() => t.classList.add("versteckt"), 6000);
   }
 
-  /* ---------------- Startseite ---------------- */
-  function legendeHTML() {
-    return ["plankton", "besser", "schwarm", "rar", "tief", "krill"].map(k => {
-      const s = K.STUFEN[k];
-      return `<div class="l">${sprite(k, 3)}<div><b style="color:${s.farbe}">${s.name}</b><span>+${K.meter(s.pts)} m</span></div></div>`;
-    }).join("");
+  /* ---------------- Tiefe & Welt anwenden ---------------- */
+  const MAX_M = 7000;
+  function setzeTiefe(m) {
+    const t = Math.min(1, m / MAX_M);
+    document.documentElement.style.setProperty("--t", t.toFixed(4));
+    document.documentElement.style.setProperty("--licht", Math.max(0, 1 - t * 4).toFixed(3));
+    G.setzeTiefe(t);
   }
 
+  function logoHTML(text) {
+    return [...text].map((c, i) => `<span style="--i:${i}">${c}</span>`).join("");
+  }
+  function legendeHTML() {
+    return ["plankton", "besser", "schwarm", "rar", "tief", "krill"].map(k => {
+      const s = st(k);
+      return `<div class="l">${G.sprite(G.spriteName(k, welt), 3)}<div><b style="color:${s.farbe}">${s.name}</b><span>+${K.meter(K.STUFEN[k].pts)} ${welt === "mine" ? "Bl." : "m"}</span></div></div>`;
+    }).join("");
+  }
+  function wendeWeltAn(id) {
+    welt = id;
+    speicher.schreib("welt", id);
+    document.body.dataset.welt = id;
+    G.setzeWelt(id);
+    const w = W();
+    $("logo").innerHTML = logoHTML(w.logo);
+    $("logoKrill").innerHTML = G.sprite(G.logoSprite(id), 9);
+    $("unterzeile").innerHTML = w.t.untertitel;
+    $("fusszeile").innerHTML = w.t.footer;
+    $("legende").innerHTML = legendeHTML();
+    $("luftLabel").textContent = w.t.luft;
+    $("btnAbsenden").textContent = w.t.ziel + " ↵";
+    document.title = id === "mine" ? "Krillmirade – das inoffizielle Minecraft-Ratespiel" : "Krilliarde – das inoffizielle deutsche Tiefsee-Ratespiel";
+    const meta = document.querySelector('meta[name="theme-color"]');
+    if (meta) meta.setAttribute("content", id === "mine" ? "#2a2119" : "#05223d");
+    document.querySelectorAll(".welt-tab").forEach(b => b.setAttribute("aria-selected", String(b.dataset.welt === id)));
+  }
+  function setzeWelt(id, animiert) {
+    if (id === welt && document.body.dataset.welt === id) return Promise.resolve();
+    if (!animiert) { wendeWeltAn(id); return Promise.resolve(); }
+    G.ton("wechsel", id);
+    return new Promise(res => G.ueberblende(id === "mine" ? "#1c140c" : "#03162b", () => { wendeWeltAn(id); res(); }));
+  }
+
+  /* ---------------- Startseite ---------------- */
   function startseite() {
     stoppeTimer();
     clearInterval(countdown);
+    document.body.classList.remove("knapp");
     setzeTiefe(0);
-    $("logoKrill").innerHTML = sprite("krill", 9);
-    $("legende").innerHTML = legendeHTML();
-    const st = speicher.lies("tag:" + tagNr);
+    const w = W(), g = K.tagGruppe(welt, tagNr);
+    const fs = speicher.lies(K.fortschrittKey(g));
     const datum = K.datumVon(tagNr);
     const archiv = tagNr < heute ? " (Archiv)" : "";
-    if (st && st.fertig) {
-      const m = K.meter(summe(st.antworten));
-      $("tagesInfo").innerHTML = `Tagestauchgang <b>#${tagNr}</b> · ${datum}${archiv}<span class="gross">${fmt(m)}</span>schon getaucht – ${K.zone(m).name}`;
+    const kopf = `${w.t.tag} <b>#${tagNr}</b> · ${datum}${archiv}`;
+    if (fs && fs.fertig) {
+      const m = K.meter(summe(fs.antworten));
+      $("tagesInfo").innerHTML = `${kopf}<span class="gross">${fmt(m)}</span>schon ${w.t.getan} – ${K.zone(m, welt).name}`;
       $("btnTag").textContent = "Ergebnis & Rangliste";
-    } else if (st && st.antworten && st.antworten.length) {
-      const n = st.antworten.length + (st.offen === st.antworten.length ? 1 : 0);
-      $("tagesInfo").innerHTML = `Tagestauchgang <b>#${tagNr}</b> · ${datum}${archiv}<br>angefangen – ${n}/7 Fragen`;
-      $("btnTag").textContent = "Weitertauchen";
+    } else if (fs && fs.antworten && fs.antworten.length) {
+      const n = fs.antworten.length + (fs.offen === fs.antworten.length ? 1 : 0);
+      $("tagesInfo").innerHTML = `${kopf}<br>angefangen – ${n}/7 Fragen`;
+      $("btnTag").textContent = w.t.weiter;
     } else {
-      $("tagesInfo").innerHTML = `Tagestauchgang <b>#${tagNr}</b> · ${datum}${archiv}<br>7 Fragen · 25 Sekunden Luft pro Frage`;
-      $("btnTag").textContent = "Abtauchen!";
+      $("tagesInfo").innerHTML = `${kopf}<br>7 Fragen · 25 Sekunden ${w.t.luft} pro Frage`;
+      $("btnTag").textContent = w.t.los;
     }
-    // Freunde, die diesen Tag schon getaucht sind (nur Tiefe, keine Antworten)
-    const andere = K.ergebnisse("t" + tagNr).filter(p => !p.ich);
+    $("btnEndlos").textContent = w.t.endlos;
+    const andere = K.ergebnisse(g).filter(p => !p.ich);
     $("tagesFreunde").innerHTML = andere.length
-      ? "Schon getaucht: " + andere.map(p => `<b>${esc(p.n)}</b> ${fmt(p.m)}`).join(" · ")
+      ? `Schon ${w.t.getan}: ` + andere.map(p => `<b>${esc(p.n)}</b> ${fmt(p.m)}`).join(" · ")
       : "";
+    // ✓ an den Welt-Tabs, wenn der heutige Tagesgang dort schon erledigt ist
+    document.querySelectorAll(".welt-tab").forEach(b => {
+      const f = speicher.lies(K.fortschrittKey(K.tagGruppe(b.dataset.welt, tagNr)));
+      b.classList.toggle("erledigt", !!(f && f.fertig));
+    });
     duellListe();
     zeige("start");
   }
 
   function duellListe() {
-    const duelle = K.duelle().slice(0, 6);
+    const duelle = K.duelle().slice(0, 8);
     $("duelle").classList.toggle("versteckt", !duelle.length);
     $("duellListe").innerHTML = duelle.map(({ g, angefangen }) => {
-      const erg = K.ergebnisse(g), ich = erg.find(p => p.ich);
+      const erg = K.ergebnisse(g), ich = erg.find(p => p.ich), wid = K.weltVon(g);
       const namen = erg.filter(p => !p.ich).map(p => p.n);
-      let status = angefangen ? "angefangen" : "noch nicht getaucht";
+      let status = angefangen ? "angefangen" : "noch nicht gespielt";
       if (ich) status = erg.length < 2 ? "wartet auf Freunde" : (ich.platz === 1 ? "🏆 " : "") + `Platz ${ich.platz}/${erg.length}`;
       const wer = namen.length ? "mit " + namensListe(namen) : "noch ohne Freunde";
-      return `<button class="duell-zeile" type="button" data-g="${g}"><span class="d-name">⚔️ ${esc(wer)}</span><span class="d-status">${status}</span></button>`;
+      return `<button class="duell-zeile" type="button" data-g="${g}"><span class="d-name">${K.welt(wid).icon} ${esc(wer)}</span><span class="d-status">${status}</span></button>`;
     }).join("");
   }
 
   /* ---------------- Duell-Lobby ---------------- */
   function neuesDuell() {
-    const g = K.neuesDuell(K.zufallsFragen());
-    lobby(g);
+    G.ton("klick", welt);
+    lobby(K.neuesDuell(K.zufallsFragen(welt), null, welt));
   }
 
-  function lobby(g) {
+  async function lobby(g) {
     stoppeTimer();
     clearInterval(countdown);
+    document.body.classList.remove("knapp");
+    await setzeWelt(K.weltVon(g), true);
     setzeTiefe(0);
     lobbyG = g;
+    const w = W();
     const fragen = K.fragenVon(g);
     const andere = K.ergebnisse(g).filter(p => !p.ich);
-    const st = speicher.lies(K.fortschrittKey(g));
-    const fertig = !!(st && st.fertig), angefangen = !!(st && st.antworten && st.antworten.length);
-    $("duellCode").textContent = "⚔️ Duell #" + g.slice(1).toUpperCase();
+    const fs = speicher.lies(K.fortschrittKey(g));
+    const fertig = !!(fs && fs.fertig), angefangen = !!(fs && fs.antworten && fs.antworten.length);
+    $("duellCode").textContent = `⚔️ ${w.name}-Duell #` + g.slice(1).toUpperCase();
     $("duellMeldung").textContent = "";
     $("nameDuell").value = K.ich().name;
 
@@ -279,22 +191,20 @@
 
     if (!fertig && andere.length) {
       $("duellTitel").textContent = `${namensListe(andere.map(p => p.n))} ${andere.length === 1 ? "fordert" : "fordern"} dich heraus!`;
-    } else if (fertig) {
-      $("duellTitel").textContent = "Dein Duell";
     } else {
-      $("duellTitel").textContent = "Dein Duell ist bereit!";
+      $("duellTitel").textContent = fertig ? "Dein Duell" : "Dein Duell ist bereit!";
     }
-    $("duellText").textContent = `${fragen.length} Fragen, für alle gleich, ${K.SEKUNDEN} Sekunden Luft pro Frage. Wer am Ende am tiefsten taucht, gewinnt.`;
+    $("duellText").textContent = `${fragen.length} Fragen, für alle gleich, ${K.SEKUNDEN} Sekunden pro Frage. Wer am Ende am tiefsten ${w.t.tun === "graben" ? "gräbt" : "taucht"}, gewinnt.`;
 
     if (andere.length) {
-      $("duellLeute").innerHTML = `<h3>Schon getaucht</h3><ol class="rang">${andere.map(p => `
-        <li><span class="platz">🤿</span><span class="wer">${esc(p.n)}</span>
+      $("duellLeute").innerHTML = `<h3>Schon ${w.t.getan}</h3><ol class="rang">${andere.map((p, i) => `
+        <li style="--i:${i}"><span class="platz">${welt === "mine" ? "⛏️" : "🤿"}</span><span class="wer">${esc(p.n)}</span>
         <span class="meter">${fmt(p.m)}</span><span class="emo">${emojis(p.s)}</span></li>`).join("")}</ol>
-        <p class="rang-tipp">${fertig ? "" : "Die Antworten siehst du erst nach deinem eigenen Tauchgang."}</p>`;
+        <p class="rang-tipp">${fertig ? "" : "Die Antworten siehst du erst nach deiner eigenen Runde."}</p>`;
     } else {
-      $("duellLeute").innerHTML = `<p class="rang-tipp">Noch ist keiner getaucht. Schick den Einladungslink rum – oder tauch zuerst und leg vor!</p>`;
+      $("duellLeute").innerHTML = `<p class="rang-tipp">Noch hat keiner gespielt. Schick den Einladungslink rum – oder spiel zuerst und leg vor!</p>`;
     }
-    $("btnDuellStart").textContent = fertig ? "Ergebnis & Rangliste" : angefangen ? "Weitertauchen" : "Abtauchen!";
+    $("btnDuellStart").textContent = fertig ? "Ergebnis & Rangliste" : angefangen ? w.t.weiter : w.t.los;
     $("btnDuellEinladen").textContent = fertig ? "Ergebnis-Link teilen" : "Einladungslink teilen";
     zeige("duell");
   }
@@ -305,6 +215,7 @@
     if (name) return true;
     $(meldungId).textContent = "Trag erst deinen Namen ein – sonst weiß keiner, wer da so tief war.";
     $(inputId).focus();
+    G.ton("falsch", welt);
     return false;
   }
 
@@ -317,36 +228,38 @@
     const eigen = K.eigenesErgebnis(lobbyG);
     if (eigen && !brauchName("nameDuell", "duellMeldung")) return;
     K.merkeGruppe(lobbyG, { geteilt: true });
-    const n = K.fragenVon(lobbyG).length;
+    const n = K.fragenVon(lobbyG).length, w = W();
     const txt = eigen
-      ? `⚔️ KRILLIARDE-Duell: Ich bin ${fmt(K.meterVonCodes(eigen.s))} tief getaucht!\n${emojis(eigen.s)}\nSchaffst du mehr?\n${K.link(lobbyG)}`
-      : `⚔️ Ich fordere dich zum KRILLIARDE-Duell heraus! ${n} Fragen, wer taucht tiefer?\n${K.link(lobbyG)}`;
+      ? `⚔️ ${w.logo}-Duell: Ich bin ${fmt(K.meterVonCodes(eigen.s))} tief!\n${emojis(eigen.s)}\nSchaffst du mehr?\n${K.link(lobbyG)}`
+      : `⚔️ Ich fordere dich zum ${w.logo}-Duell heraus! ${n} Fragen, wer kommt tiefer?\n${K.link(lobbyG)}`;
     await teileText(txt, $("duellMeldung"));
   }
 
   /* ---------------- Runde ---------------- */
-  function starteRunde(g) {
+  async function starteRunde(g) {
+    await setzeWelt(K.weltVon(g), true);
     const fragen = K.fragenVon(g);
     if (!fragen) return K.istTag(g) ? startseite() : lobby(g);
     const key = K.fortschrittKey(g);
-    const st = speicher.lies(key) || { antworten: [], fertig: false, offen: -1 };
+    const fs = speicher.lies(key) || { antworten: [], fertig: false, offen: -1 };
     // Seite neu geladen, während eine Frage lief? Die zählt dann als "Luft alle".
-    if (!st.fertig && st.offen === st.antworten.length && st.offen >= 0) {
-      st.antworten.push({ eingabe: "", anzeige: "", stufe: "nix" });
-      st.offen = -1;
+    if (!fs.fertig && fs.offen === fs.antworten.length && fs.offen >= 0) {
+      fs.antworten.push({ eingabe: "", anzeige: "", stufe: "nix" });
+      fs.offen = -1;
     }
-    if (st.antworten.length >= fragen.length) st.fertig = true;
-    speicher.schreib(key, st);
+    if (fs.antworten.length >= fragen.length) fs.fertig = true;
+    speicher.schreib(key, fs);
     if (!K.istTag(g)) K.merkeGruppe(g);
-    S = { modus: K.istTag(g) ? "tag" : "duell", g, key, nr: K.istTag(g) ? K.tagVon(g) : null,
-          fragen, antworten: st.antworten, idx: st.antworten.length };
-    if (st.fertig) return ergebnis();
+    S = { modus: K.istTag(g) ? "tag" : "duell", g, key, welt: K.weltVon(g), nr: K.istTag(g) ? K.tagVon(g) : null,
+          fragen, antworten: fs.antworten, idx: fs.antworten.length, m: K.meter(summe(fs.antworten)) };
+    if (fs.fertig) return ergebnis();
     zeige("spiel");
     zeigeFrage();
   }
-  function starteTag() { starteRunde("t" + tagNr); }
+  function starteTag() { G.ton("klick", welt); starteRunde(K.tagGruppe(welt, tagNr)); }
   function starteEndlos() {
-    S = { modus: "endlos", g: null, key: null, fragen: K.zufallsFragen(), antworten: [], idx: 0 };
+    G.ton("klick", welt);
+    S = { modus: "endlos", g: null, key: null, welt, fragen: K.zufallsFragen(welt), antworten: [], idx: 0, m: 0 };
     zeige("spiel");
     zeigeFrage();
   }
@@ -356,13 +269,14 @@
   }
 
   function hudAktualisieren() {
-    const m = K.meter(summe(S.antworten));
-    $("tiefeZahl").textContent = "▼ " + fmt(m);
-    $("tiefeZone").textContent = K.zone(m).name;
+    const m = K.meter(summe(S.antworten)), alt = S.m;
+    S.m = m;
+    G.zaehle($("tiefeZahl"), alt, m, 900, x => `${W().t.hud} ${x.toLocaleString("de-DE")}<small> ${W().einheit}</small>`);
+    $("tiefeZone").textContent = K.zone(m, welt).name;
     $("frageNr").textContent = `Frage ${Math.min(S.idx + 1, S.fragen.length)}/${S.fragen.length}`;
     $("punkte").innerHTML = S.fragen.map((_, i) => {
       const a = S.antworten[i];
-      if (a) return `<div class="punkt" style="background:${K.STUFEN[a.stufe].farbe}" title="${K.STUFEN[a.stufe].name}"></div>`;
+      if (a) return `<div class="punkt voll" style="background:${st(a.stufe).farbe}" title="${st(a.stufe).name}"></div>`;
       return `<div class="punkt${i === S.idx ? " jetzt" : ""}"></div>`;
     }).join("");
     setzeTiefe(m);
@@ -376,6 +290,8 @@
     $("eingabeBereich").classList.remove("versteckt");
     $("aufloesung").classList.add("versteckt");
     $("meldung").textContent = "";
+    const karte = $("frageKarte");
+    karte.classList.remove("rein", "ruetteln"); void karte.offsetWidth; karte.classList.add("rein");
     const inp = $("antwort");
     inp.value = ""; inp.disabled = false;
     setTimeout(() => inp.focus(), 30);
@@ -385,36 +301,54 @@
 
   function starteTimer() {
     stoppeTimer();
+    letzteSekunde = 99;
     const ende = performance.now() + K.SEKUNDEN * 1000;
     const balken = $("luftBalken"), sek = $("luftSek");
     function tick(now) {
       const rest = Math.max(0, ende - now);
       balken.style.transform = `scaleX(${rest / (K.SEKUNDEN * 1000)})`;
-      balken.classList.toggle("knapp", rest < 8000);
-      sek.textContent = Math.ceil(rest / 1000);
+      const knapp = rest < 8000;
+      balken.classList.toggle("knapp", knapp);
+      document.body.classList.toggle("knapp", knapp && rest > 0);
+      const s = Math.ceil(rest / 1000);
+      if (s !== letzteSekunde) {
+        letzteSekunde = s;
+        sek.textContent = s;
+        if (s <= 5 && s > 0) { G.ton("tick", welt); sek.classList.remove("puls"); void sek.offsetWidth; sek.classList.add("puls"); }
+      }
       if (rest <= 0) { timer = null; return beantwortet(null); }
       timer = requestAnimationFrame(tick);
     }
     timer = requestAnimationFrame(tick);
   }
-  function stoppeTimer() { if (timer) cancelAnimationFrame(timer); timer = null; }
+  function stoppeTimer() { if (timer) cancelAnimationFrame(timer); timer = null; document.body.classList.remove("knapp"); }
 
-  const SPRUECHE_UNBEKANNT = ["Kenn ich nicht – nochmal!", "Hmm, nie gehört. Nächster Versuch!", "Das Sonar findet nix. Probier was anderes!", "Gibt's das? Laut meiner Liste nicht."];
+  const SPRUECHE_UNBEKANNT = {
+    meer: ["Kenn ich nicht – nochmal!", "Hmm, nie gehört. Nächster Versuch!", "Das Sonar findet nix. Probier was anderes!", "Gibt's das? Laut meiner Liste nicht."],
+    mine: ["Kenn ich nicht – nochmal!", "Nur Bruchstein gefunden. Probier was anderes!", "Gibt's das? Laut meiner Liste nicht.", "Da war nix im Block. Nächster Versuch!"]
+  };
   function absenden(ev) {
     ev.preventDefault();
     if (!timer) return;
     const inp = $("antwort");
     const r = K.pruefe(S.fragen[S.idx], inp.value);
-    if (r.ok) return beantwortet(r.eintrag, inp.value);
-    let txt = SPRUECHE_UNBEKANNT[Math.floor(Math.random() * SPRUECHE_UNBEKANNT.length)];
+    if (r.ok) return beantwortet(r.eintrag, inp.value, r);
+    const sprueche = SPRUECHE_UNBEKANNT[welt];
+    let txt = esc(sprueche[Math.floor(Math.random() * sprueche.length)]);
     if (r.grund === "leer") txt = "Erst was eintippen 😉";
-    if (r.grund === "buchstabe") txt = `Muss mit „${S.fragen[S.idx].buchstabe}“ anfangen!`;
-    $("meldung").textContent = txt;
+    if (r.grund === "buchstabe") txt = `Muss mit „${esc(S.fragen[S.idx].buchstabe)}“ anfangen!`;
+    if (r.grund === "fast") {
+      txt = `Fast! Meintest du <button type="button" class="vorschlag" id="btnVorschlag">${esc(r.vorschlag.anzeige)}</button>?`;
+      vorschlag = { eintrag: r.vorschlag, eingabe: inp.value };
+    }
+    $("meldung").innerHTML = txt;
+    G.ton("falsch", welt);
     inp.classList.remove("wackeln"); void inp.offsetWidth; inp.classList.add("wackeln");
     inp.select();
   }
+  let vorschlag = null;
 
-  function beantwortet(eintrag, eingabe) {
+  function beantwortet(eintrag, eingabe, r) {
     stoppeTimer();
     const f = S.fragen[S.idx];
     const stufe = eintrag ? eintrag.stufe : "nix";
@@ -423,25 +357,59 @@
     S.idx++;
     hudAktualisieren();
 
-    const s = K.STUFEN[stufe];
+    const s = st(stufe), pts = K.STUFEN[stufe].pts;
     $("antwort").disabled = true;
     $("eingabeBereich").classList.add("versteckt");
     $("aufloesung").classList.remove("versteckt");
-    $("auflSprite").innerHTML = sprite(stufe === "nix" ? "nix" : stufe, stufe === "nix" ? 8 : 7);
-    $("auflStufe").innerHTML = `<span style="color:${s.farbe}">${s.emoji} ${s.name}</span>`;
-    $("auflMeter").textContent = stufe === "nix" ? "+0 m" : "+" + fmt(K.meter(s.pts));
+    $("aufloesung").dataset.stufe = stufe;
+    $("auflSprite").innerHTML = G.sprite(G.spriteName(stufe, welt), stufe === "nix" ? 7 : 7);
+    $("auflStufe").innerHTML = `<span class="${stufe === "krill" ? "glanz" : ""}" style="color:${s.farbe}">${s.emoji} ${s.name}</span>`;
+    G.zaehle($("auflMeter"), 0, K.meter(pts), 650, x => "+" + esc(fmt(x)));
     $("auflAntwort").innerHTML = eintrag ? `„${esc(eintrag.anzeige)}“ – ${s.text}` : s.text;
+    const korr = r && r.tippfehler && eingabe;
+    $("auflKorrektur").innerHTML = korr ? `✏️ Autokorrektur: „${esc(eingabe.trim())}“ → <b>${esc(eintrag.anzeige)}</b>` : "";
     const tiefer = K.tiefereBeispiele(f, eintrag);
     $("auflTiefer").innerHTML = tiefer.length && stufe !== "krill"
-      ? `Noch tiefer wär's gegangen mit: <b>${tiefer.map(e => esc(e.anzeige)).join("</b>, <b>")}</b>`
+      ? `${W().t.tiefer}: <b>${tiefer.map(e => esc(e.anzeige)).join("</b>, <b>")}</b>`
       : (stufe === "krill" ? "Tiefer geht's nicht. Respekt. 🦐" : "");
     $("btnWeiter").textContent = S.idx >= S.fragen.length ? "Zum Ergebnis ↵" : "Weiter ↵";
+    effektFuerStufe(stufe);
     weiterSperre = performance.now() + 450;
     setTimeout(() => $("btnWeiter").focus(), 460);
   }
 
+  const MINE_FARBEN = {
+    plankton: ["#8a5a35", "#6b4226", "#6fd04a", "#a8754a"], besser: ["#f6d743", "#1b1b1b", "#8d8d8d"],
+    schwarm: ["#8d8d8d", "#b8b8b8", "#5e5e5e"], rar: ["#ffd23f", "#fff08a", "#7d7d7d", "#e6b422"],
+    tief: ["#5ee6e0", "#b8fffb", "#ffffff", "#2aa7a2"], krill: ["#6dff9e", "#ffd166", "#ffffff", "#5ee6e0", "#ff7bd5"]
+  };
+  const ANZAHL = { plankton: 14, besser: 20, schwarm: 24, rar: 38, tief: 56, krill: 110 };
+  function effektFuerStufe(stufe) {
+    const el = $("auflSprite");
+    if (stufe === "nix") {
+      G.ton("nix", welt);
+      G.wackeln(16);
+      G.blitz("rgba(255,60,60,.35)");
+      $("frageKarte").classList.remove("ruetteln"); void $("frageKarte").offsetWidth; $("frageKarte").classList.add("ruetteln");
+      return;
+    }
+    G.ton("stufe:" + stufe, welt);
+    const s = st(stufe), n = ANZAHL[stufe];
+    if (welt === "mine") {
+      G.explosionAm(el, { n, farben: MINE_FARBEN[stufe], art: "brocken", kraft: 1 + (n / 110) * .6 });
+      G.wackeln(stufe === "krill" ? 12 : stufe === "tief" ? 8 : 5);
+    } else {
+      G.explosionAm(el, { n: Math.round(n * .6), farben: ["rgba(210,245,255,.9)", "rgba(255,255,255,.8)"], art: "blasen" });
+      G.explosionAm(el, { n: Math.round(n * .5), farben: [s.farbe, "#ffffff"], art: "konfetti", kraft: .8 });
+      G.wackeln(stufe === "krill" ? 10 : 3);
+    }
+    if (stufe === "tief" || stufe === "krill") G.explosionAm(el, { n: stufe === "krill" ? 50 : 18, farben: [s.farbe, "#ffffff", "#fff3a3"], art: "funken", kraft: 1.2 });
+    if (stufe === "krill") G.blitz(welt === "mine" ? "rgba(109,255,158,.45)" : "rgba(255,209,102,.5)");
+  }
+
   function weiter() {
     if (performance.now() < weiterSperre) return;
+    G.ton("klick", welt);
     if (S.idx >= S.fragen.length) ergebnis(); else zeigeFrage();
   }
 
@@ -449,88 +417,100 @@
   function ergebnis() {
     stoppeTimer();
     const m = K.meter(summe(S.antworten));
-    const z = K.zone(m);
+    const z = K.zone(m, welt), w = W();
     setzeTiefe(m);
-    $("ergTitel").textContent = S.modus === "tag" ? `Tagestauchgang #${S.nr} · ${K.datumVon(S.nr)}`
-      : S.modus === "duell" ? `⚔️ Duell #${S.g.slice(1).toUpperCase()}` : "Endlos-Tauchgang";
-    const beste = ["krill", "tief", "rar", "schwarm", "besser", "plankton", "nix"].find(k => S.antworten.some(a => a.stufe === k)) || "nix";
-    $("ergSprite").innerHTML = sprite(beste, 7);
-    $("ergTiefe").textContent = fmt(m);
+    $("ergTitel").textContent = S.modus === "tag" ? `${w.t.tag} #${S.nr} · ${K.datumVon(S.nr)}`
+      : S.modus === "duell" ? `⚔️ ${w.name}-Duell #${S.g.slice(1).toUpperCase()}` : w.t.endlos;
+    const beste = K.REIHENFOLGE.find(k => S.antworten.some(a => a.stufe === k)) || "nix";
+    $("ergSprite").innerHTML = G.sprite(G.spriteName(beste, welt), 7);
+    G.zaehle($("ergTiefe"), 0, m, 1400, x => `${x.toLocaleString("de-DE")}<small> ${w.einheit}</small>`);
     $("ergZone").innerHTML = `<b>${z.name}</b> – ${z.text}`;
-    $("ergEmojis").textContent = S.antworten.map(a => K.STUFEN[a.stufe].emoji).join("");
+    $("ergEmojis").innerHTML = S.antworten.map((a, i) => `<span style="--i:${i}">${st(a.stufe).emoji}</span>`).join("");
     $("ergListe").innerHTML = S.antworten.map((a, i) => {
-      const s = K.STUFEN[a.stufe];
-      return `<li><span class="e">${s.emoji}</span><span class="q">${esc(S.fragen[i].text)}</span>
-        <span class="m" style="color:${s.farbe}">+${K.meter(s.pts)}</span>
+      const s = st(a.stufe);
+      return `<li style="--i:${i}"><span class="e">${s.emoji}</span><span class="q">${esc(S.fragen[i].text)}</span>
+        <span class="m" style="color:${s.farbe}">+${K.meter(K.STUFEN[a.stufe].pts)}</span>
         <span class="a">${a.anzeige ? esc(a.anzeige) : "—"} <small style="color:${s.farbe}">· ${s.name}</small></span></li>`;
     }).join("");
-    rangliste();
+    const gewonnen = rangliste();
     $("ergName").value = K.ich().name;
     $("teilenMeldung").textContent = "";
     $("btnTeilen").textContent = S.modus === "endlos" ? "⚔️ Freunde herausfordern" : "Ergebnis teilen";
-    $("btnNochmal").textContent = S.modus === "duell" ? "Neues Duell" : S.modus === "tag" ? "Endlos-Tauchgang" : "Nochmal abtauchen";
+    $("btnNochmal").textContent = S.modus === "duell" ? "Neues Duell" : S.modus === "tag" ? w.t.endlos : "Nochmal spielen";
     clearInterval(countdown);
     if (S.modus === "tag" && S.nr === heute) {
       const upd = () => {
         const jetzt = new Date(), morgen = new Date(jetzt.getFullYear(), jetzt.getMonth(), jetzt.getDate() + 1);
         const s = Math.max(0, Math.floor((morgen - jetzt) / 1000));
         const p = n => String(n).padStart(2, "0");
-        $("naechster").textContent = `Nächster Tagestauchgang in ${p(Math.floor(s / 3600))}:${p(Math.floor(s / 60) % 60)}:${p(s % 60)}`;
+        const was = welt === "mine" ? "Nächste Tagesgrabung" : "Nächster Tagestauchgang";
+        $("naechster").textContent = `${was} in ${p(Math.floor(s / 3600))}:${p(Math.floor(s / 60) % 60)}:${p(s % 60)}`;
       };
       upd(); countdown = setInterval(upd, 1000);
     } else $("naechster").textContent = "";
     zeige("ergebnis");
+    setTimeout(() => {
+      if (gewonnen) {
+        G.ton("sieg", welt);
+        G.explosion(window.innerWidth / 2, window.innerHeight * .25, { n: 120, farben: ["#ffd166", "#6dff9e", "#5ee6e0", "#ff7bd5", "#ffffff"], art: "konfetti", kraft: 1.3 });
+      } else G.ton("ergebnis", welt);
+    }, 350);
   }
 
+  // gibt true zurück, wenn du (bei mind. 2 Leuten) vorne liegst
   function rangliste() {
-    if (!S.g) { $("rangBox").classList.add("versteckt"); return; }
-    const erg = K.ergebnisse(S.g);
+    if (!S.g) { $("rangBox").classList.add("versteckt"); return false; }
+    const erg = K.ergebnisse(S.g), w = W();
     $("rangBox").classList.remove("versteckt");
-    $("rangListe").innerHTML = erg.map(p => `
-      <li class="${p.ich ? "ich" : ""}"><span class="platz">${platzText(p)}</span>
+    $("rangListe").innerHTML = erg.map((p, i) => `
+      <li class="${p.ich ? "ich" : ""}" style="--i:${i}"><span class="platz">${platzText(p)}</span>
         <span class="wer">${p.ich ? (p.n ? esc(p.n) + " <small>(du)</small>" : "Du") : esc(p.n)}</span>
         <span class="meter">${fmt(p.m)}</span><span class="emo">${emojis(p.s)}</span></li>`).join("");
     const mehrere = erg.length >= 2;
+    let duGewinnst = false;
     if (mehrere) {
       const sieger = erg.filter(p => p.platz === 1);
-      const duGewinnst = sieger.some(p => p.ich);
+      duGewinnst = sieger.length === 1 && sieger[0].ich;
       $("rangSieger").textContent = sieger.length > 1
         ? `🤝 Gleichstand: ${namensListe(sieger.map(p => p.ich ? "du" : p.n))}`
-        : duGewinnst ? "🏆 Du tauchst am tiefsten!" : `🏆 ${sieger[0].n} taucht am tiefsten!`;
+        : duGewinnst ? "🏆 " + w.t.duTiefster : `🏆 ${sieger[0].n} ${w.t.tiefster}!`;
       $("rangTipp").textContent = "Stand jetzt. Kommt noch wer dazu? Wer fertig ist, schickt seinen Link in die Gruppe – jeder Link bringt alle Ergebnisse mit.";
       $("rangVergleichInhalt").innerHTML = S.fragen.map((f, i) => `
         <div class="v-frage"><div class="v-q">${i + 1}. ${esc(f.text)}</div>
         ${erg.map(p => {
-          const s = K.STUFEN[K.stufeVonCode(p.s[i])];
+          const s = st(K.stufeVonCode(p.s[i]));
           return `<div class="v-a"><span class="n">${esc(p.ich ? "Du" : p.n)}</span><span class="x" style="color:${s.farbe}">${s.emoji} ${p.w[i] ? esc(p.w[i]) : "—"}</span></div>`;
         }).join("")}</div>`).join("");
     } else {
       $("rangSieger").textContent = "";
       $("rangTipp").textContent = S.modus === "tag"
-        ? "Noch keine Freunde hier. Teil deinen Link – wer ihn öffnet, taucht dieselben Fragen. Schicken sie ihren Link zurück, landen sie in deiner Rangliste."
-        : "Noch keine Freunde hier. Teil den Link – sobald jemand getaucht ist und seinen Link zurückschickt, steht er hier.";
+        ? "Noch keine Freunde hier. Teil deinen Link – wer ihn öffnet, bekommt dieselben Fragen. Schicken sie ihren Link zurück, landen sie in deiner Rangliste."
+        : "Noch keine Freunde hier. Teil den Link – sobald jemand gespielt hat und seinen Link zurückschickt, steht er hier.";
     }
     $("rangVergleich").classList.toggle("versteckt", !mehrere);
+    return duGewinnst;
   }
 
   function teiltext() {
-    const m = K.meter(summe(S.antworten));
-    const emo = S.antworten.map(a => K.STUFEN[a.stufe].emoji).join("");
+    const m = K.meter(summe(S.antworten)), w = W();
+    const emo = S.antworten.map(a => st(a.stufe).emoji).join("");
     const erg = K.ergebnisse(S.g);
     const stand = erg.length >= 2
       ? "\n" + erg.slice(0, 6).map(p => `${platzText(p)} ${p.n || "Ich"} ${fmt(p.m)}`).join(" · ") + (erg.length > 6 ? " …" : "")
       : "";
     if (S.modus === "tag") {
-      return `KRILLIARDE #${S.nr} · ${fmt(m)}\n${emo}\n${K.zone(m).name} erreicht 🌊${stand}\nTauch mit und vergleich dich:\n${K.link(S.g)}`;
+      const mit = welt === "mine" ? "Grab mit" : "Tauch mit";
+      return `${w.logo} #${S.nr} · ${fmt(m)}\n${emo}\n${K.zone(m, welt).name} erreicht ${w.icon}${stand}\n${mit} und vergleich dich:\n${K.link(S.g)}`;
     }
-    return `⚔️ KRILLIARDE-Duell · ${K.ich().name}: ${fmt(m)}\n${emo}${stand}\nSchaffst du mehr?\n${K.link(S.g)}`;
+    return `⚔️ ${w.logo}-Duell · ${K.ich().name}: ${fmt(m)}\n${emo}${stand}\nSchaffst du mehr?\n${K.link(S.g)}`;
   }
 
   async function teilen() {
     if (!brauchName("ergName", "teilenMeldung")) return;
+    G.ton("klick", welt);
     if (S.modus === "endlos") {
       // Endlos-Runde wird zum Duell: gleiche Fragen, dein Ergebnis legt vor
-      const g = K.neuesDuell(S.fragen, { antworten: S.antworten, fertig: true, offen: -1 });
+      const g = K.neuesDuell(S.fragen, { antworten: S.antworten, fertig: true, offen: -1 }, S.welt);
       Object.assign(S, { modus: "duell", g, key: K.fortschrittKey(g) });
       ergebnis();
     }
@@ -555,15 +535,35 @@
       : `Kopieren ging nicht – hier zum Selbstkopieren:<textarea class="kopierfeld" readonly>${esc(txt)}</textarea>`;
   }
 
-  function esc(s) { return String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c])); }
+  /* ---------------- Regeln ---------------- */
+  function regeln() {
+    const w = W(), mine = welt === "mine";
+    $("regelnTitel").textContent = mine ? "So gräbt man" : "So taucht man";
+    $("regelnListe").innerHTML = [
+      `Jeden Tag gibt's ${mine ? "eine" : "einen"} <b>${w.t.tag}</b> mit 7 Fragen – für alle gleich. ${mine ? "Krillmirade und Krilliarde haben jeweils ihre eigene." : "Krillmirade (Minecraft) hat zusätzlich ihre eigene."}`,
+      `Pro Frage hast du <b>25 Sekunden</b>${mine ? ", bis die Fackel ausgeht" : " Luft"}.`,
+      `Gib <b>irgendeine</b> passende Antwort ein. Je seltener sie ist, desto tiefer ${mine ? "gräbst" : "tauchst"} du.`,
+      "Kennt das Spiel deine Antwort nicht, kostet dich das nur Zeit – einfach nochmal probieren.",
+      "<b>Autokorrektur:</b> Tippfehler, fehlende Umlaute, englische Namen und Mehrzahl werden erkannt. Knapp daneben? Dann fragt das Spiel „Meintest du …?“.",
+      `<b>Mit Freunden:</b> Teil deinen Ergebnis-Link in der Gruppe. Wer ihn öffnet, bekommt dieselben Fragen und sieht danach die <b>Rangliste</b>.`,
+      "<b>⚔️ Duell:</b> 7 Zufallsfragen nur für eure Runde. Schickt euch nach dem Spielen gegenseitig den Link – jeder Link bringt alle Ergebnisse mit, die der Absender kennt."
+    ].map(x => `<li>${x}</li>`).join("");
+    $("regelnLegende").innerHTML = legendeHTML();
+    $("regeln").showModal();
+  }
 
   /* ---------------- Verdrahtung ---------------- */
   $("btnTag").addEventListener("click", starteTag);
   $("btnDuell").addEventListener("click", neuesDuell);
   $("btnEndlos").addEventListener("click", starteEndlos);
+  document.querySelectorAll(".welt-tab").forEach(b => b.addEventListener("click", async () => {
+    if (b.dataset.welt === welt) return;
+    await setzeWelt(b.dataset.welt, true);
+    startseite();
+  }));
   $("duellListe").addEventListener("click", ev => {
     const b = ev.target.closest("[data-g]");
-    if (b && K.istGruppe(b.dataset.g)) lobby(b.dataset.g);
+    if (b && K.istGruppe(b.dataset.g)) { G.ton("klick", welt); lobby(b.dataset.g); }
   });
   $("btnDuellStart").addEventListener("click", duellStarten);
   $("btnDuellEinladen").addEventListener("click", duellEinladen);
@@ -572,14 +572,20 @@
   $("nameDuell").addEventListener("change", () => K.setzeName($("nameDuell").value));
   $("ergName").addEventListener("change", () => { K.setzeName($("ergName").value); if (S && S.g) rangliste(); });
   $("btnNochmal").addEventListener("click", () => (S && S.modus === "duell" ? neuesDuell() : starteEndlos()));
-  $("btnHome").addEventListener("click", startseite);
+  $("btnHome").addEventListener("click", () => { G.ton("klick", welt); startseite(); });
   $("antwortForm").addEventListener("submit", absenden);
+  $("meldung").addEventListener("click", ev => {
+    if (ev.target.id === "btnVorschlag" && timer && vorschlag) beantwortet(vorschlag.eintrag, vorschlag.eingabe, { tippfehler: true });
+  });
   $("btnPassen").addEventListener("click", () => { if (timer) beantwortet(null); });
   $("btnWeiter").addEventListener("click", weiter);
   $("btnTeilen").addEventListener("click", teilen);
-  $("btnRegeln").addEventListener("click", () => { $("regelnLegende").innerHTML = legendeHTML(); $("regeln").showModal(); });
+  $("btnRegeln").addEventListener("click", regeln);
   $("btnRegelnZu").addEventListener("click", () => $("regeln").close());
   $("toast").addEventListener("click", () => $("toast").classList.add("versteckt"));
+  const tonKnopf = () => { $("btnTon").textContent = G.tonAn ? "🔊" : "🔇"; $("btnTon").setAttribute("aria-label", G.tonAn ? "Ton aus" : "Ton an"); };
+  $("btnTon").addEventListener("click", () => { G.setzeTon(!G.tonAn); tonKnopf(); G.ton("klick", welt); });
+  tonKnopf();
   document.addEventListener("keydown", ev => {
     if (ev.key === "Enter" && !$("aufloesung").classList.contains("versteckt") && !$("spiel").classList.contains("versteckt")) {
       ev.preventDefault(); weiter();
@@ -588,24 +594,27 @@
 
   /* ---------------- Los geht's ---------------- */
   K.init();
+  G.start();
+  wendeWeltAn(startWelt);
   if (linkKaputt) {
     startseite();
     toast("Der Link ist leider kaputt oder unvollständig 🫧");
   } else if (empfang) {
     const wer = empfang.neu.length ? namensListe(empfang.neu) : "";
-    const st = speicher.lies(K.fortschrittKey(empfang.g));
-    const fertig = !!(st && st.fertig);
+    const fs = speicher.lies(K.fortschrittKey(empfang.g));
+    const fertig = !!(fs && fs.fertig);
+    wendeWeltAn(K.weltVon(empfang.g));
     if (fertig) {
       starteRunde(empfang.g);
       toast(wer ? `Rangliste aktualisiert – ${wer} ${empfang.neu.length === 1 ? "ist" : "sind"} jetzt dabei!` : "Rangliste ist auf dem neuesten Stand.");
     } else if (K.istTag(empfang.g)) {
       startseite();
-      if (wer) toast(`${wer} ${empfang.neu.length === 1 ? "war" : "waren"} schon tauchen. Jetzt du – danach siehst du, wer tiefer war!`);
+      if (wer) toast(`${wer} ${empfang.neu.length === 1 ? "war" : "waren"} schon ${W().t.tun}. Jetzt du – danach siehst du, wer tiefer war!`);
     } else {
       lobby(empfang.g);
     }
   } else {
     startseite();
   }
-  K._ui = { starteTag, starteEndlos, starteRunde, lobby, neuesDuell, zustand: () => S }; // für Tests
+  K._ui = { starteTag, starteEndlos, starteRunde, lobby, neuesDuell, setzeWelt, zustand: () => S, welt: () => welt }; // für Tests
 })(window.K);

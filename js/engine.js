@@ -16,9 +16,67 @@ window.K = window.K || {};
     nix:      { name: "Luft alle",                pts: 0,   emoji: "❌", farbe: "#ff6b6b", text: "Keine Antwort – zurück an die Oberfläche." }
   };
   const REIHE = ["plankton", "schwarm", "rar", "tief", "krill"];
+  K.REIHENFOLGE = ["krill", "tief", "rar", "schwarm", "besser", "plankton", "nix"]; // von selten nach häufig
   K.SEKUNDEN = 25;
   K.FRAGEN_PRO_TAG = 7;
   K.START = Date.UTC(2026, 11, 18); // Tag #1 = 18.12.2026
+
+  /* ---------------- Welten ----------------
+     Jede Welt hat eigene Fragen, eigenen Tagesplan, eigene Stufen-Namen und eigenen Look.
+     plaene: ab welchem Tag welche Fragen-Version gilt. Neue Fragen (Feld v) kommen erst mit einem
+     neuen Plan-Eintrag ins Spiel – so bleiben schon gespielte Tage für immer gleich. */
+  K.WELTEN = {
+    meer: {
+      id: "meer", name: "Krilliarde", logo: "KRILLIARDE", einheit: "m", icon: "🌊", tagKuerzel: "t",
+      plaene: [
+        { ab: 1, v: 1, seed: "krilliarde" },    // 18.12.2026: Startfragen
+        { ab: 2, v: 2, seed: "krilliarde-v2" }  // 19.12.2026: großer Ausbau, weniger Länder
+      ],
+      stufen: K.STUFEN,
+      zonen: [
+        { ab: 0,    name: "Sonnenlichtzone",  text: "Hier planscht noch jeder." },
+        { ab: 200,  name: "Dämmerzone",       text: "Das Licht wird knapp, die Antworten seltener." },
+        { ab: 1000, name: "Mitternachtszone", text: "Stockdunkel. Nur noch leuchtende Gestalten." },
+        { ab: 4000, name: "Abyssal",          text: "Die Tiefseeebene. Hier wohnen Anglerfische und Nerds." },
+        { ab: 6000, name: "Hadal",            text: "Tiefseegraben. Weiter runter geht's kaum." }
+      ],
+      t: {
+        untertitel: "Das inoffizielle deutsche Tiefsee-Ratespiel.<br>Je seltener deine Antwort, desto tiefer tauchst du.",
+        tag: "Tagestauchgang", runde: "Tauchgang", endlos: "Endlos-Tauchgang", los: "Abtauchen!", weiter: "Weitertauchen",
+        getan: "getaucht", tun: "tauchen", tiefster: "taucht am tiefsten", duTiefster: "Du tauchst am tiefsten!",
+        luft: "Luft", hud: "▼", ziel: "Abtauchen", tiefer: "Noch tiefer wär's gegangen mit",
+        footer: "Inoffizielles Fan-Projekt, inspiriert von <i>Krillion</i>. Nur zum Spaß, keine Verbindung zum Original."
+      }
+    },
+    mine: {
+      id: "mine", name: "Krillmirade", logo: "KRILLMIRADE", einheit: "Blöcke", icon: "⛏️", tagKuerzel: "m",
+      plaene: [{ ab: 1, v: 1, seed: "krillmirade" }],
+      stufen: {
+        plankton: { name: "Erdklumpen",                pts: 10,  emoji: "🟫", farbe: "#d2935f", text: "Das hätte jeder gesagt." },
+        besser:   { name: "Besserwisser",              pts: 15,  emoji: "🤓", farbe: "#f6d743", text: "Die „ausgefallene“ Antwort, die alle kennen." },
+        schwarm:  { name: "Bruchstein",                pts: 30,  emoji: "🪨", farbe: "#c3cbd3", text: "Solide – aber das buddelt jeder aus." },
+        rar:      { name: "Golderz",                   pts: 60,  emoji: "🟨", farbe: "#ffd23f", text: "Nicht schlecht, das findet nicht jeder." },
+        tief:     { name: "Diamant",                   pts: 85,  emoji: "💎", farbe: "#5ee6e0", text: "Tief gegraben! Da kommt kaum einer drauf." },
+        krill:    { name: "Eins zu einer Krillmirade", pts: 100, emoji: "🦐", farbe: "#6dff9e", text: "Die seltenste Antwort im ganzen Block-Universum." },
+        nix:      { name: "Spitzhacke kaputt",         pts: 0,   emoji: "❌", farbe: "#ff6b6b", text: "Keine Antwort – zurück an die Oberfläche." }
+      },
+      zonen: [
+        { ab: 0,    name: "Oberfläche",     text: "Hier buddelt noch jeder." },
+        { ab: 200,  name: "Höhlensystem",   text: "Fackeln raus, ab hier wird's dunkel." },
+        { ab: 1000, name: "Tiefenschiefer", text: "Hartes Gestein, seltene Funde." },
+        { ab: 4000, name: "Lavaseen",       text: "Heiß hier. Die Diamanten sind nah." },
+        { ab: 6000, name: "Grundgestein",   text: "Weiter runter geht's nur mit Cheats." }
+      ],
+      t: {
+        untertitel: "Das inoffizielle Minecraft-Ratespiel.<br>Je seltener deine Antwort, desto tiefer gräbst du.",
+        tag: "Tagesgrabung", runde: "Grabung", endlos: "Endlos-Grabung", los: "Losgraben!", weiter: "Weitergraben",
+        getan: "gegraben", tun: "graben", tiefster: "gräbt am tiefsten", duTiefster: "Du gräbst am tiefsten!",
+        luft: "Fackel", hud: "⛏", ziel: "Graben", tiefer: "Noch tiefer wär's gegangen mit",
+        footer: "Inoffizielles Fan-Projekt. Kein offizielles Minecraft-Produkt, nicht von Mojang oder Microsoft genehmigt oder mit ihnen verbunden."
+      }
+    }
+  };
+  K.welt = id => K.WELTEN[id] || K.WELTEN.meer;
 
   /* ---------------- Text-Helfer ---------------- */
   const ARTIKEL = /^(der|die|das|den|dem|des|ein|eine|einen|the)\s+/;
@@ -138,13 +196,25 @@ window.K = window.K || {};
     return { names: s.split("|").map(x => x.trim()).filter(Boolean), bw, forceKrill };
   }
 
-  function fertigeFrage(f) {
+  function fertigeFrage(f, q) {
+    f.welt = (q && q.welt) || "meer";
+    f.v = (q && q.v) || 1;
+    f.aus = (q && q.aus) || 0;
     f.index = new Map();
-    f.eintraege.forEach(e => {
+    f.locker = new Map();
+    f.eintraege.forEach((e, i) => {
       e.anzeige = e.names[0];
-      e.names.forEach(n => { const k = norm(n); if (k && !f.index.has(k)) f.index.set(k, e); });
+      e.nr = i;
+      e.names.forEach(n => {
+        const k = norm(n);
+        if (!k) return;
+        if (!f.index.has(k)) f.index.set(k, e);
+        const l = locker(k);
+        if (l && !f.locker.has(l)) f.locker.set(l, e);
+      });
     });
-    f.id = hash(f.text).toString(36);
+    // Welt "meer" behält die alten IDs (Duell-Links & Tagespläne bleiben gültig)
+    f.id = hash(f.welt === "meer" ? f.text : f.welt + ":" + f.text).toString(36);
     return f;
   }
 
@@ -168,7 +238,7 @@ window.K = window.K || {};
       eintraege.push({ names, bw, forceKrill: false });
     }
     stufenAuto(eintraege);
-    return fertigeFrage({ kat: v.kat, text: v.text, buchstabe: v.buchstabe || null, eintraege });
+    return fertigeFrage({ kat: v.kat, text: v.text, buchstabe: v.buchstabe || null, eintraege }, v);
   }
 
   function baueEigene(q) {
@@ -188,9 +258,11 @@ window.K = window.K || {};
       eintraege = roh.split(";").map(s => s.trim()).filter(Boolean).map(parseAntwort);
       stufenAuto(eintraege);
     }
-    return fertigeFrage({ kat: q.kat, text: q.text, buchstabe: q.buchstabe || null, eintraege });
+    return fertigeFrage({ kat: q.kat, text: q.text, buchstabe: q.buchstabe || null, eintraege }, q);
   }
 
+  // Reihenfolge ist wichtig: Vorlagen, dann eigene Fragen, dann Minecraft.
+  // Neue Fragen immer HINTEN anhängen (mit v: neue Version), sonst ändern sich alte Tagespläne.
   K.init = function () {
     if (K.ALLE_FRAGEN) return K.ALLE_FRAGEN;
     const D = baueDaten();
@@ -198,33 +270,85 @@ window.K = window.K || {};
     const alle = [];
     K.VORLAGEN.forEach(v => { const f = baueVorlage(v, D); if (f.eintraege.length >= 5) alle.push(f); else console.warn("Zu wenig Antworten:", v.text); });
     K.EIGENE.forEach(q => alle.push(baueEigene(q)));
+    (K.MINE_FRAGEN || []).forEach(q => alle.push(baueEigene(Object.assign({ welt: "mine" }, q))));
     K.ALLE_FRAGEN = alle;
+    K.NACH_ID = new Map();
+    alle.forEach(f => { if (!K.NACH_ID.has(f.id)) K.NACH_ID.set(f.id, f); });
     return alle;
   };
+  // alle Fragen einer Welt, die in Version v im Spiel sind
+  K.pool = function (weltId, v) {
+    return K.init().filter(f => f.welt === weltId && f.v <= v && !(f.aus && f.aus <= v));
+  };
+  K.aktuelleVersion = weltId => Math.max(...K.welt(weltId).plaene.map(p => p.v));
 
-  /* ---------------- Antwort prüfen ---------------- */
+  /* ---------------- Antwort prüfen (mit Autokorrektur) ----------------
+     Stufen: exakt → Lautschrift (ph/f, ck/k, y/i, Doppelbuchstaben …) → Mehrzahl/Endungen
+     → Tippfehler (Levenshtein + Buchstabendreher) → Autovervollständigen → einzelnes Wort.
+     Knapp daneben gibt's ein „Meintest du …?“. Bei Gleichstand gewinnt die häufigere Antwort. */
+  function locker(n) {
+    return n
+      .replace(/sch/g, "sh").replace(/ph/g, "f").replace(/th/g, "t").replace(/ck/g, "k").replace(/qu/g, "kw")
+      .replace(/c(?!h)/g, "k").replace(/tz/g, "z").replace(/dt/g, "t").replace(/x/g, "ks").replace(/v/g, "f")
+      .replace(/ey|ay|ai/g, "ei").replace(/ie/g, "i").replace(/y/g, "i")
+      .replace(/ae/g, "e").replace(/oe/g, "o").replace(/ue/g, "u")
+      .replace(/([aeiou])h(?![aeiou])/g, "$1")
+      .replace(/(.)\1+/g, "$1");
+  }
+  const ENDUNGEN = ["innen", "in", "en", "es", "er", "n", "e", "s"];
+  function maxFehler(len) { return len <= 3 ? 0 : len <= 6 ? 1 : len <= 10 ? 2 : 3; }
+  function besser(a, b) { return !b || a.d < b.d || (a.d === b.d && a.e.nr < b.e.nr); }
+
   K.pruefe = function (frage, eingabe) {
     const n = norm(eingabe);
     if (!n) return { ok: false, grund: "leer" };
     if (frage.buchstabe && !n.startsWith(norm(frage.buchstabe))) return { ok: false, grund: "buchstabe" };
+    const treffer = (e, art) => ({ ok: true, eintrag: e, korrigiert: !!art, art: art || null,
+      tippfehler: !!art && !e.names.some(x => norm(x) === n) });
+    // 1. exakt
     let e = frage.index.get(n);
-    if (e) return { ok: true, eintrag: e };
-    // einfache Mehrzahl: Affen -> Affe, Bären -> Bär, Tomaten -> Tomate
-    for (const end of ["en", "n", "e", "s", "er"]) {
+    if (e) return treffer(e, null);
+    // 2. Lautschrift
+    const l = locker(n);
+    e = frage.locker.get(l);
+    if (e) return treffer(e, "laut");
+    // 3. Mehrzahl & Endungen: Affen -> Affe, Bären -> Bär, Tomaten -> Tomate
+    for (const end of ENDUNGEN) {
       if (n.length - end.length >= 3 && n.endsWith(end)) {
-        e = frage.index.get(n.slice(0, -end.length));
-        if (e) return { ok: true, eintrag: e, tippfehler: true };
+        const kurz = n.slice(0, -end.length);
+        e = frage.index.get(kurz) || frage.locker.get(locker(kurz));
+        if (e) return treffer(e, "mehrzahl");
       }
     }
-    // Tippfehler: ab 5 Zeichen 1 Fehler, ab 8 Zeichen 2 Fehler
-    let best = null, bestD = 99;
-    for (const [key, ent] of frage.index) {
-      const max = key.length <= 4 ? 0 : key.length <= 7 ? 1 : 2;
-      if (!max || Math.abs(key.length - n.length) > max) continue;
-      const d = lev(n, key, max);
-      if (d <= max && d < bestD) { best = ent; bestD = d; }
+    // 4. Tippfehler (auf normaler Schreibung und auf Lautschrift, das Bessere zählt)
+    let best = null, knapp = null;
+    const pruefeMap = (map, wort) => {
+      for (const [key, ent] of map) {
+        const max = maxFehler(key.length);
+        if (Math.abs(key.length - wort.length) > max + 1) continue;
+        const d = lev(wort, key, max + 1);
+        if (d <= max) { if (besser({ d, e: ent }, best)) best = { d, e: ent }; }
+        else if (d === max + 1 && key.length >= 5 && besser({ d, e: ent }, knapp)) knapp = { d, e: ent };
+      }
+    };
+    pruefeMap(frage.index, n);
+    pruefeMap(frage.locker, l);
+    if (best) return treffer(best.e, "tippfehler");
+    // 5. Autovervollständigen: eindeutiger Anfang eines langen Namens („Mecklenburg“ → Mecklenburg-Vorpommern)
+    if (n.length >= 5) {
+      const kandidaten = new Set();
+      for (const [key, ent] of frage.index) if (key.startsWith(n) && n.length >= key.length * 0.5) kandidaten.add(ent);
+      if (kandidaten.size === 1) return treffer([...kandidaten][0], "ergaenzt");
     }
-    if (best) return { ok: true, eintrag: best, tippfehler: true };
+    // 6. Mehrere Wörter: ein Wort ist eine gültige Antwort („Super Mario“ → Mario)
+    const roh = String(eingabe).split(/[\s\-\/,+]+/).filter(Boolean);
+    const woerter = roh.map(norm).filter(w => w.length >= 4);
+    if (roh.length > 1 && woerter.length) {
+      let wb = null;
+      woerter.forEach(w => { const x = frage.index.get(w) || frage.locker.get(locker(w)); if (x && (!wb || x.nr < wb.nr)) wb = x; });
+      if (wb) return treffer(wb, "wort");
+    }
+    if (knapp) return { ok: false, grund: "fast", vorschlag: knapp.e };
     return { ok: false, grund: "unbekannt" };
   };
 
@@ -270,17 +394,27 @@ window.K = window.K || {};
     return tag;
   }
 
-  K.tagesFragen = function (nr) {
-    const alle = K.init();
-    const proZyklus = Math.floor(alle.length / K.FRAGEN_PRO_TAG);
-    const z = Math.floor((nr - 1) / proZyklus), pos = (nr - 1) % proZyklus;
-    const reihe = reihenfolge(alle, rng(hash("krilliarde-zyklus-" + z)));
+  K.planFuer = function (nr, weltId) {
+    const plaene = K.welt(weltId).plaene;
+    let p = plaene[0];
+    plaene.forEach(x => { if (nr >= x.ab) p = x; });
+    return p;
+  };
+  K.tagesFragen = function (nr, weltId) {
+    weltId = weltId || "meer";
+    const p = K.planFuer(nr, weltId);
+    const pool = K.pool(weltId, p.v);
+    const d = nr - p.ab + 1; // Tag innerhalb dieses Plans
+    const proZyklus = Math.max(1, Math.floor(pool.length / K.FRAGEN_PRO_TAG));
+    const z = Math.floor((d - 1) / proZyklus), pos = (d - 1) % proZyklus;
+    const reihe = reihenfolge(pool, rng(hash(p.seed + "-zyklus-" + z)));
     return entzerre(reihe.slice(pos * K.FRAGEN_PRO_TAG, (pos + 1) * K.FRAGEN_PRO_TAG));
   };
-  K.zufallsFragen = function () {
-    const alle = K.init();
+  K.zufallsFragen = function (weltId) {
+    weltId = weltId || "meer";
+    const pool = K.pool(weltId, K.aktuelleVersion(weltId));
     const r = rng((Math.random() * 4294967296) >>> 0);
-    return entzerre(reihenfolge(alle, r).slice(0, K.FRAGEN_PRO_TAG));
+    return entzerre(reihenfolge(pool, r).slice(0, K.FRAGEN_PRO_TAG));
   };
 
   /* ---------------- Tiefe & Zonen ---------------- */
@@ -291,8 +425,11 @@ window.K = window.K || {};
     { ab: 4000, name: "Abyssal",          text: "Die Tiefseeebene. Hier wohnen Anglerfische und Nerds." },
     { ab: 6000, name: "Hadal",            text: "Tiefseegraben. Weiter runter geht's kaum." }
   ];
-  K.zone = function (m) { let z = K.ZONEN[0]; K.ZONEN.forEach(x => { if (m >= x.ab) z = x; }); return z; };
+  K.zone = function (m, weltId) {
+    const zonen = weltId ? K.welt(weltId).zonen : K.ZONEN;
+    let z = zonen[0]; zonen.forEach(x => { if (m >= x.ab) z = x; }); return z;
+  };
   K.meter = function (pts) { return pts * 10; };
 
-  K._intern = { norm, lev, hash, rng, mische, buchstaben };
+  K._intern = { norm, lev, hash, rng, mische, buchstaben, locker, baueEigene };
 })(window.K);

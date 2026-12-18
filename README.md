@@ -1,100 +1,127 @@
-# 🦐 Krilliarde
+# 🦐 Krilliarde & ⛏️ Krillmirade
 
-Das **inoffizielle deutsche Tiefsee-Ratespiel**: ein kleines Fan-Projekt, inspiriert von *Krillion*.
-
-Jeden Tag gibt's 7 Fragen, und pro Frage hast du 25 Sekunden.
-Je **seltener** deine Antwort ist, desto **tiefer** tauchst du.
-Alle bekommen am selben Tag dieselben Fragen. Am Ende teilst du deinen Ergebnis-Link, und die Rangliste zeigt, wer am tiefsten war.
-
-| Stufe | Tiefe |
-|---|---|
-| 🦠 Plankton | +100 m |
-| 🤓 Besserwisser (die „ausgefallene“ Antwort, die eh jeder kennt) | +150 m |
-| 🐟 Schwarmfisch | +300 m |
-| 🐠 Rarität | +600 m |
-| 🐙 Tiefseefund | +850 m |
-| 🦐 Eins zu einer Krilliarde | +1.000 m |
-
-Es läuft **ohne Server**: nur HTML, CSS und JavaScript, gehostet auf GitHub Pages.
+Das **inoffizielle deutsche Ratespiel**, bei dem die seltenste Antwort gewinnt. Ein Fan-Projekt, inspiriert von *Krillion*.
 
 👉 **Spielen:** https://zerxs269.github.io/krillirade/
+(direkt in die Minecraft-Welt: https://zerxs269.github.io/krillirade/?welt=mine)
+
+Pro Frage hast du 25 Sekunden für **irgendeine** passende Antwort.
+Je **seltener** deine Antwort ist, desto **tiefer** kommst du.
+
+Es gibt zwei Welten, jede mit **eigenem Tagesgang** und eigener Rangliste:
+
+| | 🌊 **Krilliarde** | ⛏️ **Krillmirade** |
+|---|---|---|
+| Thema | Allgemeinwissen, Games, Popkultur, Anime, Natur … | alles rund um Minecraft |
+| Täglich | Tagestauchgang (7 Fragen) | Tagesgrabung (7 Fragen) |
+| Look | Abtauchen in die Tiefsee | sich durch Blöcke nach unten graben |
+
+| Stufe 🌊 | Stufe ⛏️ | Tiefe |
+|---|---|---|
+| 🦠 Plankton | 🟫 Erdklumpen | +100 |
+| 🤓 Besserwisser (die „ausgefallene“ Antwort, die eh jeder kennt) | 🤓 Besserwisser | +150 |
+| 🐟 Schwarmfisch | 🪨 Bruchstein | +300 |
+| 🐠 Rarität | 🟨 Golderz | +600 |
+| 🐙 Tiefseefund | 💎 Diamant | +850 |
+| 🦐 Eins zu einer Krilliarde | 🦐 Eins zu einer Krillmirade | +1.000 |
+
+Es läuft **ohne Server**: nur HTML, CSS und JavaScript, gehostet auf GitHub Pages.
 
 ---
 
 ## Mit Freunden spielen
 
-Jeder spielt für sich auf der Webseite (Handy oder PC). Wer am Ende am tiefsten getaucht ist, gewinnt.
+Jeder spielt für sich auf der Webseite (Handy oder PC). Wer am Ende am tiefsten kommt, gewinnt.
 Die Rangliste läuft komplett über **Links**: Jeder Ergebnis-Link enthält alle Ergebnisse, die der Absender kennt.
-Wer ihn öffnet, übernimmt sie in seinen Browser.
+Wer ihn öffnet, übernimmt sie in seinen Browser und landet automatisch in der richtigen Welt.
 
-### Tagestauchgang (jeden Tag, für alle gleich)
-1. Du spielst den Tagestauchgang und tippst auf **Ergebnis teilen**. Beim ersten Mal fragt das Spiel nach deinem Namen.
+### Tagesgang (jeden Tag, für alle gleich)
+1. Du spielst den Tagestauchgang oder die Tagesgrabung und tippst auf **Ergebnis teilen**. Beim ersten Mal fragt das Spiel nach deinem Namen.
 2. Den Link schickst du in die Gruppe.
-3. Deine Freunde öffnen ihn und sehen „Lena war schon tauchen (4.200 m)“. Die Antworten bleiben versteckt, bis sie selbst gespielt haben.
+3. Deine Freunde öffnen ihn und sehen zum Beispiel „Lena war schon tauchen (4.200 m)“. Die Antworten bleiben versteckt, bis sie selbst gespielt haben.
 4. Danach sehen sie die **Rangliste** inklusive Antwortvergleich und schicken ihren Link zurück.
    Jeder neue Link bringt alle Ergebnisse mit, so ist am Ende bei allen die komplette Rangliste da.
 
+An den Welt-Tabs zeigt ein ✓, ob du den heutigen Tagesgang dort schon gespielt hast.
+
 ### ⚔️ Duell (eigene Runde mit 7 Zufallsfragen)
-* Auf der Startseite auf **Duell mit Freunden** tippen. Du kannst sofort den **Einladungslink** verschicken oder erst selbst tauchen und vorlegen.
+* Auf der Startseite auf **Duell mit Freunden** tippen. Das Duell spielt in der Welt, die gerade ausgewählt ist.
+  Du kannst sofort den **Einladungslink** verschicken oder erst selbst spielen und vorlegen.
 * Wer den Link öffnet, sieht „Lena fordert dich heraus!“ samt Lenas Tiefe, spielt dieselben 7 Fragen und bekommt danach die Rangliste.
 * Auch eine Endlos-Runde kann man nachträglich mit **Freunde herausfordern** zum Duell machen.
-* Unter **Deine Duelle** auf der Startseite findest du alle laufenden Duelle mit deinem aktuellen Platz.
+* Unter **Deine Duelle** auf der Startseite findest du alle laufenden Duelle beider Welten mit deinem aktuellen Platz.
 
 > Einziger Haken ohne Server: Die Rangliste aktualisiert sich nur, wenn jemand seinen Link teilt.
 > Ergebnisse werden pro Browser gespeichert. Wer auf dem Handy spielt, sieht am PC also nichts davon.
 
 ---
 
-## GitHub Pages einrichten (einmalig)
+## Autokorrektur
 
-Die Pages-Einstellung kann nur der Repo-Besitzer im Browser setzen:
+Das Spiel ist großzügig beim Tippen:
 
-1. Im Repo auf **Settings → Pages** gehen.
-2. Bei *Build and deployment → Source* **Deploy from a branch** auswählen, dann Branch **`main`** und Ordner **`/ (root)`** einstellen und auf **Save** klicken.
-3. Nach ein bis zwei Minuten läuft das Spiel unter **https://zerxs269.github.io/krillirade/**.
-   Jeder Push auf `main` aktualisiert die Seite danach automatisch.
+* Groß-/Kleinschreibung, Umlaute (`ae`/`ä`), Bindestriche, Leerzeichen und Artikel („der Rhein“) sind egal.
+* **Lautschrift:** `Filosof` = Philosoph, `Kasiopeia` = Kassiopeia, `Tunfisch` = Thunfisch, `Meier` = Mayer.
+* **Tippfehler & Buchstabendreher:** je nach Wortlänge 1 bis 3 Fehler (`Brandenbrug` → Brandenburg).
+* **Mehrzahl & Endungen:** `Spitzhacken` → Spitzhacke, `Tomaten` → Tomate.
+* **Englische Namen** zählen, wo hinterlegt (`Blaze` = Lohe, `Pickaxe` = Spitzhacke).
+* **Anfang reicht**, wenn er eindeutig ist (`Mecklenburg` → Mecklenburg-Vorpommern).
+* **Ganze Sätze:** `Feuerzeug von Oma` → Feuerzeug.
+* Knapp daneben? Dann fragt das Spiel **„Meintest du …?“**, und ein Klick übernimmt den Vorschlag.
 
-Lokal testen: `python3 -m http.server` im Ordner starten und `localhost:8000` öffnen.
-Doppelklick auf `index.html` geht auch, die Links funktionieren dann aber nur auf deinem Rechner.
+Eine korrigierte Antwort wird bei der Auflösung angezeigt („✏️ Autokorrektur: Brandenbrug → Brandenburg“) und zählt voll.
 
 ---
 
 ## Eigene Fragen hinzufügen
 
-Alles steht in **`js/fragen.js`**, unten in `K.EIGENE`. Eine neue Frage sieht so aus:
+| Datei | Inhalt |
+|---|---|
+| `js/fragen.js` | Startfragen von Krilliarde (Version 1) und Vorlagen aus den Listen in `js/listen.js` |
+| `js/fragen-neu.js` | großer Ausbau ab 19.12.2026 (Version 2): Games, Wissen, Popkultur, Anime |
+| `js/fragen-mine.js` | alle Krillmirade-Fragen |
+
+Eine Frage sieht so aus:
 
 ```js
-{ kat: "Essen", text: "Nenne eine Brotsorte.", a: `
-    Vollkornbrot; Toast; Baguette ||
-    Roggenbrot; Ciabatta; Pumpernickel; Brezel ||
-    Fladenbrot; Knäckebrot; Dinkelbrot; Bauernbrot ||
-    Schwarzbrot; Zwiebelbrot; Kürbiskernbrot ||
-    Vinschgauer; Schüttelbrot` },
+{ kat: "Games", text: "Nenne eine Figur aus dem Mario-Universum.", a: `
+    Mario; Luigi; Peach|Prinzessin Peach; Bowser ||
+    Yoshi; Toad; Wario; Donkey Kong ||
+    Waluigi; Rosalina; Bowser Jr.; Gumba|Goomba ||
+    Kamek; Shy Guy; Birdo; Toadette; Lakitu ||
+    Pauline; Cappy` },
 ```
 
 * `;` trennt die Antworten.
 * `||` trennt die Stufen, in dieser Reihenfolge: **Plankton || Schwarmfisch || Rarität || Tiefseefund || Krilliarde**.
-* `|` steht für gleichwertige Schreibweisen, z. B. `Karotte|Möhre|Mohrrübe`.
+* `|` steht für gleichwertige Schreibweisen, z. B. `Karotte|Möhre|Mohrrübe` oder `Lohe|Blaze`.
 * `!` vor einer Antwort macht sie zur Besserwisser-Antwort, z. B. `!Pluto`.
-* Lässt du die `||` weg, kommt die Liste einfach von „sagt jeder“ bis „sagt keiner“. Die Stufen werden dann automatisch berechnet.
 
-Groß-/Kleinschreibung, Umlaute (`ae`/`ä`), Bindestriche, Leerzeichen, Artikel („der Rhein“) und kleine Tippfehler werden automatisch toleriert.
+### Wichtig: Tagespläne bleiben stabil
 
-Die großen Listen (Länder, Hauptstädte, Städte, Tiere, Elemente, Obst/Gemüse) liegen in **`js/listen.js`**. Sie sind nach Bekanntheit sortiert, und daraus entstehen über die Vorlagen in `fragen.js` automatisch Fragen wie „Land mit B“ oder „Stadt auf -heim“.
+Damit sich schon gespielte Tage nie ändern, gelten neue Fragen erst ab einem festgelegten Tag:
 
-> ⚠️ Neue Fragen verändern den Tagesplan der **kommenden** Tage. Das ist egal, solange ihr nicht gerade mittendrin seid.
+1. Neue Fragen **hinten** anhängen und mit einer neuen Versionsnummer versehen.
+   In `js/fragen-neu.js` geht das z. B. so: `[ … ].forEach(q => { q.v = 3; K.EIGENE.push(q); });`.
+   In `js/fragen-mine.js` setzt man `v: 2` direkt an die Frage.
+2. In `js/engine.js` bei der Welt unter `plaene` einen Eintrag ergänzen, z. B.
+   `{ ab: 30, v: 3, seed: "krilliarde-v3" }`. `ab` ist die Tagesnummer, ab der die neuen Fragen gelten, am besten **morgen**.
+3. Fragen nicht löschen, sondern mit `aus: 3` aus der Rotation nehmen. So funktionieren alte Tage und Duell-Links weiter.
+
+Die Tagesnummer bekommst du mit `?tag=` in der Adresse, Tag #1 ist der 18.12.2026.
 
 ---
 
 ## Gut zu wissen
 
 * **Seltenheit** heißt hier: so selten, wie die Liste es einschätzt. Was ihr wirklich eingebt, wird nicht gezählt, dafür bräuchte man einen Server.
-  Kennt das Spiel eine richtige Antwort nicht, kostet das nur Zeit, und man kann einfach was anderes probieren.
-* **Tagestauchgang #1 = 18.12.2026.** Danach gibt's jeden Tag einen neuen.
-  Die rund 100 Fragen reichen für etwa 14 Tage ohne Wiederholung, danach wird neu gemischt.
-* **Archiv:** Mit `…/krilliarde/?tag=3` spielt man einen verpassten Tag nach.
+* **Archiv:** Mit `…/krillirade/?tag=3` spielt man einen verpassten Tag nach.
 * Fortschritt, Name und Ranglisten werden nur im eigenen Browser gespeichert (localStorage). Neu laden während einer Frage zählt als „Luft alle“. 😉
-* Duelle merken sich ihre Fragen über deren Text. Änderst du eine Frage, die in einem laufenden Duell steckt, lässt sich dieses Duell nicht mehr spielen.
+* **Sound** lässt sich oben rechts mit 🔊/🔇 abschalten. Die Effekte sind ohne Audiodateien direkt im Browser erzeugt.
+* Wer im Betriebssystem „Bewegung reduzieren“ eingestellt hat, bekommt ein ruhiges Bild ohne Partikel und Wackeln.
 * Kein Tracking, keine Cookies. Nur die Pixel-Schriften kommen von jsDelivr. Ohne Internet gibt's eben die Standardschrift.
 
+Lokal testen: `python3 -m http.server` im Ordner starten und `localhost:8000` öffnen.
+
 Inoffiziell, nur zum Spaß und ohne Verbindung zu Krillion.
+Krillmirade ist kein offizielles Minecraft-Produkt und nicht von Mojang oder Microsoft genehmigt oder mit ihnen verbunden.

@@ -6,8 +6,9 @@
    Browser (localStorage). So wächst die Rangliste, je mehr Links in der
    Gruppe herumgehen.
 
-   Gruppen-Schlüssel:  "t12"   = Tagestauchgang #12 (für alle gleich)
-                       "dk3x9a" = Duell k3x9a (7 Zufallsfragen, Fragen-IDs im Link)
+   Gruppen-Schlüssel:  "t12"    = Tagestauchgang #12 (Krilliarde, für alle gleich)
+                       "m12"    = Tagesgrabung #12 (Krillmirade, für alle gleich)
+                       "dk3x9a" = Duell k3x9a (Zufallsfragen, Fragen-IDs + Welt im Link)
    ========================================================================= */
 window.K = window.K || {};
 (function (K) {
@@ -84,11 +85,18 @@ window.K = window.K || {};
   };
 
   /* ---------------- Gruppen ---------------- */
-  const G_RE = /^(t[1-9]\d{0,4}|d[a-z0-9]{4,12})$/;
+  const G_RE = /^([tm][1-9]\d{0,4}|d[a-z0-9]{4,12})$/;
   K.istGruppe = g => typeof g === "string" && G_RE.test(g);
-  K.istTag = g => g[0] === "t";
+  K.istTag = g => g[0] === "t" || g[0] === "m";
   K.tagVon = g => parseInt(g.slice(1), 10);
-  K.fortschrittKey = g => (K.istTag(g) ? "tag:" : "duell:") + g.slice(1);
+  K.tagGruppe = (weltId, nr) => K.welt(weltId).tagKuerzel + nr;
+  K.weltVon = function (g) {
+    if (g[0] === "t") return "meer";
+    if (g[0] === "m") return "mine";
+    const w = K.gruppe(g).w;
+    return K.WELTEN[w] ? w : "meer";
+  };
+  K.fortschrittKey = g => ({ t: "tag:", m: "mtag:", d: "duell:" })[g[0]] + g.slice(1);
 
   K.gruppe = function (g) {
     const gr = speicher.lies("gruppe:" + g);
@@ -103,22 +111,21 @@ window.K = window.K || {};
     K.speichereGruppe(g, gr);
   };
 
-  K.neuesDuell = function (fragen, fortschritt) {
+  K.neuesDuell = function (fragen, fortschritt, weltId) {
     let g;
     do { g = "d" + zufallsId(6); } while (speicher.lies("gruppe:" + g));
     const jetzt = Date.now();
-    K.speichereGruppe(g, { q: fragen.map(f => f.id), erstellt: jetzt, zeit: jetzt, leute: {} });
+    K.speichereGruppe(g, { q: fragen.map(f => f.id), w: weltId || "meer", erstellt: jetzt, zeit: jetzt, leute: {} });
     if (fortschritt) speicher.schreib(K.fortschrittKey(g), fortschritt);
     return g;
   };
 
   K.fragenVon = function (g) {
-    if (K.istTag(g)) return K.tagesFragen(K.tagVon(g));
+    if (K.istTag(g)) return K.tagesFragen(K.tagVon(g), K.weltVon(g));
     const gr = K.gruppe(g);
     if (!Array.isArray(gr.q) || !gr.q.length) return null;
-    const nachId = new Map();
-    K.init().forEach(f => { if (!nachId.has(f.id)) nachId.set(f.id, f); });
-    const fragen = gr.q.map(id => nachId.get(id));
+    K.init();
+    const fragen = gr.q.map(id => K.NACH_ID.get(id));
     return fragen.every(Boolean) ? fragen : null;
   };
 
@@ -156,7 +163,7 @@ window.K = window.K || {};
   };
   K.link = function (g) {
     const daten = { v: 1, g, e: K.ergebnisse(g).map(p => [p.id, p.n, p.s, p.w]) };
-    if (!K.istTag(g)) daten.q = K.gruppe(g).q;
+    if (!K.istTag(g)) { const gr = K.gruppe(g); daten.q = gr.q; if (gr.w && gr.w !== "meer") daten.w = gr.w; }
     return K.basisUrl() + "?d=" + b64(JSON.stringify(daten));
   };
 
@@ -174,6 +181,7 @@ window.K = window.K || {};
       if (!ok) return null;
       if (!Array.isArray(gr.q)) { gr.q = d.q; gr.erstellt = Date.now(); }
       else if (gr.q.join() !== d.q.join()) return null;
+      if (!gr.w) gr.w = K.WELTEN[d.w] ? d.w : "meer";
     }
     const anzahl = K.istTag(g) ? K.FRAGEN_PRO_TAG : gr.q.length;
     const me = K.ich(), neu = [];
