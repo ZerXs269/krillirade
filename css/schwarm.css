@@ -1,1 +1,18 @@
 /* Krilliarde – Schwarm (lebende Schrift und Piktogramme aus Pixel-Krill). */
+/* Eine einzige Fläche: auf der Startseite direkt über dem Meer und unter dem Inhalt (z-index 0, steht im DOM hinter #meer),
+   während einer Schrift ganz oben (.vorn). Ohne Aufgabe ist sie verschwunden (display: none). */
+#schwarm {
+  position: fixed; inset: 0; z-index: 0;
+  width: 100%; height: 100%;
+  display: none;
+  pointer-events: none;
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+}
+#schwarm.an { display: block; }
+#schwarm.vorn { z-index: 34; }
+
+/* Schmale Bildschirme: neben der Spalte ist kein Platz, der Schwarm formt das Piktogramm über der Logo-Figur.
+   Die blendet dafür weich ab (die Canvas liegt unter dem Inhalt und scheint dann durch). */
+.logo-krill svg { transition: opacity .3s; }
+body.schwarm-ersetzt-logo .logo-krill svg { opacity: .16; }
