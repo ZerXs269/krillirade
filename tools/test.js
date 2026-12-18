@@ -105,6 +105,16 @@ test("Unsinn wird abgelehnt, knapp daneben gibt einen Vorschlag", () => {
   const r = K.pruefe(frage("deutsches Bundesland"), "Hesxxn");
   wahr(!r.ok && r.grund === "fast" && r.vorschlag.anzeige === "Hessen", "erwartet: Vorschlag Hessen");
 });
+test("kurze Wörter werden nicht still verbogen, mehrdeutige Anfänge nicht ergänzt", () => {
+  // Nemo ist nicht Nero: bei 4 Buchstaben gibt es nur die Rückfrage, keine stillen Punkte
+  const r = K.pruefe(frage("Bösewicht aus einem Disney"), "Nemo");
+  wahr(!r.ok && r.grund === "fast" && r.vorschlag, "Nemo darf nicht als Nero durchgehen");
+  gleich(antwort("Nenne eine Insel.", "Sült"), "✗fast");
+  // „Golden“ kann Golden Retriever oder Goldendoodle sein – zählt nur, weil es als Kurzform eingetragen ist
+  gleich(antwort("Nenne eine Hunderasse.", "Golden"), "Golden Retriever");
+  gleich(antwort("Nenne eine Hunderasse.", "Tibet"), "✗unbekannt");
+  gleich(antwort("deutsches Bundesland", "Mecklenburg"), "Mecklenburg-Vorpommern");
+});
 test("Buchstaben-Fragen lehnen falsche Anfangsbuchstaben ab", () => {
   gleich(antwort("Land, das mit „B“ beginnt", "Deutschland"), "✗buchstabe");
   gleich(antwort("Land, das mit „B“ beginnt", "Belgien"), "Belgien");

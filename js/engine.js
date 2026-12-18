@@ -314,7 +314,9 @@ window.K = window.K || {};
       .replace(/(.)\1+/g, "$1");
   }
   const ENDUNGEN = ["innen", "in", "en", "es", "er", "n", "e", "s"];
-  function maxFehler(len) { return len <= 3 ? 0 : len <= 6 ? 1 : len <= 10 ? 2 : 3; }
+  // Kurze Wörter (bis 4 Buchstaben) werden nicht still korrigiert: ein Buchstabe daneben ist dort meist ein
+  // anderes Wort (Nemo/Nero, Gras/Glas). Bei 4 Buchstaben gibt es stattdessen die Rückfrage „Meintest du …?“.
+  function maxFehler(len) { return len <= 4 ? 0 : len <= 6 ? 1 : len <= 10 ? 2 : 3; }
   function besser(a, b) { return !b || a.d < b.d || (a.d === b.d && a.e.nr < b.e.nr); }
 
   K.pruefe = function (frage, eingabe) {
@@ -346,7 +348,7 @@ window.K = window.K || {};
         if (Math.abs(key.length - wort.length) > max + 1) continue;
         const d = lev(wort, key, max + 1);
         if (d <= max) { if (besser({ d, e: ent }, best)) best = { d, e: ent }; }
-        else if (d === max + 1 && key.length >= 5 && besser({ d, e: ent }, knapp)) knapp = { d, e: ent };
+        else if (d === max + 1 && key.length >= 4 && besser({ d, e: ent }, knapp)) knapp = { d, e: ent };
       }
     };
     pruefeMap(frage.index, n);
@@ -354,9 +356,10 @@ window.K = window.K || {};
     if (best) return treffer(best.e, "tippfehler");
     // 5. Autovervollständigen: eindeutiger Anfang eines langen Namens („Mecklenburg“ → Mecklenburg-Vorpommern)
     if (n.length >= 5) {
-      const kandidaten = new Set();
-      for (const [key, ent] of frage.index) if (key.startsWith(n) && n.length >= key.length * 0.5) kandidaten.add(ent);
-      if (kandidaten.size === 1) return treffer([...kandidaten][0], "ergaenzt");
+      // Nur wenn sonst keine Antwort so anfängt: „Golden“ kann Golden Retriever oder Goldendoodle sein.
+      const kandidaten = new Set(), alle = new Set();
+      for (const [key, ent] of frage.index) if (key.startsWith(n)) { alle.add(ent); if (n.length >= key.length * 0.5) kandidaten.add(ent); }
+      if (kandidaten.size === 1 && alle.size === 1) return treffer([...kandidaten][0], "ergaenzt");
     }
     // 6. Mehrere Wörter: ein Wort ist eine gültige Antwort („Super Mario“ → Mario)
     const roh = String(eingabe).split(/[\s\-\/,+]+/).filter(Boolean);
