@@ -22,7 +22,7 @@
   let lobbyG = null;     // Duell, das gerade in der Lobby angezeigt wird
   let letzteSekunde = 99;
 
-  const heute = K.heuteNummer();
+  let heute = K.heuteNummer();
   const params = new URLSearchParams(location.search);
   const urlTag = parseInt(params.get("tag"), 10);
   let tagNr = urlTag >= 1 && urlTag <= heute ? urlTag : heute;
@@ -37,6 +37,17 @@
   }
   if (params.has("d") || params.has("welt")) {
     try { history.replaceState(null, "", location.pathname + (tagNr !== heute ? "?tag=" + tagNr : "")); } catch (e) { /* egal */ }
+  }
+
+  function setzeUrl() {
+    try { history.replaceState(null, "", location.pathname + (tagNr !== heute ? "?tag=" + tagNr : "")); } catch (e) { /* egal */ }
+  }
+  // Archiv: einen anderen Tag auf die Startseite holen (1 … heute)
+  function geheZuTag(nr) {
+    nr = parseInt(nr, 10);
+    tagNr = nr >= 1 && nr <= heute ? nr : heute;
+    setzeUrl();
+    startseite();
   }
 
   function zeige(id) {
@@ -98,6 +109,7 @@
     const meta = document.querySelector('meta[name="theme-color"]');
     if (meta) meta.setAttribute("content", id === "mine" ? "#2a2119" : "#05223d");
     document.querySelectorAll(".welt-tab").forEach(b => b.setAttribute("aria-selected", String(b.dataset.welt === id)));
+    K.melde("welt", { welt: id });
   }
   function setzeWelt(id, animiert) {
     if (id === welt && document.body.dataset.welt === id) return Promise.resolve();
@@ -112,6 +124,9 @@
     clearInterval(countdown);
     document.body.classList.remove("knapp");
     setzeTiefe(0);
+    // Seite über Mitternacht offen gelassen? Dann auf den neuen Tag springen.
+    const jetzt = K.heuteNummer();
+    if (jetzt !== heute) { if (tagNr === heute) tagNr = jetzt; heute = jetzt; setzeUrl(); }
     const w = W(), g = K.tagGruppe(welt, tagNr);
     const fs = speicher.lies(K.fortschrittKey(g));
     const datum = K.datumVon(tagNr);
@@ -141,6 +156,7 @@
     });
     duellListe();
     zeige("start");
+    K.melde("start", { welt, tagNr, heute });
   }
 
   function duellListe() {
@@ -157,9 +173,10 @@
   }
 
   /* ---------------- Duell-Lobby ---------------- */
-  function neuesDuell() {
+  // opt.kats: Themenrunde (nur diese Kategorien)
+  function neuesDuell(opt) {
     G.ton("klick", welt);
-    lobby(K.neuesDuell(K.zufallsFragen(welt), null, welt));
+    lobby(K.neuesDuell(K.zufallsFragen(welt, opt), null, welt));
   }
 
   async function lobby(g) {
@@ -243,23 +260,32 @@
     const key = K.fortschrittKey(g);
     const fs = speicher.lies(key) || { antworten: [], fertig: false, offen: -1 };
     // Seite neu geladen, während eine Frage lief? Die zählt dann als "Luft alle".
-    if (!fs.fertig && fs.offen === fs.antworten.length && fs.offen >= 0) {
+    let nachgeholt = false;
+    if (!fs.fertig && fs.offen === fs.antworten.length && fs.offen >= 0 && fs.antworten.length < fragen.length) {
       fs.antworten.push({ eingabe: "", anzeige: "", stufe: "nix" });
       fs.offen = -1;
+      nachgeholt = true;
     }
+    const warFertig = !!fs.fertig;
     if (fs.antworten.length >= fragen.length) fs.fertig = true;
     speicher.schreib(key, fs);
     if (!K.istTag(g)) K.merkeGruppe(g);
     S = { modus: K.istTag(g) ? "tag" : "duell", g, key, welt: K.weltVon(g), nr: K.istTag(g) ? K.tagVon(g) : null,
           fragen, antworten: fs.antworten, idx: fs.antworten.length, m: K.meter(summe(fs.antworten)) };
+    if (nachgeholt) {
+      const nr = fs.antworten.length - 1;
+      K.melde("antwort", { runde: S, frage: fragen[nr], nr, eintrag: null, stufe: "nix", eingabe: "", korrigiert: false, nachgeholt: true });
+    }
+    if (fs.fertig && !warFertig) K.melde("rundeFertig", { runde: S, meter: S.m });
     if (fs.fertig) return ergebnis();
     zeige("spiel");
     zeigeFrage();
   }
   function starteTag() { G.ton("klick", welt); starteRunde(K.tagGruppe(welt, tagNr)); }
-  function starteEndlos() {
+  function starteEndlos(opt) {
     G.ton("klick", welt);
-    S = { modus: "endlos", g: null, key: null, welt, fragen: K.zufallsFragen(welt), antworten: [], idx: 0, m: 0 };
+    const kats = opt && Array.isArray(opt.kats) && opt.kats.length ? opt.kats.slice() : null;
+    S = { modus: "endlos", g: null, key: null, welt, kats, fragen: K.zufallsFragen(welt, { kats }), antworten: [], idx: 0, m: 0 };
     zeige("spiel");
     zeigeFrage();
   }
@@ -295,8 +321,10 @@
     const inp = $("antwort");
     inp.value = ""; inp.disabled = false;
     setTimeout(() => inp.focus(), 30);
+    vorschlag = null;
     sichere(S.idx);
     starteTimer();
+    K.melde("frage", { runde: S, frage: f, nr: S.idx });
   }
 
   function starteTimer() {
@@ -331,6 +359,9 @@
     ev.preventDefault();
     if (!timer) return;
     const inp = $("antwort");
+    // „Meintest du …?“ steht da und die Eingabe ist unverändert: nochmal Enter übernimmt den Vorschlag
+    if (vorschlag && vorschlag.eingabe === inp.value) return beantwortet(vorschlag.eintrag, vorschlag.eingabe, { tippfehler: true });
+    vorschlag = null;
     const r = K.pruefe(S.fragen[S.idx], inp.value);
     if (r.ok) return beantwortet(r.eintrag, inp.value, r);
     const sprueche = SPRUECHE_UNBEKANNT[welt];
@@ -338,7 +369,7 @@
     if (r.grund === "leer") txt = "Erst was eintippen 😉";
     if (r.grund === "buchstabe") txt = `Muss mit „${esc(S.fragen[S.idx].buchstabe)}“ anfangen!`;
     if (r.grund === "fast") {
-      txt = `Fast! Meintest du <button type="button" class="vorschlag" id="btnVorschlag">${esc(r.vorschlag.anzeige)}</button>?`;
+      txt = `Fast! Meintest du <button type="button" class="vorschlag" id="btnVorschlag">${esc(r.vorschlag.anzeige)}</button>? <small class="hinweis">(nochmal ↵ übernimmt)</small>`;
       vorschlag = { eintrag: r.vorschlag, eingabe: inp.value };
     }
     $("meldung").innerHTML = txt;
@@ -352,10 +383,12 @@
     stoppeTimer();
     const f = S.fragen[S.idx];
     const stufe = eintrag ? eintrag.stufe : "nix";
+    const zoneVorher = K.zone(S.m, welt);
     S.antworten.push({ eingabe: eingabe || "", anzeige: eintrag ? eintrag.anzeige : "", stufe });
     sichere(-1);
     S.idx++;
     hudAktualisieren();
+    const zoneJetzt = K.zone(S.m, welt);
 
     const s = st(stufe), pts = K.STUFEN[stufe].pts;
     $("antwort").disabled = true;
@@ -374,8 +407,16 @@
       : (stufe === "krill" ? "Tiefer geht's nicht. Respekt. 🦐" : "");
     $("btnWeiter").textContent = S.idx >= S.fragen.length ? "Zum Ergebnis ↵" : "Weiter ↵";
     effektFuerStufe(stufe);
+    if (zoneJetzt !== zoneVorher) {
+      if (G.zonenwechsel) G.zonenwechsel(zoneJetzt, welt);
+      K.melde("zone", { runde: S, zone: zoneJetzt, welt });
+    }
     weiterSperre = performance.now() + 450;
     setTimeout(() => $("btnWeiter").focus(), 460);
+    $("auflExtras").innerHTML = "";
+    K.melde("antwort", { runde: S, frage: f, nr: S.idx - 1, eintrag: eintrag || null, stufe, eingabe: eingabe || "",
+      korrigiert: !!korr, nachgeholt: false });
+    if (S.idx >= S.fragen.length) K.melde("rundeFertig", { runde: S, meter: S.m });
   }
 
   const MINE_FARBEN = {
@@ -410,11 +451,12 @@
   function weiter() {
     if (performance.now() < weiterSperre) return;
     G.ton("klick", welt);
-    if (S.idx >= S.fragen.length) ergebnis(); else zeigeFrage();
+    if (S.idx >= S.fragen.length) ergebnis(true); else zeigeFrage();
   }
 
   /* ---------------- Ergebnis ---------------- */
-  function ergebnis() {
+  // frisch = Runde wurde gerade eben beendet (nicht nur ein altes Ergebnis wieder geöffnet)
+  function ergebnis(frisch) {
     stoppeTimer();
     const m = K.meter(summe(S.antworten));
     const z = K.zone(m, welt), w = W();
@@ -444,11 +486,14 @@
         const s = Math.max(0, Math.floor((morgen - jetzt) / 1000));
         const p = n => String(n).padStart(2, "0");
         const was = welt === "mine" ? "Nächste Tagesgrabung" : "Nächster Tagestauchgang";
+        if (K.heuteNummer() > S.nr) { $("naechster").textContent = `${was} ist da! Ab zur Startseite.`; clearInterval(countdown); return; }
         $("naechster").textContent = `${was} in ${p(Math.floor(s / 3600))}:${p(Math.floor(s / 60) % 60)}:${p(s % 60)}`;
       };
       upd(); countdown = setInterval(upd, 1000);
     } else $("naechster").textContent = "";
+    $("ergExtras").innerHTML = "";
     zeige("ergebnis");
+    K.melde("ergebnis", { runde: S, meter: m, frisch: !!frisch, gewonnen });
     setTimeout(() => {
       if (gewonnen) {
         G.ton("sieg", welt);
@@ -555,8 +600,8 @@
 
   /* ---------------- Verdrahtung ---------------- */
   $("btnTag").addEventListener("click", starteTag);
-  $("btnDuell").addEventListener("click", neuesDuell);
-  $("btnEndlos").addEventListener("click", starteEndlos);
+  $("btnDuell").addEventListener("click", () => neuesDuell());
+  $("btnEndlos").addEventListener("click", () => starteEndlos());
   document.querySelectorAll(".welt-tab").forEach(b => b.addEventListener("click", async () => {
     if (b.dataset.welt === welt) return;
     await setzeWelt(b.dataset.welt, true);
@@ -572,7 +617,10 @@
   $("nameDuell").addEventListener("keydown", ev => { if (ev.key === "Enter") { ev.preventDefault(); duellStarten(); } });
   $("nameDuell").addEventListener("change", () => K.setzeName($("nameDuell").value));
   $("ergName").addEventListener("change", () => { K.setzeName($("ergName").value); if (S && S.g) rangliste(); });
-  $("btnNochmal").addEventListener("click", () => (S && S.modus === "duell" ? neuesDuell() : starteEndlos()));
+  $("btnNochmal").addEventListener("click", () => {
+    const opt = S && S.modus === "endlos" && S.kats ? { kats: S.kats } : undefined; // Themenrunde bleibt Themenrunde
+    if (S && S.modus === "duell") neuesDuell(); else starteEndlos(opt);
+  });
   $("btnHome").addEventListener("click", () => { G.ton("klick", welt); startseite(); });
   $("antwortForm").addEventListener("submit", absenden);
   $("meldung").addEventListener("click", ev => {
@@ -592,6 +640,14 @@
       ev.preventDefault(); weiter();
     }
   });
+
+  /* ---------------- Schnittstelle für Zusatz-Module (js/profil.js, js/extras.js) ---------------- */
+  K.ui = {
+    welt: () => welt, tagNr: () => tagNr, heute: () => heute, zustand: () => S,
+    startseite, geheZuTag, starteTag, starteEndlos, neuesDuell, starteRunde, lobby, setzeWelt,
+    toast, esc, fmt, stufe: st, emojis, summe
+  };
+  K._ui = K.ui; // alter Name, für Tests
 
   /* ---------------- Los geht's ---------------- */
   K.init();
@@ -617,5 +673,4 @@
   } else {
     startseite();
   }
-  K._ui = { starteTag, starteEndlos, starteRunde, lobby, neuesDuell, setzeWelt, zustand: () => S, welt: () => welt }; // für Tests
 })(window.K);

@@ -422,6 +422,14 @@ body[data-welt="mine"] .ton-knopf { background: rgba(18, 13, 8, .75); border-col
 body[data-welt="mine"] .unterzeile, body[data-welt="mine"] footer { text-shadow: 2px 2px 0 rgba(0,0,0,.85); }
 body[data-welt="mine"] #vignette { box-shadow: inset 0 0 120px 30px rgba(255, 90, 20, .55); }
 
+/* ---------- Andockstellen der Zusatz-Module ---------- */
+.start-profil:empty, .start-extras:empty, .aufl-extras:empty, .erg-extras:empty { display: none; }
+.start-extras { display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: 8px; margin-top: 12px; }
+.start-extras .btn { margin-top: 0; padding: 11px 6px; font-size: 10px; }
+.aufl-extras { margin: 10px 0 2px; }
+.erg-extras { margin: 12px 0 4px; }
+.meldung .hinweis { display: block; font-size: 13px; color: var(--mittel); margin-top: 4px; }
+
 @media (max-width: 420px) {
   body { font-size: 17px; }
   .welt-tab { font-size: 9px; padding: 10px 4px; }

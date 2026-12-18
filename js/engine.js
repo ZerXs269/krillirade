@@ -30,7 +30,8 @@ window.K = window.K || {};
       id: "meer", name: "Krilliarde", logo: "KRILLIARDE", einheit: "m", icon: "🌊", tagKuerzel: "t",
       plaene: [
         { ab: 1, v: 1, seed: "krilliarde" },    // 18.12.2026: Startfragen
-        { ab: 2, v: 2, seed: "krilliarde-v2" }  // 19.12.2026: großer Ausbau, weniger Länder
+        { ab: 2, v: 2, seed: "krilliarde-v2" }, // 19.12.2026: großer Ausbau, weniger Länder
+        { ab: 3, v: 3, seed: "krilliarde-v3" }  // 20.12.2026: Themenpakete (js/fragen-v3-*.js)
       ],
       stufen: K.STUFEN,
       zonen: [
@@ -50,7 +51,10 @@ window.K = window.K || {};
     },
     mine: {
       id: "mine", name: "Krillmirade", logo: "KRILLMIRADE", einheit: "Blöcke", icon: "⛏️", tagKuerzel: "m",
-      plaene: [{ ab: 1, v: 1, seed: "krillmirade" }],
+      plaene: [
+        { ab: 1, v: 1, seed: "krillmirade" },
+        { ab: 3, v: 2, seed: "krillmirade-v2" } // 20.12.2026: zweites Fragenpaket (js/fragen-mine-v2-*.js)
+      ],
       stufen: {
         plankton: { name: "Erdklumpen",                pts: 10,  emoji: "🟫", farbe: "#d2935f", text: "Das hätte jeder gesagt." },
         besser:   { name: "Besserwisser",              pts: 15,  emoji: "🤓", farbe: "#f6d743", text: "Die „ausgefallene“ Antwort, die alle kennen." },
@@ -77,6 +81,18 @@ window.K = window.K || {};
     }
   };
   K.welt = id => K.WELTEN[id] || K.WELTEN.meer;
+
+  /* ---------------- Ereignisse ----------------
+     Zusatz-Module (Logbuch, Archiv, …) hängen sich hier ein, statt die Oberfläche umzubauen.
+     K.an("antwort", daten => …) abonniert, K.melde("antwort", daten) löst aus.
+     Ein Fehler in einem Modul darf das Spiel nie anhalten, deshalb try/catch. */
+  const HOERER = {};
+  K.an = function (name, fn) { (HOERER[name] = HOERER[name] || []).push(fn); };
+  K.melde = function (name, daten) {
+    (HOERER[name] || []).forEach(fn => {
+      try { fn(daten || {}); } catch (e) { if (window.console) console.error("Modul-Fehler bei „" + name + "“:", e); }
+    });
+  };
 
   /* ---------------- Text-Helfer ---------------- */
   const ARTIKEL = /^(der|die|das|den|dem|des|ein|eine|einen|the)\s+/;
@@ -410,11 +426,26 @@ window.K = window.K || {};
     const reihe = reihenfolge(pool, rng(hash(p.seed + "-zyklus-" + z)));
     return entzerre(reihe.slice(pos * K.FRAGEN_PRO_TAG, (pos + 1) * K.FRAGEN_PRO_TAG));
   };
-  K.zufallsFragen = function (weltId) {
+  // opt.kats: nur Fragen aus diesen Kategorien (Themenrunde). Zu wenige? Dann wird mit dem Rest aufgefüllt.
+  K.zufallsFragen = function (weltId, opt) {
     weltId = weltId || "meer";
-    const pool = K.pool(weltId, K.aktuelleVersion(weltId));
+    const alle = K.pool(weltId, K.aktuelleVersion(weltId));
+    const kats = opt && Array.isArray(opt.kats) && opt.kats.length ? opt.kats : null;
     const r = rng((Math.random() * 4294967296) >>> 0);
-    return entzerre(reihenfolge(pool, r).slice(0, K.FRAGEN_PRO_TAG));
+    if (!kats) return entzerre(reihenfolge(alle, r).slice(0, K.FRAGEN_PRO_TAG));
+    // Themenrunde: die gewählten Kategorien gleichmäßig gemischt
+    const fragen = reihenfolge(alle.filter(f => kats.includes(f.kat)), r).slice(0, K.FRAGEN_PRO_TAG);
+    if (fragen.length < K.FRAGEN_PRO_TAG) {
+      const rest = mische(alle.filter(f => !kats.includes(f.kat)), r);
+      while (fragen.length < K.FRAGEN_PRO_TAG && rest.length) fragen.push(rest.pop());
+    }
+    return entzerre(fragen);
+  };
+  // Kategorien einer Welt mit Fragenzahl, häufigste zuerst: [{ kat, n }]
+  K.kategorien = function (weltId) {
+    const z = {};
+    K.pool(weltId || "meer", K.aktuelleVersion(weltId || "meer")).forEach(f => { z[f.kat] = (z[f.kat] || 0) + 1; });
+    return Object.keys(z).map(kat => ({ kat, n: z[kat] })).sort((a, b) => b.n - a.n || a.kat.localeCompare(b.kat, "de"));
   };
 
   /* ---------------- Tiefe & Zonen ---------------- */

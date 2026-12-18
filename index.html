@@ -10,6 +10,11 @@
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/press-start-2p@5/index.css">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/pixelify-sans@5/index.css">
   <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="css/effekte.css">
+  <link rel="stylesheet" href="css/profil.css">
+  <link rel="stylesheet" href="css/extras.css">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="apple-touch-icon" href="icons/icon-180.png">
 </head>
 <body data-welt="meer">
   <!-- Hintergrund: Meer (Farbsäule, die beim Abtauchen nach oben wandert) oder Blockwelt -->
@@ -33,11 +38,13 @@
       <p class="unterzeile" id="unterzeile">Das inoffizielle deutsche Tiefsee-Ratespiel.<br>Je seltener deine Antwort, desto tiefer tauchst du.</p>
 
       <div class="karte start-karte">
+        <div id="startProfil" class="start-profil"></div><!-- Serie & Kurzstatistik (js/profil.js) -->
         <div id="tagesInfo" class="tages-info"></div>
         <div id="tagesFreunde" class="tages-freunde"></div>
         <button id="btnTag" class="btn primaer"></button>
         <button id="btnDuell" class="btn">⚔️ Duell mit Freunden</button>
         <button id="btnEndlos" class="btn">Endlos-Tauchgang</button>
+        <div id="startExtras" class="start-extras"></div><!-- Knöpfe der Zusatz-Module: Logbuch, Archiv, Themenrunde -->
         <button id="btnRegeln" class="btn link">Wie geht das?</button>
       </div>
 
@@ -102,6 +109,7 @@
           <div class="aufl-antwort" id="auflAntwort"></div>
           <div class="aufl-korrektur" id="auflKorrektur"></div>
           <div class="aufl-tiefer" id="auflTiefer"></div>
+          <div id="auflExtras" class="aufl-extras"></div><!-- wird bei jeder Auflösung geleert; Module füllen es im Ereignis „antwort“ -->
           <button id="btnWeiter" class="btn primaer">Weiter ↵</button>
         </div>
       </div>
@@ -115,6 +123,7 @@
         <div class="erg-tiefe" id="ergTiefe"></div>
         <div class="erg-zone" id="ergZone"></div>
         <div class="erg-emojis" id="ergEmojis"></div>
+        <div id="ergExtras" class="erg-extras"></div><!-- wird bei jedem Ergebnis geleert; Module füllen es im Ereignis „ergebnis“ -->
         <div class="rang-box versteckt" id="rangBox">
           <h3>Rangliste</h3>
           <div class="sieger" id="rangSieger"></div>
@@ -151,13 +160,25 @@
 
   <footer id="fusszeile">Inoffizielles Fan-Projekt, inspiriert von <i>Krillion</i>. Nur zum Spaß, keine Verbindung zum Original.</footer>
 
+  <!-- Fragen: Reihenfolge NIE ändern und neue Dateien nur hinten anhängen (sonst ändern sich alte Tagespläne) -->
   <script src="js/listen.js"></script>
   <script src="js/fragen.js"></script>
   <script src="js/fragen-neu.js"></script>
   <script src="js/fragen-mine.js"></script>
+  <script src="js/fragen-v3-geo.js"></script>
+  <script src="js/fragen-v3-wissen.js"></script>
+  <script src="js/fragen-v3-kultur.js"></script>
+  <script src="js/fragen-v3-games.js"></script>
+  <script src="js/fragen-v3-alltag.js"></script>
+  <script src="js/fragen-v3-natur.js"></script>
+  <script src="js/fragen-mine-v2-a.js"></script>
+  <script src="js/fragen-mine-v2-b.js"></script>
+  <!-- Spiel -->
   <script src="js/engine.js"></script>
   <script src="js/duell.js"></script>
   <script src="js/grafik.js"></script>
+  <script src="js/profil.js"></script>
+  <script src="js/extras.js"></script>
   <script src="js/spiel.js"></script>
 </body>
 </html>
