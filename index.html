@@ -28,12 +28,36 @@
 
       <div class="karte start-karte">
         <div id="tagesInfo" class="tages-info"></div>
+        <div id="tagesFreunde" class="tages-freunde"></div>
         <button id="btnTag" class="btn primaer"></button>
+        <button id="btnDuell" class="btn">⚔️ Duell mit Freunden</button>
         <button id="btnEndlos" class="btn">Endlos-Tauchgang</button>
         <button id="btnRegeln" class="btn link">Wie geht das?</button>
       </div>
 
+      <div class="karte duelle versteckt" id="duelle">
+        <h3>Deine Duelle</h3>
+        <div id="duellListe"></div>
+      </div>
+
       <div class="legende" id="legende"></div>
+    </section>
+
+    <!-- DUELL-LOBBY -->
+    <section id="duell" class="screen versteckt">
+      <div class="karte duell-karte">
+        <div class="kat" id="duellCode">Duell</div>
+        <h2 class="duell-titel" id="duellTitel"></h2>
+        <p class="duell-text" id="duellText"></p>
+        <div id="duellLeute"></div>
+        <label class="name-zeile">Dein Name
+          <input id="nameDuell" type="text" maxlength="20" autocomplete="nickname" spellcheck="false" placeholder="z. B. Lena">
+        </label>
+        <button id="btnDuellStart" class="btn primaer">Abtauchen!</button>
+        <button id="btnDuellEinladen" class="btn">Einladungslink teilen</button>
+        <div class="meldung" id="duellMeldung" aria-live="polite"></div>
+        <button id="btnDuellHome" class="btn link">Zur Startseite</button>
+      </div>
     </section>
 
     <!-- SPIEL -->
@@ -84,7 +108,17 @@
         <div class="erg-tiefe" id="ergTiefe"></div>
         <div class="erg-zone" id="ergZone"></div>
         <div class="erg-emojis" id="ergEmojis"></div>
-        <button id="btnTeilen" class="btn primaer">Ergebnis kopieren</button>
+        <div class="rang-box versteckt" id="rangBox">
+          <h3>Rangliste</h3>
+          <div class="sieger" id="rangSieger"></div>
+          <ol class="rang" id="rangListe"></ol>
+          <p class="rang-tipp" id="rangTipp"></p>
+          <details class="vergleich" id="rangVergleich"><summary>Antworten vergleichen</summary><div id="rangVergleichInhalt"></div></details>
+        </div>
+        <label class="name-zeile">Dein Name
+          <input id="ergName" type="text" maxlength="20" autocomplete="nickname" spellcheck="false" placeholder="z. B. Lena">
+        </label>
+        <button id="btnTeilen" class="btn primaer">Ergebnis teilen</button>
         <div class="meldung" id="teilenMeldung" aria-live="polite"></div>
         <ol class="erg-liste" id="ergListe"></ol>
         <div class="naechster" id="naechster"></div>
@@ -105,16 +139,21 @@
       <li>Kennt das Spiel deine Antwort nicht, kostet dich das nur Zeit – einfach nochmal probieren.</li>
       <li>Kleine Tippfehler und fehlende Umlaute sind egal.</li>
       <li>Im <b>Endlos-Tauchgang</b> kannst du so oft spielen, wie du willst.</li>
+      <li><b>Mit Freunden:</b> Teil deinen Ergebnis-Link in der Gruppe. Wer ihn öffnet, taucht dieselben Fragen und sieht danach die <b>Rangliste</b>. Wer am tiefsten taucht, gewinnt.</li>
+      <li><b>⚔️ Duell:</b> 7 Zufallsfragen nur für eure Runde. Schickt euch nach dem Tauchgang gegenseitig den Link – jeder Link bringt alle Ergebnisse mit, die der Absender kennt.</li>
     </ul>
     <div id="regelnLegende" class="legende in-dialog"></div>
     <button class="btn primaer" id="btnRegelnZu">Alles klar, abtauchen!</button>
   </dialog>
+
+  <div id="toast" class="toast versteckt" role="status" aria-live="polite"></div>
 
   <footer>Inoffizielles Fan-Projekt, inspiriert von <i>Krillion</i>. Nur zum Spaß, keine Verbindung zum Original.</footer>
 
   <script src="js/listen.js"></script>
   <script src="js/fragen.js"></script>
   <script src="js/engine.js"></script>
+  <script src="js/duell.js"></script>
   <script src="js/spiel.js"></script>
 </body>
 </html>
