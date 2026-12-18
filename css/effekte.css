@@ -100,3 +100,10 @@
   .zonen-banner.an { animation: none; opacity: 1; transform: none; }
   .tm-fuell, .tm-marker { transition: none; }
 }
+
+/* ---------- Licht, Dunkelheit, Meeresleuchten, Luft-Blende (gehört zu js/grafik.js) ---------- */
+/* Drei Ebenen zwischen Szene (#meer, z 0) und Bedienung (#app, z 1; im DOM davor eingefügt). */
+.licht-ebene { position: fixed; left: 0; top: 0; z-index: 1; pointer-events: none; display: none; }
+.licht-ebene.pix { image-rendering: pixelated; image-rendering: crisp-edges; image-rendering: pixelated; }
+/* Die schließende Blende übernimmt den Herzschlag: der rote Rand pulsiert dann nicht zusätzlich, sondern bleibt leise stehen */
+body.luft-aktiv.knapp #vignette { animation: none; opacity: .3; }

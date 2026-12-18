@@ -257,7 +257,7 @@ window.K = window.K || {};
       cx.setTransform(szene.dpr, 0, 0, szene.dpr, 0, 0);
       cx.imageSmoothingEnabled = false;
     });
-    baueDunkel(); baueBoden();
+    baueDunkel(); baueBoden(); groesseLicht();
   }
 
   /* =================== Hintergrund-Partikel =================== */
@@ -420,6 +420,7 @@ window.K = window.K || {};
       const k = spawnKreatur(); if (k) kreaturen.push(k);
     }
     szene.kreaturen = szene.kreaturen.filter(k => k.x > -(k.b || 160) - 40 && k.x < W + (k.b || 160) + 40 && k.y > -(k.b || 80) && k.y < H + (k.b || 80));
+    reagiere(dt);
     szene.kreaturen.forEach(k => {
       k.ph += dt;
       if (k.art === "schwarm") {
@@ -488,9 +489,10 @@ window.K = window.K || {};
       } else if (k.art === "qualle") {
         k.y += k.v * dt * (0.6 + 0.4 * Math.max(0, Math.sin(k.ph * 2)));
         const s = 3, x = Math.round(k.x), y = Math.round(k.y), puls = Math.sin(k.ph * 2) > 0 ? 1 : 0;
-        cx.fillStyle = `rgba(${k.farbe},.45)`;
+        const lb = k.leucht > 0 ? k.leucht : 0;
+        cx.fillStyle = `rgba(${k.farbe},${.45 + .45 * lb})`;
         cx.fillRect(x - 4 * s, y, 8 * s, s); cx.fillRect(x - 5 * s - puls * s, y + s, (10 + puls * 2) * s, 2 * s);
-        cx.fillStyle = `rgba(${k.farbe},.25)`;
+        cx.fillStyle = `rgba(${k.farbe},${.25 + .5 * lb})`;
         for (let i = -3; i <= 3; i += 2) {
           for (let j = 0; j < 5; j++) cx.fillRect(x + i * s + Math.round(Math.sin(k.ph * 3 + j + i) * 2), y + (3 + j * 1.6) * s, s, s);
         }
@@ -811,7 +813,7 @@ window.K = window.K || {};
       cx.fillStyle = "#fff7c2"; cx.fillRect(Math.round(fx - 1), Math.round(y + bs * .33), 2, 2);
     }
     // Dunkelheit mit Helmlampe
-    const dunkel = Math.min(.8, Math.max(0, (t - .015) * 2.2));
+    const dunkel = Math.min(.18, Math.max(0, (t - .015) * 2.2)); // der Rest kommt aus der Licht-Ebene (ab 1.000 m)
     if (dunkel > 0 && dunkelCv) {
       cx.globalAlpha = dunkel; cx.drawImage(dunkelCv, 0, 0, W, H); cx.globalAlpha = 1;
     }
@@ -882,11 +884,125 @@ window.K = window.K || {};
     b.style.background = farbe;
     b.classList.remove("an"); void b.offsetWidth; b.classList.add("an");
   };
-  // Pixel-Überblendung beim Weltwechsel: deckt zu, ruft mitte() auf, deckt wieder auf
+  // Weltwechsel: zudecken → genau einmal mitte() → aufdecken (bei ruhig sofort mitte()).
+  // Nach Meer: Fluten (Wasser steigt mit Wellenkrone, löst sich gerastert von unten nach oben auf).
+  // In die Mine: Zumauern (Blockreihen krachen herunter, die Mauer bricht von der Mitte her auf).
+  // Das Ziel steht in der Farbe (spiel.js: Mine #1c140c, Meer #03162b); sonst zählt die andere Welt als Ziel.
+  const WECHSEL_ZU = 400, WECHSEL_AUF = 480;
   G.ueberblende = function (farbe, mitte) {
     if (G.ruhig) { mitte(); return; }
-    szene.wechsel = { start: performance.now(), farbe, mitte, erledigt: false };
+    const alt = szene.wechsel;
+    if (alt && !alt.erledigt) { alt.erledigt = true; try { alt.mitte(); } catch (e) { console.error(e); } }
+    let mine = szene.welt !== "mine";
+    const m = /^#([0-9a-f]{2})[0-9a-f]{2}([0-9a-f]{2})$/i.exec(String(farbe));
+    if (m) mine = parseInt(m[1], 16) > parseInt(m[2], 16);
+    szene.wechsel = { start: performance.now(), farbe, mitte, erledigt: false, mine, wackelt: false };
   };
+  const BRICK = { cv: null, w: 0, h: 0 };
+  function ziegel(bw, bh) {
+    if (BRICK.cv && BRICK.w === bw && BRICK.h === bh) return BRICK.cv;
+    const BASIS = ["#5b5148", "#554b43", "#625850", "#4f463e", "#5d544b", "#665b51"];
+    const cv = BRICK.cv = BASIS.map((f, v) => {
+      const c = document.createElement("canvas"); c.width = bw; c.height = bh;
+      const x = c.getContext("2d");
+      x.fillStyle = "#1c140c"; x.fillRect(0, 0, bw, bh);                 // Fuge
+      x.fillStyle = f; x.fillRect(2, 2, bw - 4, bh - 4);
+      x.fillStyle = "rgba(255,240,220,.16)"; x.fillRect(2, 2, bw - 4, 3); x.fillRect(2, 2, 3, bh - 4);
+      x.fillStyle = "rgba(0,0,0,.28)"; x.fillRect(2, bh - 5, bw - 4, 3); x.fillRect(bw - 5, 2, 3, bh - 4);
+      for (let k = 0; k < 4; k++) { x.fillStyle = hash2(k, v) < .5 ? "rgba(0,0,0,.22)" : "rgba(255,240,220,.12)"; x.fillRect(6 + Math.floor(hash2(k, v + 9) * (bw - 16)), 6 + Math.floor(hash2(k + 7, v) * (bh - 14)), 4, 4); }
+      return c;
+    });
+    BRICK.w = bw; BRICK.h = bh; return cv;
+  }
+  // Wellenhöhe der Wasserkrone an der Stelle x (auf 4 px gerastert)
+  const welle = (x, zeit) => Math.round((Math.sin(x * .045 + zeit * 7) * 8 + Math.sin(x * .11 - zeit * 9) * 4) / 4) * 4;
+  function zeichneFlut(cx, W, H, zu, p, zeit) {
+    const cw = 8, spalten = Math.ceil(W / cw);
+    const blasen = (ytop, n) => {
+      cx.fillStyle = "rgba(210,242,255,.85)";
+      for (let k = 0; k < n; k++) {
+        const x = Math.round(hash2(k, 5) * W / 4) * 4, y = H - ((zeit * 150 * (.5 + hash2(k, 6)) + hash2(k, 7) * H) % (H + 20)), r = 4 + Math.floor(hash2(k, 8) * 3) * 2;
+        if (y < ytop(x) + 14 || y > H) continue;
+        const yy = Math.round(y);
+        cx.fillRect(x, yy, r, 2); cx.fillRect(x, yy + r - 2, r, 2); cx.fillRect(x, yy, 2, r); cx.fillRect(x + r - 2, yy, 2, r);
+      }
+    };
+    if (zu) {
+      const lv = (H + 28) * (p * p * (3 - 2 * p));
+      const top = x => H - lv + welle(x, zeit);
+      for (let i = 0; i < spalten; i++) {
+        const x = i * cw, y = Math.round(top(x)); if (y >= H) continue;
+        cx.fillStyle = "#eaffff"; cx.fillRect(x, y, cw, 8);
+        cx.fillStyle = "#8fdcf6"; cx.fillRect(x, y + 8, cw, 16);
+        const y2 = y + 24, c1 = Math.max(y2, Math.round(H * .5)), c2 = Math.max(y2, Math.round(H * .78));
+        if (c1 > y2) { cx.fillStyle = "#2c95cf"; cx.fillRect(x, y2, cw, c1 - y2); }
+        cx.fillStyle = "#1a78b4"; if (c2 > c1) cx.fillRect(x, c1, cw, c2 - c1);
+        cx.fillStyle = "#0f5a92"; cx.fillRect(x, Math.max(c2, y2), cw, H - Math.max(c2, y2));
+      }
+      for (let k = 0; k < 46; k++) { // Schaumkörner über der Krone
+        if (((Math.floor(zeit * 12) + k) & 3) === 0) continue;
+        const x = Math.round(hash2(k, 1) * W / 4) * 4, y = Math.round(top(x) - 4 - hash2(k, 2) * 22);
+        cx.fillStyle = "#f4ffff"; cx.fillRect(x, y, 4, 4);
+      }
+      blasen(top, 26);
+    } else {
+      const cz = 16, sp = Math.ceil(W / cz), ze = Math.ceil(H / cz), e = p * p * (3 - 2 * p);
+      const weg = (i, j) => (1 - (j + .5) / ze) < e * 1.3 - hash2(i, j + 77) * .3;
+      for (let j = 0; j < ze; j++) {
+        const f = (j + .5) / ze;
+        cx.fillStyle = f < .5 ? "#2c95cf" : f < .78 ? "#1a78b4" : "#0f5a92";
+        let i = 0;
+        while (i < sp) {
+          if (weg(i, j)) { i++; continue; }
+          let k = i; while (k < sp && !weg(k, j)) k++;
+          cx.fillRect(i * cz, j * cz, (k - i) * cz + 1, cz + 1); i = k;
+        }
+        // Wasserkante: sichtbare Zellen über einer aufgelösten Zelle schäumen
+        if (j + 1 < ze) {
+          cx.fillStyle = "#cdf3ff";
+          for (let k = 0; k < sp; k++) if (!weg(k, j) && weg(k, j + 1)) cx.fillRect(k * cz, j * cz + cz - 6, cz, 6);
+        }
+      }
+      const yb = H * (1 - e * 1.0);
+      cx.fillStyle = "rgba(220,246,255,.9)";
+      for (let k = 0; k < 40; k++) { // Blasen ziehen nach oben ab
+        const x = Math.round(hash2(k, 11) * W / 4) * 4, y = yb - (((p * 2.4 + hash2(k, 12)) % 1) * H * .45) - 8, r = 4 + Math.floor(hash2(k, 13) * 3) * 2;
+        if (y < 0 || y > H) continue;
+        const yy = Math.round(y);
+        cx.fillRect(x, yy, r, 2); cx.fillRect(x, yy + r - 2, r, 2); cx.fillRect(x, yy, 2, r); cx.fillRect(x + r - 2, yy, 2, r);
+      }
+    }
+  }
+  function zeichneMauer(cx, W, H, zu, p, w) {
+    const bw = Math.ceil(W / (W < 600 ? 6 : 16)), bh = Math.round(bw * .55), sp = Math.ceil(W / bw) + 1, ze = Math.ceil(H / bh);
+    const cv = ziegel(bw, bh);
+    if (zu) {
+      if (p > .86 && !w.wackelt) { w.wackelt = true; G.wackeln(7); }
+      for (let r = 0; r < ze; r++) {
+        const u = klemme((p - r / ze * .62) / .38, 0, 1); if (u <= 0) continue;
+        const y = Math.round(r * bh - bh * 5 * (1 - u * u)), off = r & 1 ? -bw / 2 : 0;
+        for (let i = 0; i < sp; i++) cx.drawImage(cv[Math.floor(hash2(i, r) * 6)], Math.round(off + i * bw), y);
+      }
+    } else {
+      for (let r = 0; r < ze; r++) {
+        const off = r & 1 ? -bw / 2 : 0;
+        for (let i = 0; i < sp; i++) {
+          const x = off + i * bw, y = r * bh, d = Math.hypot((x + bw / 2 - W / 2) / (W / 2), (y + bh / 2 - H / 2) / (H / 2)) / 1.42;
+          const ts = Math.max(0, (p - d * .3 - hash2(i, r + 50) * .05) * WECHSEL_AUF / 1000);
+          const fy = y + .5 * 24000 * ts * ts; if (fy > H) continue;
+          cx.drawImage(cv[Math.floor(hash2(i, r) * 6)], Math.round(x + (hash2(i, r + 9) - .5) * 160 * ts), Math.round(fy));
+        }
+      }
+    }
+  }
+  function zeichneWechsel(cx, W, H) {
+    const w = szene.wechsel; if (!w) return;
+    const el = performance.now() - w.start, zeit = el / 1000;
+    if (el >= WECHSEL_ZU && !w.erledigt) { w.erledigt = true; try { w.mitte(); } catch (e) { console.error(e); } }
+    if (el >= WECHSEL_ZU + WECHSEL_AUF) { szene.wechsel = null; return; }
+    const zu = el < WECHSEL_ZU, p = zu ? el / WECHSEL_ZU : (el - WECHSEL_ZU) / WECHSEL_AUF;
+    if (w.mine) zeichneMauer(cx, W, H, zu, p, w); else zeichneFlut(cx, W, H, zu, p, performance.now() / 1000);
+  }
 
   function zeichneFx(dt) {
     const cx = ctxF, W = szene.W, H = szene.H;
@@ -918,21 +1034,7 @@ window.K = window.K || {};
       }
     });
     cx.globalAlpha = 1;
-    // Weltwechsel
-    const w = szene.wechsel;
-    if (w) {
-      const dauer = 380, p = (performance.now() - w.start) / dauer;
-      const groesse = Math.max(24, Math.round(Math.min(W, H) / 14));
-      const spalten = Math.ceil(W / groesse), zeilen = Math.ceil(H / groesse);
-      let deckung = p < 1 ? p : 2 - p;
-      if (p >= 1 && !w.erledigt) { w.erledigt = true; w.mitte(); }
-      if (p >= 2) { szene.wechsel = null; return; }
-      cx.fillStyle = w.farbe;
-      for (let j = 0; j < zeilen; j++) for (let i = 0; i < spalten; i++) {
-        const schwelle = (hash2(i, j) * .6) + (j / zeilen) * .4;
-        if (schwelle < deckung * 1.05) cx.fillRect(i * groesse, j * groesse, groesse + 1, groesse + 1);
-      }
-    }
+    zeichneWechsel(cx, W, H);
   }
 
   /* =================== Skin-Szenen (siehe skins.js) =================== */
@@ -952,6 +1054,399 @@ window.K = window.K || {};
     try { sk.zeichne(ctxB, dt, szene.W, szene.H); return true; } catch (e) { console.error(e); G.setzeSkinSzene(null); return false; }
   }
 
+  /* =================== Licht, Dunkelheit, Meeresleuchten, Luft-Blende =================== */
+  // Drei Ebenen zwischen Szene und Bedienung (DOM-Reihenfolge vor #app, z-index 1):
+  //  #licht     grob gerasterte Dunkelheit (Zelle 6-8 px, ohne Glättung hochskaliert, 3 Stufen + Bayer-Dithering)
+  //  #leuchten  Meeresleuchten, Augen im Dunkeln, Lichtpulse (volle Auflösung, kleine harte Pixel)
+  //  #blende    schließende Pixel-Blende der letzten Sekunden (auch bei Skin-Szenen)
+  const LE = new Uint8Array(new Uint32Array([1]).buffer)[0] === 1;
+  const pack = (r, g, b, a) => (LE ? ((a << 24) | (b << 16) | (g << 8) | r) : ((r << 24) | (g << 16) | (b << 8) | a)) >>> 0;
+  const BAYER = [0, 8, 2, 10, 12, 4, 14, 6, 3, 11, 1, 9, 15, 7, 13, 5].map(v => (v + .5) / 16);
+  const klemme = (x, a, b) => x < a ? a : x > b ? b : x;
+  const LI = { fehler: 0, ok: false, z: 7, cols: 0, rows: 0, feld: null, licht: null, blende: null, leuchten: null, lcx: null };
+  const L = { px: 0, py: 0, ppx: 0, ppy: 0, moved: false, touch: false, down: false, bew: false, lx: 0, ly: 0, init: false,
+    karte: null, karteZeit: -9, luftZiel: 0, luftP: 0, sek: -1, herz: 0, wellen: [], gAlt: false };
+  const MO = { n: 0, x: null, y: null, ph: null, g: null, px: null, py: null, art: null };
+  const LA = { n: 0, x: new Float32Array(80), y: new Float32Array(80), r: new Float32Array(80), r2: new Float32Array(80), s: new Float32Array(80) };
+
+  function schicht(id, pix) {
+    const cv = document.createElement("canvas");
+    cv.id = id; cv.className = "licht-ebene" + (pix ? " pix" : ""); cv.setAttribute("aria-hidden", "true");
+    const app = $("app"); if (app && app.parentNode) app.parentNode.insertBefore(cv, app); else document.body.appendChild(cv);
+    return { cv, cx: cv.getContext("2d"), img: null, d32: null, an: false };
+  }
+  function baueLichtEbenen() {
+    try {
+      LI.licht = schicht("licht", true); LI.leuchten = schicht("leuchten", false); LI.blende = schicht("blende", true);
+      LI.ok = true;
+      if (LI.leuchten.cx) LI.leuchten.cx.imageSmoothingEnabled = false;
+    } catch (e) { LI.ok = false; }
+  }
+  function groesseLicht() {
+    if (!LI.ok) return;
+    const W = szene.W, H = szene.H, z = LI.z = W < 600 ? 6 : 8;
+    LI.cols = Math.ceil(W / z); LI.rows = Math.ceil(H / z);
+    LI.feld = new Float32Array(LI.cols * LI.rows);
+    [LI.licht, LI.blende].forEach(l => {
+      l.cv.width = LI.cols; l.cv.height = LI.rows;
+      l.cv.style.width = LI.cols * z + "px"; l.cv.style.height = LI.rows * z + "px";
+      l.img = l.cx.createImageData(LI.cols, LI.rows); l.d32 = new Uint32Array(l.img.data.buffer);
+    });
+    const lv = LI.leuchten;
+    lv.cv.width = Math.round(W * szene.dpr); lv.cv.height = Math.round(H * szene.dpr);
+    lv.cv.style.width = W + "px"; lv.cv.style.height = H + "px";
+    lv.cx.setTransform(szene.dpr, 0, 0, szene.dpr, 0, 0); lv.cx.imageSmoothingEnabled = false;
+    fuelleMotes(); L.karteZeit = -9;
+  }
+  function ebeneAn(l, an) { if (l.an !== an) { l.an = an; l.cv.style.display = an ? "block" : "none"; } }
+  function fuelleMotes() {
+    const W = szene.W, H = szene.H; if (!W) return;
+    const n = MO.n = W < 600 ? 64 : 104;
+    MO.x = new Float32Array(n); MO.y = new Float32Array(n); MO.ph = new Float32Array(n); MO.g = new Float32Array(n);
+    MO.px = new Float32Array(n); MO.py = new Float32Array(n); MO.art = new Uint8Array(n);
+    for (let i = 0; i < n; i++) { MO.x[i] = Math.random() * W; MO.y[i] = Math.random() * H; MO.ph[i] = Math.random() * 6.28; MO.art[i] = Math.floor(Math.random() * 4); }
+  }
+
+  // Dunkelheit (0..1) je Tiefe: Meer und Mine gleich – ab 1.000 m zunehmend, Abyssal ~75 %, Hadal fast schwarz
+  function dunkelBasis(m) {
+    if (m <= 1000) return 0;
+    if (m < 4000) return .72 * Math.pow((m - 1000) / 3000, .85);
+    if (m < 6000) return .72 + .16 * (m - 4000) / 2000;
+    return .88 + .07 * Math.min(1, (m - 6000) / 1000);
+  }
+
+  function karteRect(zeit) {
+    if (zeit - L.karteZeit < .3 && zeit >= L.karteZeit) return L.karte;
+    L.karteZeit = zeit;
+    const el = $("frageKarte"); L.karte = null;
+    if (el && el.offsetParent) { const r = el.getBoundingClientRect(); if (r.width > 20 && r.height > 20) L.karte = { x: r.left, y: r.top, w: r.width, h: r.height }; }
+    return L.karte;
+  }
+
+  // Lichtlage: Zeiger (Maus folgt, Finger nur solange er aufliegt), sonst Ruhelage nahe der Kartenoberkante
+  function lichtLage(dt, zeit) {
+    const W = szene.W, H = szene.H, k = karteRect(zeit), mine = szene.welt === "mine", ru = G.ruhig;
+    const rx = W / 2 + (ru ? 0 : Math.sin(zeit * .55) * Math.min(W * .14, 150));
+    const ry = (k ? k.y + Math.min(30, k.h * .12) : H * .3) + (ru ? 0 : Math.sin(zeit * .8) * 10);
+    const aktiv = !ru && L.moved && (!L.touch || L.down);
+    L.bew = aktiv && (L.px !== L.ppx || L.py !== L.ppy);
+    const tx = aktiv ? L.px : rx, ty = aktiv ? L.py : ry;
+    if (!L.init || ru) { L.lx = tx; L.ly = ty; L.init = true; }
+    else {
+      const a = 1 - Math.exp(-dt * (aktiv ? (mine ? 16 : 5.5) : 1.5));
+      L.lx += (tx - L.lx) * a; L.ly += (ty - L.ly) * a;
+    }
+    L.sx0 = L.ppx; L.sy0 = L.ppy; L.ppx = L.px; L.ppy = L.py;
+  }
+  function lichtDazu(x, y, r, s) {
+    if (LA.n >= 80 || r <= 1 || s <= 0) return;
+    const i = LA.n++; LA.x[i] = x; LA.y[i] = y; LA.r[i] = r; LA.r2[i] = r * r; LA.s[i] = s;
+  }
+  function haloAn(x, y) {
+    const h = L.halo; if (!h) return 0;
+    const ex = Math.max(0, Math.abs(x - h.x) - h.hw), ey = Math.max(0, Math.abs(y - h.y) - h.hh), d = Math.sqrt(ex * ex + ey * ey);
+    return d < 80 ? h.s * (1 - d / 80) : 0;
+  }
+  function lichtAn(x, y) {
+    let l = haloAn(x, y);
+    for (let i = 0; i < LA.n; i++) {
+      const dx = x - LA.x[i], dy = y - LA.y[i], d2 = dx * dx + dy * dy;
+      if (d2 < LA.r2[i]) { const v = Math.min(1, (1 - d2 / LA.r2[i]) * 1.5) * LA.s[i]; if (v > l) l = v; }
+    }
+    return l;
+  }
+  function baueLichter(zeit, e, mine, bs) {
+    const W = szene.W, H = szene.H, ru = G.ruhig;
+    LA.n = 0;
+    const R0 = Math.max(120, Math.min(W, H) * .3) * (W < 600 ? 1 : 1.1);
+    let sc = 1, flick = 1;
+    if (mine) {
+      sc = 1 - .92 * e;
+      if (!ru) {
+        flick = .93 + .045 * Math.sin(zeit * 13.1) + .025 * Math.sin(zeit * 29.3 + 1.7);
+        if (e > .02) { const fl = Math.floor(zeit * 13); if (hash2(fl, 41) < .2 + .55 * e) sc *= .35 + .45 * hash2(fl, 43); } // Fackel stottert
+      }
+    }
+    lichtDazu(L.lx, L.ly, R0 * sc * flick, 1);
+    if (mine) {
+      for (let i = 0; i < FK.n; i++) lichtDazu(FK.x[i] + bs / 2, FK.y[i] + bs * .5, bs * 3.2 * (.92 + (ru ? 0 : .08 * Math.sin(zeit * 9 + FK.x[i]))), .9 * (1 - e));
+      for (let i = 0; i < LV.n && i < 24; i++) lichtDazu(LV.x[i] + bs / 2, LV.y[i] + bs / 2, bs * 2.5, .85 * (1 - e * .8));
+    }
+    const k = L.karte;
+    L.halo = k ? { x: k.x + k.w / 2, y: k.y + k.h / 2, hw: k.w / 2, hh: k.h / 2, s: .5 * (mine ? 1 - e : 1) } : null;
+  }
+
+  function zeichneDunkel(base, zeit, mine, lavaF) {
+    const l = LI.licht, z = LI.z, cols = LI.cols, rows = LI.rows, feld = LI.feld, W = szene.W, H = szene.H;
+    feld.fill(0);
+    for (let k = 0; k < LA.n; k++) {
+      const x = LA.x[k], y = LA.y[k], R = LA.r[k], r2 = LA.r2[k], s = LA.s[k];
+      const i0 = Math.max(0, Math.floor((x - R) / z)), i1 = Math.min(cols - 1, Math.floor((x + R) / z));
+      const j0 = Math.max(0, Math.floor((y - R) / z)), j1 = Math.min(rows - 1, Math.floor((y + R) / z));
+      for (let j = j0; j <= j1; j++) {
+        const dy = (j + .5) * z - y, dy2 = dy * dy, row = j * cols;
+        for (let i = i0; i <= i1; i++) {
+          const dx = (i + .5) * z - x, d2 = dx * dx + dy2;
+          if (d2 < r2) { let v = (1 - d2 / r2) * 1.5; if (v > 1) v = 1; v *= s; if (v > feld[row + i]) feld[row + i] = v; }
+        }
+      }
+    }
+    const h = L.halo;
+    if (h) {
+      const i0 = Math.max(0, Math.floor((h.x - h.hw - 80) / z)), i1 = Math.min(cols - 1, Math.floor((h.x + h.hw + 80) / z));
+      const j0 = Math.max(0, Math.floor((h.y - h.hh - 80) / z)), j1 = Math.min(rows - 1, Math.floor((h.y + h.hh + 80) / z));
+      for (let j = j0; j <= j1; j++) for (let i = i0; i <= i1; i++) {
+        const ex = Math.max(0, Math.abs((i + .5) * z - h.x) - h.hw), ey = Math.max(0, Math.abs((j + .5) * z - h.y) - h.hh), d = Math.sqrt(ex * ex + ey * ey);
+        if (d < 80) { const v = h.s * (1 - d / 80); if (v > feld[j * cols + i]) feld[j * cols + i] = v; }
+      }
+    }
+    // Lava glüht von unten (Mine, ab den Lavaseen)
+    if (lavaF > 0) {
+      for (let j = 0; j < rows; j++) {
+        const f = ((j + .5) * z - H * .72) / (H * .28); if (f <= 0) continue;
+        const rf = lavaF * Math.min(1, f) * .62, row = j * cols;
+        for (let i = 0; i < cols; i++) {
+          const v = rf * (.8 + .2 * Math.sin(i * .35 + zeit * 2.2 + j * .1));
+          if (v > feld[row + i]) feld[row + i] = v;
+        }
+      }
+    }
+    // Palette je Welt (Stufe 0 = ganz hell = durchsichtig, Stufe 3 = volle Dunkelheit)
+    const lut = LI.lut || (LI.lut = new Uint32Array(4));
+    const a = k => Math.round(255 * base * k / 3);
+    if (mine) { lut[1] = pack(30, 13, 3, a(1)); lut[2] = pack(14, 7, 2, a(2)); lut[3] = pack(5, 3, 2, a(3)); }
+    else { lut[1] = pack(3, 24, 46, a(1)); lut[2] = pack(2, 12, 28, a(2)); lut[3] = pack(1, 5, 12, a(3)); }
+    // Kern des Lichtkegels: leicht getönt (kühles Taschenlampenlicht / warmes Fackellicht), je dunkler die Umgebung, desto deutlicher
+    const ta = Math.round(255 * (mine ? .13 : .16) * Math.min(1, base * 1.6));
+    lut[0] = mine ? pack(255, 170, 70, ta) : pack(120, 200, 235, ta);
+    const d32 = l.d32;
+    for (let j = 0, idx = 0; j < rows; j++) {
+      const br = (j & 3) * 4;
+      for (let i = 0; i < cols; i++, idx++) {
+        const v = (1 - feld[idx]) * 3, lo = v | 0;
+        d32[idx] = lut[lo + (v - lo > BAYER[br + (i & 3)] ? 1 : 0)];
+      }
+    }
+    l.cx.putImageData(l.img, 0, 0);
+  }
+
+  // Schließende Blende: Iris um die Fragekarte (Überellipse, gerastert und gedithert), pulsiert wie ein Herzschlag
+  function zeichneBlende(e, dt, mine) {
+    const l = LI.blende, z = LI.z, cols = LI.cols, rows = LI.rows, W = szene.W, H = szene.H, k = karteRect(performance.now() / 1000);
+    const cx0 = k ? k.x + k.w / 2 : W / 2, cy0 = k ? k.y + k.h / 2 : H * .45;
+    const amax = Math.max(cx0, W - cx0) * 1.3 + 40, bmax = Math.max(cy0, H - cy0) * 1.3 + 40;
+    const amin = k ? k.w / 2 + 28 : Math.min(W, 360) * .45, bmin = k ? k.h / 2 + 28 : 120;
+    let a = amax + (amin - amax) * e, b = bmax + (bmin - bmax) * e;
+    if (!G.ruhig) {
+      L.herz += dt * (1 + e);
+      const ph = L.herz % 1, puls = Math.exp(-Math.pow((ph - .05) / .06, 2)) + .6 * Math.exp(-Math.pow((ph - .26) / .06, 2));
+      const s = 1 - .075 * puls * (.35 + .65 * e); a *= s; b *= s;
+    }
+    const lut = LI.lutB || (LI.lutB = new Uint32Array(4)), A = .94;
+    const q = n => Math.round(255 * A * n / 3);
+    if (mine) { lut[1] = pack(26, 12, 3, q(1)); lut[2] = pack(12, 6, 2, q(2)); lut[3] = pack(4, 2, 1, q(3)); }
+    else { lut[1] = pack(4, 26, 52, q(1)); lut[2] = pack(2, 14, 32, q(2)); lut[3] = pack(1, 6, 15, q(3)); }
+    lut[0] = 0;
+    const d32 = l.d32, ia = 1 / a, ib = 1 / b;
+    for (let j = 0, idx = 0; j < rows; j++) {
+      const ny = ((j + .5) * z - cy0) * ib, ny4 = ny * ny * ny * ny, br = (j & 3) * 4;
+      for (let i = 0; i < cols; i++, idx++) {
+        const nx = ((i + .5) * z - cx0) * ia, n4 = nx * nx * nx * nx + ny4;
+        if (n4 <= 1) { d32[idx] = 0; continue; }
+        const v = Math.min(1, (n4 - 1) / 1.1) * 3, lo = v | 0;
+        d32[idx] = lut[lo + (v - lo > BAYER[br + (i & 3)] ? 1 : 0)];
+      }
+    }
+    l.cx.putImageData(l.img, 0, 0);
+  }
+
+  // Meeresleuchten, Augen im Dunkeln, Lichtpulse
+  function px(cx, x, y, s) { cx.fillRect(Math.round(x), Math.round(y), s, s); }
+  function zeichneLeuchten(dt, zeit, mine, basis, staerke) {
+    const cx = LI.leuchten.cx, W = szene.W, H = szene.H, ru = G.ruhig, z = LI.z;
+    cx.clearRect(0, 0, W, H);
+    const n = MO.n; if (!n) return;
+    const wellen = L.wellen;
+    for (let w = wellen.length - 1; w >= 0; w--) { wellen[w].a += dt; if (wellen[w].a > .9) wellen.splice(w, 1); }
+    const kr = szene.kreaturen, zeigerPx = L.px, zeigerPy = L.py;
+    const farben = mine ? ["#ffe08a", "#ff9a5a", "#9ff5ef", "#ff7b7b"] : null;
+    for (let i = 0; i < n; i++) {
+      const ox = MO.x[i] + (ru ? 0 : Math.sin(zeit * .23 + MO.ph[i]) * 9), oy = MO.y[i] + (ru ? 0 : Math.cos(zeit * .19 + MO.ph[i] * 1.3) * 7);
+      let g = MO.g[i];
+      if (ru) g = .3; else {
+        g -= dt * .55; if (g < 0) g = 0;
+        if (!mine) {
+          if (L.bew) { // Zeiger stört das Wasser (Strecke seit letztem Bild)
+            const sx = L.sx0, sy = L.sy0, vx = zeigerPx - sx, vy = zeigerPy - sy, l2 = vx * vx + vy * vy;
+            let t = l2 > 0 ? ((ox - sx) * vx + (oy - sy) * vy) / l2 : 0; t = klemme(t, 0, 1);
+            const dx = ox - (sx + vx * t), dy = oy - (sy + vy * t);
+            if (dx * dx + dy * dy < 3600) g = 1;
+          }
+          for (let c = 0; c < kr.length; c++) { const k = kr[c]; if (Math.abs(ox - k.x) < 56 && Math.abs(oy - k.y) < 40) { if (g < .85) g = .85; break; } }
+        }
+        for (let w = 0; w < wellen.length; w++) {
+          const dx = ox - wellen[w].x, dy = oy - wellen[w].y, d = Math.sqrt(dx * dx + dy * dy), r = wellen[w].a * 700;
+          if (Math.abs(d - r) < 34) { const v = 1 - wellen[w].a / .9; if (v > g) g = v; }
+        }
+        if (Math.random() < dt * .04) g = Math.max(g, .5);
+      }
+      MO.g[i] = g;
+      let a;
+      if (mine) { const l = lichtAn(ox, oy), tw = ru ? .8 : .5 + .5 * Math.sin(zeit * 3 + MO.ph[i] * 10); a = Math.max(g, l * tw * .9); }
+      else a = g;
+      const idle = !mine && a < .08;
+      if (idle) { if (staerke > .35) { cx.globalAlpha = .16 * staerke; cx.fillStyle = "#2fb7a6"; px(cx, ox, oy, 2); } continue; }
+      cx.globalAlpha = Math.min(1, staerke * (mine ? 1 : .35 + .65 * Math.min(1, a * 1.3)));
+      if (mine) cx.fillStyle = farben[MO.art[i]];
+      const lvl = a > .72 ? 3 : a > .38 ? 2 : 1;
+      if (!mine) cx.fillStyle = lvl === 3 ? "#d6fff6" : lvl === 2 ? "#5eead0" : "#2bb09f";
+      if (lvl === 3) { px(cx, ox - 1, oy - 1, 4); if (!mine || a > .85) { cx.globalAlpha *= .55; px(cx, ox - 4, oy, 2); px(cx, ox + 4, oy, 2); px(cx, ox, oy - 4, 2); px(cx, ox, oy + 4, 2); } }
+      else if (lvl === 2) px(cx, ox, oy, 3); else px(cx, ox, oy, 2);
+    }
+    // Lichtpuls-Ringe vom Eingabefeld (nur Meer)
+    if (!mine) for (let w = 0; w < wellen.length; w++) {
+      const r = wellen[w].a * 700, al = (1 - wellen[w].a / .9) * .95 * Math.max(.35, staerke), cnt = Math.max(10, Math.floor(6.283 * r / 11));
+      cx.fillStyle = "#7ff5de"; cx.globalAlpha = al;
+      for (let k = 0; k < cnt; k++) { const an = k / cnt * 6.283; px(cx, Math.round((wellen[w].x + Math.cos(an) * r) / 4) * 4, Math.round((wellen[w].y + Math.sin(an) * r) / 4) * 4, 4); }
+    }
+    // Kreaturen: außerhalb des Lichts bleiben nur Augen und Leuchtpunkte
+    if (!ru && basis > .08) {
+      for (let c = 0; c < kr.length; c++) {
+        const k = kr[c], dunkel = Math.min(1, basis * (1 - lichtAn(k.x, k.y)) * 1.6); if (dunkel < .05) continue;
+        cx.globalAlpha = dunkel; const t = szene.t;
+        if (k.art === "kalmar") {
+          if (Math.min(1, (t - .2) * 20, (.68 - t) * 14) <= 0) continue;
+          const s = k.s, x = k.x - 11 * s / 2, y = k.y; cx.fillStyle = "#ffe9a0";
+          cx.fillRect(Math.round(x + 2 * s), Math.round(y + 10 * s), 2 * s, s); cx.fillRect(Math.round(x + 7 * s), Math.round(y + 10 * s), 2 * s, s);
+        } else if (k.art === "angler") {
+          const s = 4, dir = k.v > 0 ? 1 : -1, x = k.x, y = k.y + Math.sin(k.ph) * 6, lx = x + dir * 9 * s, ly = y - 4 * s, gl = .55 + .45 * Math.sin(k.ph * 4);
+          cx.fillStyle = "#fff6c0"; cx.globalAlpha = dunkel * (.6 + .4 * gl); cx.fillRect(Math.round(lx - 4), Math.round(ly - 4), 8, 8);
+          cx.globalAlpha = dunkel; cx.fillStyle = "#ff5c8a"; cx.fillRect(Math.round(x - 6 * s + (dir < 0 ? 2 : 9) * s), Math.round(y - s), s, s);
+        } else if (k.art === "qualle") {
+          const s = 3, lb = k.leucht > 0 ? k.leucht : 0; cx.fillStyle = `rgb(${k.farbe})`; cx.globalAlpha = Math.min(1, dunkel * (.55 + .45 * lb));
+          for (let i = -3; i <= 3; i += 2) px(cx, k.x + i * s + Math.round(Math.sin(k.ph * 3 + 4 + i) * 2), k.y + (3 + 4 * 1.6) * s, s);
+        } else if (k.art === "schwarm") {
+          const a = Math.max(0, 1 - Math.max(0, t - .3) * 6); if (a <= 0) continue; cx.globalAlpha = dunkel * a; cx.fillStyle = "#cfe6ff";
+          const s = W < 600 ? 3 : 4;
+          for (let i = 0; i < k.fische.length && i < 3; i++) { const f = k.fische[i]; px(cx, k.x + f.dx * (k.v > 0 ? -1 : 1) + (k.v > 0 ? 0 : 4) * s, k.y + f.dy + Math.sin(k.ph * 2 + f.ph) * 3 + s, 2); }
+        } else if (k.art === "laterne") {
+          const a = Math.min(1, (t - .13) * 20, (.68 - t) * 14); if (a <= 0) continue; cx.globalAlpha = dunkel * a; cx.fillStyle = "#8dfff0";
+          const dir = k.v > 0 ? -1 : 1, s = k.s;
+          k.fische.forEach(f => px(cx, k.x + f.dx * dir + (k.v < 0 ? 0 : 4) * s, k.y + f.dy + Math.sin(k.ph * 2 + f.ph) * 3 + s, s));
+        } else if (k.art === "fledermaus") {
+          const fr = Math.floor(k.ph * 9) % 2, s = k.s, y = k.y + Math.sin(k.ph * 3) * 14 + (fr ? 1 : 2) * s, x = k.x - 4.5 * s;
+          cx.fillStyle = "#ff5a5a"; cx.fillRect(Math.round(x + 3 * s), Math.round(y), s, s); cx.fillRect(Math.round(x + 5 * s), Math.round(y), s, s);
+        }
+      }
+    }
+    cx.globalAlpha = 1;
+  }
+
+  /* Gesamtablauf für ein Bild */
+  function zeichneLicht(dt, zeit) {
+    if (!LI.ok || !szene.W) return;
+    const sk = G.skinSzene, mine = szene.welt === "mine", m = szene.t * 7000, ru = G.ruhig;
+    // Luft-Anteil glätten (öffnet binnen ~300 ms wieder)
+    if (!ru) { if (L.luftP < L.luftZiel) L.luftP = Math.min(L.luftZiel, L.luftP + dt * 4); else L.luftP = Math.max(L.luftZiel, L.luftP - dt / .3); }
+    else L.luftP = L.luftZiel;
+    const e = L.luftP, an = e > .004;
+    if (an !== L.gAlt) { L.gAlt = an; document.body.classList.toggle("luft-aktiv", an); }
+    lichtLage(dt, zeit);
+    const base = sk ? 0 : dunkelBasis(m);
+    const bs = szene.W < 520 ? 30 : 38;
+    // Blende (Meer immer, Mine nur bei Skin-Szenen; ohne Skin geht in der Mine die Fackel aus)
+    if (an && (!mine || sk)) { ebeneAn(LI.blende, true); zeichneBlende(e, dt, mine); } else ebeneAn(LI.blende, false);
+    // Dunkelheit
+    let b = base;
+    if (!sk && mine && an) b = Math.max(b, .94 * e);
+    if (!sk && b > .02) {
+      baueLichter(zeit, an && mine ? e : 0, mine, bs);
+      ebeneAn(LI.licht, true);
+      const lavaF = mine ? klemme((szene.t - .5) / .1, 0, 1) : 0;
+      zeichneDunkel(b, zeit, mine, lavaF);
+    } else {
+      ebeneAn(LI.licht, false);
+      if (!sk) baueLichter(zeit, an && mine ? e : 0, mine, bs); else { LA.n = 0; L.halo = null; }
+    }
+    // Leuchten
+    const meerAktiv = !sk && !mine && m > 500, mineAktiv = !sk && mine && szene.t > .04;
+    if (meerAktiv || mineAktiv) {
+      ebeneAn(LI.leuchten, true);
+      const staerke = mine ? 1 : .1 + .9 * klemme((m - 800) / 900, 0, 1);
+      zeichneLeuchten(dt, zeit, mine, b, staerke);
+    } else ebeneAn(LI.leuchten, false);
+  }
+
+  // Zeit wird zu Licht: anteil = verbleibender Zeitanteil 1 → 0, null = Uhr steht
+  G.luft = function (anteil) {
+    try {
+      if (anteil == null || !isFinite(anteil)) { L.luftZiel = 0; L.sek = -1; }
+      else {
+        const q = klemme((.32 - anteil) / .24, 0, 1);
+        L.luftZiel = Math.pow(q, 1.3);
+        const s = Math.floor(anteil * (K.SEKUNDEN || 25));
+        if (L.sek !== -1 && s < L.sek && anteil < .32 && szene.welt === "meer" && !G.ruhig) { // jede volle Sekunde: Bläschen vom Eingabefeld
+          const f = $("antwort"), r = f && f.getBoundingClientRect();
+          if (r && r.width) G.explosion(r.left + r.width * (.3 + Math.random() * .4), r.top, { n: 3 + Math.floor(Math.random() * 3), farben: ["rgba(205,240,255,.85)"], art: "blasen", kraft: .5 });
+        }
+        L.sek = s;
+      }
+      if (G.ruhig && LI.ok) zeichneLicht(0, performance.now() / 1000);
+    } catch (err) { /* Schau */ }
+  };
+
+  /* Eingaben für Licht und Szene */
+  function freierHintergrund(t) {
+    if (!t) return false;
+    if (t === document.documentElement || t === document.body) return true;
+    return t.id === "app" || (t.classList && t.classList.contains("screen"));
+  }
+  function schrecke(x, y) {
+    if (G.ruhig || szene.welt !== "meer" || G.skinSzene) return;
+    szene.kreaturen.forEach(k => {
+      const dx = k.x - x, dy = k.y - y, d = Math.sqrt(dx * dx + dy * dy) || 1;
+      if (d > 280) return;
+      const f = 1 - d / 280;
+      k.sx = (k.sx || 0) + dx / d * 340 * f; k.sy = (k.sy || 0) + dy / d * 260 * f;
+      if (k.art === "qualle") k.leucht = 1;
+      if (f > .3 && szene.fx.length < 220) G.explosion(k.x, k.y, { n: 3, farben: ["rgba(205,240,255,.8)"], art: "blasen", kraft: .45 });
+    });
+  }
+  function reagiere(dt) {
+    if (G.ruhig || szene.welt !== "meer" || G.skinSzene) return;
+    const aktiv = L.moved && (!L.touch || L.down), ex = Math.exp(-dt * 2.2);
+    szene.kreaturen.forEach(k => {
+      if (k.sx || k.sy) { k.x += k.sx * dt; k.y += k.sy * dt; k.sx *= ex; k.sy *= ex; if (Math.abs(k.sx) < 1 && Math.abs(k.sy) < 1) k.sx = k.sy = 0; }
+      if (k.leucht > 0) k.leucht = Math.max(0, k.leucht - dt * 1.3);
+      if (!aktiv) return;
+      const dx = k.x - L.px, dy = k.y - L.py, d2 = dx * dx + dy * dy;
+      if (d2 < 22500 && d2 > 1) { // 150 px
+        const d = Math.sqrt(d2), f = 1 - d / 150;
+        k.y += dy / d * f * 170 * dt; k.x += dx / d * f * (k.art === "qualle" ? 110 : 45) * dt;
+        if (k.art === "qualle" && d < 50) k.leucht = 1;
+      }
+    });
+  }
+  function startLichtEingaben() {
+    const setze = e => { L.px = e.clientX; L.py = e.clientY; L.touch = e.pointerType === "touch"; if (!L.moved) { L.ppx = L.px; L.ppy = L.py; } L.moved = true; };
+    window.addEventListener("pointermove", setze, { passive: true });
+    window.addEventListener("pointerdown", e => {
+      setze(e); if (L.touch) { L.down = true; L.ppx = L.px; L.ppy = L.py; }
+      try { if (freierHintergrund(e.target)) schrecke(e.clientX, e.clientY); } catch (err) { /* Schau */ }
+    }, { passive: true });
+    const hoch = () => { L.down = false; };
+    window.addEventListener("pointerup", hoch, { passive: true }); window.addEventListener("pointercancel", hoch, { passive: true });
+    document.documentElement.addEventListener("pointerleave", e => { if (e.pointerType === "mouse") L.moved = false; }, { passive: true });
+    const feld = $("antwort");
+    if (feld) feld.addEventListener("keydown", e => {
+      if (G.ruhig || e.ctrlKey || e.metaKey || e.altKey) return;
+      try {
+        const r = feld.getBoundingClientRect(); if (!r.width) return;
+        L.wellen.push({ x: r.left + r.width / 2, y: r.top + r.height / 2, a: 0 }); if (L.wellen.length > 4) L.wellen.shift();
+      } catch (err) { /* Schau */ }
+    });
+  }
+
   /* =================== Hauptschleife =================== */
   let zuletzt = performance.now();
   function schleife(now) {
@@ -968,6 +1463,7 @@ window.K = window.K || {};
       zeichneKreaturen(dt);
       zeichnePartikel(dt);
     }
+    try { zeichneLicht(dt, zeit); } catch (e) { if (!LI.fehler++) console.error(e); }
     zeichneFx(dt);
     // Bildschirm wackeln
     if (szene.wackeln > .3) {
@@ -987,8 +1483,8 @@ window.K = window.K || {};
     cvP = $("blasen"); ctxP = cvP.getContext("2d");
     cvB = $("bloecke"); ctxB = cvB.getContext("2d");
     cvF = $("fx"); ctxF = cvF.getContext("2d");
-    baueTexturen(); baueGlow();
-    groesse(); fuellePartikel();
+    baueTexturen(); baueGlow(); baueLichtEbenen();
+    groesse(); fuellePartikel(); startLichtEingaben();
     window.addEventListener("resize", () => { groesse(); fuellePartikel(); });
     if (G.ruhig) {
       // ruhiges Bild ohne Dauer-Animation
@@ -998,6 +1494,7 @@ window.K = window.K || {};
         if (!(sk && zeichneSkin(sk, 0))) {
           if (szene.welt === "mine") zeichneBloecke(0); else { zeichneOberflaeche(0); zeichneBoden(0); }
         }
+        try { zeichneLicht(0, performance.now() / 1000); } catch (e) { /* Schau */ }
         setTimeout(statisch, 500);
       };
       statisch();
