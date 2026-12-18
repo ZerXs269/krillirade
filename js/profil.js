@@ -26,6 +26,8 @@ window.K = window.K || {};
   const deZahl = n => Math.round(n).toLocaleString("de-DE");
   const gueltigeWelt = w => (w === "mine" ? "mine" : "meer");
   const weltDaten = w => K.welt(w);
+  // Texte der Welt mit dem Skin dieser Welt (Fallback: nur Welt-Texte, falls die Oberfläche noch fehlt)
+  const weltTexte = w => (K.ui && K.ui.texte ? K.ui.texte(w) : K.welt(w).t);
 
   /* ---------------- Datenmodell ---------------- */
   function leereWelt() {
@@ -249,6 +251,46 @@ window.K = window.K || {};
   ];
   const ERFOLG = {}; ERFOLGE.forEach(e => { ERFOLG[e.id] = e; });
 
+  /* Anzeige der Erfolge: Name und Text richten sich nach Welt und Skin (nur die Anzeige – IDs und Bedingungen
+     bleiben, gespeicherte Spielstände ändern sich nicht). Ohne Eintrag hier gilt Name/Text von oben. */
+  const sn = (welt, stufe) => (K.ui && K.ui.stufeName ? K.ui.stufeName(stufe, welt) : stufe);
+  const zonenVon = welt => (K.ui && K.ui.zonen ? K.ui.zonen(welt) : K.welt(welt).zonen);
+  const zahlM = (n, welt) => deZahl(n) + (welt === "mine" ? " Blöcken" : " m");
+  const aktWelt = () => gueltigeWelt(K.ui && K.ui.welt ? K.ui.welt() : document.body.dataset.welt);
+  const ZONEN_NAMEN = { // Erfolge für Zone 4 und 5, je nach Skin-Art und Welt
+    "meer/tiefe": ["Abyssal-Anhänger", "Hadal-Held"], "mine/tiefe": ["Lavaseen-Schwimmer", "Grundgestein-Knacker"],
+    "meer/weite": ["Fernkämpfer", "Weltkarten-Sprenger"], "mine/weite": ["Weitschütze", "Far-Lands-Pfeil"],
+    "meer/hoehe": ["Weltraumfan", "Mondfahrer"], "mine/hoehe": ["Höhenbauer", "Weltall-Baumeister"]
+  };
+  const ANZEIGE = {
+    "erster-tauchgang": (w, tx) => ({ name: w === "mine" ? "Erster Spatenstich" : "Nasse Füße", text: `Beende ${tx.ersteRunde} (egal welcher Modus).` }),
+    "sammler-150": (w, tx, sk) => (sk.art === "tiefe" ? {} : { name: "Kurator der Seltenheiten" }),
+    "abyssal": (w, tx, sk) => zonenErfolg(w, sk, 3, 4000),
+    "hadal": (w, tx, sk) => zonenErfolg(w, sk, 4, 6000),
+    "sauber": w => ({ text: `Beende eine Runde ganz ohne „${sn(w, "plankton")}“, „${sn(w, "besser")}“ und „${sn(w, "nix")}“.` }),
+    "luft-alle": w => ({ text: `Beende eine Runde mit siebenmal „${sn(w, "nix")}“. Respekt, irgendwie.` }),
+    "besserwisser-5": w => ({ text: `Gib insgesamt 5 Antworten der Stufe „${sn(w, "besser")}“ ab.` }),
+    "serie-3": (w, tx) => ({ name: "Warm" + tx.getan }),
+    "serie-100": (w, tx) => ({ name: "Hundert Tage " + tx.mass }),
+    "beide-welten": (w, tx) => ({ name: "Zwei-Welten-" + tx.person }),
+    "blitz": w => ({ text: `Finde eine Antwort der Stufe „${sn(w, "rar")}“ oder besser in unter 4 Sekunden.` })
+  };
+  function zonenErfolg(w, sk, idx, ab) {
+    const z = zonenVon(w)[idx], n = ZONEN_NAMEN[w + "/" + sk.art] || ZONEN_NAMEN["meer/tiefe"];
+    return { name: n[idx - 3], text: `Erreiche in einer Runde die Zone „${z.name}“ (ab ${zahlM(ab, w)}).` };
+  }
+  // Die Stammspieler-Erfolge gehören zu einer festen Welt, alle anderen zeigen die gerade gespielte
+  const ERFOLG_WELT = { "tag-meer-10": "meer", "tag-mine-10": "mine" };
+  function erfolgAnzeige(e, welt) {
+    const w = ERFOLG_WELT[e.id] || gueltigeWelt(welt || aktWelt());
+    let a = {};
+    try {
+      if (e.id === "tag-meer-10" || e.id === "tag-mine-10") a = { name: "Stamm" + K.ui.texte(w).person.toLowerCase() };
+      else if (ANZEIGE[e.id] && K.ui && K.ui.texte) a = ANZEIGE[e.id](w, K.ui.texte(w), K.ui.skin(w)) || {};
+    } catch (err) { a = {}; }
+    return { name: a.name || e.name, text: a.text || e.text };
+  }
+
   // prüft alle noch gesperrten Erfolge; gibt die neu freigeschalteten zurück
   function pruefeErfolge(p, ctx) {
     const neu = [];
@@ -409,7 +451,8 @@ window.K = window.K || {};
     const n = aktuell = warteschlange.shift();
     n.seit = Date.now();
     if (warteschlange.length >= 2) n.ms = Math.min(n.ms, 2200);   // lange Schlange (Rundenende): zügiger durch
-    bannerEl.innerHTML = `<span class="pf-b-symbol" aria-hidden="true">${n.e.symbol}</span><span class="pf-b-text"><span class="pf-b-kopf">🏅 Erfolg: ${esc(n.e.name)}</span><span class="pf-b-text2">${esc(n.e.text)}</span></span>`;
+    const an = erfolgAnzeige(n.e, n.welt);
+    bannerEl.innerHTML = `<span class="pf-b-symbol" aria-hidden="true">${n.e.symbol}</span><span class="pf-b-text"><span class="pf-b-kopf">🏅 Erfolg: ${esc(an.name)}</span><span class="pf-b-text2">${esc(an.text)}</span></span>`;
     bannerEl.classList.remove("pf-aus");
     bannerEl.classList.remove("pf-rein"); void bannerEl.offsetWidth; bannerEl.classList.add("pf-rein");
     if (!n.ton) { n.ton = true; try { K.G.ton("erfolg", n.welt); } catch (err) { /* stumm */ } }
@@ -437,7 +480,7 @@ window.K = window.K || {};
     let html = "";
     if (s.aktuell >= 1) {
       html += `<button type="button" class="pf-serie" data-reiter="statistik" aria-label="Serie: ${s.aktuell} ${s.aktuell === 1 ? "Tag" : "Tage"}. Logbuch öffnen"><span class="pf-flamme" aria-hidden="true">🔥</span> ${s.aktuell} ${s.aktuell === 1 ? "Tag" : "Tage"}</button>`;
-      if (!s.heuteGespielt) html += `<span class="pf-warnung">Heute noch ${esc(weltDaten(welt).t.tun)}, sonst reißt die Serie!</span>`;
+      if (!s.heuteGespielt) html += `<span class="pf-warnung">Heute noch ${esc(weltTexte(welt).tun)}, sonst reißt die Serie!</span>`;
     }
     if (runden > 0 && W.tiefsteM > 0) {
       html += `<span class="pf-rekord-chip">Rekord: <b>${esc(fmt(W.tiefsteM, welt))}</b></span>`;
@@ -470,7 +513,7 @@ window.K = window.K || {};
       if (s.aktuell >= 1) box.appendChild(abzeichen(frisch ? "pf-serie-abz" : "pf-serie-abz pf-leise", `🔥 Serie: ${s.aktuell} ${s.aktuell === 1 ? "Tag" : "Tage"}`));
     }
     if (frisch) {
-      i.neu.forEach(id => { const e = ERFOLG[id]; if (e) box.appendChild(abzeichen("pf-erfolg-abz", `${e.symbol} ${e.name}`)); });
+      i.neu.forEach(id => { const e = ERFOLG[id]; if (e) box.appendChild(abzeichen("pf-erfolg-abz", `${e.symbol} ${erfolgAnzeige(e, welt).name}`)); });
     }
     if (box.childNodes.length) ziel.appendChild(box);
   }
@@ -478,11 +521,11 @@ window.K = window.K || {};
   /* ---------------- Öffentliche Schnittstelle ---------------- */
   function erfolgeListe() {
     const p = lade();
-    return ERFOLGE.map(e => ({
-      id: e.id, name: e.name, beschreibung: e.text, symbol: e.symbol, geheim: !!e.geheim,
+    return ERFOLGE.map(e => erfolgAnzeige(e)).map((a, i) => { const e = ERFOLGE[i]; return ({
+      id: e.id, name: a.name, beschreibung: a.text, symbol: e.symbol, geheim: !!e.geheim,
       freigeschaltet: p.erfolge[e.id] || null,
       fortschritt: e.fort ? e.fort(p) : null
-    }));
+    }); });
   }
   K.profil = {
     serie() { const s = serieBerechnen(lade()); return { aktuell: s.aktuell, laengste: s.laengste, heuteGespielt: s.heuteGespielt }; },
@@ -625,7 +668,7 @@ window.K = window.K || {};
     const W = p.welten[welt], w = weltDaten(welt), s = serieBerechnen(p);
     const runden = W.runden.tag + W.runden.duell + W.runden.endlos;
     if (!runden && !W.fragen) {
-      return `<p class="lb-leer">Noch nichts im Logbuch. ${welt === "mine" ? "Grab erstmal los!" : "Tauch erstmal ab!"}</p>`;
+      return `<p class="lb-leer">Noch nichts im Logbuch. ${esc(weltTexte(welt).los)}</p>`;
     }
     const tageNr = Object.keys(W.tage).map(Number).sort((a, b) => a - b);
     const schnitt = tageNr.length ? tageNr.reduce((x, n) => x + W.tage[n], 0) / tageNr.length : 0;
@@ -635,9 +678,9 @@ window.K = window.K || {};
       kachel(deZahl(runden), "Runden gesamt") +
       kachel(`🔥 ${s.aktuell}`, "Serie aktuell") +
       kachel(`🏅 ${s.laengste}`, "Längste Serie") +
-      kachel(esc(fmt(W.tiefsteM, welt)), "Tiefste Runde") +
+      kachel(esc(fmt(W.tiefsteM, welt)), "Beste Runde") +
       kachel(tageNr.length ? esc(fmt(schnitt, welt)) : "–", "Ø Tagesgang") +
-      kachel(esc(W.gesamtM >= 1e6 ? (W.gesamtM / 1e6).toLocaleString("de-DE", { maximumFractionDigits: 1 }) + " Mio. " + w.einheit : fmt(W.gesamtM, welt)), "Gesamttiefe") +
+      kachel(esc(W.gesamtM >= 1e6 ? (W.gesamtM / 1e6).toLocaleString("de-DE", { maximumFractionDigits: 1 }) + " Mio. " + w.einheit : fmt(W.gesamtM, welt)), "Insgesamt") +
       kachel(deZahl(W.fragen), "Fragen beantwortet") +
       `</div><p class="lb-hinweis">Die Serie zählt für beide Welten zusammen.</p>`;
 
@@ -653,10 +696,10 @@ window.K = window.K || {};
 
     if (tageNr.length) {
       const letzte = tageNr.slice(-14);
-      h += `<h3 class="lb-h">Tiefe der letzten Tagesgänge</h3><ol class="lb-tage" aria-label="Tiefe pro Tagesgang">` +
+      h += `<h3 class="lb-h">Die letzten Tagesgänge</h3><ol class="lb-tage" aria-label="Ergebnis pro Tagesgang">` +
         letzte.map(n => {
           const m = W.tage[n], hoch = Math.max(4, Math.round(m / 7000 * 100));
-          return `<li title="${esc(w.t.tag)} #${n} · ${esc(K.datumVon(n))}: ${esc(fmt(m, welt))}" aria-label="${esc(w.t.tag)} ${n}: ${esc(fmt(m, welt))}"><i style="height:${hoch}%"></i><span>${n}</span></li>`;
+          return `<li title="${esc(weltTexte(welt).tag)} #${n} · ${esc(K.datumVon(n))}: ${esc(fmt(m, welt))}" aria-label="${esc(weltTexte(welt).tag)} ${n}: ${esc(fmt(m, welt))}"><i style="height:${hoch}%"></i><span>${n}</span></li>`;
         }).join("") + `</ol><p class="lb-hinweis">Zahl unter dem Balken = Tagesnummer. Ganz oben wären 7.000.</p>`;
     }
     return h;
@@ -666,8 +709,8 @@ window.K = window.K || {};
   function erfolgeHtml(p) {
     const anz = ERFOLGE.filter(e => p.erfolge[e.id]).length;
     let h = `<p class="lb-zaehler"><b>${anz}</b> / ${ERFOLGE.length} Erfolge</p><ul class="lb-erfolge">`;
-    ERFOLGE.forEach(e => {
-      const ts = p.erfolge[e.id];
+    ERFOLGE.forEach(e0 => {
+      const e = Object.assign({}, e0, erfolgAnzeige(e0)), ts = p.erfolge[e.id];
       if (ts) {
         h += `<li class="lb-erfolg an"><span class="lb-es" aria-hidden="true">${e.symbol}</span><span class="lb-et"><b>${esc(e.name)}</b><span>${esc(e.text)}</span><small>freigeschaltet am ${esc(new Date(ts).toLocaleDateString("de-DE"))}</small></span></li>`;
       } else if (e.geheim) {

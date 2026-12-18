@@ -237,7 +237,7 @@ window.K = window.K || {};
     }
     const w = K.welt(weltId);
     d.body.innerHTML = `<p class="ex-info"><b>${gespielt} von ${heute} ${heute === 1 ? "Tag" : "Tagen"}</b> gespielt (${w.icon} ${esc(w.name)})${
-      angefangen ? `, ${angefangen} angefangen` : ""}.${beste ? `<br>Tiefster Tag: #${beste.nr} mit ${esc(K.ui.fmt(beste.m, weltId))}.` : ""}</p>
+      angefangen ? `, ${angefangen} angefangen` : ""}.${beste ? `<br>Bester Tag: #${beste.nr} mit ${esc(K.ui.fmt(beste.m, weltId))}.` : ""}</p>
       <p class="ex-info ex-tipp">Tippe einen Tag an, um ihn auf der Startseite zu öffnen.</p>
       <div class="ex-tage"></div>`;
     archivListe = d.body.querySelector(".ex-tage");

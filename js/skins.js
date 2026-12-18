@@ -790,6 +790,9 @@ window.K = window.K || {};
       { id: "panzer", name: "Krill-Panzer", emoji: "🪖", art: "weite", szene: () => weiteSzene(PANZER),
         beschreibung: "Ein Panzer auf dem Meeresgrund. Je seltener die Antwort, desto weiter fliegt die Rakete – und der Panzer tuckert hinterher.",
         t: { hud: "►", luft: "Nachladen", ziel: "Feuer!", los: "Panzer starten!", weiter: "Weiterballern", endlos: "Endlos-Ballern",
+             tag: "Tagesballern", getan: "geballert", tun: "ballern", tiefster: "ballert am weitesten", duTiefster: "Du ballerst am weitesten!", naechster: "Nächstes Tagesballern",
+             regelnTitel: "So ballert man", regelnLos: "Alles klar, Feuer frei!", regelZeit: " zum Nachladen",
+             imp: "baller", tut: "ballert", sup: "weitesten", komp: "weiter", adj: "weit", mass: "Weite", person: "Panzerfahrer", ersteRunde: "deine erste Ballerrunde",
              tiefer: "Noch weiter wär's gegangen mit", mehr: "weiter fliegt deine Rakete", maxi: "Weiter schießt keiner. Ziel vernichtet. 🦐", untertitel: "Das inoffizielle deutsche Unterwasser-Artillerie-Ratespiel.<br>Je seltener deine Antwort, desto weiter fliegt die Rakete." },
         stufen: {
           plankton: { name: "Knallerbse", text: "Plopp. Das hätte jeder abgefeuert." },
@@ -813,6 +816,9 @@ window.K = window.K || {};
       { id: "rakete", name: "Krill-Rakete", emoji: "🚀", art: "hoehe", szene: raketenSzene,
         beschreibung: "Raus aus dem Meer, ab ins All. Jede seltene Antwort zündet den Antrieb – mit genug Krilliarden bis zum Mond.",
         t: { hud: "▲", luft: "Treibstoff", ziel: "Zünden!", los: "Countdown starten!", weiter: "Weiterfliegen", endlos: "Endlos-Flug",
+             tag: "Tagesflug", getan: "geflogen", tun: "fliegen", tiefster: "fliegt am höchsten", duTiefster: "Du fliegst am höchsten!", naechster: "Nächster Tagesflug",
+             regelnTitel: "So fliegt man", regelnLos: "Alles klar, Countdown!", regelZeit: " Treibstoff",
+             imp: "flieg", tut: "fliegt", sup: "höchsten", komp: "höher", adj: "hoch", mass: "Höhe", person: "Pilot", ersteRunde: "deinen ersten Flug",
              tiefer: "Noch höher wär's gegangen mit", mehr: "höher fliegt deine Rakete", maxi: "Höher geht's nicht. Houston ist sprachlos. 🦐", untertitel: "Das inoffizielle deutsche Weltraum-Krill-Ratespiel.<br>Je seltener deine Antwort, desto höher fliegst du." },
         stufen: {
           plankton: { name: "Hüpfer", text: "Ein kleiner Hopser. Das hätte jeder gesagt." },
@@ -840,6 +846,9 @@ window.K = window.K || {};
       { id: "skelett", name: "Skelett-Schütze", emoji: "🏹", art: "weite", szene: () => weiteSzene(SKELETT),
         beschreibung: "Ein Skelett mit Bogen. Je seltener die Antwort, desto besser der Pfeil: vom Stöckchen bis zum Dreizack mit Blitz.",
         t: { hud: "►", luft: "Bogen", ziel: "Schießen!", los: "Bogen spannen!", weiter: "Weiterschießen", endlos: "Endlos-Schießen",
+             tag: "Tagesschießen", getan: "geschossen", tun: "schießen", tiefster: "schießt am weitesten", duTiefster: "Du schießt am weitesten!", naechster: "Nächstes Tagesschießen",
+             regelnTitel: "So schießt man", regelnLos: "Alles klar, Bogen spannen!", regelZeit: ", bis der Bogen erschlafft",
+             imp: "schieß", tut: "schießt", sup: "weitesten", komp: "weiter", adj: "weit", mass: "Weite", person: "Schütze", ersteRunde: "deine erste Schießrunde",
              tiefer: "Noch weiter wär's gegangen mit", mehr: "weiter fliegt dein Pfeil", maxi: "Weiter fliegt kein Pfeil. Steve hat Angst. 🦐", untertitel: "Das inoffizielle Skelett-Bogenschieß-Ratespiel.<br>Je seltener deine Antwort, desto weiter fliegt der Pfeil." },
         stufen: {
           plankton: { name: "Stöckchen", text: "Es wirft einen Stock. Das hätte jeder gesagt." },
@@ -863,6 +872,9 @@ window.K = window.K || {};
       { id: "turm", name: "Noob-Turm", emoji: "🪜", art: "hoehe", szene: turmSzene,
         beschreibung: "Block für Block in den Himmel, direkt neben dem Dirt-Haus. Seltene Antworten bringen bessere Blöcke.",
         t: { hud: "▲", luft: "Hunger", ziel: "Bauen!", los: "Losbauen!", weiter: "Weiterbauen", endlos: "Endlos-Turm",
+             tag: "Tagesturm", getan: "gebaut", tun: "bauen", tiefster: "baut am höchsten", duTiefster: "Du baust am höchsten!", naechster: "Nächster Tagesturm",
+             regelnTitel: "So baut man", regelnLos: "Alles klar, losbauen!", regelZeit: ", bis der Hunger zuschlägt",
+             imp: "bau", tut: "baut", sup: "höchsten", komp: "höher", adj: "hoch", mass: "Höhe", person: "Baumeister", ersteRunde: "deinen ersten Turm",
              tiefer: "Noch höher wär's gegangen mit", mehr: "höher wird dein Turm", maxi: "Höher baut keiner. Bauhöhenlimit? Nie gehört. 🦐", untertitel: "Das inoffizielle Noob-Turm-Ratespiel.<br>Je seltener deine Antwort, desto höher dein Dreckturm." },
         stufen: {
           plankton: { name: "Dreckblock", text: "Erde. Das baut jeder." },
@@ -947,6 +959,13 @@ window.K = window.K || {};
       sk.zonen.forEach(x => { if (m >= x.ab) z = x; });
       return z;
     },
-    spruch(welt) { const sk = this.aktuell(welt); return wahl(SPRUECHE[welt].concat(sk.sprueche || [])); }
+    spruch(welt) {
+      const sk = this.aktuell(welt);
+      // Standard-Sprüche, die vom Graben/Tauchen handeln, passen nicht zu Skins, die in die Weite oder Höhe gehen
+      // (beim Skelett gibt es außerdem keine Diamanten-Stufe)
+      const raus = sk.id === "skelett" ? /graben|tauch|plankton|tiefsee|diamant/i : /graben|tauch|plankton|tiefsee/i;
+      const basis = sk.art === "tiefe" ? SPRUECHE[welt] : SPRUECHE[welt].filter(x => !raus.test(x));
+      return wahl(basis.concat(sk.sprueche || []));
+    }
   };
 })(window.K);

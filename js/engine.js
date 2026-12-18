@@ -47,6 +47,9 @@ window.K = window.K || {};
         tag: "Tagestauchgang", runde: "Tauchgang", endlos: "Endlos-Tauchgang", los: "Abtauchen!", weiter: "Weitertauchen",
         getan: "getaucht", tun: "tauchen", tiefster: "taucht am tiefsten", duTiefster: "Du tauchst am tiefsten!",
         luft: "Luft", hud: "▼", ziel: "Abtauchen", tiefer: "Noch tiefer wär's gegangen mit",
+        // Wortfamilie des Grundspiels; jeder Skin (js/skins.js) überschreibt, was bei ihm anders heißt
+        naechster: "Nächster Tagestauchgang", regelnTitel: "So taucht man", regelnLos: "Alles klar, abtauchen!", regelZeit: " Luft",
+        imp: "tauch", tut: "taucht", sup: "tiefsten", komp: "tiefer", adj: "tief", mass: "Tiefe", person: "Taucher", ersteRunde: "deinen ersten Tauchgang",
         footer: "Inoffizielles Fan-Projekt, inspiriert von <i>Krillion</i>. Nur zum Spaß, keine Verbindung zum Original."
       }
     },
@@ -77,6 +80,8 @@ window.K = window.K || {};
         tag: "Tagesgrabung", runde: "Grabung", endlos: "Endlos-Grabung", los: "Losgraben!", weiter: "Weitergraben",
         getan: "gegraben", tun: "graben", tiefster: "gräbt am tiefsten", duTiefster: "Du gräbst am tiefsten!",
         luft: "Fackel", hud: "⛏", ziel: "Graben", tiefer: "Noch tiefer wär's gegangen mit",
+        naechster: "Nächste Tagesgrabung", regelnTitel: "So gräbt man", regelnLos: "Alles klar, losgraben!", regelZeit: ", bis die Fackel ausgeht",
+        imp: "grab", tut: "gräbt", sup: "tiefsten", komp: "tiefer", adj: "tief", mass: "Tiefe", person: "Gräber", ersteRunde: "deine erste Grabung",
         footer: "Inoffizielles Fan-Projekt. Kein offizielles Minecraft-Produkt, nicht von Mojang oder Microsoft genehmigt oder mit ihnen verbunden."
       }
     }
@@ -356,10 +361,13 @@ window.K = window.K || {};
     if (best) return treffer(best.e, "tippfehler");
     // 5. Autovervollständigen: eindeutiger Anfang eines langen Namens („Mecklenburg“ → Mecklenburg-Vorpommern)
     if (n.length >= 5) {
-      // Nur wenn sonst keine Antwort so anfängt: „Golden“ kann Golden Retriever oder Goldendoodle sein.
-      const kandidaten = new Set(), alle = new Set();
-      for (const [key, ent] of frage.index) if (key.startsWith(n)) { alle.add(ent); if (n.length >= key.length * 0.5) kandidaten.add(ent); }
-      if (kandidaten.size === 1 && alle.size === 1) return treffer([...kandidaten][0], "ergaenzt");
+      // Nur wenn der Anfang eindeutig ist: „Golden“ kann Golden Retriever oder Goldendoodle sein, da wird nichts ergänzt.
+      // Eindeutig heißt: Alles, was so anfängt, ist dieselbe Antwort oder bloß eine Verlängerung ihres Namens
+      // („Black Panth“ → Black Panther, auch wenn es „Black Panther: Wakanda Forever“ gibt).
+      let basis = null, bKey = null;
+      const passend = [];
+      for (const [key, ent] of frage.index) if (key.startsWith(n)) { passend.push([key, ent]); if (!bKey || key.length < bKey.length) { bKey = key; basis = ent; } }
+      if (basis && n.length >= bKey.length * 0.5 && passend.every(([key, ent]) => ent === basis || key.startsWith(bKey))) return treffer(basis, "ergaenzt");
     }
     // 6. Mehrere Wörter: ein Wort ist eine gültige Antwort („Super Mario“ → Mario)
     const roh = String(eingabe).split(/[\s\-\/,+]+/).filter(Boolean);

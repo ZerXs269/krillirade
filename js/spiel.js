@@ -11,6 +11,7 @@
   /* ---------------- Welt ---------------- */
   let welt = "meer";                       // gerade angezeigte Welt
   const W = () => K.welt(welt);
+  const cap = t => t.charAt(0).toUpperCase() + t.slice(1);
   const TX = () => SK.text(welt);            // Texte der Welt, vom Skin überschrieben
   const zone = m => SK.zone(m, welt);
   const st = (stufe, weltId) => K.welt(weltId || welt).stufen[stufe];
@@ -141,28 +142,28 @@
     // Seite über Mitternacht offen gelassen? Dann auf den neuen Tag springen.
     const jetzt = K.heuteNummer();
     if (jetzt !== heute) { if (tagNr === heute) tagNr = jetzt; heute = jetzt; setzeUrl(); }
-    const w = W(), g = K.tagGruppe(welt, tagNr);
+    const w = W(), tx = TX(), g = K.tagGruppe(welt, tagNr);
     const fs = K.liesFortschritt(K.fortschrittKey(g));
     const datum = K.datumVon(tagNr);
     const archiv = tagNr < heute ? " (Archiv)" : "";
-    const kopf = `${w.t.tag} <b>#${tagNr}</b> · ${datum}${archiv}`;
+    const kopf = `${tx.tag} <b>#${tagNr}</b> · ${datum}${archiv}`;
     if (fs && fs.fertig) {
       const m = K.meter(summe(fs.antworten));
-      $("tagesInfo").innerHTML = `${kopf}<span class="gross">${fmt(m)}</span>schon ${w.t.getan} – ${esc(zone(m).name)}`;
+      $("tagesInfo").innerHTML = `${kopf}<span class="gross">${fmt(m)}</span>schon ${tx.getan} – ${esc(zone(m).name)}`;
       $("btnTag").textContent = "Ergebnis & Rangliste";
     } else if (fs && fs.antworten && fs.antworten.length) {
       const n = fs.antworten.length + (fs.offen === fs.antworten.length ? 1 : 0);
       $("tagesInfo").innerHTML = `${kopf}<br>angefangen – ${n}/7 Fragen`;
       $("btnTag").textContent = TX().weiter;
     } else {
-      $("tagesInfo").innerHTML = `${kopf}<br>7 Fragen · 25 Sekunden ${TX().luft} pro Frage`;
+      $("tagesInfo").innerHTML = `${kopf}<br>7 Fragen · ${K.SEKUNDEN} Sekunden pro Frage`;
       $("btnTag").textContent = TX().los;
     }
     $("btnEndlos").textContent = TX().endlos;
     $("witz").textContent = SK.spruch(welt);
     const andere = K.ergebnisse(g).filter(p => !p.ich);
     $("tagesFreunde").innerHTML = andere.length
-      ? `Schon ${w.t.getan}: ` + andere.map(p => `<b>${esc(p.n)}</b> ${fmt(p.m)}`).join(" · ")
+      ? `Schon ${tx.getan}: ` + andere.map(p => `<b>${esc(p.n)}</b> ${fmt(p.m)}`).join(" · ")
       : "";
     // ✓ an den Welt-Tabs, wenn der heutige Tagesgang dort schon erledigt ist
     document.querySelectorAll(".welt-tab").forEach(b => {
@@ -226,10 +227,10 @@
     } else {
       $("duellTitel").textContent = fertig ? "Dein Duell" : "Dein Duell ist bereit!";
     }
-    $("duellText").textContent = `${fragen.length} Fragen, für alle gleich, ${K.SEKUNDEN} Sekunden pro Frage. Wer am Ende am tiefsten ${w.t.tun === "graben" ? "gräbt" : "taucht"}, gewinnt.`;
+    $("duellText").textContent = `${fragen.length} Fragen, für alle gleich, ${K.SEKUNDEN} Sekunden pro Frage. Wer am Ende am ${TX().sup} ${TX().tut}, gewinnt.`;
 
     if (andere.length) {
-      $("duellLeute").innerHTML = `<h3>Schon ${w.t.getan}</h3><ol class="rang">${andere.map((p, i) => `
+      $("duellLeute").innerHTML = `<h3>Schon ${TX().getan}</h3><ol class="rang">${andere.map((p, i) => `
         <li style="--i:${i}"><span class="platz">${welt === "mine" ? "⛏️" : "🤿"}</span><span class="wer">${esc(p.n)}</span>
         <span class="meter">${fmt(p.m)}</span><span class="emo">${emojis(p.s)}</span></li>`).join("")}</ol>
         <p class="rang-tipp">${fertig ? "" : "Die Antworten siehst du erst nach deiner eigenen Runde."}</p>`;
@@ -262,8 +263,8 @@
     K.merkeGruppe(lobbyG, { geteilt: true });
     const n = K.fragenVon(lobbyG).length, w = W();
     const txt = eigen
-      ? `⚔️ ${w.logo}-Duell: Ich bin ${fmt(K.meterVonCodes(eigen.s))} tief!\n${emojis(eigen.s)}\nSchaffst du mehr?\n${K.link(lobbyG)}`
-      : `⚔️ Ich fordere dich zum ${w.logo}-Duell heraus! ${n} Fragen, wer kommt tiefer?\n${K.link(lobbyG)}`;
+      ? `⚔️ ${w.logo}-Duell: Ich bin ${fmt(K.meterVonCodes(eigen.s))} ${TX().adj}!\n${emojis(eigen.s)}\nSchaffst du mehr?\n${K.link(lobbyG)}`
+      : `⚔️ Ich fordere dich zum ${w.logo}-Duell heraus! ${n} Fragen, wer kommt ${TX().komp}?\n${K.link(lobbyG)}`;
     await teileText(txt, $("duellMeldung"));
   }
 
@@ -502,10 +503,10 @@
   function ergebnis(frisch) {
     stoppeTimer();
     const m = K.meter(summe(S.antworten));
-    const z = zone(m), w = W();
+    const z = zone(m), w = W(), tx = TX();
     setzeTiefe(m, S.antworten.map(a => a.stufe));
-    $("ergTitel").textContent = S.modus === "tag" ? `${w.t.tag} #${S.nr} · ${K.datumVon(S.nr)}`
-      : S.modus === "duell" ? `⚔️ ${w.name}-Duell #${S.g.slice(1).toUpperCase()}` : w.t.endlos;
+    $("ergTitel").textContent = S.modus === "tag" ? `${tx.tag} #${S.nr} · ${K.datumVon(S.nr)}`
+      : S.modus === "duell" ? `⚔️ ${w.name}-Duell #${S.g.slice(1).toUpperCase()}` : tx.endlos;
     const beste = K.REIHENFOLGE.find(k => S.antworten.some(a => a.stufe === k)) || "nix";
     $("ergSprite").innerHTML = G.sprite(G.spriteName(beste, welt), 7);
     G.zaehle($("ergTiefe"), 0, m, 1400, x => `${x.toLocaleString("de-DE")}<small> ${w.einheit}</small>`);
@@ -521,14 +522,14 @@
     $("ergName").value = K.ich().name;
     $("teilenMeldung").textContent = "";
     $("btnTeilen").textContent = S.modus === "endlos" ? "⚔️ Freunde herausfordern" : "Ergebnis teilen";
-    $("btnNochmal").textContent = S.modus === "duell" ? "Neues Duell" : S.modus === "tag" ? w.t.endlos : "Nochmal spielen";
+    $("btnNochmal").textContent = S.modus === "duell" ? "Neues Duell" : S.modus === "tag" ? tx.endlos : "Nochmal spielen";
     clearInterval(countdown);
     if (S.modus === "tag" && S.nr === heute) {
       const upd = () => {
         const jetzt = new Date(), morgen = new Date(jetzt.getFullYear(), jetzt.getMonth(), jetzt.getDate() + 1);
         const s = Math.max(0, Math.floor((morgen - jetzt) / 1000));
         const p = n => String(n).padStart(2, "0");
-        const was = welt === "mine" ? "Nächste Tagesgrabung" : "Nächster Tagestauchgang";
+        const was = TX().naechster;
         if (K.heuteNummer() > S.nr) { $("naechster").textContent = `${was} ist da! Ab zur Startseite.`; clearInterval(countdown); return; }
         $("naechster").textContent = `${was} in ${p(Math.floor(s / 3600))}:${p(Math.floor(s / 60) % 60)}:${p(s % 60)}`;
       };
@@ -561,7 +562,7 @@
       duGewinnst = sieger.length === 1 && sieger[0].ich;
       $("rangSieger").textContent = sieger.length > 1
         ? `🤝 Gleichstand: ${namensListe(sieger.map(p => p.ich ? "du" : p.n))}`
-        : duGewinnst ? "🏆 " + w.t.duTiefster : `🏆 ${sieger[0].n} ${w.t.tiefster}!`;
+        : duGewinnst ? "🏆 " + TX().duTiefster : `🏆 ${sieger[0].n} ${TX().tiefster}!`;
       $("rangTipp").textContent = "Stand jetzt. Kommt noch wer dazu? Wer fertig ist, schickt seinen Link in die Gruppe – jeder Link bringt alle Ergebnisse mit.";
       $("rangVergleichInhalt").innerHTML = S.fragen.map((f, i) => `
         <div class="v-frage"><div class="v-q">${i + 1}. ${esc(f.text)}</div>
@@ -587,7 +588,7 @@
       ? "\n" + erg.slice(0, 6).map(p => `${platzText(p)} ${p.n || "Ich"} ${fmt(p.m)}`).join(" · ") + (erg.length > 6 ? " …" : "")
       : "";
     if (S.modus === "tag") {
-      const mit = welt === "mine" ? "Grab mit" : "Tauch mit";
+      const mit = cap(TX().imp) + " mit";
       return `${w.logo} #${S.nr} · ${fmt(m)}\n${emo}\n${zone(m).name} erreicht ${w.icon}${stand}\n${mit} und vergleich dich:\n${K.link(S.g)}`;
     }
     return `⚔️ ${w.logo}-Duell · ${K.ich().name}: ${fmt(m)}\n${emo}${stand}\nSchaffst du mehr?\n${K.link(S.g)}`;
@@ -625,23 +626,25 @@
 
   /* ---------------- Regeln ---------------- */
   function regeln() {
-    const w = W(), mine = welt === "mine";
-    $("regelnTitel").textContent = mine ? "So gräbt man" : "So taucht man";
+    const w = W(), tx = TX(), mine = welt === "mine", zonen = K.ui.zonen(welt);
+    $("regelnTitel").textContent = tx.regelnTitel;
     $("regelnListe").innerHTML = [
-      `Jeden Tag gibt's ${mine ? "eine" : "einen"} <b>${w.t.tag}</b> mit 7 Fragen – für alle gleich. ${mine ? "Krillmirade und Krilliarde haben jeweils ihre eigene." : "Krillmirade (Minecraft) hat zusätzlich ihre eigene."}`,
-      `Pro Frage hast du <b>25 Sekunden</b>${mine ? ", bis die Fackel ausgeht" : " Luft"}.`,
-      `Gib <b>irgendeine</b> passende Antwort ein. Je seltener sie ist, desto ${TX().mehr}.`,
-      "Kennt das Spiel deine Antwort nicht, kostet dich das nur Zeit – einfach nochmal probieren.",
+      `Jeden Tag neu: <b>${tx.tag}</b> mit 7 Fragen – für alle gleich. ${mine ? "Krillmirade und Krilliarde haben jeweils eigene Fragen." : "Krillmirade (Minecraft) hat zusätzlich eigene Fragen."}`,
+      `Pro Frage hast du <b>${K.SEKUNDEN} Sekunden</b>${tx.regelZeit}. Zu spät oder <b>Passen</b> gibt 0 Punkte („${esc(SK.stufeName(welt, "nix"))}“) – die Frage ist dann weg.`,
+      `Gib <b>irgendeine</b> passende Antwort ein. Je seltener sie ist, desto ${tx.mehr}.`,
+      "Kennt das Spiel deine Antwort nicht, kostet dich das nur Zeit – einfach nochmal probieren. Läuft eine Frage, während du die Seite verlässt oder neu lädst, zählt sie als verpasst: Extrazeit gibt's nicht.",
       "<b>Autokorrektur:</b> Tippfehler, fehlende Umlaute, englische Namen und Mehrzahl werden erkannt. Knapp daneben? Dann fragt das Spiel „Meintest du …?“.",
       `<b>Mit Freunden:</b> Teil deinen Ergebnis-Link in der Gruppe. Wer ihn öffnet, bekommt dieselben Fragen und sieht danach die <b>Rangliste</b>.`,
       "<b>⚔️ Duell:</b> 7 Zufallsfragen nur für eure Runde. Schickt euch nach dem Spielen gegenseitig den Link – jeder Link bringt alle Ergebnisse mit, die der Absender kennt.",
-      `<b>🎯 Themenrunde:</b> Such dir deine Lieblingsthemen aus und ${mine ? "grab" : "tauch"} nur dort – allein oder als Duell.`,
-      `<b>🗓️ Archiv:</b> Tag verpasst? Hol ihn nach. Für die <b>🔥 Serie</b> zählt aber nur, wer am selben Tag ${mine ? "gräbt" : "taucht"}.`,
+      `<b>♾️ ${esc(tx.endlos)}:</b> Zufallsfragen zum Üben. Zählt fürs Logbuch, nicht für die Tagesrangliste, und wird nicht zwischengespeichert. Per „Freunde herausfordern“ wird daraus ein Duell.`,
+      `<b>🎯 Themenrunde:</b> Such dir deine Lieblingsthemen aus und ${tx.imp} nur dort – allein oder als Duell.`,
+      `<b>🗺️ Zonen:</b> Ab 200, 1.000, 4.000 und 6.000 ${mine ? "Blöcken" : "m"} wechselt die Zone, von „${esc(zonen[0].name)}“ bis „${esc(zonen[zonen.length - 1].name)}“. Reine Anzeige – an den Punkten ändert das nichts.`,
+      `<b>🗓️ Archiv:</b> Tag verpasst? Hol ihn nach. Für die <b>🔥 Serie</b> zählt aber nur, wer am selben Tag ${tx.tut}.`,
       "<b>📖 Logbuch:</b> Statistik, Erfolge und deine Sammlung der seltensten Antworten. Dort kannst du auch deinen Spielstand sichern und auf ein anderes Gerät mitnehmen.",
       "<b>🎨 Skins:</b> Panzer, Rakete, Skelett & Co. ändern nur Optik und Sprüche. Die Punkte sind für alle gleich, egal wer welchen Skin spielt."
     ].map(x => `<li>${x}</li>`).join("");
     $("regelnLegende").innerHTML = legendeHTML();
-    $("btnRegelnZu").textContent = mine ? "Alles klar, losgraben!" : "Alles klar, abtauchen!";
+    $("btnRegelnZu").textContent = tx.regelnLos;
     $("regeln").showModal();
     $("regeln").scrollTop = 0; // der Fokus liegt auf dem Knopf ganz unten – trotzdem oben anfangen
   }
@@ -745,11 +748,12 @@
       toast(wer ? `Rangliste aktualisiert – ${wer} ${empfang.neu.length === 1 ? "ist" : "sind"} jetzt dabei!` : "Rangliste ist auf dem neuesten Stand.");
     } else if (K.istTag(empfang.g)) {
       startseite();
-      if (wer) toast(`${wer} ${empfang.neu.length === 1 ? "war" : "waren"} schon ${W().t.tun}. Jetzt du – danach siehst du, wer tiefer war!`);
+      if (wer) toast(`${wer} ${empfang.neu.length === 1 ? "war" : "waren"} schon ${TX().tun}. Jetzt du – danach siehst du, wer ${TX().komp} war!`);
     } else {
       lobby(empfang.g);
     }
   } else {
+    if (zuFrueh) wendeWeltAn(K.weltVon(zuFrueh.g)); // Krillmirade-Link zeigt Krillmirade, auch wenn der Tag erst morgen kommt
     startseite();
     if (zuFrueh) {
       const wer = namensListe(zuFrueh.neu);
@@ -762,11 +766,22 @@
     if (K.heuteNummer() !== heute && !$("start").classList.contains("versteckt")) startseite();
   }
   setInterval(tagGewechselt, 30000);
-  document.addEventListener("visibilitychange", () => { if (!document.hidden) tagGewechselt(); });
-  // Dieselbe Runde wird in einem anderen Tab weitergespielt
+  let startVeraltet = false;
+  document.addEventListener("visibilitychange", () => {
+    if (document.hidden) return;
+    tagGewechselt();
+    if (startVeraltet && !$("start").classList.contains("versteckt")) startseite();
+    startVeraltet = false;
+  });
+  // Dieselbe Runde wird in einem anderen Tab weitergespielt (nur, solange hier gerade gespielt wird –
+  // S bleibt nach „Startseite“ stehen, Lobby oder Startseite sollen davon nicht weggerissen werden)
   window.addEventListener("storage", ev => {
-    if (S && S.key && ev.key === "krilliarde:" + S.key && andererTab()) return rundeWoanders();
+    if (S && S.key && ev.key === "krilliarde:" + S.key && !$("spiel").classList.contains("versteckt") && andererTab()) return rundeWoanders();
     // … oder der Tagesgang auf der Startseite ist woanders weitergekommen
-    if (ev.key === "krilliarde:" + K.fortschrittKey(K.tagGruppe(welt, tagNr)) && !$("start").classList.contains("versteckt")) startseite();
+    // Liegt der Tab im Hintergrund, wird erst beim Zurückkommen neu gezeichnet (sonst springt die Seite bei jeder Antwort).
+    if (ev.key === "krilliarde:" + K.fortschrittKey(K.tagGruppe(welt, tagNr)) && !$("start").classList.contains("versteckt")) {
+      const fs = K.liesFortschritt(K.fortschrittKey(K.tagGruppe(welt, tagNr)));
+      if (document.hidden || !(fs && fs.fertig)) startVeraltet = true; else startseite();
+    }
   });
 })(window.K);
