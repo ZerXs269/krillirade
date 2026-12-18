@@ -5,11 +5,14 @@
   "use strict";
   const $ = id => document.getElementById(id);
   const G = K.G;
+  const SK = K.Skins;
   const speicher = K.speicher;
 
   /* ---------------- Welt ---------------- */
   let welt = "meer";                       // gerade angezeigte Welt
   const W = () => K.welt(welt);
+  const TX = () => SK.text(welt);            // Texte der Welt, vom Skin überschrieben
+  const zone = m => SK.zone(m, welt);
   const st = (stufe, weltId) => K.welt(weltId || welt).stufen[stufe];
   const fmt = (m, weltId) => m.toLocaleString("de-DE") + " " + K.welt(weltId || welt).einheit;
   const emojis = (codes, weltId) => [...codes].map(c => st(K.stufeVonCode(c), weltId).emoji).join("");
@@ -35,7 +38,7 @@
     linkKaputt = !empfang;
     if (empfang && K.istTag(empfang.g)) tagNr = K.tagVon(empfang.g);
   }
-  if (params.has("d") || params.has("welt")) {
+  if (params.has("d") || params.has("welt") || params.has("skin")) {
     try { history.replaceState(null, "", location.pathname + (tagNr !== heute ? "?tag=" + tagNr : "")); } catch (e) { /* egal */ }
   }
 
@@ -65,7 +68,8 @@
 
   /* ---------------- Tiefe & Welt anwenden ---------------- */
   const MAX_M = 7000;
-  function setzeTiefe(m) {
+  function setzeTiefe(m, verlauf) {
+    SK.setze(m, verlauf || []);
     const t = Math.min(1, m / MAX_M);
     document.documentElement.style.setProperty("--t", t.toFixed(4));
     document.documentElement.style.setProperty("--licht", Math.max(0, 1 - t * 4).toFixed(3));
@@ -78,7 +82,7 @@
   function legendeHTML() {
     return ["plankton", "besser", "schwarm", "rar", "tief", "krill"].map(k => {
       const s = st(k);
-      return `<div class="l">${G.sprite(G.spriteName(k, welt), 3)}<div><b style="color:${s.farbe}">${s.name}</b><span>+${K.meter(K.STUFEN[k].pts)} ${welt === "mine" ? "Bl." : "m"}</span></div></div>`;
+      return `<div class="l">${G.sprite(G.spriteName(k, welt), 3)}<div><b style="color:${s.farbe}">${esc(SK.stufeName(welt, k))}</b><span>+${K.meter(K.STUFEN[k].pts)} ${welt === "mine" ? "Bl." : "m"}</span></div></div>`;
     }).join("");
   }
   function wendeWeltAn(id) {
@@ -89,16 +93,22 @@
     const w = W();
     $("logo").innerHTML = logoHTML(w.logo);
     $("logoKrill").innerHTML = G.sprite(G.logoSprite(id), 9);
-    $("unterzeile").innerHTML = w.t.untertitel;
     $("fusszeile").innerHTML = w.t.footer;
-    $("legende").innerHTML = legendeHTML();
-    $("luftLabel").textContent = w.t.luft;
-    $("btnAbsenden").textContent = w.t.ziel + " ↵";
+    wendeSkinAn();
     document.title = id === "mine" ? "Krillmirade – das inoffizielle Minecraft-Ratespiel" : "Krilliarde – das inoffizielle deutsche Tiefsee-Ratespiel";
     const meta = document.querySelector('meta[name="theme-color"]');
     if (meta) meta.setAttribute("content", id === "mine" ? "#2a2119" : "#05223d");
     document.querySelectorAll(".welt-tab").forEach(b => b.setAttribute("aria-selected", String(b.dataset.welt === id)));
   }
+  function wendeSkinAn() {
+    const sk = SK.wende(welt), tx = TX();
+    $("legende").innerHTML = legendeHTML();
+    $("unterzeile").innerHTML = tx.untertitel;
+    $("luftLabel").textContent = tx.luft;
+    $("btnAbsenden").textContent = tx.ziel + " ↵";
+    $("btnSkin").innerHTML = `🎨 Skin: <b>${sk.emoji} ${esc(sk.name)}</b>${speicher.lies("skinsGesehen") ? "" : ' <span class="neu">NEU</span>'}`;
+  }
+
   function setzeWelt(id, animiert) {
     if (id === welt && document.body.dataset.welt === id) return Promise.resolve();
     if (!animiert) { wendeWeltAn(id); return Promise.resolve(); }
@@ -119,17 +129,18 @@
     const kopf = `${w.t.tag} <b>#${tagNr}</b> · ${datum}${archiv}`;
     if (fs && fs.fertig) {
       const m = K.meter(summe(fs.antworten));
-      $("tagesInfo").innerHTML = `${kopf}<span class="gross">${fmt(m)}</span>schon ${w.t.getan} – ${K.zone(m, welt).name}`;
+      $("tagesInfo").innerHTML = `${kopf}<span class="gross">${fmt(m)}</span>schon ${w.t.getan} – ${esc(zone(m).name)}`;
       $("btnTag").textContent = "Ergebnis & Rangliste";
     } else if (fs && fs.antworten && fs.antworten.length) {
       const n = fs.antworten.length + (fs.offen === fs.antworten.length ? 1 : 0);
       $("tagesInfo").innerHTML = `${kopf}<br>angefangen – ${n}/7 Fragen`;
-      $("btnTag").textContent = w.t.weiter;
+      $("btnTag").textContent = TX().weiter;
     } else {
-      $("tagesInfo").innerHTML = `${kopf}<br>7 Fragen · 25 Sekunden ${w.t.luft} pro Frage`;
-      $("btnTag").textContent = w.t.los;
+      $("tagesInfo").innerHTML = `${kopf}<br>7 Fragen · 25 Sekunden ${TX().luft} pro Frage`;
+      $("btnTag").textContent = TX().los;
     }
-    $("btnEndlos").textContent = w.t.endlos;
+    $("btnEndlos").textContent = TX().endlos;
+    $("witz").textContent = SK.spruch(welt);
     const andere = K.ergebnisse(g).filter(p => !p.ich);
     $("tagesFreunde").innerHTML = andere.length
       ? `Schon ${w.t.getan}: ` + andere.map(p => `<b>${esc(p.n)}</b> ${fmt(p.m)}`).join(" · ")
@@ -204,7 +215,7 @@
     } else {
       $("duellLeute").innerHTML = `<p class="rang-tipp">Noch hat keiner gespielt. Schick den Einladungslink rum – oder spiel zuerst und leg vor!</p>`;
     }
-    $("btnDuellStart").textContent = fertig ? "Ergebnis & Rangliste" : angefangen ? w.t.weiter : w.t.los;
+    $("btnDuellStart").textContent = fertig ? "Ergebnis & Rangliste" : angefangen ? TX().weiter : TX().los;
     $("btnDuellEinladen").textContent = fertig ? "Ergebnis-Link teilen" : "Einladungslink teilen";
     zeige("duell");
   }
@@ -271,22 +282,22 @@
   function hudAktualisieren() {
     const m = K.meter(summe(S.antworten)), alt = S.m;
     S.m = m;
-    G.zaehle($("tiefeZahl"), alt, m, 900, x => `${W().t.hud} ${x.toLocaleString("de-DE")}<small> ${W().einheit}</small>`);
-    $("tiefeZone").textContent = K.zone(m, welt).name;
+    G.zaehle($("tiefeZahl"), alt, m, 900, x => `${TX().hud} ${x.toLocaleString("de-DE")}<small> ${W().einheit}</small>`);
+    $("tiefeZone").textContent = zone(m).name;
     $("frageNr").textContent = `Frage ${Math.min(S.idx + 1, S.fragen.length)}/${S.fragen.length}`;
     $("punkte").innerHTML = S.fragen.map((_, i) => {
       const a = S.antworten[i];
-      if (a) return `<div class="punkt voll" style="background:${st(a.stufe).farbe}" title="${st(a.stufe).name}"></div>`;
+      if (a) return `<div class="punkt voll" style="background:${st(a.stufe).farbe}" title="${esc(SK.stufeName(welt, a.stufe))}"></div>`;
       return `<div class="punkt${i === S.idx ? " jetzt" : ""}"></div>`;
     }).join("");
-    setzeTiefe(m);
+    setzeTiefe(m, S.antworten.map(a => a.stufe));
   }
 
   function zeigeFrage() {
     const f = S.fragen[S.idx];
     hudAktualisieren();
     $("frageKat").textContent = (S.modus === "duell" ? "⚔️ Duell · " : "") + f.kat;
-    $("frageText").textContent = f.text;
+    $("frageText").innerHTML = esc(f.text).replace(/„[^“]{1,24}“/g, m => `<span class="nw">${m}</span>`); // Zitate nicht umbrechen
     $("eingabeBereich").classList.remove("versteckt");
     $("aufloesung").classList.add("versteckt");
     $("meldung").textContent = "";
@@ -355,6 +366,7 @@
     S.antworten.push({ eingabe: eingabe || "", anzeige: eintrag ? eintrag.anzeige : "", stufe });
     sichere(-1);
     S.idx++;
+    SK.schuss(stufe);
     hudAktualisieren();
 
     const s = st(stufe), pts = K.STUFEN[stufe].pts;
@@ -363,15 +375,16 @@
     $("aufloesung").classList.remove("versteckt");
     $("aufloesung").dataset.stufe = stufe;
     $("auflSprite").innerHTML = G.sprite(G.spriteName(stufe, welt), stufe === "nix" ? 7 : 7);
-    $("auflStufe").innerHTML = `<span class="${stufe === "krill" ? "glanz" : ""}" style="color:${s.farbe}">${s.emoji} ${s.name}</span>`;
+    $("auflStufe").innerHTML = `<span class="${stufe === "krill" ? "glanz" : ""}" style="color:${s.farbe}">${s.emoji} ${esc(SK.stufeName(welt, stufe, true))}</span>`;
     G.zaehle($("auflMeter"), 0, K.meter(pts), 650, x => "+" + esc(fmt(x)));
-    $("auflAntwort").innerHTML = eintrag ? `„${esc(eintrag.anzeige)}“ – ${s.text}` : s.text;
+    const sText = esc(SK.stufeText(welt, stufe));
+    $("auflAntwort").innerHTML = eintrag ? `„${esc(eintrag.anzeige)}“ – ${sText}` : sText;
     const korr = r && r.tippfehler && eingabe;
     $("auflKorrektur").innerHTML = korr ? `✏️ Autokorrektur: „${esc(eingabe.trim())}“ → <b>${esc(eintrag.anzeige)}</b>` : "";
     const tiefer = K.tiefereBeispiele(f, eintrag);
     $("auflTiefer").innerHTML = tiefer.length && stufe !== "krill"
-      ? `${W().t.tiefer}: <b>${tiefer.map(e => esc(e.anzeige)).join("</b>, <b>")}</b>`
-      : (stufe === "krill" ? "Tiefer geht's nicht. Respekt. 🦐" : "");
+      ? `${TX().tiefer}: <b>${tiefer.map(e => esc(e.anzeige)).join("</b>, <b>")}</b>`
+      : (stufe === "krill" ? esc(TX().maxi || "Tiefer geht's nicht. Respekt. 🦐") : "");
     $("btnWeiter").textContent = S.idx >= S.fragen.length ? "Zum Ergebnis ↵" : "Weiter ↵";
     effektFuerStufe(stufe);
     weiterSperre = performance.now() + 450;
@@ -417,8 +430,8 @@
   function ergebnis() {
     stoppeTimer();
     const m = K.meter(summe(S.antworten));
-    const z = K.zone(m, welt), w = W();
-    setzeTiefe(m);
+    const z = zone(m), w = W();
+    setzeTiefe(m, S.antworten.map(a => a.stufe));
     $("ergTitel").textContent = S.modus === "tag" ? `${w.t.tag} #${S.nr} · ${K.datumVon(S.nr)}`
       : S.modus === "duell" ? `⚔️ ${w.name}-Duell #${S.g.slice(1).toUpperCase()}` : w.t.endlos;
     const beste = K.REIHENFOLGE.find(k => S.antworten.some(a => a.stufe === k)) || "nix";
@@ -430,7 +443,7 @@
       const s = st(a.stufe);
       return `<li style="--i:${i}"><span class="e">${s.emoji}</span><span class="q">${esc(S.fragen[i].text)}</span>
         <span class="m" style="color:${s.farbe}">+${K.meter(K.STUFEN[a.stufe].pts)}</span>
-        <span class="a">${a.anzeige ? esc(a.anzeige) : "—"} <small style="color:${s.farbe}">· ${s.name}</small></span></li>`;
+        <span class="a">${a.anzeige ? esc(a.anzeige) : "—"} <small style="color:${s.farbe}">· ${esc(SK.stufeName(welt, a.stufe))}</small></span></li>`;
     }).join("");
     const gewonnen = rangliste();
     $("ergName").value = K.ich().name;
@@ -542,18 +555,43 @@
     $("regelnListe").innerHTML = [
       `Jeden Tag gibt's ${mine ? "eine" : "einen"} <b>${w.t.tag}</b> mit 7 Fragen – für alle gleich. ${mine ? "Krillmirade und Krilliarde haben jeweils ihre eigene." : "Krillmirade (Minecraft) hat zusätzlich ihre eigene."}`,
       `Pro Frage hast du <b>25 Sekunden</b>${mine ? ", bis die Fackel ausgeht" : " Luft"}.`,
-      `Gib <b>irgendeine</b> passende Antwort ein. Je seltener sie ist, desto tiefer ${mine ? "gräbst" : "tauchst"} du.`,
+      `Gib <b>irgendeine</b> passende Antwort ein. Je seltener sie ist, desto ${TX().mehr}.`,
       "Kennt das Spiel deine Antwort nicht, kostet dich das nur Zeit – einfach nochmal probieren.",
       "<b>Autokorrektur:</b> Tippfehler, fehlende Umlaute, englische Namen und Mehrzahl werden erkannt. Knapp daneben? Dann fragt das Spiel „Meintest du …?“.",
       `<b>Mit Freunden:</b> Teil deinen Ergebnis-Link in der Gruppe. Wer ihn öffnet, bekommt dieselben Fragen und sieht danach die <b>Rangliste</b>.`,
-      "<b>⚔️ Duell:</b> 7 Zufallsfragen nur für eure Runde. Schickt euch nach dem Spielen gegenseitig den Link – jeder Link bringt alle Ergebnisse mit, die der Absender kennt."
+      "<b>⚔️ Duell:</b> 7 Zufallsfragen nur für eure Runde. Schickt euch nach dem Spielen gegenseitig den Link – jeder Link bringt alle Ergebnisse mit, die der Absender kennt.",
+      "<b>🎨 Skins:</b> Panzer, Rakete, Skelett & Co. ändern nur Optik und Sprüche. Die Punkte sind für alle gleich, egal wer welchen Skin spielt."
     ].map(x => `<li>${x}</li>`).join("");
     $("regelnLegende").innerHTML = legendeHTML();
     $("btnRegelnZu").textContent = mine ? "Alles klar, losgraben!" : "Alles klar, abtauchen!";
     $("regeln").showModal();
   }
 
+  /* ---------------- Skins ---------------- */
+  function skinWahl() {
+    G.ton("klick", welt);
+    speicher.schreib("skinsGesehen", true);
+    const akt = SK.aktuell(welt).id;
+    $("skinTitel").textContent = `Skins für ${W().name}`;
+    $("skinListe").innerHTML = SK.liste(welt).map(s => `
+      <button type="button" class="skin-karte" data-skin="${s.id}" aria-pressed="${s.id === akt}">
+        <span class="skin-emo">${s.emoji}</span><span class="skin-txt"><b>${esc(s.name)}</b><small>${esc(s.beschreibung)}</small></span>
+      </button>`).join("");
+    wendeSkinAn();
+    $("skinWahl").showModal();
+  }
+  function waehleSkin(id) {
+    $("skinWahl").close();
+    if (id === SK.aktuell(welt).id) return;
+    SK.waehle(welt, id);
+    G.ton("wechsel", welt);
+    G.ueberblende(welt === "mine" ? "#1c140c" : "#03162b", () => { wendeSkinAn(); startseite(); });
+  }
+
   /* ---------------- Verdrahtung ---------------- */
+  $("btnSkin").addEventListener("click", skinWahl);
+  $("skinListe").addEventListener("click", ev => { const b = ev.target.closest("[data-skin]"); if (b) waehleSkin(b.dataset.skin); });
+  $("btnSkinZu").addEventListener("click", () => $("skinWahl").close());
   $("btnTag").addEventListener("click", starteTag);
   $("btnDuell").addEventListener("click", neuesDuell);
   $("btnEndlos").addEventListener("click", starteEndlos);
@@ -596,6 +634,7 @@
   /* ---------------- Los geht's ---------------- */
   K.init();
   G.start();
+  if (params.get("skin")) SK.waehle(startWelt, params.get("skin"));
   wendeWeltAn(startWelt);
   if (linkKaputt) {
     startseite();
@@ -617,5 +656,5 @@
   } else {
     startseite();
   }
-  K._ui = { starteTag, starteEndlos, starteRunde, lobby, neuesDuell, setzeWelt, zustand: () => S, welt: () => welt }; // für Tests
+  K._ui = { starteTag, starteEndlos, starteRunde, lobby, neuesDuell, setzeWelt, waehleSkin, zustand: () => S, welt: () => welt }; // für Tests
 })(window.K);

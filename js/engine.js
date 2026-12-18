@@ -82,6 +82,7 @@ window.K = window.K || {};
   const ARTIKEL = /^(der|die|das|den|dem|des|ein|eine|einen|the)\s+/;
   function norm(s) {
     s = String(s || "").normalize("NFC").toLowerCase().trim();
+    s = s.replace(/\+\+/g, " plusplus ").replace(/#/g, " sharp "); // C++ / C# / F# nicht zu „c“ zerkürzen
     s = s.replace(/&/g, " und ");
     s = s.replace(ARTIKEL, "");
     s = s.replace(/ä/g, "ae").replace(/ö/g, "oe").replace(/ü/g, "ue").replace(/ß/g, "ss");

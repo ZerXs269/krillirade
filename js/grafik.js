@@ -627,6 +627,16 @@ window.K = window.K || {};
     }
   }
 
+  /* =================== Skin-Szenen (siehe skins.js) =================== */
+  // Eine Skin-Szene zeichnet den kompletten Hintergrund selbst (deckend) auf die Block-Ebene.
+  G.skinSzene = null;
+  G.setzeSkinSzene = function (r) {
+    G.skinSzene = r || null;
+    if (ctxB) ctxB.clearRect(0, 0, szene.W, szene.H);
+    if (r && r.aktiviert) r.aktiviert();
+  };
+  G._x = { szene, T, SPRITES, zeichneMuster, hash2, rauschen, leicht };
+
   /* =================== Hauptschleife =================== */
   let zuletzt = performance.now();
   function schleife(now) {
@@ -635,8 +645,14 @@ window.K = window.K || {};
     szene.t += (szene.tZiel - szene.t) * (1 - Math.exp(-dt * 2.4));
     if (Math.abs(szene.tZiel - szene.t) < 1e-4) szene.t = szene.tZiel;
     ctxP.clearRect(0, 0, szene.W, szene.H);
-    if (szene.welt === "meer") zeichneKreaturen(dt); else zeichneBloecke(dt);
-    zeichnePartikel(dt);
+    const sk = G.skinSzene;
+    if (sk) {
+      try { sk.zeichne(ctxB, dt, szene.W, szene.H); } catch (e) { console.error(e); G.skinSzene = null; }
+      if (sk.partikel) zeichnePartikel(dt);
+    } else {
+      if (szene.welt === "meer") zeichneKreaturen(dt); else zeichneBloecke(dt);
+      zeichnePartikel(dt);
+    }
     zeichneFx(dt);
     // Bildschirm wackeln
     if (szene.wackeln > .3) {
@@ -661,7 +677,11 @@ window.K = window.K || {};
     window.addEventListener("resize", () => { groesse(); fuellePartikel(); });
     if (G.ruhig) {
       // ruhiges Bild ohne Dauer-Animation
-      const statisch = () => { szene.t = szene.tZiel; ctxP.clearRect(0, 0, szene.W, szene.H); if (szene.welt === "mine") zeichneBloecke(0); setTimeout(statisch, 500); };
+      const statisch = () => {
+        szene.t = szene.tZiel; ctxP.clearRect(0, 0, szene.W, szene.H);
+        if (G.skinSzene) G.skinSzene.zeichne(ctxB, 0, szene.W, szene.H); else if (szene.welt === "mine") zeichneBloecke(0);
+        setTimeout(statisch, 500);
+      };
       statisch();
     } else requestAnimationFrame(schleife);
   };
@@ -711,6 +731,14 @@ window.K = window.K || {};
           [523.25, 659.25, 783.99, 1046.5, 783.99, 1046.5, 1318.5].forEach((f, i) => note(f, i * .1, .26, "square", .045));
           break;
         case "wechsel": note(330, 0, .12, "triangle", .05, mine ? 165 : 660); break;
+        case "abschuss": rausch(0, .22, .32, 1400); note(160, 0, .18, "square", .05, 55); break;
+        case "zisch": rausch(0, .5, .18, 2600); note(300, 0, .45, "sawtooth", .025, 900); break;
+        case "bogen": note(420, 0, .07, "triangle", .06, 140); rausch(0, .08, .12, 3000); break;
+        case "einschlag": rausch(0, .45, .4, 380); note(110, 0, .35, "sine", .09, 40); break;
+        case "plopp": note(520, 0, .05, "square", .035, 260); break;
+        case "donner": rausch(0, .9, .45, 260); rausch(0, .12, .35, 5000); note(70, 0, .8, "sine", .08, 30); break;
+        case "feuerwerk": rausch(0, .35, .3, 1800); for (let i = 0; i < 5; i++) note(1800 + Math.random() * 1500, .12 + i * .06, .08, "square", .02); break;
+        case "rohr": note(140, 0, .25, "sawtooth", .05, 60); rausch(.05, .3, .2, 600); note(90, .25, .2, "square", .04, 45); break;
         default:
           if (name.startsWith("stufe:")) {
             const s = name.slice(6), n = NOTEN[s] || 2;

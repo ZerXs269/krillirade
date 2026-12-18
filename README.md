@@ -15,6 +15,7 @@ Es gibt zwei Welten, jede mit **eigenem Tagesgang** und eigener Rangliste:
 | Thema | Allgemeinwissen, Games, Popkultur, Anime, Natur … | alles rund um Minecraft |
 | Täglich | Tagestauchgang (7 Fragen) | Tagesgrabung (7 Fragen) |
 | Fragen | 172 im Tagesplan (ab 19.12.2026) | 49 |
+| Antworten | über 22.000 hinterlegt | über 2.400 |
 | Look | Abtauchen in die Tiefsee | sich durch Blöcke nach unten graben |
 
 | Stufe 🌊 | Stufe ⛏️ | Tiefe |
@@ -27,6 +28,24 @@ Es gibt zwei Welten, jede mit **eigenem Tagesgang** und eigener Rangliste:
 | 🦐 Eins zu einer Krilliarde | 🦐 Eins zu einer Krillmirade | +1.000 |
 
 Es läuft **ohne Server**: nur HTML, CSS und JavaScript, gehostet auf GitHub Pages.
+
+---
+
+## 🎨 Skins
+
+Auf der Startseite unter dem Welt-Umschalter wählst du mit **🎨 Skin** einen Look. Skins ändern **nur Optik und Sprüche**, die Punkte bleiben für alle gleich, auch in Rangliste und Teiltext.
+
+| Welt | Skin | Was passiert |
+|---|---|---|
+| 🌊 | 🤿 **Tiefseetaucher** | der Klassiker: abtauchen in die Tiefsee |
+| 🌊 | 🪖 **Krill-Panzer** | ein Krill im Panzer am Meeresgrund: je seltener die Antwort, desto weiter fliegt das Geschoss, von der Knallerbse über Wasserbombe und Torpedo bis zur goldenen *Interkrillentalrakete* |
+| 🌊 | 🚀 **Krill-Rakete** | Start aus dem Meer, vorbei an Möwen, Wolken, Flugzeugen und Satelliten bis zum Mond (und dem UFO, das dort wohnt) |
+| ⛏️ | ⛏️ **Bergbau** | der Klassiker: sich durch Blöcke nach unten graben |
+| ⛏️ | 🏹 **Skelett-Schütze** | ein Skelett schießt Pfeile: Stöckchen, Spektralpfeil, Flammenpfeil, Feuerwerk – und ganz oben ein Dreizack mit Blitz. Gepasst? Pfeil im Knie. |
+| ⛏️ | 🪜 **Noob-Turm** | Block für Block in den Himmel neben dem Dirt-Haus: Erde, Bücherregal, Gold, Diamant, Krillmirade-Block. Bauhöhenlimit? Ignoriert. |
+
+Jeder Skin hat eigene Stufennamen, Zonen und Sprüche. Ab und zu (25 %) wird eine Stufe bei der Auflösung auch einfach … umbenannt. Aus dem Schwarmfisch wird dann schon mal ein **Arschfisch**.
+Direkt-Link zu einem Skin: `?skin=panzer`, `?skin=rakete`, `?welt=mine&skin=skelett`, `?welt=mine&skin=turm`.
 
 ---
 
@@ -65,7 +84,8 @@ Das Spiel ist großzügig beim Tippen:
 * **Lautschrift:** `Filosof` = Philosoph, `Kasiopeia` = Kassiopeia, `Tunfisch` = Thunfisch, `Meier` = Mayer.
 * **Tippfehler & Buchstabendreher:** je nach Wortlänge 1 bis 3 Fehler (`Brandenbrug` → Brandenburg).
 * **Mehrzahl & Endungen:** `Spitzhacken` → Spitzhacke, `Tomaten` → Tomate.
-* **Englische Namen** zählen, wo hinterlegt (`Blaze` = Lohe, `Pickaxe` = Spitzhacke).
+* **Englische Namen** zählen, wo hinterlegt (`Blaze` = Lohe, `Pickaxe` = Spitzhacke, `Dragonite` = Dragoran).
+* **Sonderzeichen-Namen** wie `C++`, `C#` oder `F#` werden richtig erkannt.
 * **Anfang reicht**, wenn er eindeutig ist (`Mecklenburg` → Mecklenburg-Vorpommern).
 * **Ganze Sätze:** `Feuerzeug von Oma` → Feuerzeug.
 * Knapp daneben? Dann fragt das Spiel **„Meintest du …?“**, und ein Klick übernimmt den Vorschlag.
@@ -120,7 +140,7 @@ Die Tagesnummer bekommst du mit `?tag=` in der Adresse, Tag #1 ist der 18.12.202
 * Fortschritt, Name und Ranglisten werden nur im eigenen Browser gespeichert (localStorage). Neu laden während einer Frage zählt als „Luft alle“. 😉
 * **Sound** lässt sich oben rechts mit 🔊/🔇 abschalten. Die Effekte sind ohne Audiodateien direkt im Browser erzeugt.
 * Wer im Betriebssystem „Bewegung reduzieren“ eingestellt hat, bekommt ein ruhiges Bild ohne Partikel und Wackeln.
-* Kein Tracking, keine Cookies. Nur die Pixel-Schriften kommen von jsDelivr. Ohne Internet gibt's eben die Standardschrift.
+* Kein Tracking, keine Cookies. Nur die Schriften (Press Start 2P, Pixelify Sans, Nunito) kommen von jsDelivr. Ohne Internet gibt's eben die Standardschrift.
 
 Lokal testen: `python3 -m http.server` im Ordner starten und `localhost:8000` öffnen.
 
