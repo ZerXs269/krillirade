@@ -61,6 +61,22 @@ self.addEventListener("fetch", ev => {
   ev.respondWith(netzZuerst(req));
 });
 
+// Welche Schrift-Dateien die Seite geladen hat, verrät der Browser ihr nicht. Also stehen sie nicht in
+// ihrer Liste: aus dem Schrift-CSS die lateinischen woff2-Dateien heraussuchen und gleich mit merken.
+// (Mit CORS geholt, denn Schriften nimmt der Browser nur so an; jsDelivr erlaubt das.)
+async function merkeSchriften(lager, cssUrl) {
+  try {
+    const css = await (await fetch(cssUrl)).text();
+    const dateien = [...css.matchAll(/url\(([^)]+\.woff2)\)/g)].map(m => m[1].replace(/["']/g, "")).filter(u => /-latin-/.test(u));
+    await Promise.all([...new Set(dateien)].map(async u => {
+      const voll = new URL(u, cssUrl).href;
+      if (await lager.match(voll)) return;
+      const antwort = await fetch(voll);
+      if (antwort.ok) await lager.put(voll, antwort);
+    }));
+  } catch (e) { /* dann eben beim nächsten Besuch über den normalen Weg */ }
+}
+
 // Die Seite schickt nach dem Laden ihre Datei-Liste, damit schon der erste Besuch offline reicht.
 self.addEventListener("message", ev => {
   const urls = ev.data && Array.isArray(ev.data.merke) ? ev.data.merke : null;
@@ -70,6 +86,7 @@ self.addEventListener("message", ev => {
       const u = new URL(url);
       const eigene = u.origin === self.location.origin;
       if (!eigene && u.hostname !== "cdn.jsdelivr.net") return;
+      if (!eigene && /\.css$/.test(u.pathname)) await merkeSchriften(lager, url);
       if (await lager.match(url)) return;
       const antwort = await fetch(url, eigene ? {} : { mode: "no-cors" });
       if (merkbar(antwort)) await lager.put(url, antwort);
