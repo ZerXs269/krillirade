@@ -1,1 +1,18 @@
 /* Krilliarde – Regie (Inszenierung vor der Auflösung: das Wort sinkt). */
+
+/* Eigene Ebene der Szene: erst bei Bedarf angelegt, im Leerlauf unsichtbar */
+#regie { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 28; pointer-events: none; display: none; }
+
+/* Die Karte tritt zurück, solange das Wort sinkt */
+#frageKarte { position: relative; transition: opacity .22s ease-out, transform .22s ease-out; }
+body.regie-an #frageKarte { opacity: .12; transform: scale(.96); transition-duration: .16s; }
+body.regie-an #antwort { color: transparent; caret-color: transparent; }
+body.regie-an #antwort::placeholder { color: transparent; }
+
+/* Buchstaben-Schutt der Fehlversuche (liegt in der Karte, verschiebt nichts) */
+.regie-schutt { position: absolute; left: 0; top: 0; width: 100%; height: 100%; pointer-events: none; z-index: 3; }
+
+/* Kopfzeile mit dem Tiefenzähler bleibt sichtbar (die Ebene spart sie aus) – bekommt dafür eine dunkle Platte */
+.hud { transition: background-color .16s ease-out, box-shadow .16s ease-out; }
+body.regie-an .hud { background: rgba(4, 14, 26, .8); box-shadow: 0 0 0 4px rgba(4, 14, 26, .8); }
+body.regie-an[data-welt="mine"] .hud { background: rgba(16, 10, 6, .84); box-shadow: 0 0 0 4px rgba(16, 10, 6, .84); }
