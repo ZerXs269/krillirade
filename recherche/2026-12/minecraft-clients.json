@@ -1,0 +1,579 @@
+{
+  "stand": "2026-12-19",
+  "fragen": [
+    {
+      "text": "Nenne einen alternativen Minecraft-Client oder Launcher.",
+      "quellen": [
+        "https://alternativeto.net/feature/minecraft-launcher/",
+        "https://alternativeto.net/software/norisk-client/",
+        "https://alternativeto.net/software/labymod",
+        "https://ofzenandcomputing.com/best-minecraft-launchers/",
+        "https://mick235711.github.io/2024/11/26/minecraft-launcher-comparison",
+        "https://docs.neoforged.net/user/docs/launchers",
+        "https://www.craftmc.net/minecraft-clients",
+        "https://champbop.com/best-minecraft-clients/",
+        "https://gamesbeat.com/inpvp-acquires-feather-client-rebrands-as-dawn-exclusive/",
+        "https://lunarclient.com/news/lunar-client-acquires-badlion-client",
+        "https://2b2t.miraheze.org/wiki/Nhack",
+        "https://github.com/3000IQPlay/client-library",
+        "https://www.mc-mod.net/tag/minecraft-1-8-9-clients/",
+        "https://github.com/PojavLauncherTeam/PojavLauncher",
+        "https://flarial.xyz/best-minecraft-bedrock-client"
+      ],
+      "neu": [
+        {
+          "namen": [
+            "MysteryMod",
+            "Mystery Mod",
+            "MysteryMod Client"
+          ],
+          "stufe": "rar",
+          "quelle": "https://www.9minecraft.net/mysterymod-client"
+        },
+        {
+          "namen": [
+            "Salwyrr Client",
+            "Salwyrr",
+            "Salwyrr Launcher"
+          ],
+          "stufe": "tief",
+          "quelle": "https://www.9minecraft.net/salwyrr-client-launcher/"
+        },
+        {
+          "namen": [
+            "Silent Client",
+            "Silent"
+          ],
+          "stufe": "tief",
+          "quelle": "https://silentclient.net/news/23"
+        },
+        {
+          "namen": [
+            "Soar Client",
+            "Soar"
+          ],
+          "stufe": "tief",
+          "quelle": "https://www.9minecraft.net/soar-9minecraft-client-mod/wiki/"
+        },
+        {
+          "namen": [
+            "Cosmic Client",
+            "Cosmic"
+          ],
+          "stufe": "tief",
+          "quelle": "https://www.softpedia.com/get/Gaming-Related/Cosmic-Client.shtml"
+        },
+        {
+          "namen": [
+            "PvPLounge",
+            "PvPLounge Client",
+            "PvP Lounge"
+          ],
+          "stufe": "tief",
+          "quelle": "https://www.mc-mod.net/pvplounge-client/"
+        },
+        {
+          "namen": [
+            "Tecknix Client",
+            "Tecknix"
+          ],
+          "stufe": "tief",
+          "quelle": "https://www.9minecraft.net/?p=366516"
+        },
+        {
+          "namen": [
+            "BatMod",
+            "BatMod Client"
+          ],
+          "stufe": "tief",
+          "quelle": "https://www.mc-mod.net/batmod-client/"
+        },
+        {
+          "namen": [
+            "BlazingPack",
+            "Blazing Pack"
+          ],
+          "stufe": "tief",
+          "quelle": "https://lutris.net/games/blazingpack-188/"
+        },
+        {
+          "namen": [
+            "Pixel Client"
+          ],
+          "stufe": "krill",
+          "quelle": "https://www.mc-mod.net/tag/minecraft-1-8-9-clients/"
+        },
+        {
+          "namen": [
+            "Sol Client"
+          ],
+          "stufe": "tief",
+          "quelle": "https://github.com/Sol-Client/Client"
+        },
+        {
+          "namen": [
+            "AxolotlClient",
+            "Axolotl Client"
+          ],
+          "stufe": "tief",
+          "quelle": "https://www.curseforge.com/minecraft/mc-mods/axolotlclient"
+        },
+        {
+          "namen": [
+            "SkyClient"
+          ],
+          "stufe": "tief",
+          "quelle": "https://signpath.org/projects/skyclient"
+        },
+        {
+          "namen": [
+            "OneClient",
+            "OneLauncher",
+            "Polyfrost OneClient"
+          ],
+          "stufe": "tief",
+          "quelle": "https://polyfrost.org/blog/oneclient-announcement"
+        },
+        {
+          "namen": [
+            "MCSR Launcher",
+            "MCSR Ranked Launcher"
+          ],
+          "stufe": "tief",
+          "quelle": "https://www.craftmc.net/minecraft-clients/mcsr-client"
+        },
+        {
+          "namen": [
+            "Onix Client",
+            "Onix"
+          ],
+          "stufe": "tief",
+          "quelle": "https://www.mc-mod.net/?p=452944"
+        },
+        {
+          "namen": [
+            "Flarial",
+            "Flarial Client"
+          ],
+          "stufe": "tief",
+          "quelle": "https://flarial.xyz/best-minecraft-bedrock-client"
+        },
+        {
+          "namen": [
+            "Latite Client",
+            "Latite"
+          ],
+          "stufe": "tief",
+          "quelle": "https://flarial.xyz/best-minecraft-bedrock-client"
+        },
+        {
+          "namen": [
+            "BlockLauncher",
+            "Block Launcher",
+            "MCPELauncher"
+          ],
+          "stufe": "tief",
+          "quelle": "https://www.apkmirror.com/apk/zhuowei-zhang/blocklauncher"
+        },
+        {
+          "namen": [
+            "Toolbox",
+            "Toolbox for Minecraft PE",
+            "MC Toolbox"
+          ],
+          "stufe": "tief",
+          "quelle": "https://sourceforge.net/app/toolbox-for-minecraft-pe/android/"
+        },
+        {
+          "namen": [
+            "Eaglercraft",
+            "EaglercraftX",
+            "Eaglecraft"
+          ],
+          "stufe": "tief",
+          "quelle": "https://github.com/EaglerReborn/EaglerForge"
+        },
+        {
+          "namen": [
+            "Minecraft Console Client",
+            "MCC"
+          ],
+          "stufe": "krill",
+          "quelle": "https://mccteam.github.io/guide"
+        },
+        {
+          "namen": [
+            "Legacy Launcher",
+            "TL Legacy"
+          ],
+          "stufe": "tief",
+          "quelle": "https://flathub.org/de/apps/ch.tlaun.TL"
+        },
+        {
+          "namen": [
+            "Amethyst",
+            "Amethyst Launcher"
+          ],
+          "stufe": "tief",
+          "quelle": "https://github.com/AngelAuraMC/Amethyst-Android"
+        },
+        {
+          "namen": [
+            "Zalith Launcher",
+            "Zalith",
+            "Zalith Launcher 2"
+          ],
+          "stufe": "tief",
+          "quelle": "https://alternativeto.net/software/zalith-launcher/"
+        },
+        {
+          "namen": [
+            "Fold Craft Launcher",
+            "FCL",
+            "FoldCraft Launcher"
+          ],
+          "stufe": "tief",
+          "quelle": "https://alternativeto.net/feature/minecraft-launcher/"
+        },
+        {
+          "namen": [
+            "Mojo Launcher",
+            "MojoLauncher"
+          ],
+          "stufe": "tief",
+          "quelle": "https://alternativeto.net/software/mojolauncher/about/"
+        },
+        {
+          "namen": [
+            "QuestCraft"
+          ],
+          "stufe": "tief",
+          "quelle": "https://uploadvr.com/questcraft-minecraft-java-quest/"
+        },
+        {
+          "namen": [
+            "XMCL",
+            "X Minecraft Launcher"
+          ],
+          "stufe": "tief",
+          "quelle": "https://alternativeto.net/feature/minecraft-launcher/"
+        },
+        {
+          "namen": [
+            "Pandora Launcher",
+            "Pandora"
+          ],
+          "stufe": "tief",
+          "quelle": "https://alternativeto.net/software/pandora-launcher/"
+        },
+        {
+          "namen": [
+            "Helios Launcher",
+            "Helios",
+            "HeliosLauncher"
+          ],
+          "stufe": "tief",
+          "quelle": "https://github.com/dscalzi/HeliosLauncher"
+        },
+        {
+          "namen": [
+            "Betacraft",
+            "Betacraft Launcher"
+          ],
+          "stufe": "tief",
+          "quelle": "https://betacraft.uk"
+        },
+        {
+          "namen": [
+            "VoidLauncher",
+            "Void Launcher",
+            "Voids Wrath Launcher"
+          ],
+          "stufe": "tief",
+          "quelle": "https://ofzenandcomputing.com/best-minecraft-launchers/"
+        },
+        {
+          "namen": [
+            "Team Extreme Launcher",
+            "TeamExtreme",
+            "Team Extreme",
+            "Extreme Launcher"
+          ],
+          "stufe": "tief",
+          "quelle": "https://ofzenandcomputing.com/best-minecraft-launchers/"
+        },
+        {
+          "namen": [
+            "Titan Launcher"
+          ],
+          "stufe": "tief",
+          "quelle": "https://alternativeto.net/software/titan-launcher/about"
+        },
+        {
+          "namen": [
+            "Freesm Launcher",
+            "Freesm"
+          ],
+          "stufe": "tief",
+          "quelle": "https://alternativeto.net/feature/minecraft-launcher/"
+        },
+        {
+          "namen": [
+            "Fjord Launcher",
+            "Fjord"
+          ],
+          "stufe": "tief",
+          "quelle": "https://alternativeto.net/feature/minecraft-launcher/"
+        },
+        {
+          "namen": [
+            "PineconeMC",
+            "ElyPrismLauncher",
+            "ElyPrism Launcher"
+          ],
+          "stufe": "krill",
+          "quelle": "https://alternativeto.net/feature/minecraft-launcher/"
+        },
+        {
+          "namen": [
+            "Crystal Launcher"
+          ],
+          "stufe": "tief",
+          "quelle": "https://alternativeto.net/feature/minecraft-launcher/"
+        },
+        {
+          "namen": [
+            "ManyMC"
+          ],
+          "stufe": "krill",
+          "quelle": "https://mick235711.github.io/2024/11/26/minecraft-launcher-comparison"
+        },
+        {
+          "namen": [
+            "BakaXL"
+          ],
+          "stufe": "krill",
+          "quelle": "https://mick235711.github.io/2024/11/26/minecraft-launcher-comparison"
+        },
+        {
+          "namen": [
+            "Future Client",
+            "Future"
+          ],
+          "stufe": "tief",
+          "quelle": "https://2b2t.miraheze.org/wiki/Nhack"
+        },
+        {
+          "namen": [
+            "RusherHack",
+            "Rusher"
+          ],
+          "stufe": "tief",
+          "quelle": "https://2b2t.miraheze.org/wiki/Nhack"
+        },
+        {
+          "namen": [
+            "Rise Client",
+            "Rise"
+          ],
+          "stufe": "tief",
+          "quelle": "https://www.mc-mod.net/tag/minecraft-1-8-9-clients/"
+        },
+        {
+          "namen": [
+            "Novoline"
+          ],
+          "stufe": "tief",
+          "quelle": "https://github.com/3000IQPlay/client-library"
+        },
+        {
+          "namen": [
+            "KAMI Blue",
+            "KAMI"
+          ],
+          "stufe": "tief",
+          "quelle": "https://2b2t.miraheze.org/wiki/Nhack"
+        },
+        {
+          "namen": [
+            "Lambda Client",
+            "Lambda"
+          ],
+          "stufe": "tief",
+          "quelle": "https://2b2t.miraheze.org/wiki/Nhack"
+        },
+        {
+          "namen": [
+            "Inertia Client",
+            "Inertia",
+            "WWE Client"
+          ],
+          "stufe": "tief",
+          "quelle": "https://2b2t.miraheze.org/wiki/Nhack"
+        },
+        {
+          "namen": [
+            "SalHack"
+          ],
+          "stufe": "tief",
+          "quelle": "https://2b2t.miraheze.org/wiki/Nhack"
+        },
+        {
+          "namen": [
+            "Phobos"
+          ],
+          "stufe": "tief",
+          "quelle": "https://2b2t.miraheze.org/wiki/Nhack"
+        },
+        {
+          "namen": [
+            "Konas"
+          ],
+          "stufe": "tief",
+          "quelle": "https://2b2t.miraheze.org/wiki/Nhack"
+        },
+        {
+          "namen": [
+            "Pyro Client",
+            "Pyro"
+          ],
+          "stufe": "tief",
+          "quelle": "https://2b2t.miraheze.org/wiki/Nhack"
+        },
+        {
+          "namen": [
+            "Huzuni"
+          ],
+          "stufe": "tief",
+          "quelle": "https://2b2t.miraheze.org/wiki/Nhack"
+        },
+        {
+          "namen": [
+            "Nodus"
+          ],
+          "stufe": "tief",
+          "quelle": "https://2b2t.miraheze.org/wiki/Nhack"
+        },
+        {
+          "namen": [
+            "Wolfram"
+          ],
+          "stufe": "tief",
+          "quelle": "https://2b2t.miraheze.org/wiki/Nhack"
+        },
+        {
+          "namen": [
+            "SkillClient",
+            "Skill Client"
+          ],
+          "stufe": "tief",
+          "quelle": "https://2b2t.miraheze.org/wiki/Nhack"
+        },
+        {
+          "namen": [
+            "Astolfo"
+          ],
+          "stufe": "tief",
+          "quelle": "https://minecraftclients.gitbook.io/minecraftclients-faq/blatant-clients/premium/astolfo"
+        },
+        {
+          "namen": [
+            "Raven B+",
+            "Raven B Plus",
+            "Raven"
+          ],
+          "stufe": "tief",
+          "quelle": "https://github.com/3000IQPlay/client-library"
+        },
+        {
+          "namen": [
+            "Augustus"
+          ],
+          "stufe": "tief",
+          "quelle": "https://github.com/3000IQPlay/client-library"
+        },
+        {
+          "namen": [
+            "Koks Client",
+            "Koks"
+          ],
+          "stufe": "krill",
+          "quelle": "https://github.com/3000IQPlay/client-library"
+        },
+        {
+          "namen": [
+            "FDP Client",
+            "FDPClient",
+            "FDP"
+          ],
+          "stufe": "tief",
+          "quelle": "https://github.com/3000IQPlay/client-library"
+        },
+        {
+          "namen": [
+            "Doomsday Client",
+            "Doomsday"
+          ],
+          "stufe": "tief",
+          "quelle": "https://www.mc-mod.net/tag/minecraft-1-8-9-clients/"
+        }
+      ],
+      "aliase": [
+        {
+          "zu": "Feather Client",
+          "namen": [
+            "Dawn",
+            "Dawn Client"
+          ]
+        },
+        {
+          "zu": "LabyMod",
+          "namen": [
+            "Laby Client",
+            "Laby Launcher",
+            "Laby"
+          ]
+        },
+        {
+          "zu": "CurseForge",
+          "namen": [
+            "Twitch App",
+            "Twitch Launcher",
+            "Curse Launcher",
+            "Curse Client"
+          ]
+        },
+        {
+          "zu": "FTB App",
+          "namen": [
+            "FTB Launcher",
+            "Feed the Beast Launcher",
+            "FTB"
+          ]
+        },
+        {
+          "zu": "PCL",
+          "namen": [
+            "PCL2",
+            "PCL 2"
+          ]
+        },
+        {
+          "zu": "Sigma Client",
+          "namen": [
+            "Jello"
+          ]
+        }
+      ],
+      "bedenken": [
+        "Feather Client (Plankton): Im Mai 2026 von InPvP übernommen und in „Dawn“ umbenannt (dawn.gg). Der Eintrag bleibt gültig, braucht aber die Aliase Dawn/Dawn Client – sonst wird der aktuelle Name nicht erkannt.",
+        "Badlion Client (Plankton): Seit März 2025 gehört Badlion zu Moonsworth (Lunar Client); der eigene Badlion-Launcher wurde laut Berichten zum 1.3.2026 eingestellt, der Client startet nur noch über den Lunar-Launcher. Weiter gültig, aber nicht mehr eigenständig.",
+        "PojavLauncher (Schwarm): Projekt ist eingestellt, GitHub-Repo am 23.9.2025 archiviert; Nachfolger ist Amethyst. Eintrag bleibt gültig (historisch), Stufe wirkt inzwischen eher hoch.",
+        "MultiMC (Schwarm) und PolyMC (Rarität): beide laut Launcher-Vergleich faktisch verwaist bzw. durch Prism Launcher abgelöst – gültig, nur veraltet.",
+        "Autokorrektur-Fehlgriffe im Bestand: „Curse Client“ wird zu Wurst Client, „FTB Launcher“ zu TLauncher, „Rise Client“ und „Nodus Client“ zu NoRisk Client, „Soar Client“ zu Lunar Client, „Tecknix“ zu Technic Launcher, „Konas Client“ zu Lunar Client, „Vape Client“ zu Feather Client korrigiert. Nach dem Eintragen der neuen Antworten/Aliase gegenprüfen.",
+        "Essential (Rarität) ist streng genommen eine Mod, kein Client/Launcher – steht aber schon drin, deshalb nur der Hinweis."
+      ],
+      "notiz": "Geprüft: Launcher-Übersichten (AlternativeTo, NeoForged-Doku, Launcher-Vergleich mick235711, ofzenandcomputing), Client-Verzeichnisse (craftmc.net, mc-mod.net/9minecraft), 2b2t-Wiki (Cheat-Clients), client-library (GitHub), Nachrichten zu Feather→Dawn und Badlion→Lunar. Alle zehn ungeprüften Kandidaten aus RECHERCHE.md sind belegt und enthalten (Salwyrr, Silent, Soar, Pixel, Cosmic, PvPLounge, Tecknix, Legacy Launcher, Helios, Blazingpack). Bewusst weggelassen: OptiFine/Forge/Fabric/Quilt (Mod bzw. Mod-Loader, eigene Fragen), offizieller Minecraft Launcher (nicht alternativ), ClassiCube (eigener Classic-Klon, verbindet sich ausdrücklich nicht mit Minecraft-Servern), reine Prism-Ableger ohne Verbreitung (Shattered Prism, AstralRinth, Shard Launcher, Proxima, UltimMC, PollyMC), weitere Cheat-Clients aus der 846er-Liste (Tenacity, ZeroDay, Flux, Hanabi, Moon, BleachHack, ThunderHack, ForgeHax, Gamesense, Shoreline, Mio …) – bei Bedarf nachtragbar, Quelle client-library/2b2t-Wiki. „Dawn“ und „Laby Client“ sind Umbenennungen bestehender Antworten und deshalb als Alias gemeldet, nicht als neue Antwort; „Twitch App/Curse Client“ ist der Vorgänger der CurseForge App (ebenfalls Alias). Stufen: fast alles Tiefsee, weil es bei deutschsprachigen Spielern Nischenwissen ist; MysteryMod (deutscher LabyMod-Konkurrent) als Rarität. Krill bewusst nur 6 neue (mit den 2 vorhandenen = 8). Offen: Abkürzungen wie BLC (Badlion), LC (Lunar), MMC (MultiMC) sind üblich, aber in dieser Sitzung nicht belegt."
+    }
+  ]
+}

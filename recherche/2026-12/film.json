@@ -1,0 +1,864 @@
+{
+  "stand": "2026-12-19",
+  "fragen": [
+    {
+      "text": "Nenne einen Film aus dem Marvel Cinematic Universe (MCU).",
+      "quellen": [
+        "https://en.wikipedia.org/wiki/List_of_Marvel_Cinematic_Universe_films",
+        "https://de.wikipedia.org/wiki/Marvel_Cinematic_Universe",
+        "https://www.filmstarts.de/nachrichten/1000237791.html",
+        "https://www.motionpictures.org/2025/05/fromthunderbolts-to-the-new-avengers-inside-the-sudden-superhero-title-swap/"
+      ],
+      "neu": [],
+      "aliase": [
+        {
+          "zu": "Thor: The Dark World",
+          "namen": [
+            "Thor – The Dark Kingdom",
+            "The Dark Kingdom",
+            "Thor 2"
+          ]
+        },
+        {
+          "zu": "Thor: Ragnarok",
+          "namen": [
+            "Thor: Tag der Entscheidung",
+            "Tag der Entscheidung",
+            "Thor 3"
+          ]
+        },
+        {
+          "zu": "Thor: Love and Thunder",
+          "namen": [
+            "Thor 4"
+          ]
+        },
+        {
+          "zu": "Captain America: The Winter Soldier",
+          "namen": [
+            "The Return of the First Avenger",
+            "Return of the First Avenger",
+            "Captain America 2"
+          ]
+        },
+        {
+          "zu": "Captain America: Civil War",
+          "namen": [
+            "The First Avenger: Civil War",
+            "Captain America 3"
+          ]
+        },
+        {
+          "zu": "Captain America: Brave New World",
+          "namen": [
+            "Captain America 4"
+          ]
+        },
+        {
+          "zu": "Avengers: Age of Ultron",
+          "namen": [
+            "Avengers 2"
+          ]
+        },
+        {
+          "zu": "Avengers: Infinity War",
+          "namen": [
+            "Avengers 3"
+          ]
+        },
+        {
+          "zu": "Avengers: Endgame",
+          "namen": [
+            "Avengers 4"
+          ]
+        },
+        {
+          "zu": "Avengers: Doomsday",
+          "namen": [
+            "Avengers 5"
+          ]
+        },
+        {
+          "zu": "Thunderbolts",
+          "namen": [
+            "Thunderbolts The New Avengers"
+          ]
+        },
+        {
+          "zu": "Fantastic Four: First Steps",
+          "namen": [
+            "Fantastic 4",
+            "Fantastic 4: First Steps",
+            "First Steps"
+          ]
+        },
+        {
+          "zu": "Deadpool & Wolverine",
+          "namen": [
+            "Deadpool 3"
+          ]
+        },
+        {
+          "zu": "Guardians of the Galaxy Vol. 2",
+          "namen": [
+            "Guardians of the Galaxy 2",
+            "Guardians 2"
+          ]
+        },
+        {
+          "zu": "Guardians of the Galaxy Vol. 3",
+          "namen": [
+            "Guardians of the Galaxy 3",
+            "Guardians 3"
+          ]
+        },
+        {
+          "zu": "Doctor Strange in the Multiverse of Madness",
+          "namen": [
+            "Doctor Strange 2"
+          ]
+        },
+        {
+          "zu": "Ant-Man and the Wasp",
+          "namen": [
+            "Ant-Man 2"
+          ]
+        },
+        {
+          "zu": "Ant-Man and the Wasp: Quantumania",
+          "namen": [
+            "Ant-Man 3"
+          ]
+        },
+        {
+          "zu": "Black Panther: Wakanda Forever",
+          "namen": [
+            "Black Panther 2"
+          ]
+        },
+        {
+          "zu": "The Marvels",
+          "namen": [
+            "Captain Marvel 2"
+          ]
+        },
+        {
+          "zu": "Spider-Man: Brand New Day",
+          "namen": [
+            "Spider-Man 4"
+          ]
+        }
+      ],
+      "bedenken": [
+        "Nummern-Eingaben landen derzeit per Autokorrektur beim falschen Film: „Thor 2/3/4“ → Thor, „Avengers 2/3/4“ → The Avengers, „Captain America 2/3/4“ → The First Avenger, „Guardians of the Galaxy 2/3“ → Teil 1, „Doctor Strange 2“, „Ant-Man 2/3“, „Black Panther 2“, „Captain Marvel 2“ → jeweils Teil 1. Die Aliase oben beheben das.",
+        "„The New Avengers“ (Marketing-Umbenennung von Thunderbolts* ab Mai 2025) wird derzeit zu „The Avengers“ [Plankton] korrigiert statt zu Thunderbolts [Krill].",
+        "Deutsche Verleihtitel fehlen als Alias: „Thor – The Dark Kingdom“ und „Thor: Tag der Entscheidung“ werden derzeit zu „Thor“ korrigiert; „The Return of the First Avenger“ und „The First Avenger: Civil War“ werden gar nicht erkannt.",
+        "Stufen wirken durch die Zeit schief: „Spider-Man: Brand New Day“ (Start 31.07.2026, Rekordstart) und „Avengers: Doomsday“ (deutscher Start 16.12.2026, Rekordvorverkauf) stehen in Tiefsee – beide sind inzwischen sehr bekannt. Nicht umstufen (gespielte Tage), nur zur Kenntnis.",
+        "„Avengers: Secret Wars“ (Start 17.12.2027) wird derzeit per Autokorrektur zu „The Avengers“ [Plankton] – der Film ist noch nicht erschienen und sollte bis dahin eher nicht zählen."
+      ],
+      "notiz": "Vollständig: alle 39 MCU-Kinofilme bis Ende 2026 (Iron Man 2008 bis Avengers: Doomsday, deutscher Start 16.12.2026) stehen drin, einzeln mit --teste geprüft. Kein neuer Film nötig. Nicht aufgenommen: Avengers: Secret Wars (2027), Sony-Filme (Venom usw.), „Hulk“ als Kurzform (mehrdeutig mit dem Nicht-MCU-Film von 2003).",
+      "gestrichen": [
+        {
+          "was": "The New Avengers",
+          "grund": "zieht Tippfehler von „The Avengers“ an (z. B. „Teh Avengers“) und würde sie als Krill werten; die Langform „Thunderbolts The New Avengers“ bleibt"
+        }
+      ]
+    },
+    {
+      "text": "Nenne einen Film, der den Oscar als „Bester Film“ gewonnen hat.",
+      "quellen": [
+        "https://de.wikipedia.org/wiki/Oscar/Bester_Film",
+        "https://en.wikipedia.org/wiki/Academy_Award_for_Best_Picture"
+      ],
+      "neu": [],
+      "aliase": [
+        {
+          "zu": "The Departed – Unter Feinden",
+          "namen": [
+            "The Departed",
+            "Departed",
+            "Departed – Unter Feinden"
+          ]
+        },
+        {
+          "zu": "Die Rückkehr des Königs",
+          "namen": [
+            "Der Herr der Ringe: Die Rückkehr des Königs",
+            "Herr der Ringe: Die Rückkehr des Königs",
+            "The Lord of the Rings: The Return of the King"
+          ]
+        },
+        {
+          "zu": "The Hurt Locker",
+          "namen": [
+            "Tödliches Kommando – The Hurt Locker"
+          ]
+        },
+        {
+          "zu": "Shape of Water",
+          "namen": [
+            "Shape of Water – Das Flüstern des Wassers",
+            "Das Flüstern des Wassers"
+          ]
+        },
+        {
+          "zu": "French Connection – Brennpunkt Brooklyn",
+          "namen": [
+            "Brennpunkt Brooklyn",
+            "The French Connection"
+          ]
+        },
+        {
+          "zu": "Tom Jones",
+          "namen": [
+            "Tom Jones – Zwischen Bett und Galgen",
+            "Zwischen Bett und Galgen"
+          ]
+        },
+        {
+          "zu": "Grand Hotel",
+          "namen": [
+            "Menschen im Hotel"
+          ]
+        },
+        {
+          "zu": "Cimarron",
+          "namen": [
+            "Pioniere des wilden Westens"
+          ]
+        },
+        {
+          "zu": "Cavalcade",
+          "namen": [
+            "Kavalkade"
+          ]
+        },
+        {
+          "zu": "Das Leben des Emile Zola",
+          "namen": [
+            "The Life of Emile Zola"
+          ]
+        },
+        {
+          "zu": "Der Pate – Teil II",
+          "namen": [
+            "Godfather 2",
+            "The Godfather Part II",
+            "The Godfather 2"
+          ]
+        },
+        {
+          "zu": "Everything Everywhere All at Once",
+          "namen": [
+            "EEAAO"
+          ]
+        },
+        {
+          "zu": "Birdman",
+          "namen": [
+            "Birdman oder Die unverhoffte Macht der Ahnungslosigkeit"
+          ]
+        }
+      ],
+      "bedenken": [
+        "„The Departed“ und „Departed“ werden derzeit NICHT erkannt (nur die Langform „The Departed – Unter Feinden“) – das ist die übliche Eingabe, Alias dringend.",
+        "„Der Herr der Ringe: Die Rückkehr des Königs“ (voller deutscher Titel) wird nicht erkannt, nur „Die Rückkehr des Königs“ / „Der Herr der Ringe“.",
+        "„Godfather 2“ wird per Tippfehler-Korrektur zu „Der Pate“ [Schwarm] statt „Der Pate – Teil II“ [Rarität].",
+        "Deutsche Verleihtitel der frühen Gewinner fehlen als Alias: „Menschen im Hotel“ (Grand Hotel), „Pioniere des wilden Westens“ (Cimarron), „Brennpunkt Brooklyn“ (French Connection), „Tom Jones – Zwischen Bett und Galgen“."
+      ],
+      "notiz": "Vollständig: alle 98 Gewinner von der 1. Verleihung (Wings) bis zur 98. Verleihung im März 2026 (One Battle After Another; 2025: Anora) stehen drin – jeder Gewinner aus der deutschen Wikipedia-Liste einzeln mit --teste geprüft. Nur Aliase nötig."
+    },
+    {
+      "text": "Nenne einen James-Bond-Film.",
+      "quellen": [
+        "https://www.filmstarts.de/nachrichten/1000151458.html",
+        "https://www.kino.de/film/james-bond-26/"
+      ],
+      "neu": [],
+      "aliase": [
+        {
+          "zu": "Dr. No",
+          "namen": [
+            "007 jagt Dr. No",
+            "James Bond 007 jagt Dr. No"
+          ]
+        },
+        {
+          "zu": "Moonraker",
+          "namen": [
+            "Moonraker – Streng geheim"
+          ]
+        },
+        {
+          "zu": "Lizenz zum Töten",
+          "namen": [
+            "License to Kill"
+          ]
+        }
+      ],
+      "bedenken": [],
+      "notiz": "Vollständig: alle 25 Eon-Filme (Dr. No bis Keine Zeit zu sterben) plus „Sag niemals nie“ stehen drin, alle deutschen Titel mit --teste geprüft. Bis Dezember 2026 ist kein neuer Bond-Film erschienen: „Bond 26“ (Regie Denis Villeneuve, Amazon MGM) hat weder Titel noch festen Starttermin (erwartet 2028). Die Parodie „Casino Royale“ (1967) ist über den gleichnamigen Eintrag abgedeckt."
+    },
+    {
+      "text": "Nenne einen Film von Steven Spielberg (als Regisseur).",
+      "quellen": [
+        "https://de.wikipedia.org/wiki/Steven_Spielberg",
+        "https://en.wikipedia.org/wiki/Steven_Spielberg_filmography"
+      ],
+      "neu": [
+        {
+          "namen": [
+            "Haus des Bösen",
+            "Something Evil"
+          ],
+          "stufe": "krill",
+          "quelle": "https://de.wikipedia.org/wiki/Steven_Spielberg"
+        },
+        {
+          "namen": [
+            "Savage"
+          ],
+          "stufe": "krill",
+          "quelle": "https://de.wikipedia.org/wiki/Steven_Spielberg"
+        },
+        {
+          "namen": [
+            "Firelight"
+          ],
+          "stufe": "krill",
+          "quelle": "https://de.wikipedia.org/wiki/Steven_Spielberg"
+        },
+        {
+          "namen": [
+            "Amblin'",
+            "Amblin"
+          ],
+          "stufe": "krill",
+          "quelle": "https://de.wikipedia.org/wiki/Steven_Spielberg"
+        }
+      ],
+      "aliase": [
+        {
+          "zu": "Königreich des Kristallschädels",
+          "namen": [
+            "Indiana Jones und das Königreich des Kristallschädels",
+            "Kingdom of the Crystal Skull",
+            "Indiana Jones and the Kingdom of the Crystal Skull"
+          ]
+        },
+        {
+          "zu": "Indiana Jones und der Tempel des Todes",
+          "namen": [
+            "Temple of Doom",
+            "Indiana Jones and the Temple of Doom"
+          ]
+        },
+        {
+          "zu": "Indiana Jones und der letzte Kreuzzug",
+          "namen": [
+            "Last Crusade",
+            "Indiana Jones and the Last Crusade"
+          ]
+        },
+        {
+          "zu": "Tim und Struppi",
+          "namen": [
+            "Das Geheimnis der Einhorn",
+            "Tintin"
+          ]
+        },
+        {
+          "zu": "E.T. – Der Außerirdische",
+          "namen": [
+            "E.T. the Extra-Terrestrial"
+          ]
+        },
+        {
+          "zu": "Vergessene Welt – Jurassic Park",
+          "namen": [
+            "The Lost World: Jurassic Park"
+          ]
+        },
+        {
+          "zu": "A.I. – Künstliche Intelligenz",
+          "namen": [
+            "A.I. Artificial Intelligence",
+            "Artificial Intelligence"
+          ]
+        },
+        {
+          "zu": "Always",
+          "namen": [
+            "Der Feuerengel von Montana"
+          ]
+        },
+        {
+          "zu": "Disclosure Day – Der Tag der Wahrheit",
+          "namen": [
+            "Der Tag der Wahrheit"
+          ]
+        },
+        {
+          "zu": "Unheimliche Schattenlichter",
+          "namen": [
+            "Kick the Can"
+          ]
+        }
+      ],
+      "bedenken": [
+        "„Indiana Jones 5“ wird per Tippfehler-Korrektur zu „Jäger des verlorenen Schatzes“ [Plankton] (wegen Alias „Indiana Jones 1“). „Indiana Jones und das Rad des Schicksals“ ist aber von James Mangold, nicht von Spielberg – sollte nicht zählen."
+      ],
+      "notiz": "Alle 36 Kino-Regiearbeiten (Duell 1971 bis Disclosure Day – Der Tag der Wahrheit 2026) stehen drin und sind einzeln geprüft. Neu nur vier Kenner-Antworten: die Fernsehfilme „Haus des Bösen“ (Something Evil, 1972) und „Savage“ (1973), der Jugend-Spielfilm „Firelight“ (1964) und der Kurzfilm „Amblin'“ (1968). Krill damit 7. Bewusst weggelassen: Columbo-Folge „Tödliche Trennung“ (1971, eher Serienfolge), Night-Gallery-/Amazing-Stories-Episoden, Poltergeist (Regie offiziell Tobe Hooper).",
+      "gestrichen": [
+        {
+          "was": "Die Abenteuer von Tim und Struppi – Das Geheimnis der Einhorn",
+          "grund": "länger als 60 Zeichen; die Kurzformen stehen drin"
+        }
+      ]
+    },
+    {
+      "text": "Nenne einen Film von Quentin Tarantino oder Christopher Nolan (als Regisseur).",
+      "quellen": [
+        "https://en.wikipedia.org/wiki/Quentin_Tarantino_filmography",
+        "https://en.wikipedia.org/wiki/Christopher_Nolan_filmography",
+        "https://www.filmstarts.de/nachrichten/1000199673.html"
+      ],
+      "neu": [
+        {
+          "namen": [
+            "Yuki's Revenge",
+            "The Lost Chapter: Yuki's Revenge",
+            "The Lost Chapter"
+          ],
+          "stufe": "krill",
+          "quelle": "https://en.wikipedia.org/wiki/Quentin_Tarantino_filmography"
+        },
+        {
+          "namen": [
+            "My Best Friend's Birthday"
+          ],
+          "stufe": "krill",
+          "quelle": "https://en.wikipedia.org/wiki/Quentin_Tarantino_filmography"
+        },
+        {
+          "namen": [
+            "Doodlebug"
+          ],
+          "stufe": "krill",
+          "quelle": "https://en.wikipedia.org/wiki/Christopher_Nolan_filmography"
+        },
+        {
+          "namen": [
+            "Quay"
+          ],
+          "stufe": "krill",
+          "quelle": "https://en.wikipedia.org/wiki/Christopher_Nolan_filmography"
+        }
+      ],
+      "aliase": [
+        {
+          "zu": "Kill Bill",
+          "namen": [
+            "Kill Bill: The Whole Bloody Affair",
+            "The Whole Bloody Affair",
+            "Kill Bill – Volume 1",
+            "Kill Bill Volume 1"
+          ]
+        },
+        {
+          "zu": "Kill Bill Vol 2",
+          "namen": [
+            "Kill Bill – Volume 2",
+            "Kill Bill Volume 2"
+          ]
+        }
+      ],
+      "bedenken": [],
+      "notiz": "Alle 13 Nolan-Spielfilme (Following bis Die Odyssee, Juli 2026) und alle 10 Tarantino-Spielfilme plus Four Rooms stehen drin. Neu nur Kenner-Antworten: Tarantinos animierter Kurzfilm „The Lost Chapter: Yuki's Revenge“ (2025) und sein unvollendeter Erstling „My Best Friend's Birthday“ (1987), Nolans Kurzfilme „Doodlebug“ (1997) und „Quay“ (2015). Krill damit 6. „Kill Bill: The Whole Bloody Affair“ (Komplettfassung, deutscher Kinostart 16.04.2026) als Alias zu Kill Bill. Bewusst weggelassen: Sin City (Tarantino nur Gast-Regisseur einer Szene), „The Adventures of Cliff Booth“ (2026; Tarantino nur Drehbuch, Regie David Fincher), TV-Folgen (ER, CSI), Nolans unveröffentlichte Kurzfilme Tarantella und Larceny."
+    },
+    {
+      "text": "Nenne einen Animationsfilm von Disney oder Pixar.",
+      "quellen": [
+        "https://de.wikipedia.org/wiki/Walt_Disney_Animation_Studios",
+        "https://en.wikipedia.org/wiki/List_of_Walt_Disney_Animation_Studios_films",
+        "https://de.wikipedia.org/wiki/Pixar",
+        "https://de.wikipedia.org/wiki/DisneyToon_Studios",
+        "https://en.wikipedia.org/wiki/List_of_Disney_theatrical_animated_feature_films",
+        "https://www.filmstarts.de/kritiken/312529.html"
+      ],
+      "neu": [
+        {
+          "namen": [
+            "Wie verhext",
+            "Hexed"
+          ],
+          "stufe": "rar",
+          "quelle": "https://www.filmstarts.de/kritiken/312529.html"
+        },
+        {
+          "namen": [
+            "Make Mine Music"
+          ],
+          "stufe": "tief",
+          "quelle": "https://de.wikipedia.org/wiki/Walt_Disney_Animation_Studios"
+        },
+        {
+          "namen": [
+            "DuckTales: Der Film",
+            "DuckTales: Der Film – Jäger der verlorenen Lampe",
+            "Jäger der verlorenen Lampe",
+            "DuckTales the Movie",
+            "DuckTales"
+          ],
+          "stufe": "tief",
+          "quelle": "https://de.wikipedia.org/wiki/DisneyToon_Studios"
+        },
+        {
+          "namen": [
+            "Goofy – Der Film",
+            "Der Goofy Film",
+            "Goofy Film",
+            "A Goofy Movie"
+          ],
+          "stufe": "tief",
+          "quelle": "https://de.wikipedia.org/wiki/DisneyToon_Studios"
+        },
+        {
+          "namen": [
+            "Goofy nicht zu stoppen",
+            "An Extremely Goofy Movie",
+            "Goofy 2"
+          ],
+          "stufe": "tief",
+          "quelle": "https://de.wikipedia.org/wiki/DisneyToon_Studios"
+        },
+        {
+          "namen": [
+            "Tiggers großes Abenteuer",
+            "The Tigger Movie"
+          ],
+          "stufe": "tief",
+          "quelle": "https://de.wikipedia.org/wiki/DisneyToon_Studios"
+        },
+        {
+          "namen": [
+            "Ferkels großes Abenteuer",
+            "Piglet's Big Movie"
+          ],
+          "stufe": "tief",
+          "quelle": "https://de.wikipedia.org/wiki/DisneyToon_Studios"
+        },
+        {
+          "namen": [
+            "Heffalump",
+            "Heffalump – Ein neuer Freund für Winnie Puuh",
+            "Pooh's Heffalump Movie"
+          ],
+          "stufe": "tief",
+          "quelle": "https://de.wikipedia.org/wiki/DisneyToon_Studios"
+        },
+        {
+          "namen": [
+            "Winnie Puuh auf großer Reise",
+            "Pooh's Grand Adventure"
+          ],
+          "stufe": "tief",
+          "quelle": "https://de.wikipedia.org/wiki/DisneyToon_Studios"
+        },
+        {
+          "namen": [
+            "Schöne und das Biest: Weihnachtszauber",
+            "Die Schöne und das Biest – Weihnachtszauber",
+            "Weihnachtszauber",
+            "The Enchanted Christmas"
+          ],
+          "stufe": "tief",
+          "quelle": "https://de.wikipedia.org/wiki/DisneyToon_Studios"
+        },
+        {
+          "namen": [
+            "Belles zauberhafte Welt",
+            "Belle's Magical World"
+          ],
+          "stufe": "tief",
+          "quelle": "https://de.wikipedia.org/wiki/DisneyToon_Studios"
+        },
+        {
+          "namen": [
+            "Mickys fröhliche Weihnachten",
+            "Mickey's Once Upon a Christmas"
+          ],
+          "stufe": "tief",
+          "quelle": "https://de.wikipedia.org/wiki/DisneyToon_Studios"
+        },
+        {
+          "namen": [
+            "Mickys turbulente Weihnachten",
+            "Mickey's Twice Upon a Christmas"
+          ],
+          "stufe": "tief",
+          "quelle": "https://de.wikipedia.org/wiki/DisneyToon_Studios"
+        },
+        {
+          "namen": [
+            "Der Glöckner von Notre Dame 2",
+            "Glöckner von Notre Dame 2",
+            "The Hunchback of Notre Dame II"
+          ],
+          "stufe": "tief",
+          "quelle": "https://de.wikipedia.org/wiki/DisneyToon_Studios"
+        },
+        {
+          "namen": [
+            "101 Dalmatiner 2",
+            "101 Dalmatiner Teil 2",
+            "101 Dalmatians II"
+          ],
+          "stufe": "tief",
+          "quelle": "https://de.wikipedia.org/wiki/DisneyToon_Studios"
+        },
+        {
+          "namen": [
+            "Atlantis – Die Rückkehr",
+            "Atlantis 2",
+            "Atlantis: Milo's Return"
+          ],
+          "stufe": "tief",
+          "quelle": "https://de.wikipedia.org/wiki/DisneyToon_Studios"
+        },
+        {
+          "namen": [
+            "Tarzan 2",
+            "Tarzan II"
+          ],
+          "stufe": "tief",
+          "quelle": "https://de.wikipedia.org/wiki/DisneyToon_Studios"
+        },
+        {
+          "namen": [
+            "Ein Königreich für ein Lama 2",
+            "Kronks großes Abenteuer",
+            "Ein Königreich für ein Lama 2 – Kronks großes Abenteuer",
+            "Kronk's New Groove"
+          ],
+          "stufe": "tief",
+          "quelle": "https://de.wikipedia.org/wiki/DisneyToon_Studios"
+        },
+        {
+          "namen": [
+            "Bärenbrüder 2",
+            "Brother Bear 2"
+          ],
+          "stufe": "tief",
+          "quelle": "https://de.wikipedia.org/wiki/DisneyToon_Studios"
+        },
+        {
+          "namen": [
+            "Cap und Capper 2",
+            "Cap und Capper 2 – Hier spielt die Musik",
+            "The Fox and the Hound 2"
+          ],
+          "stufe": "tief",
+          "quelle": "https://de.wikipedia.org/wiki/DisneyToon_Studios"
+        },
+        {
+          "namen": [
+            "Cinderella 3",
+            "Cinderella – Wahre Liebe siegt",
+            "Wahre Liebe siegt",
+            "Cinderella III"
+          ],
+          "stufe": "tief",
+          "quelle": "https://de.wikipedia.org/wiki/DisneyToon_Studios"
+        },
+        {
+          "namen": [
+            "Tinkerbell 2",
+            "Tinkerbell – Die Suche nach dem verlorenen Schatz",
+            "Die Suche nach dem verlorenen Schatz",
+            "Tinker Bell and the Lost Treasure"
+          ],
+          "stufe": "tief",
+          "quelle": "https://de.wikipedia.org/wiki/DisneyToon_Studios"
+        },
+        {
+          "namen": [
+            "Tinkerbell – Ein Sommer voller Abenteuer",
+            "Ein Sommer voller Abenteuer",
+            "Tinkerbell 3",
+            "Tinker Bell and the Great Fairy Rescue"
+          ],
+          "stufe": "tief",
+          "quelle": "https://de.wikipedia.org/wiki/DisneyToon_Studios"
+        },
+        {
+          "namen": [
+            "Das Geheimnis der Feenflügel",
+            "Tinkerbell – Das Geheimnis der Feenflügel",
+            "Secret of the Wings",
+            "Tinkerbell 4"
+          ],
+          "stufe": "tief",
+          "quelle": "https://de.wikipedia.org/wiki/DisneyToon_Studios"
+        },
+        {
+          "namen": [
+            "Tinkerbell und die Piratenfee",
+            "Die Piratenfee",
+            "The Pirate Fairy"
+          ],
+          "stufe": "tief",
+          "quelle": "https://de.wikipedia.org/wiki/DisneyToon_Studios"
+        },
+        {
+          "namen": [
+            "Tinkerbell – Legende vom Nimmerbiest",
+            "Tinkerbell und die Legende vom Nimmerbiest",
+            "Die Legende vom Nimmerbiest",
+            "Legend of the NeverBeast"
+          ],
+          "stufe": "tief",
+          "quelle": "https://de.wikipedia.org/wiki/DisneyToon_Studios"
+        },
+        {
+          "namen": [
+            "James und der Riesenpfirsich",
+            "James and the Giant Peach"
+          ],
+          "stufe": "tief",
+          "quelle": "https://en.wikipedia.org/wiki/List_of_Disney_theatrical_animated_feature_films"
+        },
+        {
+          "namen": [
+            "Disneys Eine Weihnachtsgeschichte",
+            "Eine Weihnachtsgeschichte",
+            "A Christmas Carol"
+          ],
+          "stufe": "tief",
+          "quelle": "https://en.wikipedia.org/wiki/List_of_Disney_theatrical_animated_feature_films"
+        },
+        {
+          "namen": [
+            "Milo und Mars",
+            "Mars Needs Moms"
+          ],
+          "stufe": "tief",
+          "quelle": "https://en.wikipedia.org/wiki/List_of_Disney_theatrical_animated_feature_films"
+        },
+        {
+          "namen": [
+            "Tierisch wild",
+            "The Wild"
+          ],
+          "stufe": "tief",
+          "quelle": "https://en.wikipedia.org/wiki/List_of_Disney_theatrical_animated_feature_films"
+        }
+      ],
+      "aliase": [
+        {
+          "zu": "Saludos Amigos",
+          "namen": [
+            "Drei Caballeros im Sambafieber"
+          ]
+        },
+        {
+          "zu": "Melody Time",
+          "namen": [
+            "Musik, Tanz und Rhythmus"
+          ]
+        },
+        {
+          "zu": "Toy Story 4",
+          "namen": [
+            "A Toy Story: Alles hört auf kein Kommando",
+            "Alles hört auf kein Kommando"
+          ]
+        },
+        {
+          "zu": "Cars 3",
+          "namen": [
+            "Cars 3: Evolution"
+          ]
+        },
+        {
+          "zu": "WALL-E",
+          "namen": [
+            "WALL·E – Der Letzte räumt die Erde auf",
+            "Der Letzte räumt die Erde auf"
+          ]
+        },
+        {
+          "zu": "Die Unglaublichen",
+          "namen": [
+            "Die Unglaublichen – The Incredibles"
+          ]
+        },
+        {
+          "zu": "Die Eiskönigin 2",
+          "namen": [
+            "Frozen II"
+          ]
+        },
+        {
+          "zu": "Schneewittchen und die sieben Zwerge",
+          "namen": [
+            "Snow White and the Seven Dwarfs",
+            "Snow White",
+            "Schneewittchen und die 7 Zwerge"
+          ]
+        },
+        {
+          "zu": "101 Dalmatiner",
+          "namen": [
+            "One Hundred and One Dalmatians"
+          ]
+        },
+        {
+          "zu": "Raya und der letzte Drache",
+          "namen": [
+            "Raya and the Last Dragon"
+          ]
+        },
+        {
+          "zu": "Peter Pan 2",
+          "namen": [
+            "Peter Pan: Neue Abenteuer in Nimmerland",
+            "Neue Abenteuer in Nimmerland"
+          ]
+        },
+        {
+          "zu": "Arielle 3 – Wie alles begann",
+          "namen": [
+            "Arielle, die Meerjungfrau – Wie alles begann"
+          ]
+        },
+        {
+          "zu": "Arielle, die Meerjungfrau 2",
+          "namen": [
+            "Arielle 2 – Sehnsucht nach dem Meer",
+            "Sehnsucht nach dem Meer"
+          ]
+        },
+        {
+          "zu": "Bambi 2",
+          "namen": [
+            "Bambi 2 – Der Herr der Wälder"
+          ]
+        },
+        {
+          "zu": "Cinderella 2",
+          "namen": [
+            "Cinderella 2 – Träume werden wahr"
+          ]
+        }
+      ],
+      "bedenken": [
+        "„Cars 3: Evolution“ (deutscher Titel) wird derzeit zu „Cars“ [Plankton] korrigiert, „Frozen II“ zu „Die Eiskönigin“ [Plankton], „Arielle 2 – Sehnsucht nach dem Meer“ zu „Arielle, die Meerjungfrau“ [Plankton] – Aliase oben beheben das.",
+        "„Frozen 3“ / „Die Eiskönigin 3“ (Start erst 24.11.2027) wird per Autokorrektur zu „Die Eiskönigin“ bzw. „Die Eiskönigin 2“ – noch nicht erschienen, sollte bis dahin nicht zählen.",
+        "Krill hat hier schon 10 Einträge (über dem Richtwert 8); alle Nachträge deshalb höchstens Tiefsee.",
+        "Die neuen Fortsetzungen (Tarzan 2, Bärenbrüder 2, Cinderella 3, 101 Dalmatiner 2, Tinkerbell-Teile usw.) werden bislang per Tippfehler-/Wort-Korrektur dem jeweiligen ersten Teil zugeschlagen. Nach dem Eintragen mit --teste gegenprüfen, dass z. B. „Tarzan“ weiter den ersten Teil trifft."
+      ],
+      "notiz": "Abgeglichen: alle 65 WDAS-Filme (Schneewittchen 1937 bis „Wie verhext“/Hexed, deutscher Start 26.11.2026), alle 31 Pixar-Filme (bis Hoppers und Toy Story 5, beide 2026 und schon in der Liste), alle 47 DisneyToon-Filme. Es fehlten: „Wie verhext“ (2026), „Make Mine Music“ (1946) und die restlichen DisneyToon-/Sonder-Produktionen (in Linie mit den schon vorhandenen Fortsetzungen wie Mulan 2, Bambi 2, Planes). Bewusst weggelassen: Mufasa / Der König der Löwen 2019 (von Disney als Realfilm vermarktet), Mischfilme (Roger Rabbit, Mary Poppins, Elliot), Vertriebstitel fremder Studios (Ghibli, Gnomeo und Julia, Blue Sky/20th Century), TV-Filme (Phineas und Ferb), noch nicht erschienene Filme (Gatto, Die Eiskönigin III – beide 2027)."
+    }
+  ]
+}

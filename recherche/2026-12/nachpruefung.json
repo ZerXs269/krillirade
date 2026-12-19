@@ -1,0 +1,241 @@
+{
+  "stand": "2026-12-19",
+  "fragen": [
+    {
+      "text": "Nenne einen alternativen Minecraft-Client oder Launcher.",
+      "quellen": [],
+      "neu": [],
+      "aliase": [
+        {
+          "zu": "LabyMod",
+          "namen": [
+            "LabyMod Client"
+          ]
+        },
+        {
+          "zu": "Prism Launcher",
+          "namen": [
+            "Prism Client"
+          ]
+        },
+        {
+          "zu": "Technic Launcher",
+          "namen": [
+            "Technic Client"
+          ]
+        },
+        {
+          "zu": "NoRisk Client",
+          "namen": [
+            "NoRisk Launcher"
+          ]
+        },
+        {
+          "zu": "HMCL",
+          "namen": [
+            "HMCL Launcher"
+          ]
+        },
+        {
+          "zu": "Wurst Client",
+          "namen": [
+            "Wurst Launcher"
+          ]
+        },
+        {
+          "zu": "Vape",
+          "namen": [
+            "Vape Client",
+            "Vape Launcher"
+          ]
+        },
+        {
+          "zu": "5zig",
+          "namen": [
+            "5zig Launcher"
+          ]
+        },
+        {
+          "zu": "Soar Client",
+          "namen": [
+            "Soar Launcher"
+          ]
+        },
+        {
+          "zu": "Tecknix Client",
+          "namen": [
+            "Tecknix Launcher"
+          ]
+        },
+        {
+          "zu": "Sol Client",
+          "namen": [
+            "Sol Launcher"
+          ]
+        },
+        {
+          "zu": "Onix Client",
+          "namen": [
+            "Onix Launcher"
+          ]
+        },
+        {
+          "zu": "Flarial",
+          "namen": [
+            "Flarial Launcher"
+          ]
+        },
+        {
+          "zu": "Latite Client",
+          "namen": [
+            "Latite Launcher"
+          ]
+        },
+        {
+          "zu": "Zalith Launcher",
+          "namen": [
+            "Zalith Client"
+          ]
+        },
+        {
+          "zu": "XMCL",
+          "namen": [
+            "XMCL Launcher"
+          ]
+        },
+        {
+          "zu": "Rise Client",
+          "namen": [
+            "Rise Launcher"
+          ]
+        },
+        {
+          "zu": "Lambda Client",
+          "namen": [
+            "Lambda Launcher"
+          ]
+        },
+        {
+          "zu": "SalHack",
+          "namen": [
+            "SalHack Client",
+            "SalHack Launcher"
+          ]
+        },
+        {
+          "zu": "Phobos",
+          "namen": [
+            "Phobos Launcher"
+          ]
+        },
+        {
+          "zu": "Konas",
+          "namen": [
+            "Konas Client",
+            "Konas Launcher"
+          ]
+        },
+        {
+          "zu": "Pyro Client",
+          "namen": [
+            "Pyro Launcher"
+          ]
+        },
+        {
+          "zu": "Nodus",
+          "namen": [
+            "Nodus Client"
+          ]
+        },
+        {
+          "zu": "FDP Client",
+          "namen": [
+            "FDP Launcher"
+          ]
+        },
+        {
+          "zu": "PCL",
+          "namen": [
+            "PCL Client",
+            "PCL Launcher"
+          ]
+        },
+        {
+          "zu": "Pixel Client",
+          "namen": [
+            "Pixel Launcher"
+          ]
+        },
+        {
+          "zu": "Koks Client",
+          "namen": [
+            "Koks Launcher"
+          ]
+        }
+      ],
+      "bedenken": [],
+      "notiz": "Nachprüfung nach dem Einpflegen: „Name + Client“ bzw. „Name + Launcher“ wurde bei diesen Antworten per Tippfehler-Korrektur einer anderen Antwort zugeschlagen (z. B. „Konas Client“ → Koks Client, „Prism Client“ → Rise Client). Reine Schreibweisen bestehender Antworten, deshalb ohne eigene Quelle."
+    },
+    {
+      "text": "Nenne einen Stein- oder Gesteinsblock.",
+      "quellen": [],
+      "neu": [],
+      "aliase": [
+        {
+          "zu": "Quarzblock",
+          "namen": [
+            "Quarz",
+            "Quartz"
+          ]
+        }
+      ],
+      "bedenken": [],
+      "notiz": "Nachprüfung: Seit Quarzziegel und Quarzsäule eigene Antworten sind, ist der Wortanfang „Quartz“ nicht mehr eindeutig und wurde nicht mehr erkannt. Als Schreibweise des Quarzblocks eingetragen."
+    },
+    {
+      "text": "Nenne ein Spiel der „The Legend of Zelda“-Reihe (auch Ableger wie „Hyrule Warriors“ zählen, Neuauflagen nicht extra).",
+      "quellen": [],
+      "neu": [],
+      "aliase": [
+        {
+          "zu": "The Legend of Zelda",
+          "namen": [
+            "TheLegendOfZelda"
+          ]
+        }
+      ],
+      "bedenken": [],
+      "notiz": "Nachprüfung: Ohne Leerzeichen getippt („TheLegend of Zelda“) fällt der Artikel nicht weg, und die Eingabe landete per Tippfehler-Korrektur bei „BS The Legend of Zelda“. Die Schreibweise ohne Leerzeichen fängt das ab."
+    },
+    {
+      "text": "Nenne eine Art von Farm, die man in Minecraft bauen kann.",
+      "quellen": [],
+      "neu": [],
+      "aliase": [
+        {
+          "zu": "Zombiefarm",
+          "namen": [
+            "Zombie"
+          ]
+        }
+      ],
+      "bedenken": [],
+      "notiz": "Nachprüfung: Seit „Zombiedorfbewohnerfarm“ eine eigene Antwort ist, war der Wortanfang „Zombie“ nicht mehr eindeutig und wurde nicht mehr erkannt. Als Schreibweise der Zombiefarm eingetragen."
+    },
+    {
+      "text": "Nenne einen Block, den man nur mit Behutsamkeit unverändert abbauen kann.",
+      "quellen": [],
+      "neu": [],
+      "aliase": [
+        {
+          "zu": "Amethysthaufen",
+          "namen": [
+            "Amethyst"
+          ]
+        }
+      ],
+      "bedenken": [],
+      "notiz": "Nachprüfung: „Amethyst“ wurde bisher zum Amethysthaufen ergänzt und landete nach dem Einpflegen per Tippfehler-Korrektur bei der Großen Amethystknospe. Als Schreibweise des Amethysthaufens eingetragen."
+    }
+  ]
+}

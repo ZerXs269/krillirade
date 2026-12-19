@@ -15,7 +15,7 @@ Es gibt zwei Welten, jede mit **eigenem Tagesgang** und eigener Rangliste:
 | Thema | Allgemeinwissen in 42 Kategorien: Geografie, Geschichte, Wissenschaft, Musik, Filme, Literatur, Games, Anime, Essen, Tiere, Alltag … | alles rund um Minecraft |
 | Täglich | Tagestauchgang (7 Fragen) | Tagesgrabung (7 Fragen) |
 | Fragen | 340 (ab 21.12.2026 alle im Tagesplan) | 97 |
-| Antworten | über 36.000 hinterlegt | über 4.000, gegen die Spieldaten geprüft |
+| Antworten | über 37.000 hinterlegt | über 4.500, gegen die Spieldaten geprüft |
 | Look | Abtauchen in die Tiefsee | sich durch Blöcke nach unten graben |
 
 | Stufe 🌊 | Stufe ⛏️ | Tiefe |
@@ -39,8 +39,10 @@ Es läuft **ohne Server**: nur HTML, CSS und JavaScript, gehostet auf GitHub Pag
 | ⚔️ **Duell** | eigene Runde mit 7 Zufallsfragen, per Link an Freunde. |
 | ♾️ **Endlos** | so viele Runden, wie du willst. |
 | 🎯 **Themenrunde** | such dir Kategorien aus (z. B. nur Anime und Essen), auch als Duell. Die Auswahl wird gemerkt. |
+| 🎣 **Fischzug** / 💰 **Goldrausch** | eine Frage, 60 Sekunden, so viele Antworten wie möglich. Rekord pro Welt und Frage, Herausforderung per Link. |
 | 🗓️ **Archiv** | alle vergangenen Tage zum Nachspielen, mit deinem Ergebnis pro Tag und Welt. |
-| 📖 **Logbuch** | Statistik, 🔥 Tages-Serie, 31 Erfolge (ein paar davon geheim), Sammlung deiner seltensten Funde. |
+| 📖 **Logbuch** | Statistik, 🔥 Tages-Serie, 35 Erfolge (ein paar davon geheim), Sammlung deiner seltensten Funde. |
+| 🔎 **Vermisste Antworten** | kennt das Spiel eine Eingabe nicht, die stimmen müsste, tippst du nach der Frage auf **merken**. Die Liste steht im Logbuch. |
 | 🔎 **Alle Antworten** | nach jeder Frage und auf der Ergebnis-Seite: die komplette Liste nach Stufen, deine Antwort markiert. |
 | 📊 **Profil** | auf der Ergebnis-Seite: wie weit du durch die fünf Zonen gekommen bist, im Duell mit allen Mitspielern. |
 | 🎨 **Skins** | sechs Looks mit eigenen Szenen, Stufennamen und Sprüchen (siehe unten). |
@@ -48,6 +50,20 @@ Es läuft **ohne Server**: nur HTML, CSS und JavaScript, gehostet auf GitHub Pag
 
 Unterwegs meldet ein Banner jede neue Zone (Dämmerzone, Mitternachtszone …), am Rand zeigt ein Tiefenmesser, wo du gerade bist,
 und im Hintergrund schwimmt und krabbelt je nach Tiefe anderes Getier vorbei.
+
+### 🎣 Fischzug und 💰 Goldrausch
+
+Der schnelle Modus für zwischendurch (Kachel auf der Startseite, in Krillmirade heißt er Goldrausch): Du bekommst **eine** Frage
+und hast **60 Sekunden**, um so viele verschiedene Antworten wie möglich einzutippen. Jede zählt mit ihrer Stufe, doppelte nicht.
+Das Spiel merkt sich deinen Rekord pro Welt und pro Frage. Nach der Runde kannst du die Frage samt deinem Ergebnis als
+**Herausforderung** verschicken: Wer den Link öffnet, spielt dieselbe Frage und sieht, ob er dich schlägt.
+
+### 🔎 Vermisste Antworten
+
+Die Listen sind von Hand gepflegt und nie vollständig. Sagt das Spiel „kenn ich nicht“ zu etwas, das stimmen müsste, erscheint
+nach der Frage die Zeile **„Nicht erkannt. Fehlt das in der Liste?“** – ein Tipp auf **merken** legt die Eingabe auf deine Merkliste.
+Im Logbuch unter **Vermisste Antworten** kannst du die Liste kopieren oder als vorausgefüllte Meldung auf GitHub abschicken.
+Verschickt wird nur, was dort steht, und erst, wenn du es selbst tust.
 
 ### 📖 Logbuch und Spielstand
 
@@ -114,6 +130,8 @@ Das Spiel ist großzügig beim Tippen:
 * **Tippfehler & Buchstabendreher:** je nach Wortlänge 1 bis 3 Fehler (`Brandenbrug` → Brandenburg).
   Kurze Wörter bis 4 Buchstaben werden nicht still korrigiert, weil ein Buchstabe daneben dort meist ein anderes
   Wort ist (`Nemo` ist nicht Nero). Bei 4 Buchstaben kommt stattdessen die Rückfrage.
+  Liegen zwei Antworten gleich nah, gewinnt die, die so *geschrieben* wird, vor der, die nur so *klingt*
+  (`Konblume` ist die Kornblume, nicht die Mohnblume).
 * **Mehrzahl & Endungen:** `Spitzhacken` → Spitzhacke, `Tomaten` → Tomate.
 * **Englische Namen** zählen, wo hinterlegt (`Blaze` = Lohe, `Pickaxe` = Spitzhacke, `Dragonite` = Dragoran).
 * **Sonderzeichen-Namen** wie `C++`, `C#` oder `F#` werden richtig erkannt.
@@ -198,11 +216,45 @@ node tools/test.js
 Dort sind die Fragen der ersten Tage fest hinterlegt. Schlägt so ein Test fehl, hat sich ein Tagesplan verschoben, den
 Spieler schon gesehen haben. Dann die Änderung zurücknehmen, nicht den Test anpassen.
 
+### Antworten nachtragen (mit Quelle)
+
+Einzelne Antworten kann man direkt in die Fragen-Datei schreiben. Für größere Nachträge gibt es einen Weg, der die Quelle
+festhält und sich selbst prüft: Die Nachträge stehen als JSON in `recherche/<Jahr-Monat>/`, `tools/ergaenze.js` trägt sie ein.
+
+```json
+{ "fragen": [ {
+  "text": "Nenne einen alternativen Minecraft-Client oder Launcher.",
+  "neu":    [ { "namen": ["Soar Client", "Soar"], "stufe": "tief", "quelle": "https://…" } ],
+  "aliase": [ { "zu": "Feather Client", "namen": ["Dawn", "Dawn Client"] } ]
+} ] }
+```
+
+Erst ansehen, was passieren würde:
+
+```bash
+node tools/ergaenze.js recherche/2026-12/*.json
+```
+
+Dann eintragen:
+
+```bash
+node tools/ergaenze.js --schreibe recherche/2026-12/*.json
+```
+
+Das Werkzeug **ergänzt nur**: Neue Antworten kommen ans Ende ihrer Stufe, neue Schreibweisen an die bestehende Antwort.
+Was schon in der Liste steht, überspringt es. Nach dem Schreiben lädt es die Daten neu und prüft, dass keine Frage ihre ID
+gewechselt hat, jede alte Schreibweise noch dieselbe Antwort in derselben Stufe trifft und jede neue genau ankommt.
+Geht etwas schief, stellt es die Dateien wieder her. `stufe` ist eines von `plankton`, `schwarm`, `rar`, `tief`, `krill`.
+
+Was schon eingetragen wurde, bleibt in `recherche/` liegen: Ein Test gleicht die Dateien bei jedem Lauf mit den Listen ab.
+Wer dort etwas streicht, muss es also auch aus der Fragen-Datei nehmen (und umgekehrt).
+
 ---
 
 ## Aufbau für Bastler
 
-> **Offene Baustelle:** Die Antwortlisten sind ohne Recherche entstanden und haben Lücken – was zu tun ist, steht in [`RECHERCHE.md`](RECHERCHE.md).
+> **Offene Baustelle:** Die Antwortlisten sind aus dem Gedächtnis entstanden und haben Lücken. 42 Fragen sind inzwischen mit
+> Quellen nachgeprüft (`recherche/`), der Rest steht noch aus – Stand und Reihenfolge in [`RECHERCHE.md`](RECHERCHE.md).
 
 | Datei | Aufgabe |
 |---|---|
@@ -213,14 +265,21 @@ Spieler schon gesehen haben. Dann die Änderung zurücknehmen, nicht den Test an
 | `js/skins.js` | die Skins mit ihren Szenen und Texten |
 | `js/profil.js` + `css/profil.css` | Logbuch: Statistik, Serie, Erfolge, Sammlung, Spielstand |
 | `js/extras.js` + `css/extras.css` | Alle Antworten, Archiv, Themenrunde, Profil der Zonen mit Replay-Rennen |
+| `js/fischzug.js` + `css/fischzug.css` | Fischzug / Goldrausch: der 60-Sekunden-Modus mit Rekorden und Herausforderungs-Link |
+| `js/vermisst.js` + `css/vermisst.css` | Merkliste für Eingaben, die das Spiel nicht kannte |
 | `js/regie.js` + `css/regie.css` | die Szene vor der Auflösung (das Wort sinkt an den Stufen vorbei) und die herausfallenden Buchstaben bei Fehlversuchen |
 | `js/schwarm.js` + `css/schwarm.css` | der Krill-Schwarm: Schrift aus Krill und die Bildzeichen auf der Startseite |
 | `js/spiel.js` | Spielablauf und Oberfläche |
 | `sw.js`, `manifest.webmanifest`, `icons/` | Offline-Betrieb und App-Symbol |
+| `tools/` | Prüfer, Tests und das Nachtrage-Werkzeug (nur Node.js, nicht Teil der Webseite) |
+| `recherche/` | belegte Nachträge zu den Antwortlisten als JSON, je Frage mit Quellen und offenen Bedenken |
 
 Die Zusatz-Module hängen nur über Ereignisse am Kern. `K.an("antwort", daten => …)` hört zu, der Kern meldet
-`welt`, `skin`, `start`, `frage`, `daneben`, `zone`, `antwort`, `rundeFertig` und `ergebnis`. Was ein Modul vom Spiel braucht
+`welt`, `skin`, `start`, `frage`, `daneben`, `zone`, `antwort`, `rundeFertig` und `ergebnis`. Dazu kommen `fischzug`
+(ein Fischzug ist zu Ende) und `logbuch` (das Logbuch geht auf und bietet Platz für eigene Abschnitte). Was ein Modul vom Spiel braucht
 (aktuelle Welt, Zahlen formatieren, Stufen- und Zonennamen des gewählten Skins), holt es sich über `K.ui`.
+Speichert ein Modul etwas Eigenes, meldet es seinen Schlüssel samt Prüf-Funktion in `K.speicherFormate` an –
+dann wandert es bei **Spielstand sichern** mit und wird beim Einspielen geprüft.
 Ein kaputtes Modul hält die anderen nicht auf, und ohne Logbuch und Extras läuft das Grundspiel weiter.
 Die Regie ist reine Schau: Die Antwort ist schon gespeichert, bevor die Szene beginnt, und ohne `js/regie.js` kommt die Auflösung sofort.
 

@@ -1,0 +1,805 @@
+{
+  "stand": "2026-12-19",
+  "fragen": [
+    {
+      "text": "Nenne einen Champion aus League of Legends.",
+      "quellen": [
+        "https://wiki.leagueoflegends.com/en-us/List_of_champions",
+        "https://www.sheepesports.com/us/articles/riot-games-confirms-only-one-champion-will-be-released-in-league-of-legends-in-2026/en"
+      ],
+      "neu": [
+        {
+          "namen": [
+            "Yunara"
+          ],
+          "stufe": "tief",
+          "quelle": "https://wiki.leagueoflegends.com/en-us/List_of_champions"
+        },
+        {
+          "namen": [
+            "Zaahen"
+          ],
+          "stufe": "tief",
+          "quelle": "https://wiki.leagueoflegends.com/en-us/List_of_champions"
+        },
+        {
+          "namen": [
+            "Locke"
+          ],
+          "stufe": "tief",
+          "quelle": "https://wiki.leagueoflegends.com/en-us/List_of_champions"
+        }
+      ],
+      "aliase": [
+        {
+          "zu": "Miss Fortune",
+          "namen": [
+            "MF"
+          ]
+        },
+        {
+          "zu": "Twisted Fate",
+          "namen": [
+            "TF"
+          ]
+        },
+        {
+          "zu": "Aurelion Sol",
+          "namen": [
+            "ASol"
+          ]
+        },
+        {
+          "zu": "Jarvan IV",
+          "namen": [
+            "J4"
+          ]
+        },
+        {
+          "zu": "Gangplank",
+          "namen": [
+            "GP"
+          ]
+        },
+        {
+          "zu": "Warwick",
+          "namen": [
+            "WW"
+          ]
+        },
+        {
+          "zu": "Vladimir",
+          "namen": [
+            "Vlad"
+          ]
+        },
+        {
+          "zu": "Malzahar",
+          "namen": [
+            "Malz"
+          ]
+        },
+        {
+          "zu": "Evelynn",
+          "namen": [
+            "Eve"
+          ]
+        },
+        {
+          "zu": "Kog'Maw",
+          "namen": [
+            "Kog"
+          ]
+        },
+        {
+          "zu": "Volibear",
+          "namen": [
+            "Voli"
+          ]
+        },
+        {
+          "zu": "Mordekaiser",
+          "namen": [
+            "Morde"
+          ]
+        },
+        {
+          "zu": "Caitlyn",
+          "namen": [
+            "Cait"
+          ]
+        },
+        {
+          "zu": "Katarina",
+          "namen": [
+            "Kata"
+          ]
+        },
+        {
+          "zu": "Tahm Kench",
+          "namen": [
+            "Tahm"
+          ]
+        },
+        {
+          "zu": "Xin Zhao",
+          "namen": [
+            "Xin"
+          ]
+        },
+        {
+          "zu": "Lee Sin",
+          "namen": [
+            "Lee"
+          ]
+        },
+        {
+          "zu": "Master Yi",
+          "namen": [
+            "Yi"
+          ]
+        },
+        {
+          "zu": "Ezreal",
+          "namen": [
+            "Ez"
+          ]
+        }
+      ],
+      "bedenken": [],
+      "notiz": "Vollständige Liste (173 Champions, Stand wiki.leagueoflegends.com, zuletzt Locke am 24.06.2026) gegen die 170 vorhandenen abgeglichen: es fehlen genau Yunara (16.07.2025), Zaahen (19.11.2025) und Locke (24.06.2026). 2026 erschien laut Riot nur ein Champion. Hinweis: „Zaahen“ erzeugt derzeit den Vorschlag „Garen“ (keine Autokorrektur). Aliase sind gängige Spieler-Kurzformen, die bisher nicht erkannt werden; „Kata“ wird derzeit als Vorschlag zu Kai'Sa, „Cait“/„Xin“ zu Kayn, „Morde“ zu Smolder gezogen."
+    },
+    {
+      "text": "Nenne einen Agenten oder eine Karte aus Valorant.",
+      "quellen": [
+        "https://en.wikipedia.org/wiki/Valorant",
+        "https://www.strafe.com/articles/read/all-valorant-maps-ordered-by-release/",
+        "https://playvalorant.com/en-us/news/game-updates/valorant-patch-notes-1309",
+        "https://www.invenglobal.com/articles/20325/riot-games-unveils-valorant-agent-miks-and-new-elimination-mode-for-act-2"
+      ],
+      "neu": [
+        {
+          "namen": [
+            "Veto"
+          ],
+          "stufe": "tief",
+          "quelle": "https://en.wikipedia.org/wiki/Valorant"
+        },
+        {
+          "namen": [
+            "Miks"
+          ],
+          "stufe": "tief",
+          "quelle": "https://en.wikipedia.org/wiki/Valorant"
+        },
+        {
+          "namen": [
+            "Hush"
+          ],
+          "stufe": "tief",
+          "quelle": "https://en.wikipedia.org/wiki/Valorant"
+        },
+        {
+          "namen": [
+            "Summit"
+          ],
+          "stufe": "tief",
+          "quelle": "https://www.strafe.com/articles/read/all-valorant-maps-ordered-by-release/"
+        },
+        {
+          "namen": [
+            "Drift"
+          ],
+          "stufe": "krill",
+          "quelle": "https://www.strafe.com/articles/read/all-valorant-maps-ordered-by-release/"
+        },
+        {
+          "namen": [
+            "Glitch"
+          ],
+          "stufe": "krill",
+          "quelle": "https://www.strafe.com/articles/read/all-valorant-maps-ordered-by-release/"
+        },
+        {
+          "namen": [
+            "The Range",
+            "Range"
+          ],
+          "stufe": "tief",
+          "quelle": "https://www.strafe.com/articles/read/all-valorant-maps-ordered-by-release/"
+        }
+      ],
+      "aliase": [
+        {
+          "zu": "Brimstone",
+          "namen": [
+            "Brim"
+          ]
+        },
+        {
+          "zu": "Killjoy",
+          "namen": [
+            "KJ"
+          ]
+        }
+      ],
+      "bedenken": [],
+      "notiz": "Agenten: 30 Stand Dez. 2026 (Wikipedia-Tabelle; zuletzt Veto Okt. 2025, Miks März 2026, Hush Patch 13.09 Ende Okt. 2026) – alle drei fehlten. Karten: 13 Standardkarten (neu: Summit, 24.06.2026), 5 Team-Deathmatch-Karten (Drift und Glitch fehlten; District/Kasbah/Piazza vorhanden), dazu der Übungsplatz The Range (zählt als Karte, Einstufung Geschmackssache; deutscher Menüname nicht belegt, daher kein deutscher Alias). Die Skirmish-Arenen (Skirmish A/B/C, Okt. 2025) habe ich weggelassen, weil sie keine eigenen Namen haben. „Summit“ erzeugt derzeit den Vorschlag „Split“ (keine Autokorrektur). Mit Drift und Glitch stünden 8 Krill-Antworten."
+    },
+    {
+      "text": "Nenne einen Helden aus Overwatch.",
+      "quellen": [
+        "https://overwatch.blizzard.com/de-de/heroes/",
+        "https://en.wikipedia.org/wiki/Characters_of_the_Overwatch_franchise",
+        "https://theloadout.com/overwatch-2/hero-list",
+        "https://overwatch.blizzard.com/en-us/news/24246206/overwatch-spotlight-the-reign-of-talon-begins/"
+      ],
+      "neu": [
+        {
+          "namen": [
+            "Freja"
+          ],
+          "stufe": "tief",
+          "quelle": "https://overwatch.blizzard.com/de-de/heroes/"
+        },
+        {
+          "namen": [
+            "Wuyang"
+          ],
+          "stufe": "tief",
+          "quelle": "https://overwatch.blizzard.com/de-de/heroes/"
+        },
+        {
+          "namen": [
+            "Vendetta"
+          ],
+          "stufe": "tief",
+          "quelle": "https://overwatch.blizzard.com/de-de/heroes/"
+        },
+        {
+          "namen": [
+            "Jetpack Cat"
+          ],
+          "stufe": "tief",
+          "quelle": "https://overwatch.blizzard.com/de-de/heroes/"
+        },
+        {
+          "namen": [
+            "Domina"
+          ],
+          "stufe": "tief",
+          "quelle": "https://en.wikipedia.org/wiki/Characters_of_the_Overwatch_franchise"
+        },
+        {
+          "namen": [
+            "Emre"
+          ],
+          "stufe": "tief",
+          "quelle": "https://overwatch.blizzard.com/de-de/heroes/"
+        },
+        {
+          "namen": [
+            "Mizuki"
+          ],
+          "stufe": "tief",
+          "quelle": "https://overwatch.blizzard.com/de-de/heroes/"
+        },
+        {
+          "namen": [
+            "Anran"
+          ],
+          "stufe": "tief",
+          "quelle": "https://overwatch.blizzard.com/de-de/heroes/"
+        },
+        {
+          "namen": [
+            "Sierra"
+          ],
+          "stufe": "tief",
+          "quelle": "https://overwatch.blizzard.com/de-de/heroes/"
+        },
+        {
+          "namen": [
+            "Shion"
+          ],
+          "stufe": "krill",
+          "quelle": "https://overwatch.blizzard.com/de-de/heroes/"
+        },
+        {
+          "namen": [
+            "D.Mon",
+            "DMon"
+          ],
+          "stufe": "krill",
+          "quelle": "https://overwatch.blizzard.com/de-de/heroes/"
+        },
+        {
+          "namen": [
+            "Doctrine"
+          ],
+          "stufe": "krill",
+          "quelle": "https://overwatch.blizzard.com/de-de/heroes/"
+        },
+        {
+          "namen": [
+            "Hudson"
+          ],
+          "stufe": "krill",
+          "quelle": "https://overwatch.blizzard.com/de-de/heroes/"
+        }
+      ],
+      "aliase": [
+        {
+          "zu": "Reinhardt",
+          "namen": [
+            "Rein"
+          ]
+        },
+        {
+          "zu": "Zenyatta",
+          "namen": [
+            "Zen"
+          ]
+        },
+        {
+          "zu": "Baptiste",
+          "namen": [
+            "Bap"
+          ]
+        },
+        {
+          "zu": "Roadhog",
+          "namen": [
+            "Hog"
+          ]
+        },
+        {
+          "zu": "Wrecking Ball",
+          "namen": [
+            "Ball"
+          ]
+        },
+        {
+          "zu": "Torbjörn",
+          "namen": [
+            "Torb"
+          ]
+        },
+        {
+          "zu": "Doomfist",
+          "namen": [
+            "Doom"
+          ]
+        },
+        {
+          "zu": "Junker Queen",
+          "namen": [
+            "JQ"
+          ]
+        },
+        {
+          "zu": "Brigitte",
+          "namen": [
+            "Brig"
+          ]
+        },
+        {
+          "zu": "Symmetra",
+          "namen": [
+            "Sym"
+          ]
+        }
+      ],
+      "bedenken": [],
+      "notiz": "Offizielle deutsche Heldenseite (55 Helden, Stand Dez. 2026) gegen die 42 vorhandenen abgeglichen: 13 fehlen. Reihenfolge der Erscheinung: Freja und Wuyang (2025), Vendetta (Ende 2025), Domina/Emre/Mizuki/Anran/Jetpack Cat (Feb. 2026, Neustart als „Overwatch“ ohne 2), Sierra (April 2026), Shion (Sommer 2026), D.Mon (Aug. 2026), Doctrine (Okt. 2026), Hudson (8.12.2026). Die Blizzard-Seite schreibt im Text „Dominia“, im Link „domina“; Wikipedia und The Loadout schreiben „Domina“ – so übernommen. Namen sind im Deutschen unverändert; „Jetpack-Katze“ ist nur eine naheliegende Eindeutschung als Alias (nicht offiziell, kann gestrichen werden). Hinweis: Vorschläge derzeit Vendetta→Zenyatta, Domina→Doomfist, Sierra→Moira, Shion→Bastion (keine Autokorrektur). Mit den vier neuesten stünden 6 Krill-Antworten.",
+      "gestrichen": [
+        {
+          "was": "Jetpack-Katze",
+          "grund": "nicht offizielle Eindeutschung"
+        }
+      ]
+    },
+    {
+      "text": "Nenne eine Legende aus „Apex Legends“.",
+      "quellen": [
+        "https://www.ea.com/de-de/news/apex-legends-s29-meet-axle",
+        "https://help.ea.com/en/articles/apex-legends/abilities/",
+        "https://dotesports.com/apex-legends/news/apex-legends-season-31-crypto-lifeline-revenant-buff"
+      ],
+      "neu": [],
+      "aliase": [
+        {
+          "zu": "Gibraltar",
+          "namen": [
+            "Gibby"
+          ]
+        },
+        {
+          "zu": "Valkyrie",
+          "namen": [
+            "Valk"
+          ]
+        },
+        {
+          "zu": "Pathfinder",
+          "namen": [
+            "Path",
+            "Pathy"
+          ]
+        },
+        {
+          "zu": "Revenant",
+          "namen": [
+            "Rev"
+          ]
+        },
+        {
+          "zu": "Bangalore",
+          "namen": [
+            "Bang"
+          ]
+        }
+      ],
+      "bedenken": [],
+      "notiz": "Liste ist vollständig: 28 Legenden Stand Dez. 2026. Axle (Staffel 29 „Übertaktet“, Mai 2026) ist laut EA die neueste; die Staffeln 30 („Marked“, Aug. 2026) und 31 („Cipher“, Nov. 2026) brachten keine neue Legende, nur Überarbeitungen (Bloodhound, Crypto). Nichts nachzutragen außer gängigen Kurzformen."
+    },
+    {
+      "text": "Nenne einen Brawler aus „Brawl Stars“.",
+      "quellen": [
+        "https://www.pockettactics.com/brawl-stars/brawlers",
+        "https://esports.gg/guides/mobile/brawl-stars-thunder-frogs-guide-best-build/",
+        "https://esports.gg/news/mobile/brawl-talk-oct-2026-ranked-brawlidays-more/",
+        "https://supercell.com/en/games/brawlstars/de/blog/game-updates/versionshinweise-november-2026"
+      ],
+      "neu": [
+        {
+          "namen": [
+            "Buzz Lightyear",
+            "Buzz Lichtjahr"
+          ],
+          "stufe": "tief",
+          "quelle": "https://www.pockettactics.com/brawl-stars/brawlers"
+        }
+      ],
+      "aliase": [
+        {
+          "zu": "Dynamike",
+          "namen": [
+            "Mike"
+          ]
+        }
+      ],
+      "bedenken": [],
+      "notiz": "Liste ist praktisch vollständig: Die Pocket-Tactics-Liste (Stand 25.10.2026, 109 Namen) deckt sich bis auf Buzz Lightyear mit den vorhandenen Einträgen; die drei jüngsten (Thunder Frogs im Nov. 2026, Rey und Ruby im Dez. 2026, alle aus dem Brawl Talk vom 31.10.2026) stehen schon drin. Einziger fehlender Name: Buzz Lightyear, der zeitlich begrenzte Toy-Story-Brawler (Dez. 2024 bis Feb. 2025, danach entfernt). Achtung Kollision: „Buzz Lightyear“ wird derzeit per Wort-Autokorrektur zum (anderen) Brawler Buzz gezogen – wer ihn nicht aufnehmen will, sollte ihn so lassen; wer ihn aufnimmt, braucht den eigenen Eintrag. Deutsche Brawlernamen weichen nicht ab (Supercell DE schreibt „Colonel Ruffs“, nicht „Oberst Ruffs“). Deutscher Name der Thunder Frogs nicht belegt."
+    },
+    {
+      "text": "Nenne einen Kämpfer aus Super Smash Bros.",
+      "quellen": [
+        "https://www.ssbwiki.com/Fighter"
+      ],
+      "neu": [],
+      "aliase": [
+        {
+          "zu": "Dr. Mario",
+          "namen": [
+            "Doktor Mario"
+          ]
+        },
+        {
+          "zu": "King Dedede",
+          "namen": [
+            "König Dedede",
+            "Dedede"
+          ]
+        },
+        {
+          "zu": "Zero Suit Samus",
+          "namen": [
+            "ZSS"
+          ]
+        },
+        {
+          "zu": "Mii-Kämpfer",
+          "namen": [
+            "Mii Gunner",
+            "Mii Swordfighter",
+            "Mii"
+          ]
+        },
+        {
+          "zu": "King K. Rool",
+          "namen": [
+            "K. Rool"
+          ]
+        },
+        {
+          "zu": "Banjo & Kazooie",
+          "namen": [
+            "Kazooie"
+          ]
+        }
+      ],
+      "bedenken": [
+        "„Doktor Mario“ wird derzeit per Wort-Autokorrektur als Mario (Plankton) gewertet statt als Dr. Mario (Rarität) – Alias bei Dr. Mario ergänzen."
+      ],
+      "notiz": "Alle 89 Kämpfer laut SmashWiki (Ultimate enthält jeden Kämpfer der Reihe, Pokémon-Trainer mit Schiggy/Bisaknosp/Glurak einzeln) sind vorhanden. Bis Dez. 2026 ist kein neues Smash Bros. angekündigt (Sakurai hat 2025 Kirby Air Riders gemacht), also keine neuen Kämpfer. Nur Aliase: englische Mii-Namen, König Dedede (deutsche Schreibweise), Kurzformen. Nicht aufgenommen: Alternativkostüme mit eigenem Namen (Alph, Koopalinge, Zombie/Enderman), da keine eigenen Kämpfer."
+    },
+    {
+      "text": "Nenne ein Spiel der „The Legend of Zelda“-Reihe (auch Ableger wie „Hyrule Warriors“ zählen, Neuauflagen nicht extra).",
+      "quellen": [
+        "https://en.wikipedia.org/wiki/List_of_The_Legend_of_Zelda_media",
+        "https://www.nintendolife.com/guides/zelda-40th-anniversary-direct-every-announcement-and-trailer",
+        "https://www.pcgames.de/Hyrule-Warriors-Chronic-der-Versiegelung-Switch-2-281735/Tests/Das-Action-Spektakel-das-Zelda-verdient-1485686/"
+      ],
+      "neu": [
+        {
+          "namen": [
+            "Zelda Game & Watch",
+            "Game & Watch Zelda"
+          ],
+          "stufe": "tief",
+          "quelle": "https://en.wikipedia.org/wiki/List_of_The_Legend_of_Zelda_media"
+        },
+        {
+          "namen": [
+            "My Nintendo Picross Twilight Princess",
+            "Picross Twilight Princess",
+            "My Nintendo Picross"
+          ],
+          "stufe": "tief",
+          "quelle": "https://en.wikipedia.org/wiki/List_of_The_Legend_of_Zelda_media"
+        },
+        {
+          "namen": [
+            "Tingle's Balloon Fight DS",
+            "Tingle's Balloon Fight"
+          ],
+          "stufe": "krill",
+          "quelle": "https://en.wikipedia.org/wiki/List_of_The_Legend_of_Zelda_media"
+        },
+        {
+          "namen": [
+            "Irozuki Tingle no Koi no Balloon Trip",
+            "Ripened Tingle's Balloon Trip of Love",
+            "Balloon Trip of Love"
+          ],
+          "stufe": "krill",
+          "quelle": "https://en.wikipedia.org/wiki/List_of_The_Legend_of_Zelda_media"
+        },
+        {
+          "namen": [
+            "Dekisugi Tingle Pack",
+            "Too Much Tingle Pack"
+          ],
+          "stufe": "krill",
+          "quelle": "https://en.wikipedia.org/wiki/List_of_The_Legend_of_Zelda_media"
+        }
+      ],
+      "aliase": [
+        {
+          "zu": "Breath of the Wild",
+          "namen": [
+            "Zelda Breath of the Wild",
+            "The Legend of Zelda Breath of the Wild"
+          ]
+        },
+        {
+          "zu": "Ocarina of Time",
+          "namen": [
+            "Zelda Ocarina of Time",
+            "The Legend of Zelda Ocarina of Time"
+          ]
+        },
+        {
+          "zu": "Tears of the Kingdom",
+          "namen": [
+            "Zelda Tears of the Kingdom",
+            "The Legend of Zelda Tears of the Kingdom"
+          ]
+        },
+        {
+          "zu": "Majora's Mask",
+          "namen": [
+            "Zelda Majora's Mask",
+            "The Legend of Zelda Majora's Mask"
+          ]
+        },
+        {
+          "zu": "Twilight Princess",
+          "namen": [
+            "Zelda Twilight Princess",
+            "The Legend of Zelda Twilight Princess"
+          ]
+        },
+        {
+          "zu": "A Link to the Past",
+          "namen": [
+            "Zelda A Link to the Past",
+            "The Legend of Zelda A Link to the Past"
+          ]
+        },
+        {
+          "zu": "The Wind Waker",
+          "namen": [
+            "Zelda The Wind Waker",
+            "The Legend of Zelda The Wind Waker",
+            "Zelda Wind Waker",
+            "The Legend of Zelda Wind Waker"
+          ]
+        },
+        {
+          "zu": "Skyward Sword",
+          "namen": [
+            "Zelda Skyward Sword",
+            "The Legend of Zelda Skyward Sword"
+          ]
+        },
+        {
+          "zu": "Link's Awakening",
+          "namen": [
+            "Zelda Link's Awakening",
+            "The Legend of Zelda Link's Awakening"
+          ]
+        },
+        {
+          "zu": "The Minish Cap",
+          "namen": [
+            "Zelda The Minish Cap",
+            "The Legend of Zelda The Minish Cap",
+            "Zelda Minish Cap",
+            "The Legend of Zelda Minish Cap"
+          ]
+        },
+        {
+          "zu": "Phantom Hourglass",
+          "namen": [
+            "Zelda Phantom Hourglass",
+            "The Legend of Zelda Phantom Hourglass"
+          ]
+        },
+        {
+          "zu": "Spirit Tracks",
+          "namen": [
+            "Zelda Spirit Tracks",
+            "The Legend of Zelda Spirit Tracks"
+          ]
+        },
+        {
+          "zu": "Echoes of Wisdom",
+          "namen": [
+            "Zelda Echoes of Wisdom",
+            "The Legend of Zelda Echoes of Wisdom",
+            "EoW"
+          ]
+        },
+        {
+          "zu": "Oracle of Seasons",
+          "namen": [
+            "Zelda Oracle of Seasons",
+            "The Legend of Zelda Oracle of Seasons",
+            "OoS"
+          ]
+        },
+        {
+          "zu": "Oracle of Ages",
+          "namen": [
+            "Zelda Oracle of Ages",
+            "The Legend of Zelda Oracle of Ages",
+            "OoA"
+          ]
+        },
+        {
+          "zu": "A Link Between Worlds",
+          "namen": [
+            "Zelda A Link Between Worlds",
+            "The Legend of Zelda A Link Between Worlds",
+            "ALBW"
+          ]
+        },
+        {
+          "zu": "Four Swords",
+          "namen": [
+            "Zelda Four Swords",
+            "The Legend of Zelda Four Swords"
+          ]
+        },
+        {
+          "zu": "Four Swords Adventures",
+          "namen": [
+            "Zelda Four Swords Adventures",
+            "The Legend of Zelda Four Swords Adventures",
+            "FSA"
+          ]
+        },
+        {
+          "zu": "Tri Force Heroes",
+          "namen": [
+            "Zelda Tri Force Heroes",
+            "The Legend of Zelda Tri Force Heroes",
+            "TFH"
+          ]
+        },
+        {
+          "zu": "Zelda II The Adventure of Link",
+          "namen": [
+            "Zelda II",
+            "AoL"
+          ]
+        },
+        {
+          "zu": "The Legend of Zelda",
+          "namen": [
+            "LoZ"
+          ]
+        },
+        {
+          "zu": "Age of Calamity",
+          "namen": [
+            "Hyrule Warriors Age of Calamity",
+            "AoC"
+          ]
+        },
+        {
+          "zu": "Age of Imprisonment",
+          "namen": [
+            "Chronik der Versiegelung",
+            "Hyrule Warriors Chronik der Versiegelung",
+            "AoI"
+          ]
+        },
+        {
+          "zu": "Link's Crossbow Training",
+          "namen": [
+            "Crossbow Training"
+          ]
+        },
+        {
+          "zu": "Tingle's Rosy Rupeeland",
+          "namen": [
+            "Rosy Rupeeland"
+          ]
+        }
+      ],
+      "bedenken": [],
+      "notiz": "Abgeglichen mit Wikipedias Medienliste. Hauptreihe und große Ableger waren vollständig; es fehlten nur Kleinst-Ableger: das Game-&-Watch-Spiel „Zelda“ (1989), My Nintendo Picross: Twilight Princess (3DS 2016) und drei weitere Tingle-Spiele (Rosy Rupeeland steht schon drin). Die englischen Tingle-Titel sind die üblichen Fan-Übersetzungen der nur in Japan erschienenen Spiele. Bewusst weggelassen: Nelsonic-Armbanduhr „The Legend of Zelda Game Watch“ (1989; Name kollidiert praktisch mit dem Game-&-Watch-Eintrag), Barcode-Battler-Karten, alle Neuauflagen (u. a. das Ocarina-of-Time-Remake für Switch 2 vom 5.11.2026 und die Switch-2-Editionen von BotW/TotK). 2026 erschien kein neues Zelda-Spiel außer dem Remake. Wichtigster Fund sind Aliase: Eingaben mit vorangestelltem „Zelda“ oder „The Legend of Zelda“ (z. B. „Zelda Breath of the Wild“) werden derzeit NICHT erkannt, ebenso der deutsche Titel „Hyrule Warriors: Chronik der Versiegelung“ (Age of Imprisonment, 6.11.2025) und die üblichen Abkürzungen. Die Kürzel SS/ST/LA/MC/WW/TP sind zweibuchstabig – bei Bedarf weglassen.",
+      "gestrichen": [
+        {
+          "was": "MM",
+          "grund": "Kürzel aus zwei Buchstaben, zu verwechselbar"
+        },
+        {
+          "was": "TP",
+          "grund": "Kürzel aus zwei Buchstaben, zu verwechselbar"
+        },
+        {
+          "was": "WW",
+          "grund": "Kürzel aus zwei Buchstaben, zu verwechselbar"
+        },
+        {
+          "was": "SS",
+          "grund": "Kürzel aus zwei Buchstaben, zu verwechselbar"
+        },
+        {
+          "was": "LA",
+          "grund": "Kürzel aus zwei Buchstaben, zu verwechselbar"
+        },
+        {
+          "was": "MC",
+          "grund": "Kürzel aus zwei Buchstaben, zu verwechselbar"
+        },
+        {
+          "was": "PH",
+          "grund": "Kürzel aus zwei Buchstaben, zu verwechselbar"
+        },
+        {
+          "was": "ST",
+          "grund": "Kürzel aus zwei Buchstaben, zu verwechselbar"
+        },
+        {
+          "was": "FS",
+          "grund": "Kürzel aus zwei Buchstaben, zu verwechselbar"
+        }
+      ]
+    }
+  ]
+}

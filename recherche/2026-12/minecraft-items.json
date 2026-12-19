@@ -1,0 +1,1185 @@
+{
+  "stand": "2026-12-19",
+  "fragen": [
+    {
+      "text": "Nenne eine Schallplatte (Music Disc).",
+      "quellen": [
+        "https://minecraft.wiki/w/Music_Disc",
+        "https://de.minecraft.wiki/w/Schallplatte",
+        "https://minecraft.wiki/w/Java_Edition_version_history"
+      ],
+      "neu": [],
+      "aliase": [
+        {
+          "zu": "Cat",
+          "namen": [
+            "Schallplatte Cat",
+            "Music Disc Cat"
+          ]
+        },
+        {
+          "zu": "Far",
+          "namen": [
+            "Schallplatte Far",
+            "Music Disc Far"
+          ]
+        },
+        {
+          "zu": "Mall",
+          "namen": [
+            "Schallplatte Mall",
+            "Music Disc Mall"
+          ]
+        },
+        {
+          "zu": "Lava Chicken",
+          "namen": [
+            "Schallplatte Lava Chicken",
+            "Music Disc Lava Chicken"
+          ]
+        },
+        {
+          "zu": "Creator Spieluhr",
+          "namen": [
+            "Schallplatte Creator Spieluhr",
+            "Music Disc Creator Music Box"
+          ]
+        }
+      ],
+      "bedenken": [],
+      "notiz": "Liste ist vollständig: alle 23 Schallplatten laut minecraft.wiki/de.minecraft.wiki (Stand 26.4.1, inkl. Tears 1.21.6, Lava Chicken 1.21.7, Bounce 26.2, Flurry 26.4) stehen drin. Aliase nötig, weil die Wiki-Schreibweise mit Vorsatz bei Cat, Far und Mall per Tippfehler-Korrektur fälschlich auf Schallplatte 13 läuft und bei Lava Chicken gar nicht erkannt wird; Schallplatte Creator Spieluhr landet sonst bei Creator. Bewusst weggelassen: die 9 Track Discs (Beginning 2, Ebb, Floating Trees, Home, Memories, Moog City 2, Mutation, Nightly, Shores) – laut Wiki nur im noch nicht erschienenen Bedrock-Add-On Music on the Move, kein Vanilla-Inhalt."
+    },
+    {
+      "text": "Nenne ein Rüstungsteil (bei Spielerrüstung mit Material, zum Beispiel Diamanthelm).",
+      "quellen": [
+        "https://de.minecraft.wiki/w/Rüstung",
+        "https://minecraft.wiki/w/Armor",
+        "https://de.minecraft.wiki/w/Rossharnisch",
+        "https://de.minecraft.wiki/w/Nautiluspanzer"
+      ],
+      "neu": [
+        {
+          "namen": [
+            "Rossharnisch",
+            "Pferderüstung",
+            "Pferdepanzer",
+            "Pferdeharnisch",
+            "Horse Armor"
+          ],
+          "stufe": "tief",
+          "quelle": "https://de.minecraft.wiki/w/Rossharnisch"
+        }
+      ],
+      "aliase": [
+        {
+          "zu": "Nautiluspanzer",
+          "namen": [
+            "Copper Nautilus Armor",
+            "Iron Nautilus Armor",
+            "Golden Nautilus Armor",
+            "Diamond Nautilus Armor",
+            "Netherite Nautilus Armor",
+            "Kupferner Nautiluspanzer",
+            "Eiserner Nautiluspanzer",
+            "Goldener Nautiluspanzer",
+            "Diamantener Nautiluspanzer",
+            "Netheritener Nautiluspanzer"
+          ]
+        },
+        {
+          "zu": "Kettenhose",
+          "namen": [
+            "Kettenbeinschutz",
+            "Chainmail Pants"
+          ]
+        },
+        {
+          "zu": "Lederhose",
+          "namen": [
+            "Lederbeinschutz",
+            "Leather Leggings"
+          ]
+        },
+        {
+          "zu": "Lederkappe",
+          "namen": [
+            "Leather Helmet"
+          ]
+        },
+        {
+          "zu": "Lederjacke",
+          "namen": [
+            "Leather Chestplate",
+            "Lederharnisch",
+            "Lederbrustpanzer"
+          ]
+        },
+        {
+          "zu": "Kettenhaube",
+          "namen": [
+            "Chain Helmet"
+          ]
+        },
+        {
+          "zu": "Kettenhemd",
+          "namen": [
+            "Chain Chestplate",
+            "Kettenharnisch",
+            "Kettenbrustpanzer",
+            "Kettenpanzer"
+          ]
+        },
+        {
+          "zu": "Kettenstiefel",
+          "namen": [
+            "Chain Boots"
+          ]
+        },
+        {
+          "zu": "Schildkrötenpanzer",
+          "namen": [
+            "Turtle Helmet"
+          ]
+        },
+        {
+          "zu": "Netheritharnisch",
+          "namen": [
+            "Netheritbrustpanzer"
+          ]
+        },
+        {
+          "zu": "Goldharnisch",
+          "namen": [
+            "Goldbrustpanzer"
+          ]
+        },
+        {
+          "zu": "Kupferharnisch",
+          "namen": [
+            "Kupferbrustpanzer"
+          ]
+        },
+        {
+          "zu": "Wolfspanzer",
+          "namen": [
+            "Hunderüstung",
+            "Hundepanzer",
+            "Wolfsharnisch"
+          ]
+        }
+      ],
+      "bedenken": [
+        "Elytren stehen als Schwarm-Antwort drin; laut Wiki (Armor/Rüstung) sind Elytren kein Rüstungsteil (kein Rüstungsschutz), nur ein Gegenstand für den Brustslot. Bleibt als großzügige Antwort vertretbar, ist aber streng genommen falsch."
+      ],
+      "notiz": "Alle 28 Spielerrüstungsteile (Leder, Kette, Kupfer, Eisen, Gold, Diamant, Netherit je 4) plus Schildkrötenpanzer, Wolfspanzer, 6 Rossharnische und Nautiluspanzer sind vorhanden; seit 1.21 kamen Kupferrüstung (1.21.9), Kupferner/Netheritener Rossharnisch und Nautiluspanzer in 5 Materialien (1.21.11) dazu – alles abgedeckt. Einzige echte Lücke: der Sammelbegriff Rossharnisch/Pferderüstung (ohne Material) läuft bisher per Tippfehler-Korrektur auf Goldharnisch bzw. Lederjacke. Fehlgeleitete Schreibweisen, die als Alias gemeldet sind: Kettenbeinschutz→Eisenbeinschutz, Kettenharnisch/Kettenbrustpanzer→Eisenharnisch, Hunderüstung→Lederjacke, Wolfsharnisch→Goldharnisch. Die fünf Nautiluspanzer-Materialien habe ich als Alias zum vorhandenen Sammeleintrag gemeldet (deutsche Formen werden schon per Wort-Korrektur erkannt, die englischen nicht). Weggelassen: geschnitzter Kürbis, Köpfe, Geschirr des Happy Ghast, Sattel – laut Wiki keine Rüstung."
+    },
+    {
+      "text": "Nenne etwas, aus dem man Farbstoff herstellen kann.",
+      "quellen": [
+        "https://minecraft.wiki/w/Dye",
+        "https://minecraft.wiki/w/Crafting/Dye",
+        "https://de.minecraft.wiki/w/Farbstoff",
+        "https://de.minecraft.wiki/w/Augenblüte"
+      ],
+      "neu": [
+        {
+          "namen": [
+            "Farbstoff",
+            "Farbstoffe",
+            "Anderer Farbstoff",
+            "Farbstoffe mischen",
+            "Dye"
+          ],
+          "stufe": "rar",
+          "quelle": "https://minecraft.wiki/w/Dye"
+        },
+        {
+          "namen": [
+            "Roter Farbstoff",
+            "Red Dye"
+          ],
+          "stufe": "tief",
+          "quelle": "https://minecraft.wiki/w/Crafting/Dye"
+        },
+        {
+          "namen": [
+            "Weißer Farbstoff",
+            "White Dye"
+          ],
+          "stufe": "tief",
+          "quelle": "https://minecraft.wiki/w/Crafting/Dye"
+        },
+        {
+          "namen": [
+            "Blauer Farbstoff",
+            "Blue Dye"
+          ],
+          "stufe": "tief",
+          "quelle": "https://minecraft.wiki/w/Crafting/Dye"
+        },
+        {
+          "namen": [
+            "Gelber Farbstoff",
+            "Yellow Dye"
+          ],
+          "stufe": "tief",
+          "quelle": "https://minecraft.wiki/w/Crafting/Dye"
+        },
+        {
+          "namen": [
+            "Grüner Farbstoff",
+            "Green Dye"
+          ],
+          "stufe": "tief",
+          "quelle": "https://minecraft.wiki/w/Crafting/Dye"
+        },
+        {
+          "namen": [
+            "Schwarzer Farbstoff",
+            "Black Dye"
+          ],
+          "stufe": "tief",
+          "quelle": "https://minecraft.wiki/w/Crafting/Dye"
+        },
+        {
+          "namen": [
+            "Grauer Farbstoff",
+            "Gray Dye"
+          ],
+          "stufe": "tief",
+          "quelle": "https://minecraft.wiki/w/Crafting/Dye"
+        },
+        {
+          "namen": [
+            "Violetter Farbstoff",
+            "Lila Farbstoff",
+            "Purple Dye"
+          ],
+          "stufe": "tief",
+          "quelle": "https://minecraft.wiki/w/Crafting/Dye"
+        },
+        {
+          "namen": [
+            "Rosa Farbstoff",
+            "Pink Dye"
+          ],
+          "stufe": "tief",
+          "quelle": "https://minecraft.wiki/w/Crafting/Dye"
+        }
+      ],
+      "aliase": [
+        {
+          "zu": "Tintenbeutel",
+          "namen": [
+            "Tintensack"
+          ]
+        },
+        {
+          "zu": "Rosa Blütenblätter",
+          "namen": [
+            "Blütenblätter"
+          ]
+        },
+        {
+          "zu": "Geöffnete Augenblüte",
+          "namen": [
+            "Augenblüte",
+            "Eyeblossom"
+          ]
+        }
+      ],
+      "bedenken": [],
+      "notiz": "Alle 32 Rohstoffe der Farbstoff-Rezepte laut Wiki (30 Handwerksrezepte inkl. Wildblumen, Kaktusblüte 1.21.5, Augenblüten 1.21.4, Goldener Löwenzahn 26.1; dazu Ofenrezepte Kaktus und Meeresgurke) sind schon drin. Neu aus 26.2–26.4 liefert nichts Farbstoff (Roter Strauch, Baumpilz, Pappellaub geprüft: keine Farbstoffrezepte). Einzige sachliche Lücke: Farbstoffe selbst sind Zutat für andere Farbstoffe (z. B. Rot + Gelb = Orange). Als Zutat kommen laut Rezeptliste genau neun vor: Weiß, Schwarz, Grau, Rot, Gelb, Grün, Blau, Violett, Rosa – die übrigen sieben (Hellgrau, Braun, Orange, Hellgrün, Türkis, Hellblau, Magenta) sind keine Zutat und fehlen deshalb bewusst. Ob diese Mischantworten gewollt sind, bitte entscheiden (sachlich korrekt, aber etwas spitzfindig)."
+    },
+    {
+      "text": "Nenne eine Zutat zum Brauen von Tränken.",
+      "quellen": [
+        "https://minecraft.wiki/w/Brewing",
+        "https://de.minecraft.wiki/w/Brauen",
+        "https://de.minecraft.wiki/w/Eisball",
+        "https://minecraft.wiki/w/Java_Edition_26.4"
+      ],
+      "neu": [],
+      "aliase": [
+        {
+          "zu": "Eiskugel",
+          "namen": [
+            "Eisball"
+          ]
+        },
+        {
+          "zu": "Hasenpfote",
+          "namen": [
+            "Kaninchenpfote"
+          ]
+        },
+        {
+          "zu": "Spinnennetz",
+          "namen": [
+            "Spinnweben",
+            "Spinnenweben"
+          ]
+        }
+      ],
+      "bedenken": [
+        "Eiskugel|Ice Ball: Der offizielle deutsche Name laut de.minecraft.wiki ist Eisball (Seite https://de.minecraft.wiki/w/Eisball, eine Seite Eiskugel gibt es nicht). Die Eingabe Eisball wird derzeit NICHT erkannt (nur Vorschlag). Bitte Eisball als Alias ergänzen, besser noch als Anzeigenamen führen.",
+        "Autokorrektur-Fehltreffer: Lohenrute (Blaze Rod, keine Brauzutat – erst als Lohenstaub) wird per Tippfehler-Korrektur als Böenrute gewertet. Nicht per Alias lösbar, nur zur Kenntnis."
+      ],
+      "notiz": "Abgeschlossene Menge, vollständig: Die Wiki-Seite Brewing führt genau 22 Zutaten (6 Basis/Modifikatoren: Netherwarze, Redstone, Leuchtsteinstaub, Fermentiertes Spinnenauge, Schwarzpulver, Drachenatem; 16 Effektzutaten inkl. Böenrute, Stein, Spinnennetz, Schleimblock aus 1.21 und Eisball aus 26.4 für den Trank des Erfrierens) – alle 22 stehen drin. Bedrock hat laut Wiki dieselben Zutaten (nur zusätzliche Rezeptwege). Bewusst weggelassen: die vier Elemente Silber, Kobalt, Kalzium, Bismut (Education-Feature in Bedrock, ergeben Medizin statt Tränke) sowie Wasserflasche und Lohenstaub-als-Brennstoff (laut Wiki Brauausrüstung, keine Zutat)."
+    },
+    {
+      "text": "Nenne ein Item, das man werfen oder abschießen kann.",
+      "quellen": [
+        "https://minecraft.wiki/w/Projectile",
+        "https://de.minecraft.wiki/w/Eisball",
+        "https://minecraft.wiki/w/Spear",
+        "https://minecraft.wiki/w/Java_Edition_26.4"
+      ],
+      "neu": [
+        {
+          "namen": [
+            "Feuerkugel",
+            "Fire Charge",
+            "Feuerball",
+            "Feuerladung"
+          ],
+          "stufe": "tief",
+          "quelle": "https://minecraft.wiki/w/Projectile"
+        },
+        {
+          "namen": [
+            "Eisbombe",
+            "Ice Bomb"
+          ],
+          "stufe": "krill",
+          "quelle": "https://minecraft.wiki/w/Projectile"
+        }
+      ],
+      "aliase": [
+        {
+          "zu": "Eiskugel",
+          "namen": [
+            "Eisball"
+          ]
+        },
+        {
+          "zu": "Erfahrungsfläschchen",
+          "namen": [
+            "Erfahrungsflasche",
+            "XP-Flasche",
+            "Experience Bottle"
+          ]
+        },
+        {
+          "zu": "Enderauge",
+          "namen": [
+            "Auge des Enders"
+          ]
+        },
+        {
+          "zu": "Feuerwerksrakete",
+          "namen": [
+            "Rakete",
+            "Feuerwerkskörper"
+          ]
+        },
+        {
+          "zu": "Wurftrank",
+          "namen": [
+            "Werfbarer Trank",
+            "Wurfbarer Trank"
+          ]
+        },
+        {
+          "zu": "Ei",
+          "namen": [
+            "Hühnerei"
+          ]
+        }
+      ],
+      "bedenken": [
+        "Eiskugel|Ice Ball: offizieller deutscher Name ist Eisball (https://de.minecraft.wiki/w/Eisball). Eisball wird derzeit nicht erkannt – als Alias ergänzen bzw. Anzeigenamen korrigieren."
+      ],
+      "notiz": "Abgleich mit der Projektil-Tabelle des Wikis (Spalte Item form): Pfeil, Spektralpfeil, Getränkter Pfeil, Erfahrungsfläschchen, Ei, Enderperle, Enderauge, Eisball (26.4), Schneeball, Wurftrank, Verweiltrank, Dreizack, Windkugel, Feuerwerksrakete stehen alle drin. Es fehlten nur die beiden Sonderfälle: Feuerkugel (laut Wiki nur per Werfer als kleiner Feuerball verschießbar – deshalb Tiefsee, bitte prüfen, ob per Werfer abschießen gelten soll) und Eisbombe (nur Bedrock mit Education-Features/Education Edition – als Krill, im Zweifel streichen). Geprüft und bewusst weggelassen: Speer (1.21.11) – laut Wiki nur Stoß- und Sturmangriff, nicht werfbar; Angel (Schwimmer steht nicht in der Projektil-Tabelle); Bogen/Armbrust (verschießen, werden nicht verschossen); TNT."
+    },
+    {
+      "text": "Nenne etwas, das man mit Eisenbarren herstellen kann.",
+      "quellen": [
+        "https://de.minecraft.wiki/w/Eisenbarren",
+        "https://minecraft.wiki/w/Iron_Ingot",
+        "https://minecraft.wiki/w/Iron_Throwing_Disc"
+      ],
+      "neu": [],
+      "aliase": [
+        {
+          "zu": "Eisenharnisch",
+          "namen": [
+            "Eisenrüstung",
+            "Eisenbrustpanzer"
+          ]
+        },
+        {
+          "zu": "Grobwägeplatte",
+          "namen": [
+            "Eisendruckplatte",
+            "Eiserne Druckplatte",
+            "Eisenwägeplatte",
+            "Schwere Druckplatte",
+            "Schwere Wägeplatte"
+          ]
+        },
+        {
+          "zu": "Eisenstiefel",
+          "namen": [
+            "Eisenschuhe"
+          ]
+        },
+        {
+          "zu": "Eisenklumpen",
+          "namen": [
+            "Eisennugget",
+            "Eisennuggets"
+          ]
+        },
+        {
+          "zu": "Eisengitter",
+          "namen": [
+            "Eisenstangen",
+            "Gitter",
+            "Gitterstäbe"
+          ]
+        },
+        {
+          "zu": "Steinsäge",
+          "namen": [
+            "Steinschneider"
+          ]
+        },
+        {
+          "zu": "Leitstein",
+          "namen": [
+            "Magnetstein"
+          ]
+        },
+        {
+          "zu": "Werker",
+          "namen": [
+            "Autocrafter",
+            "Auto-Crafter"
+          ]
+        },
+        {
+          "zu": "Eisenspeer",
+          "namen": [
+            "Speer"
+          ]
+        }
+      ],
+      "bedenken": [],
+      "notiz": "Abgeschlossene Menge, vollständig: Die Rezeptliste auf de.minecraft.wiki/w/Eisenbarren und die gerenderte Crafting-usage-Liste von minecraft.wiki/w/Iron_Ingot nennen dieselben 38 Erzeugnisse (inkl. Werker 1.21, Sattel 1.21.6, Eisenspeer 1.21.11) – alle 38 stehen drin. Einziger weiterer Treffer im englischen Wiki ist die Eiserne Wurfscheibe (Iron Throwing Disc, 4 Eisenbarren): laut Wiki erst für den ersten Game Drop 2027 angekündigt (TwitchCon, 14.11.2026), noch nicht im Spiel – deshalb NICHT aufgenommen, aber Kandidat für 2027. Fehlgeleitete Schreibweisen: Eisendruckplatte→Eisenharnisch und Eisenschuhe→Eisenschaufel (als Alias gemeldet)."
+    },
+    {
+      "text": "Nenne etwas, mit dem man ein Tier füttern, zähmen oder züchten kann.",
+      "quellen": [
+        "https://minecraft.wiki/w/Breeding",
+        "https://de.minecraft.wiki/w/Viehzucht",
+        "https://minecraft.wiki/w/Golden_Dandelion",
+        "https://minecraft.wiki/w/Parrot",
+        "https://minecraft.wiki/w/Zombie_Nautilus",
+        "https://de.minecraft.wiki/w/Fischeimer",
+        "https://de.minecraft.wiki/w/Biene"
+      ],
+      "neu": [
+        {
+          "namen": [
+            "Gebratenes Hühnchen",
+            "Gebratenes Hähnchen",
+            "Cooked Chicken"
+          ],
+          "stufe": "tief",
+          "quelle": "https://minecraft.wiki/w/Breeding"
+        },
+        {
+          "namen": [
+            "Gebratenes Schweinefleisch",
+            "Cooked Porkchop"
+          ],
+          "stufe": "tief",
+          "quelle": "https://minecraft.wiki/w/Breeding"
+        },
+        {
+          "namen": [
+            "Gebratenes Hammelfleisch",
+            "Cooked Mutton"
+          ],
+          "stufe": "tief",
+          "quelle": "https://minecraft.wiki/w/Breeding"
+        },
+        {
+          "namen": [
+            "Gebratenes Kaninchen",
+            "Cooked Rabbit"
+          ],
+          "stufe": "tief",
+          "quelle": "https://minecraft.wiki/w/Breeding"
+        },
+        {
+          "namen": [
+            "Gebratener Kabeljau",
+            "Gebratener Fisch",
+            "Cooked Cod"
+          ],
+          "stufe": "tief",
+          "quelle": "https://minecraft.wiki/w/Breeding"
+        },
+        {
+          "namen": [
+            "Gebratener Lachs",
+            "Cooked Salmon"
+          ],
+          "stufe": "tief",
+          "quelle": "https://minecraft.wiki/w/Breeding"
+        },
+        {
+          "namen": [
+            "Tropenfisch",
+            "Clownfisch",
+            "Tropical Fish"
+          ],
+          "stufe": "tief",
+          "quelle": "https://minecraft.wiki/w/Breeding"
+        },
+        {
+          "namen": [
+            "Goldener Löwenzahn",
+            "Golden Dandelion"
+          ],
+          "stufe": "tief",
+          "quelle": "https://minecraft.wiki/w/Golden_Dandelion"
+        },
+        {
+          "namen": [
+            "Wildblumen",
+            "Wildflowers"
+          ],
+          "stufe": "tief",
+          "quelle": "https://minecraft.wiki/w/Breeding"
+        },
+        {
+          "namen": [
+            "Rosa Blütenblätter",
+            "Blütenblätter",
+            "Pink Petals"
+          ],
+          "stufe": "tief",
+          "quelle": "https://minecraft.wiki/w/Breeding"
+        },
+        {
+          "namen": [
+            "Kaktusblüte",
+            "Cactus Flower"
+          ],
+          "stufe": "tief",
+          "quelle": "https://minecraft.wiki/w/Breeding"
+        },
+        {
+          "namen": [
+            "Sporenblüte",
+            "Spore Blossom"
+          ],
+          "stufe": "tief",
+          "quelle": "https://minecraft.wiki/w/Breeding"
+        },
+        {
+          "namen": [
+            "Blühende Azalee",
+            "Flowering Azalea"
+          ],
+          "stufe": "tief",
+          "quelle": "https://minecraft.wiki/w/Breeding"
+        },
+        {
+          "namen": [
+            "Blühendes Azaleenlaub",
+            "Flowering Azalea Leaves"
+          ],
+          "stufe": "tief",
+          "quelle": "https://minecraft.wiki/w/Breeding"
+        },
+        {
+          "namen": [
+            "Kirschlaub",
+            "Kirschblätter",
+            "Cherry Leaves"
+          ],
+          "stufe": "tief",
+          "quelle": "https://minecraft.wiki/w/Breeding"
+        },
+        {
+          "namen": [
+            "Mangroven-Keimling",
+            "Mangroven-Setzling",
+            "Mangrove Propagule"
+          ],
+          "stufe": "tief",
+          "quelle": "https://minecraft.wiki/w/Breeding"
+        },
+        {
+          "namen": [
+            "Chorusblüte",
+            "Chorusblume",
+            "Chorus Flower"
+          ],
+          "stufe": "tief",
+          "quelle": "https://minecraft.wiki/w/Breeding"
+        },
+        {
+          "namen": [
+            "Kugelfischeimer",
+            "Eimer mit Kugelfisch",
+            "Bucket of Pufferfish"
+          ],
+          "stufe": "krill",
+          "quelle": "https://minecraft.wiki/w/Zombie_Nautilus"
+        },
+        {
+          "namen": [
+            "Kabeljaueimer",
+            "Eimer mit Kabeljau",
+            "Bucket of Cod"
+          ],
+          "stufe": "krill",
+          "quelle": "https://minecraft.wiki/w/Breeding"
+        },
+        {
+          "namen": [
+            "Lachseimer",
+            "Eimer mit Lachs",
+            "Bucket of Salmon"
+          ],
+          "stufe": "krill",
+          "quelle": "https://minecraft.wiki/w/Breeding"
+        },
+        {
+          "namen": [
+            "Keks",
+            "Cookie"
+          ],
+          "stufe": "krill",
+          "quelle": "https://minecraft.wiki/w/Parrot"
+        }
+      ],
+      "aliase": [
+        {
+          "zu": "Blume",
+          "namen": [
+            "Mohn",
+            "Poppy",
+            "Tulpe",
+            "Tulip",
+            "Sonnenblume",
+            "Sunflower",
+            "Kornblume",
+            "Cornflower",
+            "Blaue Orchidee",
+            "Blue Orchid",
+            "Zierlauch",
+            "Allium",
+            "Margerite",
+            "Maiglöckchen",
+            "Flieder",
+            "Rosenstrauch",
+            "Pfingstrose",
+            "Porzellansternchen"
+          ]
+        },
+        {
+          "zu": "Strohballen",
+          "namen": [
+            "Heu"
+          ]
+        },
+        {
+          "zu": "Rohes Hühnchen",
+          "namen": [
+            "Hühnchen",
+            "Hähnchen",
+            "Hühnerfleisch"
+          ]
+        },
+        {
+          "zu": "Rohes Kaninchen",
+          "namen": [
+            "Kaninchen",
+            "Kaninchenfleisch"
+          ]
+        },
+        {
+          "zu": "Steak",
+          "namen": [
+            "Gebratenes Rindfleisch",
+            "Cooked Beef"
+          ]
+        },
+        {
+          "zu": "Hasenpfote",
+          "namen": [
+            "Hasenfuß",
+            "Kaninchenpfote"
+          ]
+        },
+        {
+          "zu": "Weizenkörner",
+          "namen": [
+            "Körner"
+          ]
+        },
+        {
+          "zu": "Süßbeeren",
+          "namen": [
+            "Beeren"
+          ]
+        },
+        {
+          "zu": "Rohes Hammelfleisch",
+          "namen": [
+            "Hammel"
+          ]
+        }
+      ],
+      "bedenken": [
+        "Autokorrektur-Fehltreffer (kein Listenfehler): Kuchen wird per Tippfehler-Korrektur als Knochen gewertet; Kaninchen wird zu Kaninchenragout ergänzt (gemeint ist eher Rohes Kaninchen – Alias gemeldet); Gebratenes Rindfleisch läuft per Wort-Korrektur auf Rohes Rindfleisch statt auf Steak."
+      ],
+      "notiz": "Abgleich mit der Zuchtfutter-Tabelle (minecraft.wiki/w/Breeding, Stand 26.4 inkl. Nautilus 1.21.11 und Schwefelwürfel 26.2). Es fehlten: die gegarten Fleisch- und Fischsorten, mit denen man Wölfe füttert/züchtet (Hühnchen, Schwein, Hammel, Kaninchen, Kabeljau, Lachs – Fisch für Wölfe nur Java, in Bedrock nur zum Heilen; gegarter Fisch auch für Nautilus), der Tropenfisch als Gegenstand (Wolf, Nautilus, Zombie-Nautilus), die Fischeimer für den Nautilus (Kugelfischeimer zähmt laut Wiki auch den Zombie-Nautilus), der Goldene Löwenzahn aus 26.1 (laut Wiki wird er an Jungtiere verfüttert und stoppt das Altern) sowie alle Bienen-Blüten außer Blume/Löwenzahn (Bienen-Futter laut Wiki: alle Blumen plus Mangroven-Keimling, Blühende Azalee, Blühendes Azaleenlaub, Kirschlaub, Rosa Blütenblätter, Wildblumen, Sporenblüte, Kaktusblüte, Chorusblüte). Einzelne Blumensorten habe ich wie bei der Anbau-Frage als Alias zu Blume gemeldet. Strittig und bitte entscheiden: Keks (laut Wiki kann man ihn an Papageien verfüttern, sie sterben daran – als Krill aufgenommen, im Zweifel streichen). Bewusst weggelassen: Wither-Rose/Augenblüte (schaden Bienen), Amethystscherbe (Hilfsgeist-Verdopplung, kein Tier, laut Wiki nur ähnliche Mechanik), Brot (nur Dorfbewohner), Kuchen (Pandas fressen nur fallengelassenen Kuchen), Karottenrute/Wirrpilzrute (nur Lenken), Gras (Schafe fressen es selbst).",
+      "gestrichen": [
+        {
+          "was": "Fackellilie, Torchflower als Schreibweisen von „Blume“",
+          "grund": "beide Eingaben wurden bisher zu „Fackelliliensamen“ (Diamant) ergänzt; als Schreibweise von „Blume“ wären sie zwei Stufen weniger wert gewesen"
+        }
+      ]
+    },
+    {
+      "text": "Nenne etwas, das man im Ofen schmelzen oder garen kann.",
+      "quellen": [
+        "https://minecraft.wiki/w/Smelting",
+        "https://de.minecraft.wiki/w/Erz",
+        "https://de.minecraft.wiki/w/Speer",
+        "https://de.minecraft.wiki/w/Spitzhacke",
+        "https://de.minecraft.wiki/w/Nautiluspanzer",
+        "https://de.minecraft.wiki/w/Rossharnisch"
+      ],
+      "neu": [
+        {
+          "namen": [
+            "Eisenaxt",
+            "Iron Axe"
+          ],
+          "stufe": "rar",
+          "quelle": "https://minecraft.wiki/w/Smelting"
+        },
+        {
+          "namen": [
+            "Eisenschaufel",
+            "Iron Shovel"
+          ],
+          "stufe": "rar",
+          "quelle": "https://minecraft.wiki/w/Smelting"
+        },
+        {
+          "namen": [
+            "Eisenhacke",
+            "Iron Hoe"
+          ],
+          "stufe": "rar",
+          "quelle": "https://minecraft.wiki/w/Smelting"
+        },
+        {
+          "namen": [
+            "Eisenharnisch",
+            "Eisenbrustplatte",
+            "Eisenbrustpanzer",
+            "Eisenrüstung",
+            "Iron Chestplate"
+          ],
+          "stufe": "rar",
+          "quelle": "https://minecraft.wiki/w/Smelting"
+        },
+        {
+          "namen": [
+            "Eisenbeinschutz",
+            "Eisenhose",
+            "Iron Leggings"
+          ],
+          "stufe": "rar",
+          "quelle": "https://minecraft.wiki/w/Smelting"
+        },
+        {
+          "namen": [
+            "Eisenstiefel",
+            "Iron Boots"
+          ],
+          "stufe": "rar",
+          "quelle": "https://minecraft.wiki/w/Smelting"
+        },
+        {
+          "namen": [
+            "Eisenspeer",
+            "Iron Spear"
+          ],
+          "stufe": "tief",
+          "quelle": "https://minecraft.wiki/w/Smelting"
+        },
+        {
+          "namen": [
+            "Eiserner Rossharnisch",
+            "Eisenpferderüstung",
+            "Iron Horse Armor"
+          ],
+          "stufe": "tief",
+          "quelle": "https://minecraft.wiki/w/Smelting"
+        },
+        {
+          "namen": [
+            "Kettenhose",
+            "Kettenbeinschutz",
+            "Chainmail Leggings"
+          ],
+          "stufe": "tief",
+          "quelle": "https://minecraft.wiki/w/Smelting"
+        },
+        {
+          "namen": [
+            "Kettenstiefel",
+            "Chainmail Boots"
+          ],
+          "stufe": "tief",
+          "quelle": "https://minecraft.wiki/w/Smelting"
+        },
+        {
+          "namen": [
+            "Goldspitzhacke",
+            "Golden Pickaxe"
+          ],
+          "stufe": "tief",
+          "quelle": "https://minecraft.wiki/w/Smelting"
+        },
+        {
+          "namen": [
+            "Goldaxt",
+            "Golden Axe"
+          ],
+          "stufe": "tief",
+          "quelle": "https://minecraft.wiki/w/Smelting"
+        },
+        {
+          "namen": [
+            "Goldschaufel",
+            "Golden Shovel"
+          ],
+          "stufe": "tief",
+          "quelle": "https://minecraft.wiki/w/Smelting"
+        },
+        {
+          "namen": [
+            "Goldhacke",
+            "Golden Hoe"
+          ],
+          "stufe": "tief",
+          "quelle": "https://minecraft.wiki/w/Smelting"
+        },
+        {
+          "namen": [
+            "Goldspeer",
+            "Golden Spear"
+          ],
+          "stufe": "tief",
+          "quelle": "https://minecraft.wiki/w/Smelting"
+        },
+        {
+          "namen": [
+            "Goldharnisch",
+            "Goldbrustplatte",
+            "Goldbrustpanzer",
+            "Goldrüstung",
+            "Golden Chestplate"
+          ],
+          "stufe": "tief",
+          "quelle": "https://minecraft.wiki/w/Smelting"
+        },
+        {
+          "namen": [
+            "Goldbeinschutz",
+            "Goldhose",
+            "Golden Leggings"
+          ],
+          "stufe": "tief",
+          "quelle": "https://minecraft.wiki/w/Smelting"
+        },
+        {
+          "namen": [
+            "Goldstiefel",
+            "Golden Boots"
+          ],
+          "stufe": "tief",
+          "quelle": "https://minecraft.wiki/w/Smelting"
+        },
+        {
+          "namen": [
+            "Goldener Rossharnisch",
+            "Goldpferderüstung",
+            "Golden Horse Armor"
+          ],
+          "stufe": "tief",
+          "quelle": "https://minecraft.wiki/w/Smelting"
+        },
+        {
+          "namen": [
+            "Kupferaxt",
+            "Copper Axe"
+          ],
+          "stufe": "tief",
+          "quelle": "https://minecraft.wiki/w/Smelting"
+        },
+        {
+          "namen": [
+            "Kupferschaufel",
+            "Copper Shovel"
+          ],
+          "stufe": "tief",
+          "quelle": "https://minecraft.wiki/w/Smelting"
+        },
+        {
+          "namen": [
+            "Kupferhacke",
+            "Copper Hoe"
+          ],
+          "stufe": "tief",
+          "quelle": "https://minecraft.wiki/w/Smelting"
+        },
+        {
+          "namen": [
+            "Kupferspeer",
+            "Copper Spear"
+          ],
+          "stufe": "tief",
+          "quelle": "https://minecraft.wiki/w/Smelting"
+        },
+        {
+          "namen": [
+            "Kupferhelm",
+            "Copper Helmet"
+          ],
+          "stufe": "tief",
+          "quelle": "https://minecraft.wiki/w/Smelting"
+        },
+        {
+          "namen": [
+            "Kupferharnisch",
+            "Kupferbrustplatte",
+            "Kupferbrustpanzer",
+            "Kupferrüstung",
+            "Copper Chestplate"
+          ],
+          "stufe": "tief",
+          "quelle": "https://minecraft.wiki/w/Smelting"
+        },
+        {
+          "namen": [
+            "Kupferbeinschutz",
+            "Kupferhose",
+            "Copper Leggings"
+          ],
+          "stufe": "tief",
+          "quelle": "https://minecraft.wiki/w/Smelting"
+        },
+        {
+          "namen": [
+            "Kupferstiefel",
+            "Copper Boots"
+          ],
+          "stufe": "tief",
+          "quelle": "https://minecraft.wiki/w/Smelting"
+        },
+        {
+          "namen": [
+            "Kupferner Rossharnisch",
+            "Kupferpferderüstung",
+            "Copper Horse Armor"
+          ],
+          "stufe": "tief",
+          "quelle": "https://minecraft.wiki/w/Smelting"
+        },
+        {
+          "namen": [
+            "Eiserner Nautiluspanzer",
+            "Iron Nautilus Armor"
+          ],
+          "stufe": "krill",
+          "quelle": "https://minecraft.wiki/w/Smelting"
+        },
+        {
+          "namen": [
+            "Goldener Nautiluspanzer",
+            "Golden Nautilus Armor"
+          ],
+          "stufe": "krill",
+          "quelle": "https://minecraft.wiki/w/Smelting"
+        },
+        {
+          "namen": [
+            "Kupferner Nautiluspanzer",
+            "Copper Nautilus Armor"
+          ],
+          "stufe": "krill",
+          "quelle": "https://minecraft.wiki/w/Smelting"
+        },
+        {
+          "namen": [
+            "Tiefenschiefer-Golderz",
+            "Deepslate Gold Ore"
+          ],
+          "stufe": "tief",
+          "quelle": "https://minecraft.wiki/w/Smelting"
+        },
+        {
+          "namen": [
+            "Tiefenschiefer-Kupfererz",
+            "Deepslate Copper Ore"
+          ],
+          "stufe": "tief",
+          "quelle": "https://minecraft.wiki/w/Smelting"
+        },
+        {
+          "namen": [
+            "Tiefenschiefer-Diamanterz",
+            "Deepslate Diamond Ore"
+          ],
+          "stufe": "tief",
+          "quelle": "https://minecraft.wiki/w/Smelting"
+        },
+        {
+          "namen": [
+            "Tiefenschiefer-Steinkohle",
+            "Tiefenschiefer-Kohleerz",
+            "Deepslate Coal Ore"
+          ],
+          "stufe": "tief",
+          "quelle": "https://minecraft.wiki/w/Smelting"
+        },
+        {
+          "namen": [
+            "Tiefenschiefer-Redstone-Erz",
+            "Deepslate Redstone Ore"
+          ],
+          "stufe": "tief",
+          "quelle": "https://minecraft.wiki/w/Smelting"
+        },
+        {
+          "namen": [
+            "Tiefenschiefer-Lapislazulierz",
+            "Tiefenschiefer-Lapiserz",
+            "Deepslate Lapis Lazuli Ore"
+          ],
+          "stufe": "tief",
+          "quelle": "https://minecraft.wiki/w/Smelting"
+        },
+        {
+          "namen": [
+            "Tiefenschiefer-Smaragderz",
+            "Deepslate Emerald Ore"
+          ],
+          "stufe": "tief",
+          "quelle": "https://minecraft.wiki/w/Smelting"
+        }
+      ],
+      "aliase": [
+        {
+          "zu": "Kohleerz",
+          "namen": [
+            "Steinkohle"
+          ]
+        },
+        {
+          "zu": "Rohes Rindfleisch",
+          "namen": [
+            "Fleisch",
+            "Rohes Fleisch"
+          ]
+        },
+        {
+          "zu": "Roher Kabeljau",
+          "namen": [
+            "Fisch",
+            "Roher Fisch"
+          ]
+        },
+        {
+          "zu": "Rohes Hühnchen",
+          "namen": [
+            "Hühnchen",
+            "Hähnchen"
+          ]
+        },
+        {
+          "zu": "Nasser Schwamm",
+          "namen": [
+            "Schwamm"
+          ]
+        },
+        {
+          "zu": "Ton",
+          "namen": [
+            "Lehm"
+          ]
+        },
+        {
+          "zu": "Netherquarzerz",
+          "namen": [
+            "Quarzerz"
+          ]
+        },
+        {
+          "zu": "Antiker Schrott",
+          "namen": [
+            "Antiker Schutt",
+            "Schrott"
+          ]
+        },
+        {
+          "zu": "Netherrack",
+          "namen": [
+            "Netherstein"
+          ]
+        },
+        {
+          "zu": "Polierte Schwarzsteinziegel",
+          "namen": [
+            "Schwarzsteinziegel"
+          ]
+        },
+        {
+          "zu": "Baumstamm",
+          "namen": [
+            "Eichenstamm",
+            "Eichenholz",
+            "Birkenstamm",
+            "Fichtenstamm",
+            "Entrindeter Stamm",
+            "Wood"
+          ]
+        },
+        {
+          "zu": "Eisenspitzhacke",
+          "namen": [
+            "Iron Pickaxe"
+          ]
+        }
+      ],
+      "bedenken": [
+        "Kohleerz|Coal Ore: Der offizielle deutsche Blockname ist Steinkohle (de.minecraft.wiki: Coal Ore = Steinkohle, Tiefenschiefer-Variante = Tiefenschiefer-Steinkohle). Steinkohle wird hier derzeit NICHT erkannt (in der Höhlen-Frage steht es als Anzeigename) – als Alias gemeldet.",
+        "Autokorrektur-Fehltreffer bis zum Nachtrag: Eisenspeer→Eisenschwert, Kupferspeer→Kupferschwert, Kettenhose→Kettenhaube, Iron Axe→Eisenerz, Tiefenschiefer-Redstone-Erz→Tiefenschiefer-Eisenerz (jeweils gültige Antworten, die als andere gewertet werden)."
+      ],
+      "notiz": "Abgleich mit der vollständigen Rezepttabelle minecraft.wiki/w/Smelting (Stand 26.4; in 26.1–26.4 kamen laut Versionsseiten keine neuen Ofenrezepte dazu, zuletzt Harzklumpen 1.21.4, Laub→Laubhaufen 1.21.5, Kupferausrüstung 1.21.9, Speere/Nautiluspanzer 1.21.11). Nahrung, Rohmetalle, Nur-Ofen-Rezepte waren schon komplett. Es fehlten: (1) der Großteil der einschmelzbaren Ausrüstung – laut Wiki alle Werkzeuge, Schwerter, Speere, Rüstungsteile, Rossharnische und Nautiluspanzer aus Eisen, Gold und Kupfer sowie Kettenrüstung; bisher standen nur 9 Beispiele drin, jetzt alle 40 – und (2) die sieben übrigen Tiefenschiefer-Erze (bisher nur Tiefenschiefer-Eisenerz als eigener Eintrag; die anderen laufen per Wort-Korrektur auf das normale Erz – wenn das so gewollt ist, diese sieben einfach weglassen). Stufen an den vorhandenen Beispielen ausgerichtet (Eisen = Rarität, Gold/Kupfer/Kette = Tiefsee, Nautiluspanzer = Krill; Krill gesamt dann 5). Nicht schmelzbar und deshalb bewusst nicht drin: Diamant-/Netherit-/Leder-/Stein-/Holzausrüstung, Kies, Schwarzstein, Schwefel/Zinnober/Kalzit-Blöcke (26.x, keine Ofenrezepte)."
+    }
+  ]
+}

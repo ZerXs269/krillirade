@@ -357,7 +357,12 @@ window.K = window.K || {};
       }
     };
     pruefeMap(frage.index, n);
+    const genau = best;
+    best = null;
     pruefeMap(frage.locker, l);
+    // Bei gleichem Abstand zählt die Schreibung mehr als die Lautschrift: „Konblume“ ist die Kornblume,
+    // auch wenn „Mohnblume“ gleich klingt und weiter vorn in der Liste steht.
+    if (genau && (!best || genau.d <= best.d)) best = genau;
     if (best) return treffer(best.e, "tippfehler");
     // 5. Autovervollständigen: eindeutiger Anfang eines langen Namens („Mecklenburg“ → Mecklenburg-Vorpommern)
     if (n.length >= 5) {

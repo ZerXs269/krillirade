@@ -8,11 +8,11 @@ window.K = window.K || {};
 [
   /* ================= NINTENDO / POKÉMON ================= */
   { kat: "Nintendo", text: "Nenne ein Spiel der „The Legend of Zelda“-Reihe (auch Ableger wie „Hyrule Warriors“ zählen, Neuauflagen nicht extra).", a: `
-    Breath of the Wild|BotW; Ocarina of Time|OoT; Tears of the Kingdom|TotK; Majora's Mask; Twilight Princess ||
-    A Link to the Past|ALttP; The Wind Waker; Skyward Sword; Link's Awakening; The Legend of Zelda|Zelda 1; The Minish Cap; Phantom Hourglass; Spirit Tracks; Zelda II The Adventure of Link|The Adventure of Link|Zelda 2; Echoes of Wisdom; Hyrule Warriors ||
-    Oracle of Seasons; Oracle of Ages; A Link Between Worlds; Four Swords; Four Swords Adventures; Tri Force Heroes; Age of Calamity|Hyrule Warriors Zeit der Verheerung|Zeit der Verheerung; Cadence of Hyrule; Age of Imprisonment|Hyrule Warriors Age of Imprisonment ||
-    Link's Crossbow Training; Tingle's Rosy Rupeeland|Freshly-Picked Tingle's Rosy Rupeeland; Link The Faces of Evil|The Faces of Evil; Zelda The Wand of Gamelon|The Wand of Gamelon ||
-    Zelda's Adventure; BS The Legend of Zelda|BS Zelda; BS Zelda Ancient Stone Tablets|Ancient Stone Tablets` },
+    Breath of the Wild|BotW|Zelda Breath of the Wild|The Legend of Zelda Breath of the Wild; Ocarina of Time|OoT|Zelda Ocarina of Time|The Legend of Zelda Ocarina of Time; Tears of the Kingdom|TotK|Zelda Tears of the Kingdom|The Legend of Zelda Tears of the Kingdom; Majora's Mask|Zelda Majora's Mask|The Legend of Zelda Majora's Mask; Twilight Princess|Zelda Twilight Princess|The Legend of Zelda Twilight Princess ||
+    A Link to the Past|ALttP|Zelda A Link to the Past|The Legend of Zelda A Link to the Past; The Wind Waker|Zelda The Wind Waker|The Legend of Zelda The Wind Waker|Zelda Wind Waker|The Legend of Zelda Wind Waker; Skyward Sword|Zelda Skyward Sword|The Legend of Zelda Skyward Sword; Link's Awakening|Zelda Link's Awakening|The Legend of Zelda Link's Awakening; The Legend of Zelda|Zelda 1|LoZ|TheLegendOfZelda; The Minish Cap|Zelda The Minish Cap|The Legend of Zelda The Minish Cap|Zelda Minish Cap|The Legend of Zelda Minish Cap; Phantom Hourglass|Zelda Phantom Hourglass|The Legend of Zelda Phantom Hourglass; Spirit Tracks|Zelda Spirit Tracks|The Legend of Zelda Spirit Tracks; Zelda II The Adventure of Link|The Adventure of Link|Zelda 2|Zelda II|AoL; Echoes of Wisdom|Zelda Echoes of Wisdom|The Legend of Zelda Echoes of Wisdom|EoW; Hyrule Warriors ||
+    Oracle of Seasons|Zelda Oracle of Seasons|The Legend of Zelda Oracle of Seasons|OoS; Oracle of Ages|Zelda Oracle of Ages|The Legend of Zelda Oracle of Ages|OoA; A Link Between Worlds|Zelda A Link Between Worlds|The Legend of Zelda A Link Between Worlds|ALBW; Four Swords|Zelda Four Swords|The Legend of Zelda Four Swords; Four Swords Adventures|Zelda Four Swords Adventures|The Legend of Zelda Four Swords Adventures|FSA; Tri Force Heroes|Zelda Tri Force Heroes|The Legend of Zelda Tri Force Heroes|TFH; Age of Calamity|Hyrule Warriors Zeit der Verheerung|Zeit der Verheerung|Hyrule Warriors Age of Calamity|AoC; Cadence of Hyrule; Age of Imprisonment|Hyrule Warriors Age of Imprisonment|Chronik der Versiegelung|Hyrule Warriors Chronik der Versiegelung|AoI ||
+    Link's Crossbow Training|Crossbow Training; Tingle's Rosy Rupeeland|Freshly-Picked Tingle's Rosy Rupeeland|Rosy Rupeeland; Link The Faces of Evil|The Faces of Evil; Zelda The Wand of Gamelon|The Wand of Gamelon; Zelda Game & Watch|Game & Watch Zelda; My Nintendo Picross Twilight Princess|Picross Twilight Princess|My Nintendo Picross ||
+    Zelda's Adventure; BS The Legend of Zelda|BS Zelda; BS Zelda Ancient Stone Tablets|Ancient Stone Tablets; Tingle's Balloon Fight DS|Tingle's Balloon Fight; Irozuki Tingle no Koi no Balloon Trip|Ripened Tingle's Balloon Trip of Love|Balloon Trip of Love; Dekisugi Tingle Pack|Too Much Tingle Pack` },
 
   { kat: "Nintendo", text: "Nenne eine Rennstrecke aus einem Mario-Kart-Spiel (keine Battle-Arenen).", a: `
     Regenbogen-Boulevard|Rainbow Road; Bowsers Festung|Bowser's Castle|Bowser Castle|Bowsers Schloss; Marios Piste|Mario Circuit; Kuhmuh-Weide|Moo Moo Meadows; Kokos-Promenade|Coconut Mall ||
@@ -72,9 +72,9 @@ window.K = window.K || {};
 
   { kat: "Games", text: "Nenne einen Brawler aus „Brawl Stars“.", a: `
     Shelly; Colt; Spike; Crow; Leon; Mortis ||
-    Nita; Bull; Brock; El Primo|Primo; Barley; Poco; Rosa; Jessie; Dynamike; Tick; 8-Bit; Rico; Darryl; Penny; Carl; Jacky; Piper; Pam; Frank; Bibi; Bea; Edgar; Tara; Gene; Max; Sandy; Amber; Surge; Fang; Emz; Bo; Mr. P|Mister P; Sprout; Byron; Colonel Ruffs|Ruffs; Stu; Belle; Squeak; Buzz; Gale; Nani; Colette; Lou; Meg; Chester; Kit ||
+    Nita; Bull; Brock; El Primo|Primo; Barley; Poco; Rosa; Jessie; Dynamike|Mike; Tick; 8-Bit; Rico; Darryl; Penny; Carl; Jacky; Piper; Pam; Frank; Bibi; Bea; Edgar; Tara; Gene; Max; Sandy; Amber; Surge; Fang; Emz; Bo; Mr. P|Mister P; Sprout; Byron; Colonel Ruffs|Ruffs; Stu; Belle; Squeak; Buzz; Gale; Nani; Colette; Lou; Meg; Chester; Kit ||
     Grom; Griff; Ash; Lola; Eve; Janet; Bonnie; Otis; Sam; Gus; Buster; Gray; Mandy; R-T; Willow; Maisie; Hank; Cordelius; Doug; Pearl; Chuck; Charlie; Mico; Larry und Lawrie|Larry|Lawrie; Melodie; Angelo; Draco; Lily; Berry; Clancy; Moe; Kenji; Shade; Juju ||
-    Meeple; Ollie; Lumi; Finx; Jae-Yong; Kaze; Alli; Trunk; Mina; Ziggy; Gigi; Pierce; Glowbert|Glowy; Sirius; Najia; Damian; Starr Nova; Bolt; Nori; Wendy; Vince; Cosmo ||
+    Meeple; Ollie; Lumi; Finx; Jae-Yong; Kaze; Alli; Trunk; Mina; Ziggy; Gigi; Pierce; Glowbert|Glowy; Sirius; Najia; Damian; Starr Nova; Bolt; Nori; Wendy; Vince; Cosmo; Buzz Lightyear|Buzz Lichtjahr ||
     Thunder Frogs; Rey; Ruby` },
 
   /* ================= GAMES ================= */
@@ -93,8 +93,8 @@ window.K = window.K || {};
     Rotterdam; Blacksite; Sirocco` },
 
   { kat: "Games", text: "Nenne eine Legende aus „Apex Legends“.", a: `
-    Wraith; Pathfinder; Bloodhound; Octane; Lifeline; Gibraltar ||
-    Bangalore; Caustic; Mirage; Wattson; Crypto; Revenant; Loba; Horizon; Valkyrie; Fuse ||
+    Wraith; Pathfinder|Path|Pathy; Bloodhound; Octane; Lifeline; Gibraltar|Gibby ||
+    Bangalore|Bang; Caustic; Mirage; Wattson; Crypto; Revenant|Rev; Loba; Horizon; Valkyrie|Valk; Fuse ||
     Rampart; Seer; Ash; Mad Maggie|Maggie; Newcastle; Vantage; Catalyst ||
     Ballistic; Conduit; Alter ||
     Sparrow; Axle` },

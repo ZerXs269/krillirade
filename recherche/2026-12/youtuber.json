@@ -1,0 +1,1125 @@
+{
+  "stand": "2026-12-19",
+  "fragen": [
+    {
+      "text": "Nenne einen deutschsprachigen YouTuber, Streamer oder YouTube-Kanal.",
+      "quellen": [
+        "https://www.giga.de/entertainment/twitch-deutsche-streamer-mit-den-meisten-followern--01J5QW7GVS9D2RC8T15YE5RE2Z",
+        "https://twitchtracker.com/channels/most-followers/german",
+        "https://twitchtracker.com/channels/most-followers/german?page=2",
+        "https://de.wikipedia.org/wiki/Stream_Awards",
+        "https://de.wikipedia.org/wiki/Benutzer:Trustable/Liste_der_meistabonnierten_deutschsprachigen_YouTube-Kan%C3%A4le",
+        "https://blog.youtube/intl/de-de/creator-and-artist-stories/youtube-recap-deutschland-2026/",
+        "https://blog.youtube/intl/de-de/creator-and-artist-stories/die-erfolgreichsten-videos-creatorinnen-und-trends-des-jahres-2025/",
+        "https://blog.youtube/intl/de-de/creator-and-artist-stories/die-erfolgreichsten-videos-creator-und-trends-des-jahres-2024/",
+        "https://de.wikipedia.org/wiki/Kategorie:Webvideoproduzent",
+        "https://de.wikipedia.org/wiki/Kategorie:Streamer",
+        "https://de.wikipedia.org/wiki/7_vs._Wild",
+        "https://de.wikipedia.org/wiki/Webvideopreis_Deutschland",
+        "https://de.wikipedia.org/wiki/Funk_(Medienangebot)",
+        "https://www.drweb.de/20-deutschsprachige-gaming-influencer-wer-die-szene-praegt-und-womit-sie-ihr-geld-verdienen/",
+        "https://mein-mmo.de/twitch-groesste-streamerinnen/",
+        "https://www.favikon.com/de/blog/top-youtubers-germany"
+      ],
+      "neu": [
+        {
+          "namen": [
+            "Letshe"
+          ],
+          "stufe": "rar",
+          "quelle": "https://www.giga.de/entertainment/twitch-deutsche-streamer-mit-den-meisten-followern--01J5QW7GVS9D2RC8T15YE5RE2Z"
+        },
+        {
+          "namen": [
+            "Rohat",
+            "xRohat"
+          ],
+          "stufe": "rar",
+          "quelle": "https://www.giga.de/entertainment/twitch-deutsche-streamer-mit-den-meisten-followern--01J5QW7GVS9D2RC8T15YE5RE2Z"
+        },
+        {
+          "namen": [
+            "Rezon",
+            "rezonfn"
+          ],
+          "stufe": "tief",
+          "quelle": "https://www.giga.de/entertainment/twitch-deutsche-streamer-mit-den-meisten-followern--01J5QW7GVS9D2RC8T15YE5RE2Z"
+        },
+        {
+          "namen": [
+            "UnsympathischTV",
+            "Sascha Hellinger",
+            "Unsympathisch TV"
+          ],
+          "stufe": "rar",
+          "quelle": "https://de.wikipedia.org/wiki/Benutzer:Trustable/Liste_der_meistabonnierten_deutschsprachigen_YouTube-Kan%C3%A4le"
+        },
+        {
+          "namen": [
+            "LetsHugo",
+            "LetsHugoTV"
+          ],
+          "stufe": "rar",
+          "quelle": "https://www.giga.de/entertainment/twitch-deutsche-streamer-mit-den-meisten-followern--01J5QW7GVS9D2RC8T15YE5RE2Z"
+        },
+        {
+          "namen": [
+            "Vadeal"
+          ],
+          "stufe": "tief",
+          "quelle": "https://www.giga.de/entertainment/twitch-deutsche-streamer-mit-den-meisten-followern--01J5QW7GVS9D2RC8T15YE5RE2Z"
+        },
+        {
+          "namen": [
+            "NiklasWilson",
+            "Niklas Wilson",
+            "Niklas Wilson Sommer"
+          ],
+          "stufe": "tief",
+          "quelle": "https://www.giga.de/entertainment/twitch-deutsche-streamer-mit-den-meisten-followern--01J5QW7GVS9D2RC8T15YE5RE2Z"
+        },
+        {
+          "namen": [
+            "Fibii",
+            "Fibi"
+          ],
+          "stufe": "tief",
+          "quelle": "https://twitchtracker.com/channels/most-followers/german"
+        },
+        {
+          "namen": [
+            "AnniTheDuck",
+            "Anni The Duck"
+          ],
+          "stufe": "rar",
+          "quelle": "https://mein-mmo.de/twitch-groesste-streamerinnen/"
+        },
+        {
+          "namen": [
+            "Nooreax"
+          ],
+          "stufe": "tief",
+          "quelle": "https://twitchtracker.com/channels/most-followers/german"
+        },
+        {
+          "namen": [
+            "SparkofPhoenix",
+            "Spark of Phoenix",
+            "Spark"
+          ],
+          "stufe": "tief",
+          "quelle": "https://twitchtracker.com/channels/most-followers/german"
+        },
+        {
+          "namen": [
+            "OrangeMorange"
+          ],
+          "stufe": "tief",
+          "quelle": "https://twitchtracker.com/channels/most-followers/german"
+        },
+        {
+          "namen": [
+            "Chefstrobel"
+          ],
+          "stufe": "tief",
+          "quelle": "https://twitchtracker.com/channels/most-followers/german?page=2"
+        },
+        {
+          "namen": [
+            "GamerBrother"
+          ],
+          "stufe": "tief",
+          "quelle": "https://twitchtracker.com/channels/most-followers/german?page=2"
+        },
+        {
+          "namen": [
+            "Mexify"
+          ],
+          "stufe": "tief",
+          "quelle": "https://twitchtracker.com/channels/most-followers/german?page=2"
+        },
+        {
+          "namen": [
+            "Max Schradin",
+            "Schradin"
+          ],
+          "stufe": "tief",
+          "quelle": "https://de.wikipedia.org/wiki/Stream_Awards"
+        },
+        {
+          "namen": [
+            "BigSpin",
+            "BigSpinCR"
+          ],
+          "stufe": "tief",
+          "quelle": "https://twitchtracker.com/channels/most-followers/german?page=2"
+        },
+        {
+          "namen": [
+            "Castcrafter"
+          ],
+          "stufe": "tief",
+          "quelle": "https://twitchtracker.com/channels/most-followers/german?page=2"
+        },
+        {
+          "namen": [
+            "Krokoboss"
+          ],
+          "stufe": "tief",
+          "quelle": "https://twitchtracker.com/channels/most-followers/german?page=2"
+        },
+        {
+          "namen": [
+            "Trilluxe"
+          ],
+          "stufe": "tief",
+          "quelle": "https://www.drweb.de/20-deutschsprachige-gaming-influencer-wer-die-szene-praegt-und-womit-sie-ihr-geld-verdienen/"
+        },
+        {
+          "namen": [
+            "Mahluna"
+          ],
+          "stufe": "tief",
+          "quelle": "https://mein-mmo.de/twitch-groesste-streamerinnen/"
+        },
+        {
+          "namen": [
+            "Wichtiger"
+          ],
+          "stufe": "tief",
+          "quelle": "https://twitchtracker.com/channels/most-followers/german?page=2"
+        },
+        {
+          "namen": [
+            "Kunshikitty"
+          ],
+          "stufe": "tief",
+          "quelle": "https://mein-mmo.de/twitch-groesste-streamerinnen/"
+        },
+        {
+          "namen": [
+            "Filow"
+          ],
+          "stufe": "tief",
+          "quelle": "https://de.wikipedia.org/wiki/Kategorie:Streamer"
+        },
+        {
+          "namen": [
+            "Faister"
+          ],
+          "stufe": "tief",
+          "quelle": "https://mein-mmo.de/twitch-groesste-streamerinnen/"
+        },
+        {
+          "namen": [
+            "Sterzik"
+          ],
+          "stufe": "tief",
+          "quelle": "https://de.wikipedia.org/wiki/Stream_Awards"
+        },
+        {
+          "namen": [
+            "Niekbeats"
+          ],
+          "stufe": "tief",
+          "quelle": "https://de.wikipedia.org/wiki/Stream_Awards"
+        },
+        {
+          "namen": [
+            "Maxim"
+          ],
+          "stufe": "tief",
+          "quelle": "https://twitchtracker.com/channels/most-followers/german?page=2"
+        },
+        {
+          "namen": [
+            "HamedLoco"
+          ],
+          "stufe": "tief",
+          "quelle": "https://twitchtracker.com/channels/most-followers/german?page=2"
+        },
+        {
+          "namen": [
+            "Marli"
+          ],
+          "stufe": "tief",
+          "quelle": "https://twitchtracker.com/channels/most-followers/german?page=2"
+        },
+        {
+          "namen": [
+            "Fabo"
+          ],
+          "stufe": "tief",
+          "quelle": "https://twitchtracker.com/channels/most-followers/german?page=2"
+        },
+        {
+          "namen": [
+            "Veni"
+          ],
+          "stufe": "tief",
+          "quelle": "https://twitchtracker.com/channels/most-followers/german?page=2"
+        },
+        {
+          "namen": [
+            "AbuGoku"
+          ],
+          "stufe": "tief",
+          "quelle": "https://de.wikipedia.org/wiki/Kategorie:Streamer"
+        },
+        {
+          "namen": [
+            "Rosemondy"
+          ],
+          "stufe": "tief",
+          "quelle": "https://de.wikipedia.org/wiki/Kategorie:Streamer"
+        },
+        {
+          "namen": [
+            "Lennli"
+          ],
+          "stufe": "tief",
+          "quelle": "https://de.wikipedia.org/wiki/Kategorie:Streamer"
+        },
+        {
+          "namen": [
+            "JenNyan"
+          ],
+          "stufe": "tief",
+          "quelle": "https://de.wikipedia.org/wiki/Stream_Awards"
+        },
+        {
+          "namen": [
+            "Lara Loft",
+            "LaraLoft"
+          ],
+          "stufe": "tief",
+          "quelle": "https://de.wikipedia.org/wiki/Stream_Awards"
+        },
+        {
+          "namen": [
+            "Ronny Berger"
+          ],
+          "stufe": "tief",
+          "quelle": "https://de.wikipedia.org/wiki/Stream_Awards"
+        },
+        {
+          "namen": [
+            "Exsl95"
+          ],
+          "stufe": "tief",
+          "quelle": "https://de.wikipedia.org/wiki/Stream_Awards"
+        },
+        {
+          "namen": [
+            "SkylineTV"
+          ],
+          "stufe": "tief",
+          "quelle": "https://de.wikipedia.org/wiki/Stream_Awards"
+        },
+        {
+          "namen": [
+            "Kutcher",
+            "KutcherLoL"
+          ],
+          "stufe": "tief",
+          "quelle": "https://de.wikipedia.org/wiki/Stream_Awards"
+        },
+        {
+          "namen": [
+            "EdizderBreite",
+            "Ediz der Breite"
+          ],
+          "stufe": "tief",
+          "quelle": "https://de.wikipedia.org/wiki/Stream_Awards"
+        },
+        {
+          "namen": [
+            "Tisi Schubech",
+            "TisiSchubech"
+          ],
+          "stufe": "tief",
+          "quelle": "https://twitchtracker.com/channels/most-followers/german?page=2"
+        },
+        {
+          "namen": [
+            "ViscaBarca"
+          ],
+          "stufe": "tief",
+          "quelle": "https://de.wikipedia.org/wiki/Stream_Awards"
+        },
+        {
+          "namen": [
+            "Aditotoro"
+          ],
+          "stufe": "tief",
+          "quelle": "https://de.wikipedia.org/wiki/Stream_Awards"
+        },
+        {
+          "namen": [
+            "Arda Saatçi",
+            "Arda Saatci"
+          ],
+          "stufe": "rar",
+          "quelle": "https://blog.youtube/intl/de-de/creator-and-artist-stories/youtube-recap-deutschland-2026/"
+        },
+        {
+          "namen": [
+            "iCrimax",
+            "Viktor Roth"
+          ],
+          "stufe": "rar",
+          "quelle": "https://de.wikipedia.org/wiki/Benutzer:Trustable/Liste_der_meistabonnierten_deutschsprachigen_YouTube-Kan%C3%A4le"
+        },
+        {
+          "namen": [
+            "Standart Skill",
+            "StandartSkill"
+          ],
+          "stufe": "rar",
+          "quelle": "https://de.wikipedia.org/wiki/Benutzer:Trustable/Liste_der_meistabonnierten_deutschsprachigen_YouTube-Kan%C3%A4le"
+        },
+        {
+          "namen": [
+            "Fritz Meinecke"
+          ],
+          "stufe": "rar",
+          "quelle": "https://de.wikipedia.org/wiki/Benutzer:Trustable/Liste_der_meistabonnierten_deutschsprachigen_YouTube-Kan%C3%A4le"
+        },
+        {
+          "namen": [
+            "freekickerz"
+          ],
+          "stufe": "rar",
+          "quelle": "https://de.wikipedia.org/wiki/Benutzer:Trustable/Liste_der_meistabonnierten_deutschsprachigen_YouTube-Kan%C3%A4le"
+        },
+        {
+          "namen": [
+            "Mady Morrison"
+          ],
+          "stufe": "rar",
+          "quelle": "https://de.wikipedia.org/wiki/Benutzer:Trustable/Liste_der_meistabonnierten_deutschsprachigen_YouTube-Kan%C3%A4le"
+        },
+        {
+          "namen": [
+            "Arazhul"
+          ],
+          "stufe": "rar",
+          "quelle": "https://de.wikipedia.org/wiki/Benutzer:Trustable/Liste_der_meistabonnierten_deutschsprachigen_YouTube-Kan%C3%A4le"
+        },
+        {
+          "namen": [
+            "JP Performance",
+            "JP Kraemer",
+            "Jean Pierre Kraemer"
+          ],
+          "stufe": "rar",
+          "quelle": "https://de.wikipedia.org/wiki/Benutzer:Trustable/Liste_der_meistabonnierten_deutschsprachigen_YouTube-Kan%C3%A4le"
+        },
+        {
+          "namen": [
+            "AviveHD",
+            "Avive"
+          ],
+          "stufe": "tief",
+          "quelle": "https://de.wikipedia.org/wiki/Benutzer:Trustable/Liste_der_meistabonnierten_deutschsprachigen_YouTube-Kan%C3%A4le"
+        },
+        {
+          "namen": [
+            "Jonas Ems"
+          ],
+          "stufe": "tief",
+          "quelle": "https://de.wikipedia.org/wiki/Benutzer:Trustable/Liste_der_meistabonnierten_deutschsprachigen_YouTube-Kan%C3%A4le"
+        },
+        {
+          "namen": [
+            "SpontanaBlack",
+            "Spontana"
+          ],
+          "stufe": "tief",
+          "quelle": "https://de.wikipedia.org/wiki/Benutzer:Trustable/Liste_der_meistabonnierten_deutschsprachigen_YouTube-Kan%C3%A4le"
+        },
+        {
+          "namen": [
+            "Leon Machère"
+          ],
+          "stufe": "tief",
+          "quelle": "https://de.wikipedia.org/wiki/Benutzer:Trustable/Liste_der_meistabonnierten_deutschsprachigen_YouTube-Kan%C3%A4le"
+        },
+        {
+          "namen": [
+            "Kelvin und Marvin"
+          ],
+          "stufe": "tief",
+          "quelle": "https://de.wikipedia.org/wiki/Benutzer:Trustable/Liste_der_meistabonnierten_deutschsprachigen_YouTube-Kan%C3%A4le"
+        },
+        {
+          "namen": [
+            "CrhymeTV"
+          ],
+          "stufe": "tief",
+          "quelle": "https://de.wikipedia.org/wiki/Benutzer:Trustable/Liste_der_meistabonnierten_deutschsprachigen_YouTube-Kan%C3%A4le"
+        },
+        {
+          "namen": [
+            "Ben ungeskriptet",
+            "ungeskriptet",
+            "ungeskriptet by Ben",
+            "Ben Berndt"
+          ],
+          "stufe": "rar",
+          "quelle": "https://blog.youtube/intl/de-de/creator-and-artist-stories/youtube-recap-deutschland-2026/"
+        },
+        {
+          "namen": [
+            "Omid Mouazzen"
+          ],
+          "stufe": "tief",
+          "quelle": "https://blog.youtube/intl/de-de/creator-and-artist-stories/youtube-recap-deutschland-2026/"
+        },
+        {
+          "namen": [
+            "Marcant"
+          ],
+          "stufe": "tief",
+          "quelle": "https://blog.youtube/intl/de-de/creator-and-artist-stories/youtube-recap-deutschland-2026/"
+        },
+        {
+          "namen": [
+            "Emir Bayrak",
+            "Emiirbayrak"
+          ],
+          "stufe": "tief",
+          "quelle": "https://blog.youtube/intl/de-de/creator-and-artist-stories/youtube-recap-deutschland-2026/"
+        },
+        {
+          "namen": [
+            "Twenty4tim"
+          ],
+          "stufe": "rar",
+          "quelle": "https://blog.youtube/intl/de-de/creator-and-artist-stories/youtube-recap-deutschland-2026/"
+        },
+        {
+          "namen": [
+            "Jindaouis",
+            "Jindaoui",
+            "Nader Jindaoui"
+          ],
+          "stufe": "rar",
+          "quelle": "https://blog.youtube/intl/de-de/creator-and-artist-stories/youtube-recap-deutschland-2026/"
+        },
+        {
+          "namen": [
+            "Jo Jonas"
+          ],
+          "stufe": "tief",
+          "quelle": "https://blog.youtube/intl/de-de/creator-and-artist-stories/die-erfolgreichsten-videos-creator-und-trends-des-jahres-2024/"
+        },
+        {
+          "namen": [
+            "LukasBS"
+          ],
+          "stufe": "tief",
+          "quelle": "https://blog.youtube/intl/de-de/creator-and-artist-stories/die-erfolgreichsten-videos-creator-und-trends-des-jahres-2024/"
+        },
+        {
+          "namen": [
+            "Jessie Bluegrey"
+          ],
+          "stufe": "tief",
+          "quelle": "https://blog.youtube/intl/de-de/creator-and-artist-stories/die-erfolgreichsten-videos-creator-und-trends-des-jahres-2024/"
+        },
+        {
+          "namen": [
+            "DieWalsers",
+            "Die Walsers"
+          ],
+          "stufe": "tief",
+          "quelle": "https://blog.youtube/intl/de-de/creator-and-artist-stories/die-erfolgreichsten-videos-creator-und-trends-des-jahres-2024/"
+        },
+        {
+          "namen": [
+            "Coupleontour",
+            "Couple on Tour"
+          ],
+          "stufe": "tief",
+          "quelle": "https://blog.youtube/intl/de-de/creator-and-artist-stories/die-erfolgreichsten-videos-creator-und-trends-des-jahres-2024/"
+        },
+        {
+          "namen": [
+            "Zah1de",
+            "Zahide"
+          ],
+          "stufe": "rar",
+          "quelle": "https://blog.youtube/intl/de-de/creator-and-artist-stories/die-erfolgreichsten-videos-creatorinnen-und-trends-des-jahres-2025/"
+        },
+        {
+          "namen": [
+            "Drachenlord"
+          ],
+          "stufe": "rar",
+          "quelle": "https://de.wikipedia.org/wiki/Kategorie:Webvideoproduzent"
+        },
+        {
+          "namen": [
+            "DieAussenseiter",
+            "Die Aussenseiter",
+            "Die Außenseiter"
+          ],
+          "stufe": "rar",
+          "quelle": "https://de.wikipedia.org/wiki/Webvideopreis_Deutschland"
+        },
+        {
+          "namen": [
+            "JuliensBlog",
+            "Julien Sewering"
+          ],
+          "stufe": "rar",
+          "quelle": "https://de.wikipedia.org/wiki/Kategorie:Webvideoproduzent"
+        },
+        {
+          "namen": [
+            "KuchenTV",
+            "Kuchen TV"
+          ],
+          "stufe": "rar",
+          "quelle": "https://de.wikipedia.org/wiki/Kategorie:Webvideoproduzent"
+        },
+        {
+          "namen": [
+            "Katja Krasavice"
+          ],
+          "stufe": "rar",
+          "quelle": "https://de.wikipedia.org/wiki/Kategorie:Webvideoproduzent"
+        },
+        {
+          "namen": [
+            "Pamela Reif"
+          ],
+          "stufe": "rar",
+          "quelle": "https://de.wikipedia.org/wiki/Kategorie:Webvideoproduzent"
+        },
+        {
+          "namen": [
+            "Sallys Welt",
+            "Sally Özcan"
+          ],
+          "stufe": "rar",
+          "quelle": "https://de.wikipedia.org/wiki/Webvideopreis_Deutschland"
+        },
+        {
+          "namen": [
+            "Jeremy Fragrance"
+          ],
+          "stufe": "rar",
+          "quelle": "https://de.wikipedia.org/wiki/Kategorie:Webvideoproduzent"
+        },
+        {
+          "namen": [
+            "Sascha Huber"
+          ],
+          "stufe": "rar",
+          "quelle": "https://de.wikipedia.org/wiki/7_vs._Wild"
+        },
+        {
+          "namen": [
+            "The Real Life Guys",
+            "Real Life Guys"
+          ],
+          "stufe": "rar",
+          "quelle": "https://de.wikipedia.org/wiki/Kategorie:Webvideoproduzent"
+        },
+        {
+          "namen": [
+            "ApoRed"
+          ],
+          "stufe": "tief",
+          "quelle": "https://de.wikipedia.org/wiki/Kategorie:Webvideoproduzent"
+        },
+        {
+          "namen": [
+            "AlexiBexi"
+          ],
+          "stufe": "tief",
+          "quelle": "https://de.wikipedia.org/wiki/Webvideopreis_Deutschland"
+        },
+        {
+          "namen": [
+            "Chaosflo44"
+          ],
+          "stufe": "tief",
+          "quelle": "https://de.wikipedia.org/wiki/Kategorie:Webvideoproduzent"
+        },
+        {
+          "namen": [
+            "CrispyRob"
+          ],
+          "stufe": "tief",
+          "quelle": "https://de.wikipedia.org/wiki/Kategorie:Webvideoproduzent"
+        },
+        {
+          "namen": [
+            "Datteltäter"
+          ],
+          "stufe": "tief",
+          "quelle": "https://de.wikipedia.org/wiki/Webvideopreis_Deutschland"
+        },
+        {
+          "namen": [
+            "Dave"
+          ],
+          "stufe": "tief",
+          "quelle": "https://de.wikipedia.org/wiki/7_vs._Wild"
+        },
+        {
+          "namen": [
+            "Domtendo"
+          ],
+          "stufe": "tief",
+          "quelle": "https://de.wikipedia.org/wiki/Kategorie:Webvideoproduzent"
+        },
+        {
+          "namen": [
+            "Doktor Allwissend"
+          ],
+          "stufe": "tief",
+          "quelle": "https://de.wikipedia.org/wiki/Webvideopreis_Deutschland"
+        },
+        {
+          "namen": [
+            "Marc Eggers"
+          ],
+          "stufe": "tief",
+          "quelle": "https://de.wikipedia.org/wiki/Kategorie:Webvideoproduzent"
+        },
+        {
+          "namen": [
+            "Finanzfluss"
+          ],
+          "stufe": "tief",
+          "quelle": "https://de.wikipedia.org/wiki/Kategorie:Webvideoproduzent"
+        },
+        {
+          "namen": [
+            "Marti Fischer",
+            "TheClavinover"
+          ],
+          "stufe": "tief",
+          "quelle": "https://de.wikipedia.org/wiki/Webvideopreis_Deutschland"
+        },
+        {
+          "namen": [
+            "Jarow"
+          ],
+          "stufe": "tief",
+          "quelle": "https://de.wikipedia.org/wiki/Kategorie:Webvideoproduzent"
+        },
+        {
+          "namen": [
+            "Alicia Joe"
+          ],
+          "stufe": "tief",
+          "quelle": "https://de.wikipedia.org/wiki/Kategorie:Webvideoproduzent"
+        },
+        {
+          "namen": [
+            "Daniel Jung"
+          ],
+          "stufe": "tief",
+          "quelle": "https://de.wikipedia.org/wiki/Kategorie:Webvideoproduzent"
+        },
+        {
+          "namen": [
+            "Jung & Naiv",
+            "Tilo Jung",
+            "Jung und Naiv"
+          ],
+          "stufe": "tief",
+          "quelle": "https://de.wikipedia.org/wiki/Kategorie:Webvideoproduzent"
+        },
+        {
+          "namen": [
+            "Joon Kim"
+          ],
+          "stufe": "tief",
+          "quelle": "https://de.wikipedia.org/wiki/Kategorie:Webvideoproduzent"
+        },
+        {
+          "namen": [
+            "Klengan"
+          ],
+          "stufe": "tief",
+          "quelle": "https://de.wikipedia.org/wiki/Kategorie:Webvideoproduzent"
+        },
+        {
+          "namen": [
+            "Robert Marc Lehmann"
+          ],
+          "stufe": "tief",
+          "quelle": "https://de.wikipedia.org/wiki/Kategorie:Webvideoproduzent"
+        },
+        {
+          "namen": [
+            "Liont"
+          ],
+          "stufe": "tief",
+          "quelle": "https://de.wikipedia.org/wiki/Kategorie:Webvideoproduzent"
+        },
+        {
+          "namen": [
+            "LPmitKev"
+          ],
+          "stufe": "tief",
+          "quelle": "https://de.wikipedia.org/wiki/Kategorie:Webvideoproduzent"
+        },
+        {
+          "namen": [
+            "Malwanne"
+          ],
+          "stufe": "tief",
+          "quelle": "https://de.wikipedia.org/wiki/Webvideopreis_Deutschland"
+        },
+        {
+          "namen": [
+            "Paola Maria"
+          ],
+          "stufe": "tief",
+          "quelle": "https://de.wikipedia.org/wiki/Kategorie:Webvideoproduzent"
+        },
+        {
+          "namen": [
+            "Marmeladenoma"
+          ],
+          "stufe": "tief",
+          "quelle": "https://de.wikipedia.org/wiki/Webvideopreis_Deutschland"
+        },
+        {
+          "namen": [
+            "Leeroy Matata",
+            "Leeroy will's wissen"
+          ],
+          "stufe": "tief",
+          "quelle": "https://de.wikipedia.org/wiki/Funk_(Medienangebot)"
+        },
+        {
+          "namen": [
+            "Mois"
+          ],
+          "stufe": "tief",
+          "quelle": "https://de.wikipedia.org/wiki/Kategorie:Webvideoproduzent"
+        },
+        {
+          "namen": [
+            "Selfiesandra"
+          ],
+          "stufe": "tief",
+          "quelle": "https://de.wikipedia.org/wiki/7_vs._Wild"
+        },
+        {
+          "namen": [
+            "WBS Legal",
+            "Christian Solmecke"
+          ],
+          "stufe": "tief",
+          "quelle": "https://de.wikipedia.org/wiki/Kategorie:Webvideoproduzent"
+        },
+        {
+          "namen": [
+            "Sophia Thiel"
+          ],
+          "stufe": "tief",
+          "quelle": "https://de.wikipedia.org/wiki/Kategorie:Webvideoproduzent"
+        },
+        {
+          "namen": [
+            "Tomary"
+          ],
+          "stufe": "tief",
+          "quelle": "https://de.wikipedia.org/wiki/Kategorie:Webvideoproduzent"
+        },
+        {
+          "namen": [
+            "Aaron Troschke",
+            "Hey Aaron"
+          ],
+          "stufe": "tief",
+          "quelle": "https://de.wikipedia.org/wiki/Kategorie:Webvideoproduzent"
+        },
+        {
+          "namen": [
+            "Varion"
+          ],
+          "stufe": "tief",
+          "quelle": "https://de.wikipedia.org/wiki/Kategorie:Webvideoproduzent"
+        },
+        {
+          "namen": [
+            "Walulis",
+            "Philipp Walulis"
+          ],
+          "stufe": "tief",
+          "quelle": "https://de.wikipedia.org/wiki/Funk_(Medienangebot)"
+        },
+        {
+          "namen": [
+            "Marvin Wildhage"
+          ],
+          "stufe": "tief",
+          "quelle": "https://de.wikipedia.org/wiki/Kategorie:Webvideoproduzent"
+        },
+        {
+          "namen": [
+            "World Wide Wohnzimmer"
+          ],
+          "stufe": "tief",
+          "quelle": "https://de.wikipedia.org/wiki/Kategorie:Webvideoproduzent"
+        },
+        {
+          "namen": [
+            "Anne Wünsche"
+          ],
+          "stufe": "tief",
+          "quelle": "https://de.wikipedia.org/wiki/Kategorie:Webvideoproduzent"
+        },
+        {
+          "namen": [
+            "Diana zur Löwen"
+          ],
+          "stufe": "tief",
+          "quelle": "https://de.wikipedia.org/wiki/Kategorie:Webvideoproduzent"
+        },
+        {
+          "namen": [
+            "Der Dunkle Parabelritter",
+            "Parabelritter",
+            "Alexander Prinz"
+          ],
+          "stufe": "tief",
+          "quelle": "https://de.wikipedia.org/wiki/Kategorie:Webvideoproduzent"
+        },
+        {
+          "namen": [
+            "Kai Pflaume",
+            "Ehrenpflaume"
+          ],
+          "stufe": "tief",
+          "quelle": "https://de.wikipedia.org/wiki/Kategorie:Webvideoproduzent"
+        },
+        {
+          "namen": [
+            "Kati K",
+            "Kati Karenina"
+          ],
+          "stufe": "tief",
+          "quelle": "https://de.wikipedia.org/wiki/Kategorie:Webvideoproduzent"
+        },
+        {
+          "namen": [
+            "Teddy Teclebrhan",
+            "Tedros Teclebrhan",
+            "Teddy Comedy"
+          ],
+          "stufe": "tief",
+          "quelle": "https://de.wikipedia.org/wiki/Kategorie:Webvideoproduzent"
+        },
+        {
+          "namen": [
+            "STRG_F",
+            "STRG F"
+          ],
+          "stufe": "tief",
+          "quelle": "https://de.wikipedia.org/wiki/Funk_(Medienangebot)"
+        },
+        {
+          "namen": [
+            "Space Frogs",
+            "SpaceFrogs"
+          ],
+          "stufe": "tief",
+          "quelle": "https://de.wikipedia.org/wiki/Webvideopreis_Deutschland"
+        },
+        {
+          "namen": [
+            "Bullshit TV",
+            "BullshitTV"
+          ],
+          "stufe": "tief",
+          "quelle": "https://de.wikipedia.org/wiki/Webvideopreis_Deutschland"
+        },
+        {
+          "namen": [
+            "Survival Mattin"
+          ],
+          "stufe": "tief",
+          "quelle": "https://de.wikipedia.org/wiki/7_vs._Wild"
+        },
+        {
+          "namen": [
+            "Otto Bulletproof",
+            "Ottogerd Karasch"
+          ],
+          "stufe": "tief",
+          "quelle": "https://de.wikipedia.org/wiki/7_vs._Wild"
+        },
+        {
+          "namen": [
+            "Joe Vogel"
+          ],
+          "stufe": "tief",
+          "quelle": "https://de.wikipedia.org/wiki/7_vs._Wild"
+        },
+        {
+          "namen": [
+            "HeyMoritz"
+          ],
+          "stufe": "tief",
+          "quelle": "https://de.wikipedia.org/wiki/Kategorie:Webvideoproduzent"
+        },
+        {
+          "namen": [
+            "Luksan Wunder"
+          ],
+          "stufe": "tief",
+          "quelle": "https://de.wikipedia.org/wiki/Kategorie:Webvideoproduzent"
+        },
+        {
+          "namen": [
+            "DorFuchs"
+          ],
+          "stufe": "krill",
+          "quelle": "https://de.wikipedia.org/wiki/Kategorie:Webvideoproduzent"
+        },
+        {
+          "namen": [
+            "Manniac"
+          ],
+          "stufe": "krill",
+          "quelle": "https://de.wikipedia.org/wiki/Kategorie:Webvideoproduzent"
+        },
+        {
+          "namen": [
+            "DarkViktory",
+            "Marik Roeder"
+          ],
+          "stufe": "krill",
+          "quelle": "https://de.wikipedia.org/wiki/Webvideopreis_Deutschland"
+        },
+        {
+          "namen": [
+            "BeHaind"
+          ],
+          "stufe": "krill",
+          "quelle": "https://de.wikipedia.org/wiki/Webvideopreis_Deutschland"
+        }
+      ],
+      "aliase": [
+        {
+          "zu": "MontanaBlack",
+          "namen": [
+            "Monte",
+            "MontanaBlack88"
+          ]
+        },
+        {
+          "zu": "ConCrafter",
+          "namen": [
+            "LaserLuca"
+          ]
+        },
+        {
+          "zu": "Dner",
+          "namen": [
+            "Felix von der Laden"
+          ]
+        },
+        {
+          "zu": "Knossi",
+          "namen": [
+            "Jens Knossalla",
+            "TheRealKnossi"
+          ]
+        },
+        {
+          "zu": "Papaplatte",
+          "namen": [
+            "Kevin Teller"
+          ]
+        },
+        {
+          "zu": "HandOfBlood",
+          "namen": [
+            "Maximilian Knabe",
+            "Max Knabe"
+          ]
+        },
+        {
+          "zu": "Trymacs",
+          "namen": [
+            "Maximilian Stemmler"
+          ]
+        },
+        {
+          "zu": "Paluten",
+          "namen": [
+            "Patrick Mayer"
+          ]
+        },
+        {
+          "zu": "Kurzgesagt",
+          "namen": [
+            "In a Nutshell",
+            "Kurzgesagt – In a Nutshell"
+          ]
+        },
+        {
+          "zu": "Fynn Kliemann",
+          "namen": [
+            "Kliemannsland"
+          ]
+        },
+        {
+          "zu": "Eliasn97",
+          "namen": [
+            "Elias Nerlich"
+          ]
+        }
+      ],
+      "bedenken": [
+        "„Hänno“ (Tiefsee) und „HandOfBlood“ (Schwarm) sind dieselbe Person (Maximilian Knabe); „Hänno“ ist sein Spitzname/Zweitkanal. Als Dublette in zwei Stufen geführt – eher Alias von HandOfBlood.",
+        "„Peter Smits“ und „Brammen“ (beide Tiefsee) sind Mitglieder von „PietSmiet“ (Schwarm) – kein Fehler, aber überschneidend.",
+        "Eingabe „Julien“ wird per Autokorrektur zu „Julienco“ (Tiefsee) statt zu „Julien Bam“ (Plankton); „iCrimax“ wird zu „Trymacs“, „SpontanaBlack“ und „Marc Eggers“ zu „MontanaBlack“, „Rezon“ zu „Rezo“ korrigiert – nach dem Eintragen gegenprüfen.",
+        "„Shirin David“ und „Mero“/„Katja Krasavice“ sind heute vor allem als Musiker bekannt; als frühere YouTuberin ist Shirin David aber korrekt."
+      ],
+      "notiz": "Abgeglichen mit Twitch-Follower-Rankings (GIGA Jan. 2026, TwitchTracker deutsch Seite 1–2), Stream Awards 2022–2025, Wikipedia-Top-50 der meistabonnierten deutschsprachigen Kanäle, YouTube-Jahresrückblicken Deutschland 2024/2025/2026, Wikipedia-Kategorien Webvideoproduzent/Streamer, 7-vs.-Wild-Teilnehmern, Webvideopreis-Gewinnern und funk-Formaten. Bewusst weggelassen: TV-Marken mit YouTube-Kanal (Galileo, Tagesschau, The Voice Kids, MySpass, Quarks), Kinder-/Musik-Kanäle, „7 vs. Wild“ als eigenes Format, ohnePixel (Deutscher, streamt aber auf Englisch), sehr kleine Stream-Awards-Nominierte. Stufen für die vielen Twitch-Namen sind geschätzt (meist Tiefsee).",
+      "gestrichen": [
+        {
+          "was": "Sascha",
+          "grund": "bloßer Vorname, nicht eindeutig"
+        },
+        {
+          "was": "Hugo",
+          "grund": "bloßer Vorname, nicht eindeutig"
+        },
+        {
+          "was": "Anni",
+          "grund": "bloßer Vorname, nicht eindeutig"
+        },
+        {
+          "was": "Arda",
+          "grund": "bloßer Vorname, nicht eindeutig"
+        },
+        {
+          "was": "Sally",
+          "grund": "bloßer Vorname, nicht eindeutig"
+        },
+        {
+          "was": "Luca",
+          "grund": "bloßer Vorname, nicht eindeutig"
+        },
+        {
+          "was": "Rainer Winkler",
+          "grund": "bürgerlicher Name nicht nötig, Kanalname reicht"
+        }
+      ]
+    }
+  ]
+}

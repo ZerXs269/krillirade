@@ -1,0 +1,880 @@
+{
+  "stand": "2026-12-19",
+  "fragen": [
+    {
+      "text": "Nenne ein Modpack oder einen Mod-Loader.",
+      "quellen": [
+        "https://blog.curseforge.com/top-minecraft-modpacks-on-curseforge/",
+        "https://craftane-main.onrender.com/modpacks",
+        "https://craftane-main.onrender.com/modpacks?page=2",
+        "https://craftane-main.onrender.com/modpacks?page=3",
+        "https://craftane-main.onrender.com/modpacks?page=4",
+        "https://www.feed-the-beast.com/modpacks",
+        "https://www.gamehostbros.com/minecraft-server-hosting/modpacks",
+        "https://www.boxtoplay.com/en-tm/minecraft-hosting/minecraft-server/curseforge-modpacks?page=1",
+        "https://www.boxtoplay.com/en-tm/minecraft-hosting/minecraft-server/curseforge-modpacks?page=2",
+        "https://moddex.gg/modpacks",
+        "https://atlauncher.com/packs",
+        "https://api.modrinth.com/v2/search?facets=%5B%5B%22project_type%3Amodpack%22%5D%5D&index=downloads&limit=100",
+        "https://api.modrinth.com/v2/tag/loader",
+        "https://gdlauncher.com/de/blog/best-modpacks-2026",
+        "https://cloudzy.com/de/blog/best-minecraft-modpacks/",
+        "https://www.bisecthosting.com/de-de/blog/top-10-most-downloaded-minecraft-modpacks",
+        "https://en.wikipedia.org/wiki/Minecraft_modding",
+        "https://mmkb.pages.dev/mod-loaders",
+        "https://cybrancee.com/blog/history-of-minecraft-mod-loaders"
+      ],
+      "neu": [
+        {
+          "namen": [
+            "Legacy Fabric",
+            "LegacyFabric"
+          ],
+          "stufe": "tief",
+          "quelle": "https://api.modrinth.com/v2/tag/loader"
+        },
+        {
+          "namen": [
+            "Ornithe"
+          ],
+          "stufe": "krill",
+          "quelle": "https://api.modrinth.com/v2/tag/loader"
+        },
+        {
+          "namen": [
+            "Cleanroom Loader",
+            "Cleanroom",
+            "CleanroomMC"
+          ],
+          "stufe": "krill",
+          "quelle": "https://www.github.com/CleanroomMC/Cleanroom"
+        },
+        {
+          "namen": [
+            "NilLoader"
+          ],
+          "stufe": "krill",
+          "quelle": "https://api.modrinth.com/v2/tag/loader"
+        },
+        {
+          "namen": [
+            "Life in the Woods",
+            "Life in the Woods Renaissance",
+            "LitW",
+            "LitWR"
+          ],
+          "stufe": "rar",
+          "quelle": "https://www.curseforge.com/minecraft/modpacks/life-in-the-woods-renaissance"
+        },
+        {
+          "namen": [
+            "Create Live",
+            "Create Live 5",
+            "Create Live 3",
+            "Create Live 2"
+          ],
+          "stufe": "rar",
+          "quelle": "https://modrinth.com/modpack/create-live-5"
+        },
+        {
+          "namen": [
+            "Roguelike Adventures and Dungeons",
+            "RAD",
+            "RAD 2",
+            "Roguelike Adventures and Dungeons 2",
+            "RAD2"
+          ],
+          "stufe": "rar",
+          "quelle": "https://blog.curseforge.com/top-minecraft-modpacks-on-curseforge/"
+        },
+        {
+          "namen": [
+            "DeceasedCraft",
+            "Deceased Craft"
+          ],
+          "stufe": "rar",
+          "quelle": "https://blog.curseforge.com/top-minecraft-modpacks-on-curseforge/"
+        },
+        {
+          "namen": [
+            "Cursed Walking"
+          ],
+          "stufe": "tief",
+          "quelle": "https://blog.curseforge.com/top-minecraft-modpacks-on-curseforge/"
+        },
+        {
+          "namen": [
+            "Mustard Virus"
+          ],
+          "stufe": "tief",
+          "quelle": "https://blog.curseforge.com/top-minecraft-modpacks-on-curseforge/"
+        },
+        {
+          "namen": [
+            "Cisco's Fantasy Medieval RPG",
+            "Cisco's Medieval RPG",
+            "Ciscos RPG",
+            "Cisco's RPG"
+          ],
+          "stufe": "tief",
+          "quelle": "https://blog.curseforge.com/top-minecraft-modpacks-on-curseforge/"
+        },
+        {
+          "namen": [
+            "Cave Horror Project",
+            "Cave Horror Project 1"
+          ],
+          "stufe": "tief",
+          "quelle": "https://blog.curseforge.com/top-minecraft-modpacks-on-curseforge/"
+        },
+        {
+          "namen": [
+            "Cobblemon Modpack",
+            "Cobblemon Official Modpack",
+            "Offizielles Cobblemon-Modpack"
+          ],
+          "stufe": "rar",
+          "quelle": "https://api.modrinth.com/v2/search?facets=%5B%5B%22project_type%3Amodpack%22%5D%5D&index=downloads&limit=100"
+        },
+        {
+          "namen": [
+            "Cobbleverse"
+          ],
+          "stufe": "tief",
+          "quelle": "https://api.modrinth.com/v2/search?facets=%5B%5B%22project_type%3Amodpack%22%5D%5D&index=downloads&limit=100"
+        },
+        {
+          "namen": [
+            "Farming Valley"
+          ],
+          "stufe": "tief",
+          "quelle": "https://craftane-main.onrender.com/modpacks"
+        },
+        {
+          "namen": [
+            "Forever Stranded"
+          ],
+          "stufe": "tief",
+          "quelle": "https://craftane-main.onrender.com/modpacks"
+        },
+        {
+          "namen": [
+            "Mineshafts & Monsters",
+            "Mineshafts and Monsters"
+          ],
+          "stufe": "tief",
+          "quelle": "https://craftane-main.onrender.com/modpacks"
+        },
+        {
+          "namen": [
+            "Modern Skyblock",
+            "Modern Skyblock 3",
+            "Modern Skyblock 2"
+          ],
+          "stufe": "tief",
+          "quelle": "https://craftane-main.onrender.com/modpacks"
+        },
+        {
+          "namen": [
+            "Life in the Village",
+            "Life in the Village 2"
+          ],
+          "stufe": "tief",
+          "quelle": "https://craftane-main.onrender.com/modpacks"
+        },
+        {
+          "namen": [
+            "Kinda Crazy Craft",
+            "Kinda Crazy Craft 2.0"
+          ],
+          "stufe": "tief",
+          "quelle": "https://craftane-main.onrender.com/modpacks"
+        },
+        {
+          "namen": [
+            "PokeHaan Craft",
+            "Pokehaan Craft 2",
+            "Pokehaan"
+          ],
+          "stufe": "tief",
+          "quelle": "https://craftane-main.onrender.com/modpacks"
+        },
+        {
+          "namen": [
+            "Space Astronomy",
+            "Space Astronomy 2"
+          ],
+          "stufe": "tief",
+          "quelle": "https://craftane-main.onrender.com/modpacks?page=2"
+        },
+        {
+          "namen": [
+            "World of Dragons"
+          ],
+          "stufe": "tief",
+          "quelle": "https://craftane-main.onrender.com/modpacks?page=2"
+        },
+        {
+          "namen": [
+            "All of Fabric",
+            "AOF",
+            "All of Fabric 6",
+            "AOF6",
+            "All of Fabric 5",
+            "All of Fabric 3"
+          ],
+          "stufe": "tief",
+          "quelle": "https://craftane-main.onrender.com/modpacks?page=2"
+        },
+        {
+          "namen": [
+            "DarkRPG",
+            "Dark RPG"
+          ],
+          "stufe": "tief",
+          "quelle": "https://craftane-main.onrender.com/modpacks?page=2"
+        },
+        {
+          "namen": [
+            "Rebirth of the Night",
+            "RotN"
+          ],
+          "stufe": "tief",
+          "quelle": "https://craftane-main.onrender.com/modpacks?page=2"
+        },
+        {
+          "namen": [
+            "InsaneCraft",
+            "Insane Craft"
+          ],
+          "stufe": "tief",
+          "quelle": "https://craftane-main.onrender.com/modpacks?page=2"
+        },
+        {
+          "namen": [
+            "Crash Landing"
+          ],
+          "stufe": "tief",
+          "quelle": "https://craftane-main.onrender.com/modpacks?page=2"
+        },
+        {
+          "namen": [
+            "Engineer's Life",
+            "Engineer's Life 2"
+          ],
+          "stufe": "tief",
+          "quelle": "https://craftane-main.onrender.com/modpacks?page=2"
+        },
+        {
+          "namen": [
+            "Volcano Block"
+          ],
+          "stufe": "tief",
+          "quelle": "https://craftane-main.onrender.com/modpacks?page=2"
+        },
+        {
+          "namen": [
+            "FoolCraft",
+            "FoolCraft 3",
+            "Fool Craft"
+          ],
+          "stufe": "tief",
+          "quelle": "https://craftane-main.onrender.com/modpacks?page=2"
+        },
+        {
+          "namen": [
+            "MineColonies Official",
+            "MineColonies Modpack"
+          ],
+          "stufe": "tief",
+          "quelle": "https://craftane-main.onrender.com/modpacks?page=2"
+        },
+        {
+          "namen": [
+            "Crackpack",
+            "The Crack Pack",
+            "Crackpack 3",
+            "Crack Pack"
+          ],
+          "stufe": "tief",
+          "quelle": "https://craftane-main.onrender.com/modpacks?page=2"
+        },
+        {
+          "namen": [
+            "Age of Engineering"
+          ],
+          "stufe": "tief",
+          "quelle": "https://craftane-main.onrender.com/modpacks?page=3"
+        },
+        {
+          "namen": [
+            "Ragnamod",
+            "Ragnamod VI",
+            "Ragnamod V"
+          ],
+          "stufe": "tief",
+          "quelle": "https://craftane-main.onrender.com/modpacks?page=3"
+        },
+        {
+          "namen": [
+            "Antimatter Chemistry"
+          ],
+          "stufe": "tief",
+          "quelle": "https://craftane-main.onrender.com/modpacks?page=3"
+        },
+        {
+          "namen": [
+            "Compact Claustrophobia"
+          ],
+          "stufe": "tief",
+          "quelle": "https://craftane-main.onrender.com/modpacks?page=3"
+        },
+        {
+          "namen": [
+            "GregBlock"
+          ],
+          "stufe": "tief",
+          "quelle": "https://craftane-main.onrender.com/modpacks?page=3"
+        },
+        {
+          "namen": [
+            "Seaopolis"
+          ],
+          "stufe": "tief",
+          "quelle": "https://craftane-main.onrender.com/modpacks?page=3"
+        },
+        {
+          "namen": [
+            "Sky Bees"
+          ],
+          "stufe": "tief",
+          "quelle": "https://craftane-main.onrender.com/modpacks?page=3"
+        },
+        {
+          "namen": [
+            "Blood N Bones",
+            "Blood and Bones",
+            "Blood N Bones Classic"
+          ],
+          "stufe": "tief",
+          "quelle": "https://craftane-main.onrender.com/modpacks?page=4"
+        },
+        {
+          "namen": [
+            "Create: Astral",
+            "Create Astral"
+          ],
+          "stufe": "tief",
+          "quelle": "https://cloudzy.com/de/blog/best-minecraft-modpacks/"
+        },
+        {
+          "namen": [
+            "Create: Arcane Engineering",
+            "Create Arcane Engineering",
+            "Arcane Engineering"
+          ],
+          "stufe": "tief",
+          "quelle": "https://www.curseforge.com/minecraft/modpacks/create-arcane-engineering"
+        },
+        {
+          "namen": [
+            "Homestead"
+          ],
+          "stufe": "tief",
+          "quelle": "https://www.boxtoplay.com/en-tm/minecraft-hosting/minecraft-server/curseforge-modpacks?page=1"
+        },
+        {
+          "namen": [
+            "Society: Sunlit Valley",
+            "Sunlit Valley",
+            "Society Sunlit Valley"
+          ],
+          "stufe": "tief",
+          "quelle": "https://www.boxtoplay.com/en-tm/minecraft-hosting/minecraft-server/curseforge-modpacks?page=1"
+        },
+        {
+          "namen": [
+            "All the Mons",
+            "ATMons"
+          ],
+          "stufe": "tief",
+          "quelle": "https://www.boxtoplay.com/en-tm/minecraft-hosting/minecraft-server/curseforge-modpacks?page=2"
+        },
+        {
+          "namen": [
+            "Craftoria"
+          ],
+          "stufe": "tief",
+          "quelle": "https://www.boxtoplay.com/en-tm/minecraft-hosting/minecraft-server/curseforge-modpacks?page=2"
+        },
+        {
+          "namen": [
+            "Beyond Depth"
+          ],
+          "stufe": "tief",
+          "quelle": "https://www.boxtoplay.com/en-tm/minecraft-hosting/minecraft-server/curseforge-modpacks?page=2"
+        },
+        {
+          "namen": [
+            "TerraFirmaGreg",
+            "TerraFirmaGreg-Modern",
+            "TFG"
+          ],
+          "stufe": "tief",
+          "quelle": "https://www.boxtoplay.com/en-tm/minecraft-hosting/minecraft-server/curseforge-modpacks?page=2"
+        },
+        {
+          "namen": [
+            "SteamPunk",
+            "SteamPunk LPS"
+          ],
+          "stufe": "tief",
+          "quelle": "https://www.gamehostbros.com/minecraft-server-hosting/modpacks"
+        },
+        {
+          "namen": [
+            "Fear Nightfall",
+            "Fear Nightfall: Remains of Chaos"
+          ],
+          "stufe": "tief",
+          "quelle": "https://www.gamehostbros.com/minecraft-server-hosting/modpacks"
+        },
+        {
+          "namen": [
+            "Monifactory"
+          ],
+          "stufe": "tief",
+          "quelle": "https://www.curseforge.com/minecraft/modpacks/monifactory"
+        },
+        {
+          "namen": [
+            "MeatballCraft",
+            "Meatball Craft"
+          ],
+          "stufe": "tief",
+          "quelle": "https://moddex.gg/modpacks"
+        },
+        {
+          "namen": [
+            "Raspberry Flavoured",
+            "Raspberry Flavored"
+          ],
+          "stufe": "tief",
+          "quelle": "https://moddex.gg/modpacks"
+        },
+        {
+          "namen": [
+            "BigChadGuys Plus",
+            "BCG+",
+            "BCG Plus",
+            "BigChadGuys"
+          ],
+          "stufe": "tief",
+          "quelle": "https://api.modrinth.com/v2/search?facets=%5B%5B%22project_type%3Amodpack%22%5D%5D&index=downloads&limit=100&offset=100"
+        },
+        {
+          "namen": [
+            "Simply Optimized"
+          ],
+          "stufe": "tief",
+          "quelle": "https://gdlauncher.com/de/blog/best-modpacks-2026"
+        },
+        {
+          "namen": [
+            "Sodium Plus"
+          ],
+          "stufe": "tief",
+          "quelle": "https://api.modrinth.com/v2/search?facets=%5B%5B%22project_type%3Amodpack%22%5D%5D&index=downloads&limit=100"
+        },
+        {
+          "namen": [
+            "Additive"
+          ],
+          "stufe": "tief",
+          "quelle": "https://api.modrinth.com/v2/search?facets=%5B%5B%22project_type%3Amodpack%22%5D%5D&index=downloads&limit=100"
+        },
+        {
+          "namen": [
+            "Adrenaline"
+          ],
+          "stufe": "tief",
+          "quelle": "https://api.modrinth.com/v2/search?facets=%5B%5B%22project_type%3Amodpack%22%5D%5D&index=downloads&limit=100"
+        },
+        {
+          "namen": [
+            "Tekxit",
+            "Tekxit 3",
+            "Tekxit 3.14 Pi",
+            "Tekxit Pi"
+          ],
+          "stufe": "tief",
+          "quelle": "https://www.technicpack.net/modpack/tekxit-314-official-1122.1718228/help"
+        },
+        {
+          "namen": [
+            "Big Dig",
+            "BigDig"
+          ],
+          "stufe": "tief",
+          "quelle": "https://technicpack.net/modpack/bigdig.552679/mods"
+        },
+        {
+          "namen": [
+            "Resonant Rise"
+          ],
+          "stufe": "tief",
+          "quelle": "https://atlauncher.com/packs"
+        },
+        {
+          "namen": [
+            "The MadPack",
+            "MadPack",
+            "Mad Pack"
+          ],
+          "stufe": "tief",
+          "quelle": "https://atlauncher.com/packs"
+        },
+        {
+          "namen": [
+            "Bevo's Tech Pack",
+            "Bevos Tech Pack"
+          ],
+          "stufe": "krill",
+          "quelle": "https://atlauncher.com/packs"
+        },
+        {
+          "namen": [
+            "Revenge of the C-Team",
+            "C-Team"
+          ],
+          "stufe": "krill",
+          "quelle": "https://atlauncher.com/packs"
+        },
+        {
+          "namen": [
+            "FTB Revelation",
+            "Revelation"
+          ],
+          "stufe": "rar",
+          "quelle": "https://www.feed-the-beast.com/modpacks"
+        },
+        {
+          "namen": [
+            "FTB Ultimate",
+            "FTB Ultimate Reloaded",
+            "FTB Ultimate Anniversary Edition"
+          ],
+          "stufe": "tief",
+          "quelle": "https://www.feed-the-beast.com/modpacks"
+        },
+        {
+          "namen": [
+            "FTB Unleashed"
+          ],
+          "stufe": "tief",
+          "quelle": "https://www.feed-the-beast.com/modpacks"
+        },
+        {
+          "namen": [
+            "FTB Monster"
+          ],
+          "stufe": "tief",
+          "quelle": "https://www.feed-the-beast.com/modpacks"
+        },
+        {
+          "namen": [
+            "FTB Beyond"
+          ],
+          "stufe": "tief",
+          "quelle": "https://www.feed-the-beast.com/modpacks"
+        },
+        {
+          "namen": [
+            "FTB Academy"
+          ],
+          "stufe": "tief",
+          "quelle": "https://www.feed-the-beast.com/modpacks"
+        },
+        {
+          "namen": [
+            "FTB University"
+          ],
+          "stufe": "tief",
+          "quelle": "https://www.feed-the-beast.com/modpacks"
+        },
+        {
+          "namen": [
+            "FTB Interactions",
+            "FTB Interactions Remastered"
+          ],
+          "stufe": "tief",
+          "quelle": "https://www.feed-the-beast.com/modpacks"
+        },
+        {
+          "namen": [
+            "FTB OceanBlock",
+            "OceanBlock",
+            "FTB OceanBlock 2",
+            "OceanBlock 2"
+          ],
+          "stufe": "tief",
+          "quelle": "https://www.feed-the-beast.com/modpacks"
+        },
+        {
+          "namen": [
+            "FTB Continuum",
+            "FTB Continuum 2"
+          ],
+          "stufe": "tief",
+          "quelle": "https://www.feed-the-beast.com/modpacks"
+        },
+        {
+          "namen": [
+            "FTB Evolution",
+            "FTB Evolution 2"
+          ],
+          "stufe": "tief",
+          "quelle": "https://www.feed-the-beast.com/modpacks"
+        },
+        {
+          "namen": [
+            "FTB Sky Odyssey",
+            "Sky Odyssey"
+          ],
+          "stufe": "tief",
+          "quelle": "https://www.feed-the-beast.com/modpacks"
+        },
+        {
+          "namen": [
+            "FTB Sky Adventures",
+            "Sky Adventures"
+          ],
+          "stufe": "tief",
+          "quelle": "https://www.feed-the-beast.com/modpacks"
+        },
+        {
+          "namen": [
+            "FTB HermitPack",
+            "HermitPack",
+            "Hermit Pack",
+            "FTB Presents HermitPack"
+          ],
+          "stufe": "tief",
+          "quelle": "https://www.feed-the-beast.com/modpacks"
+        },
+        {
+          "namen": [
+            "FTB Horizons",
+            "FTB Horizons Daybreaker",
+            "Horizons Daybreaker",
+            "FTB Horizons III"
+          ],
+          "stufe": "tief",
+          "quelle": "https://www.feed-the-beast.com/modpacks"
+        },
+        {
+          "namen": [
+            "FTB Lite",
+            "FTB Lite 2",
+            "FTB Lite 3"
+          ],
+          "stufe": "tief",
+          "quelle": "https://www.feed-the-beast.com/modpacks"
+        },
+        {
+          "namen": [
+            "FTB Inferno"
+          ],
+          "stufe": "tief",
+          "quelle": "https://www.feed-the-beast.com/modpacks"
+        },
+        {
+          "namen": [
+            "FTB Genesis"
+          ],
+          "stufe": "tief",
+          "quelle": "https://www.feed-the-beast.com/modpacks"
+        },
+        {
+          "namen": [
+            "FTB NeoTech"
+          ],
+          "stufe": "tief",
+          "quelle": "https://www.feed-the-beast.com/modpacks"
+        },
+        {
+          "namen": [
+            "FTB Unstable"
+          ],
+          "stufe": "tief",
+          "quelle": "https://www.feed-the-beast.com/modpacks"
+        },
+        {
+          "namen": [
+            "FTB Builders Paradise",
+            "Builders Paradise",
+            "FTB Builders Paradise 2"
+          ],
+          "stufe": "tief",
+          "quelle": "https://www.feed-the-beast.com/modpacks"
+        },
+        {
+          "namen": [
+            "FTB Mage Quest",
+            "Mage Quest"
+          ],
+          "stufe": "tief",
+          "quelle": "https://www.feed-the-beast.com/modpacks"
+        },
+        {
+          "namen": [
+            "FTB Departed"
+          ],
+          "stufe": "tief",
+          "quelle": "https://www.feed-the-beast.com/modpacks"
+        },
+        {
+          "namen": [
+            "FTB Trident"
+          ],
+          "stufe": "tief",
+          "quelle": "https://www.feed-the-beast.com/modpacks"
+        },
+        {
+          "namen": [
+            "FTB Endeavour"
+          ],
+          "stufe": "tief",
+          "quelle": "https://www.feed-the-beast.com/modpacks"
+        },
+        {
+          "namen": [
+            "FTB Arcanum Institute",
+            "Arcanum Institute"
+          ],
+          "stufe": "tief",
+          "quelle": "https://www.feed-the-beast.com/modpacks"
+        },
+        {
+          "namen": [
+            "FTB Plexiglass Mountain",
+            "Plexiglass Mountain"
+          ],
+          "stufe": "tief",
+          "quelle": "https://www.feed-the-beast.com/modpacks"
+        },
+        {
+          "namen": [
+            "YogCraft",
+            "FTB YogCraft",
+            "YogCraft Modpack"
+          ],
+          "stufe": "tief",
+          "quelle": "https://www.feed-the-beast.com/modpacks"
+        }
+      ],
+      "aliase": [
+        {
+          "zu": "Forge",
+          "namen": [
+            "FML",
+            "Forge Mod Loader",
+            "LexForge"
+          ]
+        },
+        {
+          "zu": "All the Mods",
+          "namen": [
+            "ATM11",
+            "All the Mods 11",
+            "ATM10 To the Sky",
+            "ATM10 Sky",
+            "ATM8",
+            "ATM 8"
+          ]
+        },
+        {
+          "zu": "Enigmatica",
+          "namen": [
+            "E2E",
+            "Enigmatica 2 Expert",
+            "Enigmatica 6",
+            "E6"
+          ]
+        },
+        {
+          "zu": "Project Ozone",
+          "namen": [
+            "PO3",
+            "Project Ozone 3",
+            "PO2"
+          ]
+        },
+        {
+          "zu": "Nomifactory",
+          "namen": [
+            "Nomi CEu",
+            "Nomifactory CEu",
+            "Nomi-CEu"
+          ]
+        },
+        {
+          "zu": "Better Minecraft",
+          "namen": [
+            "BMC",
+            "BMC4",
+            "BMC5"
+          ]
+        },
+        {
+          "zu": "Tekkit",
+          "namen": [
+            "Tekkit Classic",
+            "Tekkit Lite",
+            "Tekkit Legends",
+            "Tekkit 2"
+          ]
+        },
+        {
+          "zu": "SkyFactory",
+          "namen": [
+            "SkyFactory 4",
+            "SkyFactory 5",
+            "SkyFactory 3",
+            "SkyFactory One",
+            "Sky Factory"
+          ]
+        },
+        {
+          "zu": "StoneBlock",
+          "namen": [
+            "FTB StoneBlock 4",
+            "StoneBlock 4",
+            "StoneBlock 3",
+            "StoneBlock 2"
+          ]
+        },
+        {
+          "zu": "Hexxit",
+          "namen": [
+            "Hexxit II",
+            "Hexxit 2",
+            "Hexxit Updated"
+          ]
+        },
+        {
+          "zu": "Direwolf20",
+          "namen": [
+            "FTB Presents Direwolf20",
+            "Direwolf20 Pack"
+          ]
+        }
+      ],
+      "bedenken": [
+        "Autokorrektur-Fallen (alle mit --teste gesehen): 'Monifactory' wird zu Omnifactory, 'FoolCraft' zu RLCraft (Plankton!), 'All the Mons' zu All the Mods, 'LexForge' zu NeoForge, 'Tekxit' zu Tekkit, 'Legacy Fabric' und 'All of Fabric' zu Fabric, 'All The Forge 10' und 'Forge Mod Loader' zu Forge, 'ATF10' zu All the Mods. Nach dem Eintragen der neuen Antworten gegenprüfen.",
+        "'Technic Pack|Technic' und 'Feed the Beast|FTB' sind eher Launcher/Team-Namen als einzelne Packs; als Antwort trotzdem vertretbar, nur zur Kenntnis."
+      ],
+      "notiz": "Abgeglichen mit: CurseForge-Blog Top 25, CurseForge-Spiegel nach Downloads (craftane, Seiten 1-4 = Top 200), Hoster-Listen (gamehostbros, boxtoplay = aktuelle Trends inkl. ATM11, SkyFactory 5, FTB Evolution 2), Modrinth-API (Top 200 Modpacks, Loader-Tags), offizielle FTB-Packliste (96 Packs, davon die bekanntesten ~29 aufgenommen), ATLauncher, Technic-Einzelseiten. Tekkit-Varianten, SkyFactory-/StoneBlock-Nummern, ATM11 usw. landen per Autokorrektur schon beim Stammeintrag und sind nur als Alias gemeldet. Bewusst weggelassen: Yogbox, Hack Slash Mine, Tekkit-Einzelversionen als eigene Antworten (technicpack.net sperrt Abrufe, nur Suchtreffer gesehen); Sinytra Connector (Kompatibilitätsschicht, kein Loader); reine Optimierungs-/Fan-Packs von Modrinth mit unklarer Bekanntheit (Zombie Invade 100 Days, Vanilla Perfected ...); Star Technology, Integrated MC, Reclamation, Liminal Industries, Create: Prepare to Dye (keine Quelle abgerufen). Offen: Technic-Plattform-Bestenliste und deutsche YouTuber-Projektpacks jenseits von Life in the Woods und Create Live."
+    }
+  ]
+}

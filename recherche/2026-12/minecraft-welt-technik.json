@@ -1,0 +1,1928 @@
+{
+  "stand": "2026-12-19",
+  "fragen": [
+    {
+      "text": "Nenne einen Beruf eines Dorfbewohners.",
+      "quellen": [
+        "https://de.minecraft.wiki/w/Dorfbewohner",
+        "https://de.minecraft.wiki/w/Dorfbewohner/Vor_1.14",
+        "https://minecraft.wiki/w/Villager"
+      ],
+      "neu": [
+        {
+          "namen": [
+            "Schmied",
+            "Blacksmith"
+          ],
+          "stufe": "tief",
+          "quelle": "https://de.minecraft.wiki/w/Dorfbewohner/Vor_1.14"
+        }
+      ],
+      "aliase": [
+        {
+          "zu": "Maurer",
+          "namen": [
+            "Stone Mason",
+            "Stonemason"
+          ]
+        },
+        {
+          "zu": "Geistlicher",
+          "namen": [
+            "Priest"
+          ]
+        }
+      ],
+      "bedenken": [],
+      "notiz": "Abgeschlossene Menge: laut de.minecraft.wiki und minecraft.wiki (Stand Dez. 2026) weiterhin 13 Berufe plus Nichtsnutz und Arbeitsloser, alle vorhanden; seit 1.21 kam kein Beruf dazu. Einzige Ergänzung: der alte Hauptberuf Schmied (Blacksmith) aus der Zeit vor 1.14 (fasste Rüstungs-, Werkzeug- und Waffenschmied zusammen). Stone Mason ist der Bedrock-Name des Maurers. Fahrender Händler bewusst weggelassen (eigene Kreatur, kein Beruf)."
+    },
+    {
+      "text": "Nenne einen Arbeitsblock, an dem ein Dorfbewohner seinen Beruf bekommt.",
+      "quellen": [
+        "https://de.minecraft.wiki/w/Dorfbewohner",
+        "https://minecraft.wiki/w/Villager"
+      ],
+      "neu": [],
+      "aliase": [
+        {
+          "zu": "Kessel",
+          "namen": [
+            "Wasserkessel",
+            "Water Cauldron",
+            "Lavakessel"
+          ]
+        }
+      ],
+      "bedenken": [],
+      "notiz": "Abgeschlossene Menge: 13 Arbeitsblöcke laut Berufstabelle (de.minecraft.wiki/minecraft.wiki), alle 13 vorhanden, nichts Neues seit 1.21. Nur Alias: gefüllte Kessel zählen seit 21w13a ebenfalls als Arbeitsblock des Gerbers."
+    },
+    {
+      "text": "Nenne etwas, das man in einer Netherfestung findet.",
+      "quellen": [
+        "https://minecraft.wiki/w/Nether_Fortress",
+        "https://de.minecraft.wiki/w/Netherfestung"
+      ],
+      "neu": [],
+      "aliase": [
+        {
+          "zu": "Zombifizierter Piglin",
+          "namen": [
+            "Zombie Piglin"
+          ]
+        },
+        {
+          "zu": "Rippen-Rüstungsbesatz",
+          "namen": [
+            "Rib",
+            "Rüstungsbesatz",
+            "Armor Trim"
+          ]
+        }
+      ],
+      "bedenken": [
+        "Autokorrektur: Die Eingabe „Netherrack“ wird als Tippfehler von „Netherziegel“ gewertet (Plankton). Netherrack ist ein anderer Block und laut Wiki kein Bestandteil der Festung; evtl. per Sperr-/Besserwisser-Eintrag abfangen.",
+        "Autokorrektur: „Rossharnisch“ (ohne Material) landet bei „Goldharnisch“ (Goldene Brustplatte) statt bei einem der Rossharnische."
+      ],
+      "notiz": "Abgeglichen mit Infobox (Blöcke, Mobs) und Truhen-Beutetabelle nether-fortress (Java und Bedrock identisch, inkl. Kupferner Rossharnisch seit 1.21.9 und Rippen-Rüstungsbesatz): alle 8 Strukturblöcke, alle 14 Beute-Gegenstände und alle 5 Festungs-Mobs stehen schon drin. Seit 1.21 kam außer dem kupfernen Rossharnisch nichts dazu. Bewusst weggelassen: Huhn (laut Infobox nur selten über Hühnerreiter, nur Java), Mob-Drops wie Kohle/Knochen/Magmacreme, Netherrack/Glowstone (nur Umgebung)."
+    },
+    {
+      "text": "Nenne etwas, das man in einer verlassenen Mine findet.",
+      "quellen": [
+        "https://minecraft.wiki/w/Mineshaft",
+        "https://de.minecraft.wiki/w/Mine"
+      ],
+      "neu": [
+        {
+          "namen": [
+            "Schwarzeichenholzzaun",
+            "Schwarzeichenzaun",
+            "Dark Oak Fence"
+          ],
+          "stufe": "tief",
+          "quelle": "https://minecraft.wiki/w/Mineshaft"
+        },
+        {
+          "namen": [
+            "Schwarzeichenstamm",
+            "Dark Oak Log"
+          ],
+          "stufe": "krill",
+          "quelle": "https://minecraft.wiki/w/Mineshaft"
+        },
+        {
+          "namen": [
+            "Erde",
+            "Dirt"
+          ],
+          "stufe": "krill",
+          "quelle": "https://de.minecraft.wiki/w/Mine"
+        }
+      ],
+      "aliase": [
+        {
+          "zu": "Spinnennetz",
+          "namen": [
+            "Spinnweben",
+            "Spinnenweben"
+          ]
+        },
+        {
+          "zu": "Goldener Apfel",
+          "namen": [
+            "Goldapfel"
+          ]
+        },
+        {
+          "zu": "Verzauberter goldener Apfel",
+          "namen": [
+            "Verzauberter Goldapfel",
+            "Notch Apple"
+          ]
+        },
+        {
+          "zu": "Lapislazuli",
+          "namen": [
+            "Lapis"
+          ]
+        },
+        {
+          "zu": "Fackel",
+          "namen": [
+            "Wandfackel",
+            "Wall Torch"
+          ]
+        },
+        {
+          "zu": "Eisenspitzhacke",
+          "namen": [
+            "Spitzhacke"
+          ]
+        },
+        {
+          "zu": "Schallplatte",
+          "namen": [
+            "Schallplatte Bounce",
+            "Music Disc Bounce"
+          ]
+        },
+        {
+          "zu": "Güterlore",
+          "namen": [
+            "Minecart with Chest",
+            "Chest Minecart"
+          ]
+        },
+        {
+          "zu": "Eichenstamm",
+          "namen": [
+            "Eichenholzstamm",
+            "Stamm"
+          ]
+        }
+      ],
+      "bedenken": [
+        "„Truhe|Chest“ (Schwarm): Laut Wiki stehen in Minen keine Truhen, die Beute liegt in Güterloren (Minecart with Chest). Als umgangssprachliche Antwort vertretbar, sachlich aber ungenau.",
+        "Kollision: Die englische Eingabe „Dark Oak Fence“ wird derzeit per Wort-Autokorrektur zu „Eichenholzzaun“; mit dem neuen Eintrag Schwarzeichenholzzaun sollte sie dort landen."
+      ],
+      "notiz": "Abgeglichen mit Infobox und den Beutetabellen abandoned_mineshaft sowie der neuen Schwefelhöhlen-Variante (26.2, Schallplatte Bounce – steht schon drin). Alle 22 Beute-Gegenstände vorhanden. Neu nur Strukturblöcke: Schwarzeichenzaun und Schwarzeichenstamm (Tafelberg-Minen, laut Infobox) sowie Erde (Boden des Hauptraums, laut de.minecraft.wiki-Bestandteilliste). Krill danach 4. Nicht aufgenommen: Schatzkarten zu Minen (26.3, liegen in verlassenen Lagern, nicht in der Mine), Golderz (nur Umgebung)."
+    },
+    {
+      "text": "Nenne etwas, das man mit der Angel fangen kann.",
+      "quellen": [
+        "https://minecraft.wiki/w/Fishing",
+        "https://de.minecraft.wiki/w/Angeln",
+        "https://de.minecraft.wiki/w/Angel"
+      ],
+      "neu": [
+        {
+          "namen": [
+            "Kakaobohnen",
+            "Kakao",
+            "Cocoa Beans"
+          ],
+          "stufe": "krill",
+          "quelle": "https://minecraft.wiki/w/Fishing"
+        },
+        {
+          "namen": [
+            "Trödel",
+            "Müll",
+            "Junk"
+          ],
+          "stufe": "rar",
+          "quelle": "https://de.minecraft.wiki/w/Angeln"
+        },
+        {
+          "namen": [
+            "Schatz",
+            "Schätze",
+            "Treasure"
+          ],
+          "stufe": "rar",
+          "quelle": "https://de.minecraft.wiki/w/Angeln"
+        }
+      ],
+      "aliase": [
+        {
+          "zu": "Fisch",
+          "namen": [
+            "Roher Fisch",
+            "Raw Fish"
+          ]
+        },
+        {
+          "zu": "Tropenfisch",
+          "namen": [
+            "Clownfisch",
+            "Clownfish"
+          ]
+        },
+        {
+          "zu": "Verrottetes Fleisch",
+          "namen": [
+            "Zombiefleisch"
+          ]
+        },
+        {
+          "zu": "Faden",
+          "namen": [
+            "Schnur"
+          ]
+        },
+        {
+          "zu": "Wasserflasche",
+          "namen": [
+            "Flasche"
+          ]
+        },
+        {
+          "zu": "Verzaubertes Buch",
+          "namen": [
+            "Buch"
+          ]
+        },
+        {
+          "zu": "Nautilusschale",
+          "namen": [
+            "Nautilus"
+          ]
+        }
+      ],
+      "bedenken": [
+        "Autokorrektur: „Roher Fisch“ landet als Tippfehler bei „Tropenfisch“ statt bei „Fisch“ (darum oben als Alias für Fisch gemeldet).",
+        "Autokorrektur: „Tintenfisch“ wird als Tippfehler von „Tropenfisch“ gewertet (Plankton), obwohl man Tintenfische nicht angeln kann – nur Tintenbeutel."
+      ],
+      "notiz": "Abgeschlossene Menge laut Fishing-Tabelle (Java und Bedrock): 4 Fische, 6 Schätze, 12 Trödel-Gegenstände plus Bambus (Dschungel) – alles vorhanden. Einzige fehlende Beute: Kakaobohnen (nur Bedrock/Legacy Console, Trödel im Dschungel). Seit 1.21 keine neue Angelbeute (Bedrock 1.21.80/1.21.130 hat nur Tabellen umsortiert). Die beiden Kategorien Trödel und Schatz sind als Sammelbegriffe gemeldet (analog zum vorhandenen Sammelbegriff „Fisch“); falls Sammelbegriffe unerwünscht sind, weglassen.",
+      "gestrichen": [
+        {
+          "was": "Glasflasche",
+          "grund": "geangelt wird eine Wasserflasche, keine leere Glasflasche"
+        }
+      ]
+    },
+    {
+      "text": "Nenne ein Gemälde, das man in Minecraft aufhängen kann (Name im Spiel).",
+      "quellen": [
+        "https://minecraft.wiki/w/Painting",
+        "https://de.minecraft.wiki/w/Gem%C3%A4lde",
+        "https://minecraft.wiki/w/Java_Edition_1.21.7"
+      ],
+      "neu": [],
+      "aliase": [],
+      "bedenken": [],
+      "notiz": "Abgeschlossene Menge, vollständig: Laut minecraft.wiki und de.minecraft.wiki gibt es (Stand Dez. 2026) 47 platzierbare Gemälde plus die 4 unbenutzten Element-Gemälde (Erde, Luft, Feuer, Wasser). Alle 51 Motive sind vorhanden (die beiden de_aztec-Motive aztec/aztec2 teilen sich einen Eintrag). Getestet wurden alle deutschen Spielnamen, alle englischen Spielnamen und alle IDs – jeweils exakt erkannt. Seit 1.21 (20 neue Gemälde) kam nur „Dennis“ (1.21.7) dazu, das schon drinsteht; 2026 keine neuen Gemälde. Nicht aufgenommen: Originaltitel der Vorlagen, die vom Spielnamen abweichen (RGB, Moonlight Installation, Consider it …), weil die Frage ausdrücklich den Namen im Spiel verlangt, sowie die Gemälde der April-Scherz-Version 24w14potato."
+    },
+    {
+      "text": "Nenne eine Redstone-Komponente.",
+      "quellen": [
+        "https://minecraft.wiki/w/Redstone_components",
+        "https://de.minecraft.wiki/w/Redstone-Element",
+        "https://minecraft.wiki/w/Creative_inventory"
+      ],
+      "neu": [
+        {
+          "namen": [
+            "Großes Tropfblatt",
+            "Tropfblatt",
+            "Big Dripleaf"
+          ],
+          "stufe": "tief",
+          "quelle": "https://minecraft.wiki/w/Redstone_components"
+        },
+        {
+          "namen": [
+            "Drachenkopf",
+            "Dragon Head"
+          ],
+          "stufe": "tief",
+          "quelle": "https://de.minecraft.wiki/w/Redstone-Element"
+        },
+        {
+          "namen": [
+            "Piglinkopf",
+            "Piglin Head"
+          ],
+          "stufe": "krill",
+          "quelle": "https://de.minecraft.wiki/w/Redstone-Element"
+        },
+        {
+          "namen": [
+            "Konstruktionsblock",
+            "Structure Block"
+          ],
+          "stufe": "tief",
+          "quelle": "https://de.minecraft.wiki/w/Redstone-Element"
+        },
+        {
+          "namen": [
+            "Eisenfalltür",
+            "Iron Trapdoor"
+          ],
+          "stufe": "tief",
+          "quelle": "https://de.minecraft.wiki/w/Redstone-Element"
+        },
+        {
+          "namen": [
+            "Trichterlore",
+            "Hopper Minecart",
+            "Minecart with Hopper"
+          ],
+          "stufe": "tief",
+          "quelle": "https://minecraft.wiki/w/Redstone_components"
+        },
+        {
+          "namen": [
+            "TNT-Lore",
+            "TNT Minecart",
+            "Minecart with TNT"
+          ],
+          "stufe": "tief",
+          "quelle": "https://minecraft.wiki/w/Redstone_components"
+        },
+        {
+          "namen": [
+            "Lore",
+            "Minecart"
+          ],
+          "stufe": "tief",
+          "quelle": "https://minecraft.wiki/w/Redstone_components"
+        },
+        {
+          "namen": [
+            "Güterlore",
+            "Truhenlore",
+            "Chest Minecart",
+            "Minecart with Chest"
+          ],
+          "stufe": "tief",
+          "quelle": "https://minecraft.wiki/w/Redstone_components"
+        },
+        {
+          "namen": [
+            "Befehlsblocklore",
+            "Command Block Minecart",
+            "Minecart with Command Block"
+          ],
+          "stufe": "krill",
+          "quelle": "https://minecraft.wiki/w/Redstone_components"
+        },
+        {
+          "namen": [
+            "Antriebslore",
+            "Ofenlore",
+            "Furnace Minecart",
+            "Minecart with Furnace"
+          ],
+          "stufe": "krill",
+          "quelle": "https://minecraft.wiki/w/Redstone_components"
+        },
+        {
+          "namen": [
+            "Schwefelwürfel",
+            "Sulfur Cube"
+          ],
+          "stufe": "krill",
+          "quelle": "https://minecraft.wiki/w/Redstone_components"
+        },
+        {
+          "namen": [
+            "Rüstungsständer",
+            "Armor Stand"
+          ],
+          "stufe": "tief",
+          "quelle": "https://minecraft.wiki/w/Redstone_components"
+        },
+        {
+          "namen": [
+            "Redstone-Erz",
+            "Redstone Ore"
+          ],
+          "stufe": "tief",
+          "quelle": "https://minecraft.wiki/w/Creative_inventory"
+        },
+        {
+          "namen": [
+            "Komposter",
+            "Composter"
+          ],
+          "stufe": "tief",
+          "quelle": "https://minecraft.wiki/w/Creative_inventory"
+        },
+        {
+          "namen": [
+            "Kessel",
+            "Cauldron"
+          ],
+          "stufe": "tief",
+          "quelle": "https://minecraft.wiki/w/Creative_inventory"
+        },
+        {
+          "namen": [
+            "Truhe",
+            "Chest"
+          ],
+          "stufe": "tief",
+          "quelle": "https://minecraft.wiki/w/Creative_inventory"
+        },
+        {
+          "namen": [
+            "Kupfertruhe",
+            "Copper Chest"
+          ],
+          "stufe": "tief",
+          "quelle": "https://minecraft.wiki/w/Creative_inventory"
+        },
+        {
+          "namen": [
+            "Fass",
+            "Barrel"
+          ],
+          "stufe": "tief",
+          "quelle": "https://minecraft.wiki/w/Creative_inventory"
+        },
+        {
+          "namen": [
+            "Ofen",
+            "Furnace"
+          ],
+          "stufe": "tief",
+          "quelle": "https://minecraft.wiki/w/Creative_inventory"
+        },
+        {
+          "namen": [
+            "Verzierter Krug",
+            "Decorated Pot"
+          ],
+          "stufe": "tief",
+          "quelle": "https://minecraft.wiki/w/Creative_inventory"
+        },
+        {
+          "namen": [
+            "Kupfergolemstatue",
+            "Copper Golem Statue"
+          ],
+          "stufe": "tief",
+          "quelle": "https://de.minecraft.wiki/w/Redstone-Element"
+        },
+        {
+          "namen": [
+            "Knarzherz",
+            "Creaking Heart"
+          ],
+          "stufe": "tief",
+          "quelle": "https://minecraft.wiki/w/Redstone_components"
+        },
+        {
+          "namen": [
+            "Amethystblock",
+            "Block of Amethyst"
+          ],
+          "stufe": "tief",
+          "quelle": "https://de.minecraft.wiki/w/Redstone-Element"
+        },
+        {
+          "namen": [
+            "Wolle",
+            "Weiße Wolle",
+            "Wool"
+          ],
+          "stufe": "tief",
+          "quelle": "https://de.minecraft.wiki/w/Redstone-Element"
+        }
+      ],
+      "aliase": [
+        {
+          "zu": "Redstone-Verstärker",
+          "namen": [
+            "Redstone Repeater"
+          ]
+        },
+        {
+          "zu": "Redstone-Block",
+          "namen": [
+            "Block of Redstone"
+          ]
+        },
+        {
+          "zu": "Redstone-Staub",
+          "namen": [
+            "Redstone-Leitung",
+            "Redstone Wire"
+          ]
+        },
+        {
+          "zu": "Stolperdraht",
+          "namen": [
+            "Faden",
+            "String"
+          ]
+        },
+        {
+          "zu": "Wägeplatte",
+          "namen": [
+            "Light Weighted Pressure Plate",
+            "Heavy Weighted Pressure Plate",
+            "Goldene Druckplatte",
+            "Eiserne Druckplatte"
+          ]
+        },
+        {
+          "zu": "Kupferleuchte",
+          "namen": [
+            "Kupferlampe",
+            "Kupferbirne"
+          ]
+        },
+        {
+          "zu": "Tür",
+          "namen": [
+            "Holztür",
+            "Kupfertür",
+            "Copper Door"
+          ]
+        },
+        {
+          "zu": "Falltür",
+          "namen": [
+            "Holzfalltür",
+            "Kupferfalltür",
+            "Copper Trapdoor"
+          ]
+        },
+        {
+          "zu": "Befehlsblock",
+          "namen": [
+            "Kettenbefehlsblock",
+            "Wiederhol-Befehlsblock",
+            "Chain Command Block",
+            "Repeating Command Block"
+          ]
+        }
+      ],
+      "bedenken": [
+        "Autokorrektur-Fehler bei englischen Namen: „Redstone Repeater“ und „Block of Redstone“ landen per Wort-Autokorrektur bei „Redstone-Staub“ (Plankton) statt beim Verstärker bzw. Redstone-Block – deshalb als Aliasse gemeldet.",
+        "„Redstone-Erz“ wird derzeit als Tippfehler von „Redstone-Staub“ gewertet, „Antriebslore“ als Tippfehler von „Antriebsschiene“, „Hopper Minecart“ als „Trichter“, „Iron Trapdoor“ als „Falltür“; mit den neuen Einträgen landen sie exakt.",
+        "„Goldene Druckplatte“/„Eiserne Druckplatte“ landen per Autokorrektur bei der allgemeinen „Druckplatte“ (Schwarm) statt bei der Wägeplatte (Tiefsee)."
+      ],
+      "notiz": "Abgeglichen mit minecraft.wiki „Redstone components“ (Power/Transmission/Mechanism/Entity/Mobile components), de.minecraft.wiki „Redstone-Element“ und dem Kreativinventar-Reiter „Redstone-Blöcke“ (Stand 26.4). Fehlend waren v. a.: Großes Tropfblatt, Drachen-/Piglinkopf, Konstruktionsblock, Eisenfalltür, die Loren (Lore, Güter-, Trichter-, TNT-, Befehlsblock-, Antriebslore) und – neu seit 1.21 – Schwefelwürfel (26.2, als „Entity component“ geführt), Knarzherz (1.21.4), Kupfertruhe und Kupfergolemstatue (1.21.9, Komparator). Die Behälter/Blöcke Komposter, Kessel, Truhe, Fass, Ofen, Verzierter Krug, Redstone-Erz, Amethystblock und Wolle stammen aus dem offiziellen Redstone-Reiter des Kreativinventars bzw. der Tabelle „Interagierende Blöcke“; wer die Frage enger fassen will (nur echte Signalgeber/-empfänger), lässt diese neun weg. Krill danach 8 (4 alt + Piglinkopf, Befehlsblocklore, Antriebslore, Schwefelwürfel). Nicht aufgenommen: Sculk-Katalysator (steht im Redstone-Reiter, hat aber keine Redstone-Funktion), Testblock, Truhenboot, weitere nur per Komparator auslesbare Blöcke (Rahmen, Kuchen, Seelenanker, Bienenstock, Endportalrahmen)."
+    },
+    {
+      "text": "Nenne einen Befehl (Chat-Befehl mit /).",
+      "quellen": [
+        "https://minecraft.wiki/w/Commands",
+        "https://minecraft.wiki/w/Java_Edition_26.2",
+        "https://minecraft.wiki/w/Java_Edition_26.3",
+        "https://minecraft.wiki/w/Java_Edition_1.21.11"
+      ],
+      "neu": [
+        {
+          "namen": [
+            "/compute",
+            "compute"
+          ],
+          "stufe": "tief",
+          "quelle": "https://minecraft.wiki/w/Commands"
+        },
+        {
+          "namen": [
+            "/posteffect",
+            "posteffect"
+          ],
+          "stufe": "tief",
+          "quelle": "https://minecraft.wiki/w/Commands"
+        },
+        {
+          "namen": [
+            "/unpublish",
+            "unpublish"
+          ],
+          "stufe": "tief",
+          "quelle": "https://minecraft.wiki/w/Commands"
+        },
+        {
+          "namen": [
+            "/raid",
+            "raid"
+          ],
+          "stufe": "tief",
+          "quelle": "https://minecraft.wiki/w/Commands"
+        },
+        {
+          "namen": [
+            "/chase",
+            "chase"
+          ],
+          "stufe": "tief",
+          "quelle": "https://minecraft.wiki/w/Commands"
+        },
+        {
+          "namen": [
+            "/debugpath",
+            "debugpath"
+          ],
+          "stufe": "tief",
+          "quelle": "https://minecraft.wiki/w/Commands"
+        },
+        {
+          "namen": [
+            "/debugmobspawning",
+            "debugmobspawning"
+          ],
+          "stufe": "tief",
+          "quelle": "https://minecraft.wiki/w/Commands"
+        },
+        {
+          "namen": [
+            "/serverpack",
+            "serverpack"
+          ],
+          "stufe": "tief",
+          "quelle": "https://minecraft.wiki/w/Commands"
+        },
+        {
+          "namen": [
+            "/spawn_armor_trims",
+            "spawn_armor_trims"
+          ],
+          "stufe": "tief",
+          "quelle": "https://minecraft.wiki/w/Commands"
+        },
+        {
+          "namen": [
+            "/debugconfig",
+            "debugconfig"
+          ],
+          "stufe": "tief",
+          "quelle": "https://minecraft.wiki/w/Commands"
+        },
+        {
+          "namen": [
+            "/warden_spawn_tracker",
+            "warden_spawn_tracker"
+          ],
+          "stufe": "tief",
+          "quelle": "https://minecraft.wiki/w/Commands"
+        },
+        {
+          "namen": [
+            "/environmentattribute",
+            "environmentattribute"
+          ],
+          "stufe": "tief",
+          "quelle": "https://minecraft.wiki/w/Commands"
+        },
+        {
+          "namen": [
+            "/ability",
+            "ability"
+          ],
+          "stufe": "tief",
+          "quelle": "https://minecraft.wiki/w/Commands"
+        },
+        {
+          "namen": [
+            "/aimassist",
+            "aimassist"
+          ],
+          "stufe": "tief",
+          "quelle": "https://minecraft.wiki/w/Commands"
+        },
+        {
+          "namen": [
+            "/alwaysday",
+            "alwaysday",
+            "/daylock",
+            "daylock"
+          ],
+          "stufe": "tief",
+          "quelle": "https://minecraft.wiki/w/Commands"
+        },
+        {
+          "namen": [
+            "/camera",
+            "camera"
+          ],
+          "stufe": "tief",
+          "quelle": "https://minecraft.wiki/w/Commands"
+        },
+        {
+          "namen": [
+            "/camerashake",
+            "camerashake"
+          ],
+          "stufe": "tief",
+          "quelle": "https://minecraft.wiki/w/Commands"
+        },
+        {
+          "namen": [
+            "/changesetting",
+            "changesetting"
+          ],
+          "stufe": "tief",
+          "quelle": "https://minecraft.wiki/w/Commands"
+        },
+        {
+          "namen": [
+            "/chat",
+            "chat"
+          ],
+          "stufe": "tief",
+          "quelle": "https://minecraft.wiki/w/Commands"
+        },
+        {
+          "namen": [
+            "/clearspawnpoint",
+            "clearspawnpoint"
+          ],
+          "stufe": "tief",
+          "quelle": "https://minecraft.wiki/w/Commands"
+        },
+        {
+          "namen": [
+            "/connect",
+            "connect",
+            "/wsserver",
+            "wsserver"
+          ],
+          "stufe": "tief",
+          "quelle": "https://minecraft.wiki/w/Commands"
+        },
+        {
+          "namen": [
+            "/controlscheme",
+            "controlscheme"
+          ],
+          "stufe": "tief",
+          "quelle": "https://minecraft.wiki/w/Commands"
+        },
+        {
+          "namen": [
+            "/dedicatedwsserver",
+            "dedicatedwsserver"
+          ],
+          "stufe": "tief",
+          "quelle": "https://minecraft.wiki/w/Commands"
+        },
+        {
+          "namen": [
+            "/dialogue",
+            "dialogue"
+          ],
+          "stufe": "tief",
+          "quelle": "https://minecraft.wiki/w/Commands"
+        },
+        {
+          "namen": [
+            "/editor-allowlist",
+            "editor-allowlist"
+          ],
+          "stufe": "tief",
+          "quelle": "https://minecraft.wiki/w/Commands"
+        },
+        {
+          "namen": [
+            "/event",
+            "event"
+          ],
+          "stufe": "tief",
+          "quelle": "https://minecraft.wiki/w/Commands"
+        },
+        {
+          "namen": [
+            "/fog",
+            "fog"
+          ],
+          "stufe": "tief",
+          "quelle": "https://minecraft.wiki/w/Commands"
+        },
+        {
+          "namen": [
+            "/global",
+            "global"
+          ],
+          "stufe": "tief",
+          "quelle": "https://minecraft.wiki/w/Commands"
+        },
+        {
+          "namen": [
+            "/local",
+            "local"
+          ],
+          "stufe": "tief",
+          "quelle": "https://minecraft.wiki/w/Commands"
+        },
+        {
+          "namen": [
+            "/party",
+            "party"
+          ],
+          "stufe": "tief",
+          "quelle": "https://minecraft.wiki/w/Commands"
+        },
+        {
+          "namen": [
+            "/gametest",
+            "gametest"
+          ],
+          "stufe": "tief",
+          "quelle": "https://minecraft.wiki/w/Commands"
+        },
+        {
+          "namen": [
+            "/gametips",
+            "gametips"
+          ],
+          "stufe": "tief",
+          "quelle": "https://minecraft.wiki/w/Commands"
+        },
+        {
+          "namen": [
+            "/hud",
+            "hud"
+          ],
+          "stufe": "tief",
+          "quelle": "https://minecraft.wiki/w/Commands"
+        },
+        {
+          "namen": [
+            "/immutableworld",
+            "immutableworld"
+          ],
+          "stufe": "tief",
+          "quelle": "https://minecraft.wiki/w/Commands"
+        },
+        {
+          "namen": [
+            "/inputpermission",
+            "inputpermission"
+          ],
+          "stufe": "tief",
+          "quelle": "https://minecraft.wiki/w/Commands"
+        },
+        {
+          "namen": [
+            "/mobevent",
+            "mobevent"
+          ],
+          "stufe": "tief",
+          "quelle": "https://minecraft.wiki/w/Commands"
+        },
+        {
+          "namen": [
+            "/music",
+            "music"
+          ],
+          "stufe": "tief",
+          "quelle": "https://minecraft.wiki/w/Commands"
+        },
+        {
+          "namen": [
+            "/permission",
+            "permission",
+            "/ops",
+            "ops"
+          ],
+          "stufe": "tief",
+          "quelle": "https://minecraft.wiki/w/Commands"
+        },
+        {
+          "namen": [
+            "/playanimation",
+            "playanimation"
+          ],
+          "stufe": "tief",
+          "quelle": "https://minecraft.wiki/w/Commands"
+        },
+        {
+          "namen": [
+            "/project",
+            "project"
+          ],
+          "stufe": "tief",
+          "quelle": "https://minecraft.wiki/w/Commands"
+        },
+        {
+          "namen": [
+            "/reloadconfig",
+            "reloadconfig"
+          ],
+          "stufe": "tief",
+          "quelle": "https://minecraft.wiki/w/Commands"
+        },
+        {
+          "namen": [
+            "/reloadpacketlimitconfig",
+            "reloadpacketlimitconfig"
+          ],
+          "stufe": "tief",
+          "quelle": "https://minecraft.wiki/w/Commands"
+        },
+        {
+          "namen": [
+            "/remove",
+            "remove"
+          ],
+          "stufe": "tief",
+          "quelle": "https://minecraft.wiki/w/Commands"
+        },
+        {
+          "namen": [
+            "/save",
+            "save"
+          ],
+          "stufe": "tief",
+          "quelle": "https://minecraft.wiki/w/Commands"
+        },
+        {
+          "namen": [
+            "/script",
+            "script"
+          ],
+          "stufe": "tief",
+          "quelle": "https://minecraft.wiki/w/Commands"
+        },
+        {
+          "namen": [
+            "/scriptevent",
+            "scriptevent"
+          ],
+          "stufe": "tief",
+          "quelle": "https://minecraft.wiki/w/Commands"
+        },
+        {
+          "namen": [
+            "/sendshowstoreoffer",
+            "sendshowstoreoffer"
+          ],
+          "stufe": "tief",
+          "quelle": "https://minecraft.wiki/w/Commands"
+        },
+        {
+          "namen": [
+            "/set_movement_authority",
+            "set_movement_authority"
+          ],
+          "stufe": "tief",
+          "quelle": "https://minecraft.wiki/w/Commands"
+        },
+        {
+          "namen": [
+            "/setmaxplayers",
+            "setmaxplayers"
+          ],
+          "stufe": "tief",
+          "quelle": "https://minecraft.wiki/w/Commands"
+        },
+        {
+          "namen": [
+            "/structure",
+            "structure"
+          ],
+          "stufe": "tief",
+          "quelle": "https://minecraft.wiki/w/Commands"
+        },
+        {
+          "namen": [
+            "/tickingarea",
+            "tickingarea"
+          ],
+          "stufe": "tief",
+          "quelle": "https://minecraft.wiki/w/Commands"
+        },
+        {
+          "namen": [
+            "/titleraw",
+            "titleraw"
+          ],
+          "stufe": "tief",
+          "quelle": "https://minecraft.wiki/w/Commands"
+        },
+        {
+          "namen": [
+            "/worldbuilder",
+            "worldbuilder",
+            "/wb",
+            "wb"
+          ],
+          "stufe": "tief",
+          "quelle": "https://minecraft.wiki/w/Commands"
+        },
+        {
+          "namen": [
+            "/agent",
+            "agent"
+          ],
+          "stufe": "tief",
+          "quelle": "https://minecraft.wiki/w/Commands"
+        },
+        {
+          "namen": [
+            "/codebuilder",
+            "codebuilder"
+          ],
+          "stufe": "tief",
+          "quelle": "https://minecraft.wiki/w/Commands"
+        },
+        {
+          "namen": [
+            "/classroommode",
+            "classroommode"
+          ],
+          "stufe": "tief",
+          "quelle": "https://minecraft.wiki/w/Commands"
+        },
+        {
+          "namen": [
+            "/closechat",
+            "closechat"
+          ],
+          "stufe": "tief",
+          "quelle": "https://minecraft.wiki/w/Commands"
+        },
+        {
+          "namen": [
+            "/closewebsocket",
+            "closewebsocket"
+          ],
+          "stufe": "tief",
+          "quelle": "https://minecraft.wiki/w/Commands"
+        },
+        {
+          "namen": [
+            "/code",
+            "code"
+          ],
+          "stufe": "tief",
+          "quelle": "https://minecraft.wiki/w/Commands"
+        },
+        {
+          "namen": [
+            "/enableencryption",
+            "enableencryption"
+          ],
+          "stufe": "tief",
+          "quelle": "https://minecraft.wiki/w/Commands"
+        },
+        {
+          "namen": [
+            "/getchunkdata",
+            "getchunkdata"
+          ],
+          "stufe": "tief",
+          "quelle": "https://minecraft.wiki/w/Commands"
+        },
+        {
+          "namen": [
+            "/getchunks",
+            "getchunks"
+          ],
+          "stufe": "tief",
+          "quelle": "https://minecraft.wiki/w/Commands"
+        },
+        {
+          "namen": [
+            "/geteduclientinfo",
+            "geteduclientinfo"
+          ],
+          "stufe": "tief",
+          "quelle": "https://minecraft.wiki/w/Commands"
+        },
+        {
+          "namen": [
+            "/geteduserverinfo",
+            "geteduserverinfo"
+          ],
+          "stufe": "tief",
+          "quelle": "https://minecraft.wiki/w/Commands"
+        },
+        {
+          "namen": [
+            "/getlocalplayername",
+            "getlocalplayername"
+          ],
+          "stufe": "tief",
+          "quelle": "https://minecraft.wiki/w/Commands"
+        },
+        {
+          "namen": [
+            "/getspawnpoint",
+            "getspawnpoint"
+          ],
+          "stufe": "tief",
+          "quelle": "https://minecraft.wiki/w/Commands"
+        },
+        {
+          "namen": [
+            "/gettopsolidblock",
+            "gettopsolidblock"
+          ],
+          "stufe": "tief",
+          "quelle": "https://minecraft.wiki/w/Commands"
+        },
+        {
+          "namen": [
+            "/globalpause",
+            "globalpause"
+          ],
+          "stufe": "tief",
+          "quelle": "https://minecraft.wiki/w/Commands"
+        },
+        {
+          "namen": [
+            "/lesson",
+            "lesson"
+          ],
+          "stufe": "tief",
+          "quelle": "https://minecraft.wiki/w/Commands"
+        },
+        {
+          "namen": [
+            "/listd",
+            "listd"
+          ],
+          "stufe": "tief",
+          "quelle": "https://minecraft.wiki/w/Commands"
+        },
+        {
+          "namen": [
+            "/querytarget",
+            "querytarget"
+          ],
+          "stufe": "tief",
+          "quelle": "https://minecraft.wiki/w/Commands"
+        },
+        {
+          "namen": [
+            "/spawnitem",
+            "spawnitem"
+          ],
+          "stufe": "tief",
+          "quelle": "https://minecraft.wiki/w/Commands"
+        },
+        {
+          "namen": [
+            "/takepicture",
+            "takepicture"
+          ],
+          "stufe": "tief",
+          "quelle": "https://minecraft.wiki/w/Commands"
+        },
+        {
+          "namen": [
+            "/broadcast",
+            "broadcast"
+          ],
+          "stufe": "tief",
+          "quelle": "https://minecraft.wiki/w/Commands"
+        },
+        {
+          "namen": [
+            "/chunk",
+            "chunk"
+          ],
+          "stufe": "tief",
+          "quelle": "https://minecraft.wiki/w/Commands"
+        },
+        {
+          "namen": [
+            "/home",
+            "home"
+          ],
+          "stufe": "tief",
+          "quelle": "https://minecraft.wiki/w/Commands"
+        },
+        {
+          "namen": [
+            "/placefeature",
+            "placefeature"
+          ],
+          "stufe": "tief",
+          "quelle": "https://minecraft.wiki/w/Commands"
+        },
+        {
+          "namen": [
+            "/setspawn",
+            "setspawn"
+          ],
+          "stufe": "tief",
+          "quelle": "https://minecraft.wiki/w/Commands"
+        },
+        {
+          "namen": [
+            "/solid",
+            "solid"
+          ],
+          "stufe": "tief",
+          "quelle": "https://minecraft.wiki/w/Commands"
+        },
+        {
+          "namen": [
+            "/unban",
+            "unban"
+          ],
+          "stufe": "tief",
+          "quelle": "https://minecraft.wiki/w/Commands"
+        },
+        {
+          "namen": [
+            "/clearfixedinv",
+            "clearfixedinv"
+          ],
+          "stufe": "tief",
+          "quelle": "https://minecraft.wiki/w/Commands"
+        },
+        {
+          "namen": [
+            "/detect",
+            "detect"
+          ],
+          "stufe": "tief",
+          "quelle": "https://minecraft.wiki/w/Commands"
+        },
+        {
+          "namen": [
+            "/executeasself",
+            "executeasself"
+          ],
+          "stufe": "tief",
+          "quelle": "https://minecraft.wiki/w/Commands"
+        },
+        {
+          "namen": [
+            "/mixer",
+            "mixer"
+          ],
+          "stufe": "tief",
+          "quelle": "https://minecraft.wiki/w/Commands"
+        },
+        {
+          "namen": [
+            "/position",
+            "position"
+          ],
+          "stufe": "tief",
+          "quelle": "https://minecraft.wiki/w/Commands"
+        },
+        {
+          "namen": [
+            "/resupply",
+            "resupply"
+          ],
+          "stufe": "tief",
+          "quelle": "https://minecraft.wiki/w/Commands"
+        },
+        {
+          "namen": [
+            "/setfixedinvslot",
+            "setfixedinvslot"
+          ],
+          "stufe": "tief",
+          "quelle": "https://minecraft.wiki/w/Commands"
+        },
+        {
+          "namen": [
+            "/setfixedinvslots",
+            "setfixedinvslots"
+          ],
+          "stufe": "tief",
+          "quelle": "https://minecraft.wiki/w/Commands"
+        },
+        {
+          "namen": [
+            "/transferserver",
+            "transferserver"
+          ],
+          "stufe": "tief",
+          "quelle": "https://minecraft.wiki/w/Commands"
+        },
+        {
+          "namen": [
+            "/videostream",
+            "videostream"
+          ],
+          "stufe": "tief",
+          "quelle": "https://minecraft.wiki/w/Commands"
+        },
+        {
+          "namen": [
+            "/videostreamaction",
+            "videostreamaction"
+          ],
+          "stufe": "tief",
+          "quelle": "https://minecraft.wiki/w/Commands"
+        },
+        {
+          "namen": [
+            "/volumearea",
+            "volumearea"
+          ],
+          "stufe": "tief",
+          "quelle": "https://minecraft.wiki/w/Commands"
+        }
+      ],
+      "aliase": [
+        {
+          "zu": "/whitelist",
+          "namen": [
+            "/allowlist",
+            "allowlist"
+          ]
+        }
+      ],
+      "bedenken": [
+        "Krill-Stufe steht schon bei 7 Einträgen; deshalb sind alle Nachträge als Tiefsee gemeldet, obwohl viele (versteckte/entfernte Bedrock- und Education-Befehle) eigentlich Krill-Niveau hätten.",
+        "Kollisionen der Autokorrektur mit echten Befehlen: „unpublish“ → /publish, „dialogue“ (Bedrock) → /dialog, „event“ (Bedrock) → /effect, „worldbuilder“ (Bedrock) → /worldborder. Nach dem Eintragen landen sie exakt beim richtigen Befehl."
+      ],
+      "notiz": "Vollabgleich mit den Tabellen auf minecraft.wiki/w/Commands (Stand Dez. 2026): Java aktuell (94 Namen inkl. Aliasse) – es fehlten nur die 2026er Neuzugänge /unpublish (26.2), /compute und /posteffect (26.3); /swing, /fetchprofile, /stopwatch, /waypoint, /dialog, /test, /version, /rotate, /transfer waren schon drin. Dazu neu: 9 Java-Debug-Befehle (nur per Debug-Property), alle Bedrock-Befehle, die es in Java nicht gibt (inkl. der neuen Chat-Kanal-Befehle /chat, /global, /local, /party), die versteckten Bedrock/Education-Befehle sowie die aus Java bzw. Bedrock entfernten Befehle (/banip fällt weg: fürs Spiel dasselbe wie /ban-ip). Bewusst weggelassen: /? (reines Satzzeichen), die alten Agent-Einzelbefehle der Education Edition (move, turn, attack, drop … – Allerweltswörter, laut Wiki von /agent abgelöst), die April-Scherz-Befehle (/debugdim, /transform, /vote, /warp) und interne Developer-Befehle. /allowlist ist laut Wiki ein Alias von /whitelist (Bedrock) und deshalb als Alias gemeldet.",
+      "gestrichen": [
+        {
+          "was": "/g",
+          "grund": "ein einzelner Buchstabe ist für das Spiel keine Eingabe"
+        },
+        {
+          "was": "g",
+          "grund": "ein einzelner Buchstabe ist für das Spiel keine Eingabe"
+        },
+        {
+          "was": "/l",
+          "grund": "ein einzelner Buchstabe ist für das Spiel keine Eingabe"
+        },
+        {
+          "was": "l",
+          "grund": "ein einzelner Buchstabe ist für das Spiel keine Eingabe"
+        },
+        {
+          "was": "/p",
+          "grund": "ein einzelner Buchstabe ist für das Spiel keine Eingabe"
+        },
+        {
+          "was": "p",
+          "grund": "ein einzelner Buchstabe ist für das Spiel keine Eingabe"
+        }
+      ]
+    },
+    {
+      "text": "Nenne eine Gamerule.",
+      "quellen": [
+        "https://minecraft.wiki/w/Game_rule",
+        "https://minecraft.wiki/w/Java_Edition_1.21.11",
+        "https://minecraft.wiki/w/Java_Edition_1.21.9"
+      ],
+      "neu": [
+        {
+          "namen": [
+            "spawn_monsters",
+            "spawnMonsters"
+          ],
+          "stufe": "tief",
+          "quelle": "https://minecraft.wiki/w/Game_rule"
+        },
+        {
+          "namen": [
+            "showCoordinates",
+            "Koordinaten anzeigen"
+          ],
+          "stufe": "rar",
+          "quelle": "https://minecraft.wiki/w/Game_rule"
+        },
+        {
+          "namen": [
+            "showDaysPlayed"
+          ],
+          "stufe": "tief",
+          "quelle": "https://minecraft.wiki/w/Game_rule"
+        },
+        {
+          "namen": [
+            "recipesUnlock"
+          ],
+          "stufe": "tief",
+          "quelle": "https://minecraft.wiki/w/Game_rule"
+        },
+        {
+          "namen": [
+            "respawnBlocksExplode"
+          ],
+          "stufe": "tief",
+          "quelle": "https://minecraft.wiki/w/Game_rule"
+        },
+        {
+          "namen": [
+            "showTags"
+          ],
+          "stufe": "tief",
+          "quelle": "https://minecraft.wiki/w/Game_rule"
+        },
+        {
+          "namen": [
+            "showBorderEffect"
+          ],
+          "stufe": "tief",
+          "quelle": "https://minecraft.wiki/w/Game_rule"
+        },
+        {
+          "namen": [
+            "showRecipeMessages"
+          ],
+          "stufe": "tief",
+          "quelle": "https://minecraft.wiki/w/Game_rule"
+        },
+        {
+          "namen": [
+            "functionCommandLimit"
+          ],
+          "stufe": "tief",
+          "quelle": "https://minecraft.wiki/w/Game_rule"
+        },
+        {
+          "namen": [
+            "invisibleArmor"
+          ],
+          "stufe": "tief",
+          "quelle": "https://minecraft.wiki/w/Game_rule"
+        },
+        {
+          "namen": [
+            "spawnChunkRadius",
+            "spawn_chunk_radius"
+          ],
+          "stufe": "tief",
+          "quelle": "https://minecraft.wiki/w/Game_rule"
+        },
+        {
+          "namen": [
+            "max_minecart_speed",
+            "minecartMaxSpeed"
+          ],
+          "stufe": "krill",
+          "quelle": "https://minecraft.wiki/w/Game_rule"
+        },
+        {
+          "namen": [
+            "allowFireTicksAwayFromPlayer"
+          ],
+          "stufe": "krill",
+          "quelle": "https://minecraft.wiki/w/Game_rule"
+        },
+        {
+          "namen": [
+            "gameLoopFunction"
+          ],
+          "stufe": "krill",
+          "quelle": "https://minecraft.wiki/w/Game_rule"
+        }
+      ],
+      "aliase": [
+        {
+          "zu": "locator_bar",
+          "namen": [
+            "playerWaypoints",
+            "useLocatorBar"
+          ]
+        },
+        {
+          "zu": "command_blocks_work",
+          "namen": [
+            "enableCommandBlocks"
+          ]
+        }
+      ],
+      "bedenken": [
+        "„fire_spread_radius_around_player|doFireTick“: doFireTick wurde in Java mit 1.21.11 durch fire_spread_radius_around_player ersetzt, existiert in Bedrock aber weiter als eigene Regel (dofiretick). Als gemeinsamer Eintrag in Ordnung, nur zur Kenntnis.",
+        "Krill wäre nach den Nachträgen bei 8 (5 alt + max_minecart_speed, allowFireTicksAwayFromPlayer, gameLoopFunction)."
+      ],
+      "notiz": "Vollabgleich mit der Tabelle auf minecraft.wiki/w/Game_rule (Stand Dez. 2026, alle Kategorien, Java neu/alt und Bedrock): Alle aktuellen Java-Regeln mit neuem snake_case-Namen und altem camelCase-Namen werden erkannt, ebenso die Bedrock-Schreibweisen. Es fehlten: spawn_monsters (Java 1.21.9), die experimentelle max_minecart_speed, die neun Bedrock-exklusiven Regeln (showCoordinates, showDaysPlayed, recipesUnlock, respawnBlocksExplode, showTags, showBorderEffect, showRecipeMessages, functionCommandLimit, invisibleArmor) sowie die entfernten Java-Regeln spawnChunkRadius (1.20.5–1.21.8), allowFireTicksAwayFromPlayer (1.21.5–1.21.10) und gameLoopFunction (nur 1.12). Bedrock hat mit 26.30 locatorbar durch playerwaypoints ersetzt (als Alias gemeldet). Bewusst weggelassen: entitiesWithPassengersCanUsePortals (gab es nur in 1.21-Snapshots), sendcommandblockfeedback (im Wiki als ungesichert markiert)."
+    },
+    {
+      "text": "Nenne eine Art von Farm, die man in Minecraft bauen kann.",
+      "quellen": [
+        "https://minecraft.wiki/w/Tutorials",
+        "https://de.minecraft.wiki/w/Technik:Farmanlagen",
+        "https://de.minecraft.wiki/w/Anleitungen/Farm_(Begriffskl%C3%A4rung)"
+      ],
+      "neu": [
+        {
+          "namen": [
+            "Spawnerfarm",
+            "Spawner Farm",
+            "Spawner-Dropfarm",
+            "Monster Spawner Trap"
+          ],
+          "stufe": "rar",
+          "quelle": "https://de.minecraft.wiki/w/Technik:Farmanlagen"
+        },
+        {
+          "namen": [
+            "Lavafarm",
+            "Lava Farm",
+            "Lavagenerator"
+          ],
+          "stufe": "rar",
+          "quelle": "https://de.minecraft.wiki/w/Technik:Farmanlagen"
+        },
+        {
+          "namen": [
+            "Feldfruchtfarm",
+            "Getreidefarm",
+            "Crop Farm"
+          ],
+          "stufe": "tief",
+          "quelle": "https://de.minecraft.wiki/w/Technik:Farmanlagen"
+        },
+        {
+          "namen": [
+            "Amethystfarm",
+            "Amethyst Farm"
+          ],
+          "stufe": "tief",
+          "quelle": "https://de.minecraft.wiki/w/Technik:Farmanlagen"
+        },
+        {
+          "namen": [
+            "Eisfarm",
+            "Ice Farm",
+            "Eisgenerator"
+          ],
+          "stufe": "tief",
+          "quelle": "https://de.minecraft.wiki/w/Technik:Farmanlagen"
+        },
+        {
+          "namen": [
+            "Schneefarm",
+            "Snow Farm",
+            "Schneegolemfarm"
+          ],
+          "stufe": "tief",
+          "quelle": "https://minecraft.wiki/w/Tutorials"
+        },
+        {
+          "namen": [
+            "Pulverschneefarm",
+            "Powder Snow Farm"
+          ],
+          "stufe": "tief",
+          "quelle": "https://minecraft.wiki/w/Tutorials"
+        },
+        {
+          "namen": [
+            "Tonfarm",
+            "Clay Farm",
+            "Lehmfarm"
+          ],
+          "stufe": "tief",
+          "quelle": "https://de.minecraft.wiki/w/Technik:Farmanlagen"
+        },
+        {
+          "namen": [
+            "Schlammfarm",
+            "Mud Farm"
+          ],
+          "stufe": "tief",
+          "quelle": "https://de.minecraft.wiki/w/Technik:Farmanlagen"
+        },
+        {
+          "namen": [
+            "Erdfarm",
+            "Dirt Farm"
+          ],
+          "stufe": "tief",
+          "quelle": "https://minecraft.wiki/w/Tutorials"
+        },
+        {
+          "namen": [
+            "Schildkrötenfarm",
+            "Turtle Farm",
+            "Hornschildfarm"
+          ],
+          "stufe": "tief",
+          "quelle": "https://de.minecraft.wiki/w/Technik:Farmanlagen"
+        },
+        {
+          "namen": [
+            "Mooshroomfarm",
+            "Mooshroom Farm",
+            "Pilzkuhfarm"
+          ],
+          "stufe": "tief",
+          "quelle": "https://de.minecraft.wiki/w/Technik:Farmanlagen"
+        },
+        {
+          "namen": [
+            "Tropfblattfarm",
+            "Dripleaf Farm"
+          ],
+          "stufe": "tief",
+          "quelle": "https://de.minecraft.wiki/w/Technik:Farmanlagen"
+        },
+        {
+          "namen": [
+            "Netherpilzfarm",
+            "Riesenpilzfarm",
+            "Huge Fungus Farm",
+            "Nether Tree Farm"
+          ],
+          "stufe": "tief",
+          "quelle": "https://de.minecraft.wiki/w/Technik:Farmanlagen"
+        },
+        {
+          "namen": [
+            "Netherrankenfarm",
+            "Nether Vine Farm"
+          ],
+          "stufe": "tief",
+          "quelle": "https://de.minecraft.wiki/w/Technik:Farmanlagen"
+        },
+        {
+          "namen": [
+            "Rankenfarm",
+            "Lianenfarm",
+            "Vine Farm"
+          ],
+          "stufe": "tief",
+          "quelle": "https://minecraft.wiki/w/Tutorials"
+        },
+        {
+          "namen": [
+            "Harzfarm",
+            "Resin Farm",
+            "Knarzfarm",
+            "Creaking Farm"
+          ],
+          "stufe": "tief",
+          "quelle": "https://minecraft.wiki/w/Tutorials"
+        },
+        {
+          "namen": [
+            "Sculkfarm",
+            "Sculk Farm"
+          ],
+          "stufe": "tief",
+          "quelle": "https://minecraft.wiki/w/Tutorials"
+        },
+        {
+          "namen": [
+            "Wardenfarm",
+            "Warden Farm"
+          ],
+          "stufe": "tief",
+          "quelle": "https://minecraft.wiki/w/Tutorials"
+        },
+        {
+          "namen": [
+            "Kupferfarm",
+            "Copper Farm"
+          ],
+          "stufe": "tief",
+          "quelle": "https://minecraft.wiki/w/Tutorials"
+        },
+        {
+          "namen": [
+            "Froschfarm",
+            "Frog Farm"
+          ],
+          "stufe": "tief",
+          "quelle": "https://minecraft.wiki/w/Tutorials"
+        },
+        {
+          "namen": [
+            "Allayfarm",
+            "Allay Farm"
+          ],
+          "stufe": "tief",
+          "quelle": "https://minecraft.wiki/w/Tutorials"
+        },
+        {
+          "namen": [
+            "Höhlenspinnenfarm",
+            "Cave Spider Farm"
+          ],
+          "stufe": "tief",
+          "quelle": "https://minecraft.wiki/w/Tutorials"
+        },
+        {
+          "namen": [
+            "Enderdrachenfarm",
+            "Ender Dragon Farm",
+            "Drachenfarm"
+          ],
+          "stufe": "tief",
+          "quelle": "https://minecraft.wiki/w/Tutorials"
+        },
+        {
+          "namen": [
+            "Drachenatemfarm",
+            "Dragon's Breath Farm"
+          ],
+          "stufe": "tief",
+          "quelle": "https://minecraft.wiki/w/Tutorials"
+        },
+        {
+          "namen": [
+            "Leuchttintenfischfarm",
+            "Glow Squid Farm"
+          ],
+          "stufe": "tief",
+          "quelle": "https://minecraft.wiki/w/Tutorials"
+        },
+        {
+          "namen": [
+            "Silberfischchenfarm",
+            "Silverfish Farm"
+          ],
+          "stufe": "tief",
+          "quelle": "https://minecraft.wiki/w/Tutorials"
+        },
+        {
+          "namen": [
+            "Zombiedorfbewohnerfarm",
+            "Zombie Villager Farm"
+          ],
+          "stufe": "tief",
+          "quelle": "https://minecraft.wiki/w/Tutorials"
+        },
+        {
+          "namen": [
+            "Witherrosenfarm",
+            "Wither Rose Farm"
+          ],
+          "stufe": "tief",
+          "quelle": "https://minecraft.wiki/w/Tutorials"
+        },
+        {
+          "namen": [
+            "Schallplattenfarm",
+            "Music Disc Farm"
+          ],
+          "stufe": "tief",
+          "quelle": "https://minecraft.wiki/w/Tutorials"
+        },
+        {
+          "namen": [
+            "Seegrasfarm",
+            "Seagrass Farm"
+          ],
+          "stufe": "tief",
+          "quelle": "https://minecraft.wiki/w/Tutorials"
+        },
+        {
+          "namen": [
+            "Leuchtflechtenfarm",
+            "Glow Lichen Farm"
+          ],
+          "stufe": "tief",
+          "quelle": "https://minecraft.wiki/w/Tutorials"
+        },
+        {
+          "namen": [
+            "Azaleenfarm",
+            "Azalea Farm"
+          ],
+          "stufe": "tief",
+          "quelle": "https://minecraft.wiki/w/Tutorials"
+        }
+      ],
+      "aliase": [
+        {
+          "zu": "Mobfarm",
+          "namen": [
+            "Monsterfarm",
+            "Monster Farm",
+            "Monster-Dropfarm",
+            "Mob Grinder"
+          ]
+        },
+        {
+          "zu": "Raidfarm",
+          "namen": [
+            "Überfallfarm"
+          ]
+        },
+        {
+          "zu": "Eisenfarm",
+          "namen": [
+            "Eisengolemfarm",
+            "Iron Golem Farm"
+          ]
+        },
+        {
+          "zu": "Honigfarm",
+          "namen": [
+            "Bienenfarm",
+            "Bee Farm"
+          ]
+        },
+        {
+          "zu": "Dorfbewohnerzucht",
+          "namen": [
+            "Villagerfarm",
+            "Villager Farm"
+          ]
+        },
+        {
+          "zu": "Bruchsteinfarm",
+          "namen": [
+            "Steinfarm",
+            "Stone Farm",
+            "Steingenerator",
+            "Stone Generator",
+            "Bruchsteingenerator"
+          ]
+        },
+        {
+          "zu": "Obsidianfarm",
+          "namen": [
+            "Obsidiangenerator"
+          ]
+        },
+        {
+          "zu": "Basaltfarm",
+          "namen": [
+            "Basaltgenerator"
+          ]
+        },
+        {
+          "zu": "Goldfarm",
+          "namen": [
+            "Zombiepiglinfarm",
+            "Zombified Piglin Farm"
+          ]
+        },
+        {
+          "zu": "Guardianfarm",
+          "namen": [
+            "Wächterfarm",
+            "Prismarinfarm"
+          ]
+        },
+        {
+          "zu": "Baumfarm",
+          "namen": [
+            "Holzstammfarm"
+          ]
+        },
+        {
+          "zu": "Kakaofarm",
+          "namen": [
+            "Kakaobohnenfarm"
+          ]
+        },
+        {
+          "zu": "Beerenfarm",
+          "namen": [
+            "Süßbeerenfarm"
+          ]
+        },
+        {
+          "zu": "Schleimfarm",
+          "namen": [
+            "Schleimballfarm"
+          ]
+        },
+        {
+          "zu": "Lohenfarm",
+          "namen": [
+            "Lohenrutenfarm"
+          ]
+        },
+        {
+          "zu": "Shulkerfarm",
+          "namen": [
+            "Shulkerschalenfarm",
+            "Shulker Shell Farm"
+          ]
+        },
+        {
+          "zu": "Schafsfarm",
+          "namen": [
+            "Schaffarm"
+          ]
+        }
+      ],
+      "bedenken": [
+        "Diese Frage ist besonders anfällig für falsche Tippfehler-Treffer, weil alle Antworten auf „…farm“ enden. Beispiele aus dem Test: „Bienenfarm“ → Eisenfarm (Plankton, gemeint wäre Honigfarm), „Villagerfarm“ → Plündererfarm (gemeint: Dorfbewohnerzucht), „Steinfarm“ → Schweinefarm, „Wardenfarm“/„Katzenfarm“/„Korallenfarm“/„Raketenfarm“ → Karottenfarm, „Witherfarm“ → Hexenfarm, „Glasfarm“ → Ghastfarm (Krill!), „Bone Farm“ → Böenfarm (Krill!), „Sulfur Farm“/„Schnüfflerfarm“ → Shulkerfarm (Krill!), „Kiesfarm“/„Nahrungsfarm“ → XP-Farm, „Brotfarm“/„Dropfarm“/„Crop Farm“ → Eisenfarm. Die oben gemeldeten Einträge und Aliasse beheben die sachlich eindeutigen Fälle; für den Rest wäre eine strengere Tippfehler-Schwelle bei dieser Frage sinnvoll.",
+        "Krill steht schon bei 11 Einträgen (Richtwert 8); alle Nachträge sind deshalb höchstens Tiefsee."
+      ],
+      "notiz": "Abgeglichen mit der Farm-Tutorial-Liste von minecraft.wiki (Tutorials → Farming: Items und Mobs) und der deutschen Übersicht Technik:Farmanlagen (Block- und Kreaturfarmen). 33 fehlende Farmarten gemeldet, darunter Neues seit 1.21: Harz-/Knarzfarm (1.21.4). Deutsche Namen folgen den Technik-Seiten des de-Wikis bzw. den offiziellen Block-/Mobnamen. Bewusst weggelassen, weil ohne Wiki-Beleg als eigene Farmart: Smaragdfarm, Witherfarm/Nethersternfarm, Faden-/Knochen-/Pfeilfarm, Korallenfarm, Feuerwerksfarm; außerdem sehr abseitige Tutorials (Farn, Wurzeln, Seelenerde, Unheilsflasche, Delfin, Skelettpferd, Katzengeschenke, fahrender Händler, Rüstung) und Nicht-Farmen (Handelshalle, TNT-Duper, Wither-Käfig)."
+    }
+  ]
+}

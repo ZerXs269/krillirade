@@ -1,0 +1,562 @@
+{
+  "stand": "2026-12-19",
+  "fragen": [
+    {
+      "text": "Nenne ein Erz.",
+      "quellen": [
+        "https://de.minecraft.wiki/w/Erz",
+        "https://minecraft.wiki/w/Ore"
+      ],
+      "neu": [],
+      "aliase": [
+        {
+          "zu": "Netherquarzerz",
+          "namen": [
+            "Quarzerz",
+            "Quartz Ore"
+          ]
+        },
+        {
+          "zu": "Lapislazulierz",
+          "namen": [
+            "Lapis Ore",
+            "Deepslate Lapis Ore",
+            "Tiefenschiefer-Lapiserz"
+          ]
+        }
+      ],
+      "bedenken": [],
+      "notiz": "Abgeschlossene Menge, vollständig. de.minecraft.wiki/Erz zählt 19 Erzblöcke: 8 Oberwelt-Erze samt Tiefenschiefervarianten, dazu Netherquarzerz, Nethergolderz, Antiker Schrott. Alle 11 Grundformen stehen drin, die Tiefenschiefervarianten sind Aliase. Seit 1.21 kam bis 26.4 kein neues Erz dazu (Versionsseiten 1.21.4 bis 26.4 durchgesehen). Bewusst nicht aufgenommen: Golddurchzogener Schwarzstein (laut minecraft.wiki/Ore ausdrücklich kein Erz), Amethystblock (Mineral, kein Erz), Rubinerz (nie im Spiel). Die Eingabe Quarzerz wird bisher nicht erkannt, daher als Alias gemeldet."
+    },
+    {
+      "text": "Nenne einen Stein- oder Gesteinsblock.",
+      "quellen": [
+        "https://de.minecraft.wiki/w/Vorlage:Navbox-Baublöcke",
+        "https://de.minecraft.wiki/w/Vorlage:Navbox-Naturblöcke",
+        "https://de.minecraft.wiki/w/Block",
+        "https://de.minecraft.wiki/w/Stein_(Begriffsklärung)",
+        "https://minecraft.wiki/w/Stone_(disambiguation)",
+        "https://de.minecraft.wiki/w/Gemeißelter_Seelenschiefer"
+      ],
+      "neu": [
+        {
+          "namen": [
+            "Golddurchzogener Schwarzstein",
+            "Gilded Blackstone"
+          ],
+          "stufe": "tief",
+          "quelle": "https://de.minecraft.wiki/w/Golddurchzogener_Schwarzstein"
+        },
+        {
+          "namen": [
+            "Glatter roter Sandstein",
+            "Smooth Red Sandstone"
+          ],
+          "stufe": "tief",
+          "quelle": "https://de.minecraft.wiki/w/Roter_Sandstein"
+        },
+        {
+          "namen": [
+            "Geschnittener roter Sandstein",
+            "Cut Red Sandstone"
+          ],
+          "stufe": "tief",
+          "quelle": "https://de.minecraft.wiki/w/Roter_Sandstein"
+        },
+        {
+          "namen": [
+            "Schwefelspitze",
+            "Sulfur Spike"
+          ],
+          "stufe": "tief",
+          "quelle": "https://de.minecraft.wiki/w/Schwefelspitze"
+        },
+        {
+          "namen": [
+            "Quarzziegel",
+            "Quartz Bricks"
+          ],
+          "stufe": "tief",
+          "quelle": "https://de.minecraft.wiki/w/Quarzziegel"
+        },
+        {
+          "namen": [
+            "Quarzsäule",
+            "Quartz Pillar"
+          ],
+          "stufe": "tief",
+          "quelle": "https://de.minecraft.wiki/w/Quarzsäule"
+        },
+        {
+          "namen": [
+            "Glatter Quarzblock",
+            "Smooth Quartz Block",
+            "Smooth Quartz",
+            "Glatter Quarz"
+          ],
+          "stufe": "tief",
+          "quelle": "https://de.minecraft.wiki/w/Glatter_Quarzblock"
+        },
+        {
+          "namen": [
+            "Gemeißelter Quarzblock",
+            "Chiseled Quartz Block",
+            "Gemeißelter Quarz"
+          ],
+          "stufe": "tief",
+          "quelle": "https://de.minecraft.wiki/w/Gemeißelter_Quarzblock"
+        }
+      ],
+      "aliase": [
+        {
+          "zu": "Gemeißelter Seelenfels",
+          "namen": [
+            "Gemeißelter Seelenschiefer"
+          ]
+        },
+        {
+          "zu": "Befallener Stein",
+          "namen": [
+            "Befallener Bruchstein",
+            "Infested Cobblestone",
+            "Befallene Steinziegel",
+            "Infested Stone Bricks",
+            "Befallener Tiefenschiefer",
+            "Infested Deepslate",
+            "Befallene bemooste Steinziegel",
+            "Befallene rissige Steinziegel",
+            "Befallene gemeißelte Steinziegel"
+          ]
+        },
+        {
+          "zu": "Netherrack",
+          "namen": [
+            "Netherstein"
+          ]
+        },
+        {
+          "zu": "Bruchstein",
+          "namen": [
+            "Pflasterstein",
+            "Cobble"
+          ]
+        },
+        {
+          "zu": "Bemooster Bruchstein",
+          "namen": [
+            "Moosstein"
+          ]
+        },
+        {
+          "zu": "Polierte Schwarzsteinziegel",
+          "namen": [
+            "Schwarzsteinziegel",
+            "Blackstone Bricks"
+          ]
+        }
+      ],
+      "bedenken": [
+        "Gemeißelter Seelenfels: de.minecraft.wiki führt chiseled_soulshale (26.4) als „Gemeißelter Seelenschiefer“. Die Eingabe „Gemeißelter Seelenschiefer“ wird derzeit auf „Gemeißelter Tiefenschiefer“ autokorrigiert. Mindestens als Alias ergänzen, besser als Anzeigenamen verwenden.",
+        "Krill-Stufe hat bereits 13 Einträge (Richtwert etwa 8); alle Nachträge deshalb als Tiefsee eingestuft."
+      ],
+      "notiz": "Abgeglichen mit den Gesteins-Gruppen der deutschen Navboxen (Baublöcke: Gestein, Schwarzstein, Tiefenschiefer, Tuffstein, Sandstein, Nether, Ende; Naturblöcke: Gestein). Stein-, Tiefenschiefer-, Tuff-, Kalzit-, Zinnober-, Schwefel-, Basalt- und Netherziegel-Familie waren schon vollständig. Es fehlten Golddurchzogener Schwarzstein, zwei rote Sandsteinvarianten und die Schwefelspitze (steht im Wiki neben Spitzem Tropfstein unter Gestein). Die vier Quarzvarianten folgen dem bestehenden Eintrag Quarzblock; wer Quarz nicht als Gestein zählen will, lässt sie weg. Alte deutsche Namen laut Wiki: Netherstein (Netherrack), Pflasterstein (Bruchstein), Moosstein (Bemooster Bruchstein). Befallene Varianten werden derzeit per Wort-Autokorrektur auf Bruchstein, Steinziegel oder Tiefenschiefer gezogen; sauberer als Alias von Befallener Stein. Bewusst weggelassen: Leitstein (laut Wiki Gebrauchsblock), Leuchtstein, Amethystblock und Magmablock (Mineral- bzw. Dekoblöcke), Purpurblock, Keramik/Terrakotta, Erze (eigene Frage), Unsichtbares Grundgestein (Weiterleitung auf Barriere)."
+    },
+    {
+      "text": "Nenne einen Block, der Licht abgibt.",
+      "quellen": [
+        "https://minecraft.wiki/w/Light",
+        "https://de.minecraft.wiki/w/Licht",
+        "https://de.minecraft.wiki/w/Eiskristall",
+        "https://minecraft.wiki/w/Java_Edition_26.4"
+      ],
+      "neu": [
+        {
+          "namen": [
+            "Zaubertisch",
+            "Enchanting Table",
+            "Verzauberungstisch"
+          ],
+          "stufe": "rar",
+          "quelle": "https://de.minecraft.wiki/w/Zaubertisch"
+        },
+        {
+          "namen": [
+            "Eiskristall",
+            "Ice Crystal"
+          ],
+          "stufe": "tief",
+          "quelle": "https://de.minecraft.wiki/w/Eiskristall"
+        },
+        {
+          "namen": [
+            "Gefärbte Fackel",
+            "Farbige Fackel",
+            "Colored Torch",
+            "Blaue Fackel",
+            "Rote Fackel",
+            "Violette Fackel",
+            "Grüne Fackel",
+            "Blue Torch",
+            "Red Torch",
+            "Purple Torch",
+            "Green Torch"
+          ],
+          "stufe": "krill",
+          "quelle": "https://de.minecraft.wiki/w/Gefärbte_Fackel"
+        },
+        {
+          "namen": [
+            "Unterwasserfackel",
+            "Underwater Torch"
+          ],
+          "stufe": "krill",
+          "quelle": "https://de.minecraft.wiki/w/Unterwasserfackel"
+        },
+        {
+          "namen": [
+            "Leuchtender Obsidian",
+            "Glowing Obsidian",
+            "Glühender Obsidian"
+          ],
+          "stufe": "krill",
+          "quelle": "https://de.minecraft.wiki/w/Leuchtender_Obsidian"
+        }
+      ],
+      "aliase": [
+        {
+          "zu": "Leuchtbeeren",
+          "namen": [
+            "Höhlenranken",
+            "Cave Vines"
+          ]
+        },
+        {
+          "zu": "Redstone-Erz",
+          "namen": [
+            "Tiefenschiefer-Redstone-Erz",
+            "Deepslate Redstone Ore"
+          ]
+        },
+        {
+          "zu": "Kuchen mit Kerze",
+          "namen": [
+            "Kerzenkuchen"
+          ]
+        },
+        {
+          "zu": "Kupferleuchte",
+          "namen": [
+            "Kupferlampe"
+          ]
+        }
+      ],
+      "bedenken": [],
+      "notiz": "Zeile für Zeile mit der Tabelle der lichtabgebenden Blöcke auf minecraft.wiki/w/Light abgeglichen (Stand 26.4). Aus der Java-Liste fehlten nur der Zaubertisch (Lichtlevel 7) und der neue Eiskristall (Lichtlevel 4, Eishöhlen, 26.4). Dazu drei Einträge, die es nur in Bedrock/Education gibt: gefärbte Fackeln (blau, rot, violett, grün; Lichtlevel 14), Unterwasserfackel (14) und Leuchtender Obsidian (12, Überbleibsel des Netherreaktors, im Wiki als veraltet markiert, steht aber noch in der Lichttabelle). Damit wären es 8 Krill-Einträge. Kein Licht laut Tabelle und deshalb weggelassen: Knarzherz, Augenblüte, Redstone-Verstärker, Sculk-Kreischer. Die Eingaben Höhlenranken, Kerzenkuchen und Tiefenschiefer-Redstone-Erz werden bisher nicht erkannt."
+    },
+    {
+      "text": "Nenne eine Blume, die man im Spiel findet.",
+      "quellen": [
+        "https://minecraft.wiki/w/Flower",
+        "https://de.minecraft.wiki/w/Blume",
+        "https://de.minecraft.wiki/w/Vorlage:Navbox-Naturblöcke",
+        "https://minecraft.wiki/w/Cherry_Leaves"
+      ],
+      "neu": [],
+      "aliase": [
+        {
+          "zu": "Mohn",
+          "namen": [
+            "Mohnblume"
+          ]
+        },
+        {
+          "zu": "Rosa Blütenblätter",
+          "namen": [
+            "Blütenblätter",
+            "Pinke Blütenblätter"
+          ]
+        },
+        {
+          "zu": "Fackellilie",
+          "namen": [
+            "Fackelblume"
+          ]
+        },
+        {
+          "zu": "Goldener Löwenzahn",
+          "namen": [
+            "Goldlöwenzahn"
+          ]
+        }
+      ],
+      "bedenken": [
+        "Die Eingabe „Mohnblume“ wird per Tippfehler-Korrektur auf Kornblume gezogen statt auf Mohn; deshalb als Alias von Mohn gemeldet. Gleiches passiert mit „Cyan-Blume“ (landet bei Kornblume)."
+      ],
+      "notiz": "Abgeschlossene Menge, jetzt vollständig. minecraft.wiki/w/Flower (Stand 26.4) nennt 17 kleine Blumen, 5 große Blumen und 9 weitere Blöcke mit dem Block-Tag #flowers. Alle kleinen und großen Blumen standen schon drin, auch Goldener Löwenzahn (26.1), Augenblüten, Wildblumen und Kaktusblüte. Von den Tag-Blöcken fehlten Kirschlaub und Mangroven-Keimling. Kirschlaub ist aufgenommen (zählt für Bienen als Blume, trägt sichtbar Blüten, gleiche Grundlage wie der bestehende Eintrag Blühendes Azaleenlaub); wer nur echte Blumen will, lässt es weg. Mangroven-Keimling bewusst weggelassen (Setzling, nur per Tag eine Blume). Ebenfalls weggelassen: Cyan-Blume (nur alte Pocket Edition und Pi Edition, im deutschen Wiki unter Historisch) und Roter Strauch aus 26.3 (Busch, keine Blume). Seit 26.1 kam keine weitere Blume dazu.",
+      "gestrichen": [
+        {
+          "was": "Kirschlaub",
+          "grund": "Laub mit Blüten, keine Blume im Sinn der Frage (nur über das Block-Tag eine)"
+        }
+      ]
+    },
+    {
+      "text": "Nenne einen Block, der beim Rechtsklick ein Menü öffnet.",
+      "quellen": [
+        "https://de.minecraft.wiki/w/Inventar",
+        "https://de.minecraft.wiki/w/Testblock",
+        "https://de.minecraft.wiki/w/Testinstanzblock",
+        "https://minecraft.wiki/w/Java_Edition_1.21.5",
+        "https://minecraft.wiki/w/Java_Edition_1.21.9"
+      ],
+      "neu": [
+        {
+          "namen": [
+            "Testblock",
+            "Test Block"
+          ],
+          "stufe": "krill",
+          "quelle": "https://de.minecraft.wiki/w/Testblock"
+        },
+        {
+          "namen": [
+            "Testinstanzblock",
+            "Test Instance Block"
+          ],
+          "stufe": "krill",
+          "quelle": "https://de.minecraft.wiki/w/Testinstanzblock"
+        },
+        {
+          "namen": [
+            "Labortisch",
+            "Lab Table"
+          ],
+          "stufe": "tief",
+          "quelle": "https://de.minecraft.wiki/w/Labortisch"
+        },
+        {
+          "namen": [
+            "Elementkonstruktor",
+            "Element Constructor"
+          ],
+          "stufe": "krill",
+          "quelle": "https://de.minecraft.wiki/w/Elementkonstruktor"
+        },
+        {
+          "namen": [
+            "Verbindungserzeuger",
+            "Compound Creator"
+          ],
+          "stufe": "krill",
+          "quelle": "https://de.minecraft.wiki/w/Verbindungserzeuger"
+        },
+        {
+          "namen": [
+            "Stoffreduzierer",
+            "Material Reducer",
+            "Materialreduzierer"
+          ],
+          "stufe": "krill",
+          "quelle": "https://de.minecraft.wiki/w/Stoffreduzierer"
+        }
+      ],
+      "aliase": [
+        {
+          "zu": "Zaubertisch",
+          "namen": [
+            "Verzauberungstisch"
+          ]
+        },
+        {
+          "zu": "Truhe",
+          "namen": [
+            "Kiste",
+            "Doppeltruhe",
+            "Große Truhe"
+          ]
+        },
+        {
+          "zu": "Kupfertruhe",
+          "namen": [
+            "Kupferkiste"
+          ]
+        }
+      ],
+      "bedenken": [],
+      "notiz": "Abgeglichen mit den externen Inventaren auf de.minecraft.wiki/w/Inventar: Werkbank, Öfen, Steinsäge, Werker, alle Truhen samt Kupfertruhe, Fass, Shulker-Kiste, Werfer, Spender, Trichter, Braustand, Zaubertisch, Amboss, Schmiedetisch, Schleifstein, Kartentisch, Webstuhl, Leuchtfeuer standen schon drin. Neu seit 1.21: Testblock und Testinstanzblock (1.21.5, nur Java, Menü nur im Kreativmodus mit Operator-Rechten). Die vier Chemie-Blöcke gibt es nur in Bedrock mit Education-Schalter bzw. in Minecraft Education; alle öffnen laut Wiki per Rechtsklick eine Oberfläche. Damit 6 Krill-Einträge. Kein Menü und deshalb weggelassen: Regal (tauscht Gegenstände direkt), Verzierter Krug, Gearbeitetes Bücherregal, Tresor, Bognertisch, Kessel, Komposter. Steinmetz (alter Bedrock-Block) weggelassen, weil sein Inventar entfernt wurde. Die Eingaben Kiste, Doppeltruhe und Verzauberungstisch werden bisher nicht erkannt."
+    },
+    {
+      "text": "Nenne einen Block, den man nur mit Behutsamkeit unverändert abbauen kann.",
+      "quellen": [
+        "https://minecraft.wiki/w/Silk_Touch",
+        "https://de.minecraft.wiki/w/Behutsamkeit",
+        "https://de.minecraft.wiki/w/Brucheis",
+        "https://de.minecraft.wiki/w/Knarzherz",
+        "https://minecraft.wiki/w/Java_Edition_1.21.4",
+        "https://minecraft.wiki/w/Java_Edition_26.4"
+      ],
+      "neu": [
+        {
+          "namen": [
+            "Knarzherz",
+            "Creaking Heart",
+            "Knarrherz"
+          ],
+          "stufe": "tief",
+          "quelle": "https://de.minecraft.wiki/w/Knarzherz"
+        },
+        {
+          "namen": [
+            "Gearbeitetes Bücherregal",
+            "Chiseled Bookshelf",
+            "Gemeißeltes Bücherregal"
+          ],
+          "stufe": "tief",
+          "quelle": "https://de.minecraft.wiki/w/Gearbeitetes_Bücherregal"
+        },
+        {
+          "namen": [
+            "Schneeschicht",
+            "Snow Layer"
+          ],
+          "stufe": "tief",
+          "quelle": "https://de.minecraft.wiki/w/Schnee"
+        },
+        {
+          "namen": [
+            "Bienenstock",
+            "Beehive"
+          ],
+          "stufe": "tief",
+          "quelle": "https://minecraft.wiki/w/Silk_Touch"
+        },
+        {
+          "namen": [
+            "Pilzstiel",
+            "Mushroom Stem",
+            "Riesenpilzstiel"
+          ],
+          "stufe": "tief",
+          "quelle": "https://de.minecraft.wiki/w/Pilzblock"
+        },
+        {
+          "namen": [
+            "Brucheis",
+            "Brittle Ice"
+          ],
+          "stufe": "krill",
+          "quelle": "https://de.minecraft.wiki/w/Brucheis"
+        },
+        {
+          "namen": [
+            "Trampelpfad",
+            "Dirt Path",
+            "Erdpfad",
+            "Grasweg"
+          ],
+          "stufe": "krill",
+          "quelle": "https://minecraft.wiki/w/Silk_Touch"
+        }
+      ],
+      "aliase": [
+        {
+          "zu": "Karmesin-Nezel",
+          "namen": [
+            "Nezel",
+            "Nylium"
+          ]
+        },
+        {
+          "zu": "Roter Pilzblock",
+          "namen": [
+            "Pilzblock",
+            "Mushroom Block"
+          ]
+        },
+        {
+          "zu": "Große Amethystknospe",
+          "namen": [
+            "Amethystknospe",
+            "Amethyst Bud"
+          ]
+        },
+        {
+          "zu": "Diamanterz",
+          "namen": [
+            "Tiefenschiefer-Diamanterz",
+            "Deepslate Diamond Ore"
+          ]
+        },
+        {
+          "zu": "Schneeblock",
+          "namen": [
+            "Schnee",
+            "Snow"
+          ]
+        }
+      ],
+      "bedenken": [
+        "Befallener Stein (Tiefsee) ist laut beiden Wikis falsch: Mit Behutsamkeit fällt die normale Version des Blocks, nicht der befallene Block. In der Behutsamkeits-Tabelle steht er ausdrücklich mit „Nein“.",
+        "Englische Tiefenschiefer-Erznamen landen per Wort-Autokorrektur bei „Tiefenschiefer“ statt beim Erz (z. B. „Deepslate Diamond Ore“). Kein Fehler, aber andere Stufe; Aliase bei den Erzen wären sauberer."
+      ],
+      "notiz": "Abgeglichen mit den Tabellen auf minecraft.wiki/w/Silk_Touch und de.minecraft.wiki/w/Behutsamkeit sowie den Blockseiten der Neuzugänge. Es fehlten: Knarzherz (1.21.4, fällt nur mit Behutsamkeit, sonst Harzklumpen), Gearbeitetes Bücherregal, Schnee als Schicht (sonst Schneebälle), Pilzstiel, besetzter Bienenstock (ohne Behutsamkeit leer, mit Behutsamkeit samt Bienen) und das neue Brucheis aus 26.4 (droppt laut de.minecraft.wiki nur mit Behutsamkeit sich selbst). Trampelpfad gilt nur in Bedrock (in Java auch mit Behutsamkeit nicht erhältlich), deshalb Krill. Damit 8 Krill-Einträge. Bewusst weggelassen, weil es auch ohne Behutsamkeit geht: Laub, Spinnennetz, Hängendes Blassmoos, Trockengras (Schere), Verzierter Krug (von Hand), Golddurchzogener Schwarzstein und Kies (droppen meist sich selbst), Zwirbel- und Trauerranken. Auch mit Behutsamkeit nicht erhältlich: Frosteis, Amethystknospenblock, Verstärkter Tiefenschiefer, Spawner, Ackerboden. Eiszapfen, Eiskristall, Packeisziegel und Schneeziegel brauchen keine Behutsamkeit.",
+      "gestrichen": [
+        {
+          "was": "„Schnee“ als Name der neuen Antwort (die Schneeschicht heißt im Spiel so)",
+          "grund": "„Schnee“ wurde bisher zum Schneeblock (Bruchstein-Stufe) ergänzt und ist eine naheliegende Eingabe; die Schicht steht als „Schneeschicht“ in der Liste, „Schnee“ bleibt Schreibweise des Schneeblocks"
+        }
+      ]
+    },
+    {
+      "text": "Nenne einen Block, den man am schnellsten mit der Schaufel abbaut.",
+      "quellen": [
+        "https://minecraft.wiki/w/Shovel",
+        "https://de.minecraft.wiki/w/Schaufel",
+        "https://de.minecraft.wiki/w/Schneeziegel",
+        "https://de.minecraft.wiki/w/Ton"
+      ],
+      "neu": [],
+      "aliase": [
+        {
+          "zu": "Schneeziegel",
+          "namen": [
+            "Schneeziegelstufe",
+            "Schneeziegeltreppe",
+            "Schneeziegelmauer",
+            "Snow Brick Stairs",
+            "Snow Brick Slab",
+            "Snow Brick Wall"
+          ]
+        },
+        {
+          "zu": "Ton",
+          "namen": [
+            "Tonblock",
+            "Lehm"
+          ]
+        },
+        {
+          "zu": "Erde",
+          "namen": [
+            "Erdblock"
+          ]
+        },
+        {
+          "zu": "Trampelpfad",
+          "namen": [
+            "Graspfad",
+            "Pfad"
+          ]
+        },
+        {
+          "zu": "Schlammige Mangrovenwurzeln",
+          "namen": [
+            "Schlammige Wurzeln"
+          ]
+        }
+      ],
+      "bedenken": [],
+      "notiz": "Abgeschlossene Menge, vollständig. Die Abbautabelle auf minecraft.wiki/w/Shovel (Stand 26.4) nennt: Ton, Grobe Erde, Trockenbeton, Erde, Trampelpfad, Ackerboden, Grasblock, Kies, Schlamm, Schlammige Mangrovenwurzeln, Myzel, Podsol, Roter Sand, Wurzelerde, Sand, Schnee, Schneeblock, Schneeziegel samt Stufe, Treppe und Mauer (neu in 26.4), Seelensand, Seelenerde, Seltsamer Kies, Seltsamer Sand. Alle 22 Grundformen stehen schon drin, nichts Neues. Nur Aliase: die Schneeziegel-Varianten werden bisher nicht erkannt bzw. der englische Name landet bei Schnee; Lehm war laut de.minecraft.wiki zeitweise der offizielle Name von Ton."
+    }
+  ]
+}

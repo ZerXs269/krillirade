@@ -8,9 +8,9 @@ window.K = window.K || {};
   /* ================= WELT ================= */
   { kat: "Welt", text: "Nenne einen Beruf eines Dorfbewohners.", a: `
     Bauer|Farmer|Landwirt; Bibliothekar|Librarian; Metzger|Butcher|Fleischer; Waffenschmied|Weaponsmith ||
-    Panzermacher|Rüstungsschmied|Armorer; Grobschmied|Werkzeugschmied|Toolsmith; Fischer|Fisherman; Schäfer|Shepherd|Hirte; Geistlicher|Kleriker|Priester|Cleric; Kartograf|Cartographer ||
-    Gerber|Lederarbeiter|Leatherworker; Maurer|Steinmetz|Mason; Pfeilmacher|Bogner|Fletcher ||
-    Nichtsnutz|Nitwit ||
+    Panzermacher|Rüstungsschmied|Armorer; Grobschmied|Werkzeugschmied|Toolsmith; Fischer|Fisherman; Schäfer|Shepherd|Hirte; Geistlicher|Kleriker|Priester|Cleric|Priest; Kartograf|Cartographer ||
+    Gerber|Lederarbeiter|Leatherworker; Maurer|Steinmetz|Mason|Stone Mason; Pfeilmacher|Bogner|Fletcher ||
+    Nichtsnutz|Nitwit; Schmied|Blacksmith ||
     Arbeitslos|Arbeitsloser|Unemployed|Ohne Beruf` },
 
   { kat: "Welt", text: "Nenne einen Arbeitsblock, an dem ein Dorfbewohner seinen Beruf bekommt.", a: `
@@ -18,14 +18,14 @@ window.K = window.K || {};
     Fass|Barrel; Schleifstein|Grindstone; Räucherofen|Rauchofen|Smoker; Webstuhl|Loom; Schmiedetisch|Smithing Table ||
     Steinsäge|Steinschneider|Stonecutter; Kartentisch|Cartography Table ||
     Bognertisch|Fletching Table ||
-    Kessel|Cauldron` },
+    Kessel|Cauldron|Wasserkessel|Water Cauldron|Lavakessel` },
 
   { kat: "Welt", text: "Nenne etwas, das man in einer Netherfestung findet.", a: `
     Netherziegel|Nether Bricks; Lohe|Blaze; Netherwarze|Nether Wart; Wither-Skelett|Wither Skeleton; Lava ||
     Netherziegelzaun|Nether Brick Fence; Netherziegeltreppe|Nether Brick Stairs; Seelensand|Soul Sand; Truhe|Chest; Spawner|Monsterspawner|Lohen-Spawner|Blaze Spawner; Lohenrute|Blaze Rod; Magmawürfel|Lavaschleim|Magma Cube; Sattel|Saddle; Diamant|Diamond; Goldbarren|Gold Ingot ||
-    Eisenbarren|Iron Ingot; Obsidian; Feuerzeug|Flint and Steel; Goldschwert|Golden Sword; Goldharnisch|Goldene Brustplatte|Golden Chestplate; Skelett|Skeleton; Zombifizierter Piglin|Zombie Pigman|Schweinezombie|Zombified Piglin; Wither-Skelettschädel|Wither Skeleton Skull; Eiserner Rossharnisch|Eisenpferderüstung|Iron Horse Armor; Goldener Rossharnisch|Goldpferderüstung|Golden Horse Armor ||
+    Eisenbarren|Iron Ingot; Obsidian; Feuerzeug|Flint and Steel; Goldschwert|Golden Sword; Goldharnisch|Goldene Brustplatte|Golden Chestplate; Skelett|Skeleton; Zombifizierter Piglin|Zombie Pigman|Schweinezombie|Zombified Piglin|Zombie Piglin; Wither-Skelettschädel|Wither Skeleton Skull; Eiserner Rossharnisch|Eisenpferderüstung|Iron Horse Armor; Goldener Rossharnisch|Goldpferderüstung|Golden Horse Armor ||
     Diamantener Rossharnisch|Diamantpferderüstung|Diamond Horse Armor ||
-    Rippen-Rüstungsbesatz|Rib Armor Trim|Schmiedevorlage|Smithing Template; Kupferner Rossharnisch|Kupferpferderüstung|Copper Horse Armor` },
+    Rippen-Rüstungsbesatz|Rib Armor Trim|Schmiedevorlage|Smithing Template|Rib|Rüstungsbesatz|Armor Trim; Kupferner Rossharnisch|Kupferpferderüstung|Copper Horse Armor` },
 
   { kat: "Welt", text: "Nenne etwas, das man in einer Antiken Stadt findet.", a: `
     Wärter|Warden; Sculk; Sculk-Kreischer|Sculk-Schreier|Sculk Shrieker; Sculk-Sensor; Tiefenschiefer|Deepslate ||
@@ -42,18 +42,18 @@ window.K = window.K || {};
     Augen-Rüstungsbesatz|Eye Armor Trim|Schmiedevorlage|Smithing Template; Kupferner Rossharnisch|Kupferpferderüstung|Copper Horse Armor` },
 
   { kat: "Welt", text: "Nenne etwas, das man in einer verlassenen Mine findet.", a: `
-    Schiene|Schienen|Rail; Fackel|Torch; Spinnennetz|Cobweb; Holzbretter|Eichenholzbretter|Planks; Güterlore|Lore|Truhenlore|Lore mit Truhe|Minecart ||
-    Höhlenspinne|Cave Spider; Spawner|Monsterspawner; Eichenholzzaun|Zaun|Fence; Eichenstamm|Holzstamm|Oak Log; Truhe|Chest; Brot|Bread; Eisenbarren|Iron Ingot; Kohle|Coal; Redstone-Staub|Redstone; Diamant|Diamond; Lapislazuli; Goldbarren|Gold Ingot; Namensschild|Name Tag ||
-    Eisenkette|Kette|Chain; Antriebsschiene|Powered Rail; Aktivierungsschiene|Activator Rail; Sensorschiene|Detector Rail; Melonenkerne|Melon Seeds; Kürbiskerne|Pumpkin Seeds; Rote-Bete-Samen|Beetroot Seeds; Eisenspitzhacke|Iron Pickaxe; Verzaubertes Buch|Enchanted Book; Goldener Apfel|Golden Apple ||
-    Leuchtbeeren|Glühbeeren|Glow Berries; Schwarzeichenholzbretter|Schwarzeiche|Dark Oak Planks ||
-    Verzauberter goldener Apfel|Notch-Apfel|Enchanted Golden Apple; Schallplatte|Music Disc|Bounce` },
+    Schiene|Schienen|Rail; Fackel|Torch|Wandfackel|Wall Torch; Spinnennetz|Cobweb|Spinnweben|Spinnenweben; Holzbretter|Eichenholzbretter|Planks; Güterlore|Lore|Truhenlore|Lore mit Truhe|Minecart|Minecart with Chest|Chest Minecart ||
+    Höhlenspinne|Cave Spider; Spawner|Monsterspawner; Eichenholzzaun|Zaun|Fence; Eichenstamm|Holzstamm|Oak Log|Eichenholzstamm|Stamm; Truhe|Chest; Brot|Bread; Eisenbarren|Iron Ingot; Kohle|Coal; Redstone-Staub|Redstone; Diamant|Diamond; Lapislazuli|Lapis; Goldbarren|Gold Ingot; Namensschild|Name Tag ||
+    Eisenkette|Kette|Chain; Antriebsschiene|Powered Rail; Aktivierungsschiene|Activator Rail; Sensorschiene|Detector Rail; Melonenkerne|Melon Seeds; Kürbiskerne|Pumpkin Seeds; Rote-Bete-Samen|Beetroot Seeds; Eisenspitzhacke|Iron Pickaxe|Spitzhacke; Verzaubertes Buch|Enchanted Book; Goldener Apfel|Golden Apple|Goldapfel ||
+    Leuchtbeeren|Glühbeeren|Glow Berries; Schwarzeichenholzbretter|Schwarzeiche|Dark Oak Planks; Schwarzeichenholzzaun|Schwarzeichenzaun|Dark Oak Fence ||
+    Verzauberter goldener Apfel|Notch-Apfel|Enchanted Golden Apple|Verzauberter Goldapfel|Notch Apple; Schallplatte|Music Disc|Bounce|Schallplatte Bounce|Music Disc Bounce; Schwarzeichenstamm|Dark Oak Log; Erde|Dirt` },
 
   { kat: "Welt", text: "Nenne etwas, das man mit der Angel fangen kann.", a: `
-    Fisch|Fish; Kabeljau|Roher Kabeljau|Cod; Lachs|Roher Lachs|Salmon; Kugelfisch|Pufferfish; Tropenfisch|Tropical Fish ||
-    Verzaubertes Buch|Enchanted Book; Sattel|Saddle; Namensschild|Name Tag; Bogen|Verzauberter Bogen|Bow; Angel|Angelrute|Verzauberte Angel|Fishing Rod; Knochen|Bone; Leder|Leather; Lederstiefel|Stiefel|Leather Boots; Verrottetes Fleisch|Faules Fleisch|Rotten Flesh ||
-    Stock|Stick; Faden|String; Nautilusschale|Nautilusmuschel|Nautilus Shell; Tintenbeutel|Ink Sac; Schüssel|Bowl; Seerosenblatt|Seerose|Lily Pad ||
-    Wasserflasche|Trank|Water Bottle; Haken|Stolperdrahthaken|Tripwire Hook ||
-    Bambus|Bamboo` },
+    Fisch|Fish|Roher Fisch|Raw Fish; Kabeljau|Roher Kabeljau|Cod; Lachs|Roher Lachs|Salmon; Kugelfisch|Pufferfish; Tropenfisch|Tropical Fish|Clownfisch|Clownfish ||
+    Verzaubertes Buch|Enchanted Book|Buch; Sattel|Saddle; Namensschild|Name Tag; Bogen|Verzauberter Bogen|Bow; Angel|Angelrute|Verzauberte Angel|Fishing Rod; Knochen|Bone; Leder|Leather; Lederstiefel|Stiefel|Leather Boots; Verrottetes Fleisch|Faules Fleisch|Rotten Flesh|Zombiefleisch ||
+    Stock|Stick; Faden|String|Schnur; Nautilusschale|Nautilusmuschel|Nautilus Shell|Nautilus; Tintenbeutel|Ink Sac; Schüssel|Bowl; Seerosenblatt|Seerose|Lily Pad; Trödel|Müll|Junk; Schatz|Schätze|Treasure ||
+    Wasserflasche|Trank|Water Bottle|Flasche; Haken|Stolperdrahthaken|Tripwire Hook ||
+    Bambus|Bamboo; Kakaobohnen|Kakao|Cocoa Beans` },
 
   { kat: "Welt", text: "Nenne etwas, das man in einer Bastionsruine findet.", a: `
     Piglin; Schwarzstein|Blackstone; Goldblock|Block of Gold; Truhe|Chest; Piglin-Barbar|Piglin-Brutalo|Piglin Brute ||
@@ -85,18 +85,18 @@ window.K = window.K || {};
     Shrimple` },
 
   { kat: "Technik", text: "Nenne einen alternativen Minecraft-Client oder Launcher.", a: `
-    LabyMod; Lunar Client|Lunar; Badlion Client|Badlion; Feather Client|Feather ||
-    TLauncher; CurseForge|CurseForge App; Modrinth App|Modrinth; Prism Launcher|Prism; MultiMC; ATLauncher; Technic Launcher|Technic; GDLauncher; SKLauncher; FTB App|Feed the Beast App; PojavLauncher|Pojav; NoRisk Client|NoRisk|NRC|No Risk Client ||
-    Essential; PolyMC; HMCL|Hello Minecraft Launcher; Wurst Client|Wurst; Meteor Client|Meteor; LiquidBounce; Vape; Sigma Client|Sigma ||
-    5zig; Hyperium; Cheatbreaker; Impact Client|Impact; Aristois; Bedrock Launcher ||
-    PCL|Plain Craft Launcher; Shiginima Launcher|Shiginima` },
+    LabyMod|Laby Client|Laby Launcher|Laby|LabyMod Client; Lunar Client|Lunar; Badlion Client|Badlion; Feather Client|Feather|Dawn|Dawn Client ||
+    TLauncher; CurseForge|CurseForge App|Twitch App|Twitch Launcher|Curse Launcher|Curse Client; Modrinth App|Modrinth; Prism Launcher|Prism|Prism Client; MultiMC; ATLauncher; Technic Launcher|Technic|Technic Client; GDLauncher; SKLauncher; FTB App|Feed the Beast App|FTB Launcher|Feed the Beast Launcher|FTB; PojavLauncher|Pojav; NoRisk Client|NoRisk|NRC|No Risk Client|NoRisk Launcher ||
+    Essential; PolyMC; HMCL|Hello Minecraft Launcher|HMCL Launcher; Wurst Client|Wurst|Wurst Launcher; Meteor Client|Meteor; LiquidBounce; Vape|Vape Client|Vape Launcher; Sigma Client|Sigma|Jello; MysteryMod|MysteryMod Client ||
+    5zig|5zig Launcher; Hyperium; Cheatbreaker; Impact Client|Impact; Aristois; Bedrock Launcher; Salwyrr Client|Salwyrr|Salwyrr Launcher; Silent Client|Silent; Soar Client|Soar|Soar Launcher; Cosmic Client|Cosmic; PvPLounge|PvPLounge Client; Tecknix Client|Tecknix|Tecknix Launcher; BatMod|BatMod Client; BlazingPack; Sol Client|Sol Launcher; AxolotlClient; SkyClient; OneClient|OneLauncher|Polyfrost OneClient; MCSR Launcher|MCSR Ranked Launcher; Onix Client|Onix|Onix Launcher; Flarial|Flarial Client|Flarial Launcher; Latite Client|Latite|Latite Launcher; BlockLauncher|MCPELauncher; Toolbox|Toolbox for Minecraft PE|MC Toolbox; Eaglercraft|EaglercraftX|Eaglecraft; Legacy Launcher|TL Legacy; Amethyst|Amethyst Launcher; Zalith Launcher|Zalith|Zalith Launcher 2|Zalith Client; Fold Craft Launcher|FCL; Mojo Launcher; QuestCraft; XMCL|X Minecraft Launcher|XMCL Launcher; Pandora Launcher|Pandora; Helios Launcher|Helios; Betacraft|Betacraft Launcher; VoidLauncher|Voids Wrath Launcher; Team Extreme Launcher|TeamExtreme|Extreme Launcher; Titan Launcher; Freesm Launcher|Freesm; Fjord Launcher|Fjord; Crystal Launcher; Future Client|Future; RusherHack|Rusher; Rise Client|Rise|Rise Launcher; Novoline; KAMI Blue|KAMI; Lambda Client|Lambda|Lambda Launcher; Inertia Client|Inertia|WWE Client; SalHack|SalHack Client|SalHack Launcher; Phobos|Phobos Launcher; Konas|Konas Client|Konas Launcher; Pyro Client|Pyro|Pyro Launcher; Huzuni; Nodus|Nodus Client; Wolfram; SkillClient; Astolfo; Raven B+|Raven B Plus|Raven; Augustus; FDP Client|FDP|FDP Launcher; Doomsday Client|Doomsday ||
+    PCL|Plain Craft Launcher|PCL2|PCL Client|PCL Launcher; Shiginima Launcher|Shiginima; Pixel Client|Pixel Launcher; Minecraft Console Client|MCC; PineconeMC|ElyPrismLauncher; ManyMC; BakaXL; Koks Client|Koks|Koks Launcher` },
 
   { kat: "Technik", text: "Nenne ein Modpack oder einen Mod-Loader.", a: `
-    Forge|Minecraft Forge; Fabric; RLCraft; SkyFactory; All the Mods|ATM|All the Mods 9|ATM 9|All the Mods 10|ATM 10 ||
-    NeoForge; Quilt; Tekkit; Hexxit; Feed the Beast|FTB; Better Minecraft|Better MC; Vault Hunters; Create: Above and Beyond; Prominence|Prominence II; Crazy Craft; StoneBlock; Pixelmon Modpack ||
-    Technic Pack|Technic; Valhelsia; Fabulously Optimized; Enigmatica; Project Ozone; SevTech Ages|SevTech; GregTech: New Horizons|GTNH; Divine Journey; Agrarian Skies; Regrowth; DawnCraft; Medieval MC|Medieval Minecraft; MC Eternal; Craft to Exile; FTB Infinity Evolved|Infinity Evolved; Omnifactory; Nomifactory; FTB Skies ||
-    LiteLoader; Rift; Direwolf20; Voltz; Attack of the B-Team; Blightfall; Yogscast Complete Pack; Dungeons, Dragons and Space Shuttles ||
-    ModLoader|Risugami's ModLoader; Babric` },
+    Forge|Minecraft Forge|FML|Forge Mod Loader|LexForge; Fabric; RLCraft; SkyFactory|SkyFactory 4|SkyFactory 5|SkyFactory 3|SkyFactory One; All the Mods|ATM|All the Mods 9|ATM 9|All the Mods 10|ATM 10|ATM11|All the Mods 11|ATM10 To the Sky|ATM10 Sky|ATM8 ||
+    NeoForge; Quilt; Tekkit|Tekkit Classic|Tekkit Lite|Tekkit Legends|Tekkit 2; Hexxit|Hexxit II|Hexxit 2|Hexxit Updated; Feed the Beast|FTB; Better Minecraft|Better MC|BMC|BMC4|BMC5; Vault Hunters; Create: Above and Beyond; Prominence|Prominence II; Crazy Craft; StoneBlock|FTB StoneBlock 4|StoneBlock 4|StoneBlock 3|StoneBlock 2; Pixelmon Modpack ||
+    Technic Pack|Technic; Valhelsia; Fabulously Optimized; Enigmatica|E2E|Enigmatica 2 Expert|Enigmatica 6|E6; Project Ozone|PO3|Project Ozone 3|PO2; SevTech Ages|SevTech; GregTech: New Horizons|GTNH; Divine Journey; Agrarian Skies; Regrowth; DawnCraft; Medieval MC|Medieval Minecraft; MC Eternal; Craft to Exile; FTB Infinity Evolved|Infinity Evolved; Omnifactory; Nomifactory|Nomi CEu|Nomifactory CEu; FTB Skies; Life in the Woods|Life in the Woods Renaissance|LitW|LitWR; Create Live|Create Live 5|Create Live 3|Create Live 2; Roguelike Adventures and Dungeons|RAD|RAD 2|Roguelike Adventures and Dungeons 2; DeceasedCraft; Cobblemon Modpack|Cobblemon Official Modpack|Offizielles Cobblemon-Modpack; FTB Revelation|Revelation ||
+    LiteLoader; Rift; Direwolf20|FTB Presents Direwolf20|Direwolf20 Pack; Voltz; Attack of the B-Team; Blightfall; Yogscast Complete Pack; Dungeons, Dragons and Space Shuttles; Legacy Fabric; Cursed Walking; Mustard Virus; Cisco's Fantasy Medieval RPG|Cisco's Medieval RPG|Ciscos RPG; Cave Horror Project|Cave Horror Project 1; Cobbleverse; Farming Valley; Forever Stranded; Mineshafts & Monsters|Mineshafts and Monsters; Modern Skyblock|Modern Skyblock 3|Modern Skyblock 2; Life in the Village|Life in the Village 2; Kinda Crazy Craft|Kinda Crazy Craft 2.0; PokeHaan Craft|Pokehaan Craft 2|Pokehaan; Space Astronomy|Space Astronomy 2; World of Dragons; All of Fabric|AOF|All of Fabric 6|AOF6|All of Fabric 5|All of Fabric 3; DarkRPG; Rebirth of the Night|RotN; InsaneCraft; Crash Landing; Engineer's Life|Engineer's Life 2; Volcano Block; FoolCraft|FoolCraft 3; MineColonies Official|MineColonies Modpack; Crackpack|Crackpack 3; Age of Engineering; Ragnamod|Ragnamod VI|Ragnamod V; Antimatter Chemistry; Compact Claustrophobia; GregBlock; Seaopolis; Sky Bees; Blood N Bones|Blood and Bones|Blood N Bones Classic; Create: Astral; Create: Arcane Engineering|Arcane Engineering; Homestead; Society: Sunlit Valley|Sunlit Valley; All the Mons|ATMons; Craftoria; Beyond Depth; TerraFirmaGreg|TerraFirmaGreg-Modern|TFG; SteamPunk|SteamPunk LPS; Fear Nightfall|Fear Nightfall: Remains of Chaos; Monifactory; MeatballCraft; Raspberry Flavoured|Raspberry Flavored; BigChadGuys Plus|BCG+|BCG Plus|BigChadGuys; Simply Optimized; Sodium Plus; Additive; Adrenaline; Tekxit|Tekxit 3|Tekxit 3.14 Pi|Tekxit Pi; Big Dig; Resonant Rise; The MadPack; FTB Ultimate|FTB Ultimate Reloaded|FTB Ultimate Anniversary Edition; FTB Unleashed; FTB Monster; FTB Beyond; FTB Academy; FTB University; FTB Interactions|FTB Interactions Remastered; FTB OceanBlock|OceanBlock|FTB OceanBlock 2|OceanBlock 2; FTB Continuum|FTB Continuum 2; FTB Evolution|FTB Evolution 2; FTB Sky Odyssey|Sky Odyssey; FTB Sky Adventures|Sky Adventures; FTB HermitPack|HermitPack|FTB Presents HermitPack; FTB Horizons|FTB Horizons Daybreaker|Horizons Daybreaker|FTB Horizons III; FTB Lite|FTB Lite 2|FTB Lite 3; FTB Inferno; FTB Genesis; FTB NeoTech; FTB Unstable; FTB Builders Paradise|Builders Paradise|FTB Builders Paradise 2; FTB Mage Quest|Mage Quest; FTB Departed; FTB Trident; FTB Endeavour; FTB Arcanum Institute|Arcanum Institute; FTB Plexiglass Mountain|Plexiglass Mountain; YogCraft|FTB YogCraft|YogCraft Modpack ||
+    ModLoader|Risugami's ModLoader; Babric; Ornithe; Cleanroom Loader|Cleanroom|CleanroomMC; NilLoader; Bevo's Tech Pack; Revenge of the C-Team|C-Team` },
 
   { kat: "Technik", text: "Nenne ein Texturenpaket (Resource Pack) für Minecraft.", a: `
     Faithful; Bare Bones; Vanilla Tweaks ||
@@ -136,10 +136,10 @@ window.K = window.K || {};
 
   { kat: "Community", text: "Nenne einen Kandidaten einer offiziellen Minecraft-Abstimmung (Mob Vote oder Biom-Abstimmung).", a: `
     Hilfsgeist|Allay; Schnüffler|Sniffer; Gürteltier|Armadillo; Kupfergolem|Copper Golem; Leuchttintenfisch|Glühtintenfisch|Glow Squid ||
-    Phantom|Monster of the Air; Glare; Krabbe|Crab; Pinguin|Penguin; Rascal; Tuff Golem; Moobloom|Muhblume|Blumenkuh; Iceologer|Eisologe ||
+    Phantom|Monster of the Air|Monster of the Night Skies|Monster der Nachthimmel; Glare; Krabbe|Crab; Pinguin|Penguin; Rascal; Tuff Golem; Moobloom|Muhblume|Blumenkuh; Iceologer|Eisologe|Eisling ||
     Taiga; Berge|Gebirge|Mountains; Sumpf|Swamp; Tafelberge|Badlands|Mesa; Wüste|Desert ||
-    Savanne|Savanna; Seepocke|Barnacle ||
-    The Great Hunger|Der große Hunger; Wildfire` },
+    Savanne|Savanna; Seepocke|Barnacle|Monster of the Ocean Depths|Monster der Ozeantiefen ||
+    The Great Hunger|Der große Hunger; Wildfire|Hovering Inferno|Schwebendes Inferno|Das Schwebende Inferno` },
 
   { kat: "Community", text: "Nenne eine Person, die an Minecraft mitgewirkt hat (bei Mojang, an der Musik oder an der Grafik).", a: `
     Markus Persson|Notch|Persson; Jens Bergensten|Jeb|Bergensten; Dinnerbone|Nathan Adams; C418|Daniel Rosenfeld|Rosenfeld ||

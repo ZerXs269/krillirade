@@ -1,0 +1,70 @@
+{
+  "stand": "2026-12-19",
+  "fragen": [
+    {
+      "text": "Nenne einen Kandidaten einer offiziellen Minecraft-Abstimmung (Mob Vote oder Biom-Abstimmung).",
+      "quellen": [
+        "https://minecraft.wiki/w/Mob_Vote",
+        "https://de.minecraft.wiki/w/Minecraft_Live",
+        "https://www.4netplayers.com/de/blog/minecraft/minecraft-community-votes-2017-2023-gewinner-verlierer/"
+      ],
+      "neu": [],
+      "aliase": [
+        {
+          "zu": "Phantom",
+          "namen": [
+            "Monster of the Night Skies",
+            "Monster der Nachthimmel",
+            "Das Monster der Nachthimmel"
+          ]
+        },
+        {
+          "zu": "Seepocke",
+          "namen": [
+            "Monster of the Ocean Depths",
+            "Monster der Ozeantiefen",
+            "Das Monster der Ozeantiefen"
+          ]
+        },
+        {
+          "zu": "Wildfire",
+          "namen": [
+            "Hovering Inferno",
+            "The Hovering Inferno",
+            "Schwebendes Inferno",
+            "Das Schwebende Inferno"
+          ]
+        },
+        {
+          "zu": "Iceologer",
+          "namen": [
+            "Eisling"
+          ]
+        }
+      ],
+      "bedenken": [
+        "Phantom: Der Alias „Monster of the Air“ ist nicht der offizielle Abstimmungsname; laut minecraft.wiki hieß der Kandidat „The Monster of the Night Skies“ (de.minecraft.wiki: „Das Monster der Nachthimmel“). Alias kann bleiben, die offiziellen Namen fehlen aber (siehe aliase).",
+        "Iceologer: Der Alias „Eisologe“ ist eine freie Eindeutschung; de.minecraft.wiki (Seite Minecraft Live) nennt den Kandidaten „Eisling“. „Eisling“ wird derzeit nicht erkannt."
+      ],
+      "notiz": "Abgeschlossene Menge geprüft: Mob Votes 2017 (4), 2020 (3), 2021 (3), 2022 (3), 2023 (3) und Biom-Abstimmungen 2018 (Taiga, Wüste, Savanne) und 2019 (Berge, Sumpf, Tafelberge) = 22 Kandidaten, alle 22 stehen bereits drin – es fehlt kein Kandidat. Ergänzt nur Aliase (offizielle Vote-Namen 2017, Mob A–D laut 4netplayers/Wiki-Dateinamen, deutscher Wiki-Name Eisling). Seit 2024 gibt es keine Abstimmung mehr (minecraft.wiki: eingestellt am 9.9.2024; de.minecraft.wiki: bis September 2026 keine). Bewusst NICHT aufgenommen, weil vom Fragetext (Mob Vote oder Biom-Abstimmung) nicht eindeutig gedeckt: (a) die auf minecraft.wiki/w/Mob_Vote erwähnten sonstigen Abstimmungen – China-Umfrage 2018 (Großer Panda als Sieger, China-Alligator, Goldstumpfnase, Weißlippenhirsch, Flussdelfin), Lama gegen Alpaka 2016, Katzen-Wettbewerb 2018 (Jellie, Zach, Coco); (b) die versprochenen Biom-Inhalte (Fuchs, Erdmännchen, Strauß, Termiten, Geier, Frosch, Ziege), die keine Kandidaten waren. Falls gewünscht, wären Panda/Lama/Alpaka/Jellie Tiefsee- bis Krill-Kandidaten.",
+      "gestrichen": [
+        {
+          "was": "Mob A",
+          "grund": "nur Platzhalter-Bezeichnung der Abstimmung 2017, tippt niemand"
+        },
+        {
+          "was": "Mob B",
+          "grund": "nur Platzhalter-Bezeichnung der Abstimmung 2017, tippt niemand"
+        },
+        {
+          "was": "Mob C",
+          "grund": "nur Platzhalter-Bezeichnung der Abstimmung 2017, tippt niemand"
+        },
+        {
+          "was": "Mob D",
+          "grund": "nur Platzhalter-Bezeichnung der Abstimmung 2017, tippt niemand"
+        }
+      ]
+    }
+  ]
+}

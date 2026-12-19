@@ -385,5 +385,49 @@ test("Vermisste Antworten: Meldetext, Link und kaputter Speicher", () => {
   wahr(typeof K.speicherFormate.vermisst === "function", "Format fürs Sichern/Einspielen fehlt");
 });
 
+/* ---------- Autokorrektur: Schreibung vor Lautschrift ---------- */
+test("Tippfehler: bei gleichem Abstand gewinnt die Schreibung, nicht die Lautschrift", () => {
+  // „Mohnblume“ klingt für das Spiel fast wie „Konblume“ und steht weiter vorn – gemeint ist trotzdem die Kornblume
+  gleich(antwort("Nenne eine Blume, die man im Spiel findet", "Konblume"), "Kornblume");
+  gleich(antwort("Nenne eine Blume, die man im Spiel findet", "Mohnblume"), "Mohn");
+  gleich(antwort("Nenne eine Art von Farm", "Sinnenfarm"), "Spinnenfarm");
+  gleich(antwort("Nenne eine Art von Farm", "Schammfarm"), "Schwammfarm");
+  gleich(antwort("Land, das auf „-ien“ endet", "rmenien"), "Armenien");
+});
+
+/* ---------- Recherche-Nachträge (recherche/, eingetragen mit tools/ergaenze.js) ---------- */
+test("Recherche-Nachträge stehen in den Listen und treffen genau", () => {
+  const fs = require("fs"), path = require("path");
+  const wurzel = path.join(__dirname, "..", "recherche");
+  const dateien = fs.readdirSync(wurzel).flatMap(o => fs.statSync(path.join(wurzel, o)).isDirectory()
+    ? fs.readdirSync(path.join(wurzel, o)).filter(d => d.endsWith(".json")).map(d => path.join(wurzel, o, d)) : []);
+  wahr(dateien.length > 0, "keine Recherche-Dateien gefunden");
+  const norm = K._intern.norm;
+  let nNeu = 0, nAlias = 0;
+  dateien.forEach(datei => JSON.parse(fs.readFileSync(datei, "utf8")).fragen.forEach(q => {
+    const f = K.ALLE_FRAGEN.find(x => x.text === q.text);
+    wahr(f, `${path.basename(datei)}: Frage nicht gefunden: ${q.text}`);
+    const genau = (eingabe, soll) => {
+      const r = K.pruefe(f, eingabe);
+      wahr(r.ok && !r.korrigiert && r.eintrag.anzeige === soll, `„${q.text}“: „${eingabe}“ trifft nicht genau „${soll}“`);
+      return r.eintrag;
+    };
+    (q.neu || []).forEach(x => {
+      const e = genau(x.namen[0], x.namen[0]);
+      // Stufe wie gemeldet; nur Krill darf wegen der Obergrenze in der Tiefsee gelandet sein
+      wahr(e.stufe === x.stufe || (x.stufe === "krill" && e.stufe === "tief"), `„${x.namen[0]}“ hat Stufe ${e.stufe} statt ${x.stufe}`);
+      x.namen.slice(1).filter(n => norm(n).length >= 2).forEach(n => genau(n, x.namen[0]));
+      nNeu++;
+    });
+    (q.aliase || []).forEach(a => {
+      const ziel = f.index.get(norm(a.zu));
+      wahr(ziel, `„${q.text}“: Antwort „${a.zu}“ fehlt`);
+      a.namen.filter(n => norm(n).length >= 2).forEach(n => { genau(n, ziel.anzeige); nAlias++; });
+    });
+    wahr(f.eintraege.filter(e => e.stufe === "krill").length <= 13, `„${q.text}“: zu viele Krill-Antworten`);
+  }));
+  wahr(nNeu >= 600 && nAlias >= 500, `zu wenig geprüft: ${nNeu} Antworten, ${nAlias} Schreibweisen`);
+});
+
 console.log(`\n${ok} Tests bestanden, ${kaputt} fehlgeschlagen`);
 process.exit(kaputt ? 1 : 0);
