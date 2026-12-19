@@ -40,7 +40,8 @@ function lade(opt) {
 
   const fehler = [];        // Dateien, die nicht geladen werden konnten
   const dateiVon = new Map(); // "welt:text" -> Datei
-  const dateien = skripte().filter(s => /^js\/(listen|fragen[^/]*|engine|duell)\.js$/.test(s));
+  // Daten, Logik und die Module, deren oberer Teil ohne Browser auskommt (vermisst.js, fischzug.js)
+  const dateien = skripte().filter(s => /^js\/(listen|fragen[^/]*|engine|duell|vermisst|fischzug)\.js$/.test(s));
   for (const datei of dateien) {
     const K = ctx.K || {};
     const vorher = { v: (K.VORLAGEN || []).length, e: (K.EIGENE || []).length, m: (K.MINE_FRAGEN || []).length };

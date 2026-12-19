@@ -213,5 +213,177 @@ test("kaputter Speicher legt Rundenstand und Rangliste nicht lahm", () => {
   wahr(erg.every(p => typeof p.m === "number" && p.m >= 0), "Tiefe muss eine Zahl sein");
 });
 
+/* ---------- Fischzug / Goldrausch (js/fischzug.js) ---------- */
+const b64url = s => Buffer.from(s).toString("base64").replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+
+test("Fischzug: jede Antwort zählt einmal, Tiefe wie im Hauptspiel", () => {
+  speicher.clear();
+  const F = K.fischzug, f = frage("Giftpflanze"), lauf = F.neuerLauf(f);
+  gleich(F.wirf(lauf, "Tollkirsche").art, "neu");
+  gleich(F.wirf(lauf, "tollkirsche").art, "doppelt");
+  gleich(F.wirf(lauf, "Wunderbaum").art, "neu");       // anderer Name für Rizinus
+  gleich(F.wirf(lauf, "Rizinus").art, "doppelt");      // … also schon im Netz
+  gleich(F.wirf(lauf, "").art, "leer");
+  gleich(F.wirf(lauf, "Qwertzuiopü").art, "unbekannt");
+  gleich(lauf.daneben, ["Qwertzuiopü"]);
+  gleich(lauf.funde.map(x => x.anzeige), ["Tollkirsche", "Rizinus"]);
+  gleich(F.meter(lauf), lauf.funde.reduce((sum, x) => sum + K.meter(K.STUFEN[x.stufe].pts), 0));
+  gleich(F.meter(F.neuerLauf(f)), 0);
+});
+test("Fischzug: angenommener Vorschlag zählt als Antwort, nicht als Fehlversuch", () => {
+  const F = K.fischzug, lauf = F.neuerLauf(frage("Nenne einen Dinosaurier"));
+  const r = F.wirf(lauf, "Wolkensaurus");
+  gleich(r.art, "fast");
+  wahr(r.vorschlag && r.vorschlag.anzeige, "Vorschlag fehlt");
+  gleich(lauf.daneben, ["Wolkensaurus"]);
+  const n = F.nimmVorschlag(lauf, r.vorschlag, "Wolkensaurus");
+  gleich([n.art, n.fund.anzeige, n.fund.korrigiert], ["neu", r.vorschlag.anzeige, true]);
+  gleich(lauf.daneben, []);
+  gleich(F.nimmVorschlag(lauf, r.vorschlag, "Wolkensaurus").art, "doppelt");
+});
+test("Fischzug: Rekord und Stand pro Frage", () => {
+  speicher.clear();
+  const F = K.fischzug, f = frage("Giftpflanze");
+  const a = F.neuerLauf(f); F.wirf(a, "Tollkirsche");
+  const i1 = F.verbuche(a);
+  gleich([i1.erste, i1.rekord, i1.vorher, i1.a], [true, false, null, 1]);
+  const b = F.neuerLauf(f); F.wirf(b, "Tollkirsche"); F.wirf(b, "Rizinus");
+  const i2 = F.verbuche(b);
+  gleich([i2.erste, i2.rekord, i2.a, i2.vorher], [false, true, 2, { m: i1.m, a: 1 }]);
+  wahr(i2.m > i1.m);
+  // ein schlechterer Lauf zählt als Runde, überschreibt aber nichts
+  const i3 = F.verbuche(F.neuerLauf(f));
+  gleich([i3.rekord, i3.m, i3.a], [false, 0, 0]);
+  const s = F.stand();
+  gleich(s.meer, { n: 3, m: i2.m, a: 2, q: { [f.id]: [i2.m, 2] } });
+  gleich(s.mine, { n: 0, m: 0, a: 0, q: {} });
+});
+test("Fischzug: Fragenwahl – genug Antworten, zuerst die ungespielten", () => {
+  speicher.clear();
+  const F = K.fischzug;
+  ["meer", "mine"].forEach(w => {
+    for (let i = 0; i < 25; i++) {
+      const f = F.waehleFrage(w, () => i / 25);
+      gleich(f.welt, w);
+      wahr(f.eintraege.length >= 20, `„${f.text}“ hat zu wenig Antworten für 60 Sekunden`);
+    }
+  });
+  // alles bis auf eine Frage schon gespielt: dann kommt genau die dran
+  const kand = K.pool("meer", K.aktuelleVersion("meer")).filter(f => f.eintraege.length >= 40);
+  wahr(kand.length >= 10, "zu wenige große Fragen im Pool");
+  const offen = kand[7], q = {};
+  kand.forEach(f => { if (f !== offen) q[f.id] = [100, 1]; });
+  speicher.set("krilliarde:fischzug", JSON.stringify({ v: 1, meer: { n: 5, m: 100, a: 1, q } }));
+  for (let i = 0; i < 10; i++) gleich(F.waehleFrage("meer", () => i / 10).id, offen.id);
+  // … außer sie lief gerade eben: dann eine andere
+  for (let i = 0; i < 10; i++) wahr(F.waehleFrage("meer", () => i / 10, new Set([offen.id])).id !== offen.id);
+});
+test("Fischzug: was man verpasst hat, sind seltene Antworten, die nicht im Netz sind", () => {
+  const F = K.fischzug, f = frage("Giftpflanze"), lauf = F.neuerLauf(f);
+  f.eintraege.filter(e => e.stufe === "krill").slice(0, 1).forEach(e => F.wirf(lauf, e.anzeige));
+  const v = F.verpasst(lauf, () => 0.5);
+  wahr(v.length > 0 && v.length <= 6);
+  wahr(v.every(e => e.stufe === "krill" || e.stufe === "tief"));
+  wahr(v.every(e => !lauf.gesehen.has(e.nr)), "schon gefangene Antwort als verpasst gezeigt");
+});
+test("Fischzug: Herausforderungs-Link hin und zurück, Schrott fliegt raus", () => {
+  const F = K.fischzug, f = frage("Giftpflanze");
+  const url = F.link({ welt: "meer", frageId: f.id, name: "  Max <b> ", m: 1200, a: 6 });
+  wahr(url.startsWith(K.basisUrl() + "?f="), "Link beginnt nicht mit der Spieladresse");
+  const g = F.liesLink(url.split("?f=")[1]);
+  gleich([g.welt, g.frage.id, g.name, g.m, g.a], ["meer", f.id, "Max <b>", 1200, 6]); // wird beim Anzeigen maskiert
+  const roh = d => F.liesLink(b64url(JSON.stringify(Object.assign({ v: 1, w: "meer", q: f.id, n: "x", m: 100, a: 1 }, d))));
+  wahr(roh({}), "gültiger Link wird abgelehnt");
+  gleich(F.liesLink("%%%"), null);
+  gleich(F.liesLink(b64url("Unsinn")), null);
+  gleich(roh({ v: 2 }), null);               // fremde Version
+  gleich(roh({ w: "mine" }), null);          // Frage gehört in die andere Welt
+  gleich(roh({ w: "luft" }), null);
+  gleich(roh({ q: "<script>" }), null);
+  gleich(roh({ q: "gibtsnicht" }), null);
+  gleich(roh({ m: -5 }), null);
+  gleich(roh({ m: 1e9 }), null);
+  gleich(roh({ m: "100" }), null);
+  gleich(roh({ a: 1.5 }), null);
+  gleich(roh({ n: undefined }).name, "Jemand");
+  wahr(roh({ n: "x".repeat(500) }).name.length <= 20);
+});
+test("Fischzug: kaputter Speicher wird repariert", () => {
+  const F = K.fischzug, leer = { n: 0, m: 0, a: 0, q: {} };
+  gleich(F.saeubere(null), { v: 1, meer: leer, mine: leer });
+  const s = F.saeubere({ meer: { n: "3", m: -4, a: 1e9, q: { abc: [100, 2], "<x>": [1, 1], def: "nö", ghi: [-1, "viel"] } }, mine: "Unsinn" });
+  gleich(s.meer, { n: 3, m: 0, a: 999, q: { abc: [100, 2], ghi: [0, 0] } });
+  gleich(s.mine, leer);
+  speicher.clear();
+  speicher.set("krilliarde:fischzug", "{kaputt");
+  gleich(F.stand(), { v: 1, meer: leer, mine: leer });
+  wahr(typeof K.speicherFormate.fischzug === "function", "Format fürs Sichern/Einspielen fehlt");
+});
+test("Fischzug: beide Welten haben ihre Texte", () => {
+  const F = K.fischzug;
+  gleich([F.texte("meer").name, F.texte("mine").name, F.texte("quatsch").name], ["Fischzug", "Goldrausch", "Fischzug"]);
+  const felder = Object.keys(F.texte("meer")).sort();
+  gleich(Object.keys(F.texte("mine")).sort(), felder);
+});
+
+/* ---------- Vermisste Antworten (js/vermisst.js) ---------- */
+test("Vermisste Antworten: merken, nicht doppelt, wieder entfernen", () => {
+  speicher.clear();
+  const V = K.vermisst, f = frage("Giftpflanze");
+  gleich(V.merke(f, "  Krähenbeerenwurz  "), true);
+  gleich(V.merke(f, "krähenbeerenwurz"), false);   // steht schon drin
+  gleich(V.merke(f, "   "), false);
+  gleich(V.merke(null, "x"), false);
+  wahr(V.gemerkt(f, "KRÄHENBEERENWURZ"));
+  gleich(V.liste().map(x => [x.w, x.q, x.f, x.e]), [["meer", f.id, f.text, "Krähenbeerenwurz"]]);
+  V.merke(f, "Zweitkraut");
+  gleich(V.liste().map(x => x.e), ["Zweitkraut", "Krähenbeerenwurz"]); // neueste zuerst
+  V.entferne(f.id, "krähenbeerenwurz");
+  gleich(V.liste().map(x => x.e), ["Zweitkraut"]);
+  V.merke(f, "x".repeat(300));
+  wahr(V.liste()[0].e.length <= 60, "überlange Eingabe wird nicht gekürzt");
+  V.leere();
+  gleich(V.liste(), []);
+});
+test("Vermisste Antworten: nur echte Fehlversuche werden vorgeschlagen", () => {
+  const V = K.vermisst, f = frage("Giftpflanze");
+  // raus: was die Liste kennt, was am Ende gezählt hat, Einzelbuchstaben
+  gleich(V.kandidaten(f, ["Aaa", "x", "Tollkirsche", "Bbb", "Ccc", "Rizinus"], "Rizinus"), ["Aaa", "Bbb", "Ccc"]);
+  // doppelt Getipptes einmal, höchstens die letzten drei
+  gleich(V.kandidaten(f, ["Aaa", "Bbb", "bbb", "Ccc", "Ddd"], ""), ["bbb", "Ccc", "Ddd"]);
+  gleich(V.kandidaten(f, [], "Rizinus"), []);
+  // Buchstaben-Fragen: was nicht mit dem Buchstaben anfängt, kann gar nicht fehlen
+  const b = K.ALLE_FRAGEN.find(x => x.buchstabe === "B");
+  wahr(b, "Buchstaben-Frage nicht gefunden");
+  gleich(V.kandidaten(b, ["Zzzland", "Bqqqland"], ""), ["Bqqqland"]);
+});
+test("Vermisste Antworten: Meldetext, Link und kaputter Speicher", () => {
+  speicher.clear();
+  const V = K.vermisst, f = frage("Giftpflanze"), g = K.ALLE_FRAGEN.find(x => x.welt === "mine");
+  gleich(V.text(), "");
+  V.merke(f, "Eins"); V.merke(g, "Zwei"); V.merke(f, "Drei");
+  const t = V.text();
+  wahr(t.startsWith("Vermisste Antworten\n"));
+  wahr(t.includes(`[${K.welt("meer").name}] ${f.text}\n- Drei\n- Eins\n`), "Eingaben stehen nicht nach Fragen gruppiert");
+  wahr(t.includes(`[${K.welt("mine").name}] ${g.text}\n- Zwei\n`));
+  const url = V.meldeUrl();
+  wahr(url.startsWith("https://github.com/ZerXs269/krillirade/issues/new?title="));
+  gleich(decodeURIComponent(url.split("&body=")[1]), t);
+  // lange Listen: die Adresse bleibt kurz genug für den Browser
+  for (let i = 0; i < 150; i++) V.merke(f, "Ganz lange vermisste Antwort mit Umläuten äöü Nummer " + i);
+  gleich(V.liste().length, 153);
+  wahr(V.meldeUrl().length < 8000, "Melde-Adresse zu lang: " + V.meldeUrl().length);
+  wahr(decodeURIComponent(V.meldeUrl()).includes("gekürzt"));
+  for (let i = 0; i < 100; i++) V.merke(f, "Noch eine " + i);
+  gleich(V.liste().length, 200);                    // Deckel
+  gleich(V.liste()[0].e, "Noch eine 99");           // die neuesten bleiben
+  // Einspielen fremder Spielstände
+  gleich(V.saeubere("Unsinn"), []);
+  gleich(V.saeubere([null, 5, { w: "x", q: "abc", f: "Frage?", e: " A\nB ", t: "7" }, { q: "<b>", f: "F", e: "x" },
+    { q: "abc", f: "Frage?", e: "a b" }, { q: "abc", f: "", e: "y" }, { w: "mine", q: "abc", f: "Frage?", e: "C" }]),
+    [{ w: "meer", q: "abc", f: "Frage?", e: "A B", t: 7 }, { w: "mine", q: "abc", f: "Frage?", e: "C", t: 0 }]);
+  wahr(typeof K.speicherFormate.vermisst === "function", "Format fürs Sichern/Einspielen fehlt");
+});
+
 console.log(`\n${ok} Tests bestanden, ${kaputt} fehlgeschlagen`);
 process.exit(kaputt ? 1 : 0);

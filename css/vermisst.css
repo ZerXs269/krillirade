@@ -1,0 +1,44 @@
+/* =========================================================================
+   KRILLIARDE – Vermisste Antworten (js/vermisst.js)
+   Kasten nach der Auflösung und die Merkliste im Logbuch.
+   ========================================================================= */
+.vm-box {
+  margin-top: 10px; padding: 8px 10px 10px; text-align: left;
+  background: rgba(0, 0, 0, .22); border: 2px dashed var(--rand);
+}
+.vm-kopf { font-family: var(--ui); font-size: 15px; font-weight: 600; color: var(--mittel); margin-bottom: 6px; }
+.vm-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.vm-chip {
+  display: inline-flex; align-items: center; gap: 8px; max-width: 100%; min-height: 40px; cursor: pointer;
+  padding: 4px 6px 4px 10px; font-family: var(--text); font-size: 15px; font-weight: 700; color: var(--hell); text-align: left;
+  background: rgba(2, 12, 24, .7); border: 2px solid var(--rand);
+}
+.vm-wort { overflow-wrap: anywhere; }
+.vm-tat {
+  flex: none; font-family: var(--ui); font-size: 14px; font-weight: 700; padding: 2px 8px;
+  color: var(--tinte); background: var(--gold); border: 2px solid #020c18;
+}
+.vm-chip:hover { border-color: var(--gold); }
+.vm-chip:focus-visible, .vm-weg:focus-visible, .vm-link:focus-visible { outline: 3px dashed var(--gold); outline-offset: 2px; }
+.vm-chip[aria-pressed="true"] { border-color: #7bd389; }
+.vm-chip[aria-pressed="true"] .vm-tat { background: #7bd389; }
+body[data-welt="mine"] .vm-chip { background: rgba(18, 13, 8, .75); }
+
+/* Liste im Logbuch */
+.vm-logbuch { margin-top: 0; }
+.vm-gruppen { margin: 10px 0 12px; }
+.vm-gruppe { margin-bottom: 8px; padding: 8px 10px; background: rgba(2, 12, 24, .55); border: 2px solid rgba(27, 92, 143, .7); }
+.vm-frage { font-size: 14.5px; font-weight: 700; color: var(--hell); line-height: 1.35; margin-bottom: 4px; }
+.vm-eintraege { list-style: none; padding: 0; margin: 0; }
+dialog .vm-eintraege li {
+  display: flex; align-items: center; justify-content: space-between; gap: 10px; margin: 0; padding: 3px 0;
+  font-size: 15px; border-top: 1px dashed rgba(27, 92, 143, .6);
+}
+.vm-eintraege li span { overflow-wrap: anywhere; }
+.vm-weg {
+  flex: none; width: 34px; height: 34px; cursor: pointer; font-size: 15px; line-height: 1;
+  color: var(--mittel); background: none; border: 2px solid transparent;
+}
+.vm-weg:hover { color: #ff9b9b; border-color: #ff9b9b; }
+.vm-link { display: block; text-decoration: none; }
+.vm-inhalt .btn.link.klein { margin-top: 10px; font-size: 15px; }

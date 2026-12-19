@@ -660,10 +660,12 @@
       "<b>⚔️ Duell:</b> 7 Zufallsfragen nur für eure Runde. Schickt euch nach dem Spielen gegenseitig den Link – jeder Link bringt alle Ergebnisse mit, die der Absender kennt.",
       `<b>♾️ ${esc(tx.endlos)}:</b> Zufallsfragen zum Üben. Zählt fürs Logbuch, nicht für die Tagesrangliste, und wird nicht zwischengespeichert. Per „Freunde herausfordern“ wird daraus ein Duell.`,
       `<b>🎯 Themenrunde:</b> Such dir deine Lieblingsthemen aus und ${tx.imp} nur dort – allein oder als Duell.`,
+      ...(K.fischzug ? [`<b>${K.fischzug.texte(welt).icon} ${K.fischzug.texte(welt).name}:</b> Eine Frage, ${K.fischzug.SEKUNDEN} Sekunden, so viele verschiedene Antworten wie möglich. Jede zählt einmal und bringt so viel wie sonst auch. Dein Ergebnis kannst du als Herausforderung verschicken.`] : []),
       `<b>🗺️ Zonen:</b> Ab 200, 1.000, 4.000 und 6.000 ${mine ? "Blöcken" : "m"} wechselt die Zone, von „${esc(zonen[0].name)}“ bis „${esc(zonen[zonen.length - 1].name)}“. Reine Anzeige – an den Punkten ändert das nichts.`,
       ...(G.ruhig || G.skinSzene ? [] : ["<b>🎬 Szenen:</b> Nach deiner Antwort zeigt eine kurze Szene, wie selten sie war. Keine Geduld? Jede Taste oder ein Tipp überspringt sie."]),
       `<b>🗓️ Archiv:</b> Tag verpasst? Hol ihn nach. Für die <b>🔥 Serie</b> zählt aber nur, wer am selben Tag ${tx.tut}.`,
       "<b>📖 Logbuch:</b> Statistik, Erfolge und deine Sammlung der seltensten Antworten. Dort kannst du auch deinen Spielstand sichern und auf ein anderes Gerät mitnehmen.",
+      ...(K.vermisst ? ["<b>🔎 Antwort vermisst?</b> Kennt das Spiel etwas nicht, das stimmen müsste, tipp nach der Frage auf „merken“. Die Liste steht im Logbuch und lässt sich von dort melden."] : []),
       "<b>🎨 Skins:</b> Panzer, Rakete, Skelett & Co. ändern nur Optik und Sprüche. Die Punkte sind für alle gleich, egal wer welchen Skin spielt."
     ].map(x => `<li>${x}</li>`).join("");
     $("regelnLegende").innerHTML = legendeHTML();
@@ -745,6 +747,8 @@
     welt: () => welt, tagNr: () => tagNr, heute: () => heute, zustand: () => S,
     startseite, geheZuTag, starteTag, starteEndlos, neuesDuell, starteRunde, lobby, setzeWelt, waehleSkin,
     toast, esc, fmt, stufe: st, emojis, summe,
+    setzeTiefe,                                                       // Hintergrund und Skin-Szene auf einen Meterstand stellen
+    teileText,                                                        // Text teilen (Handy) oder kopieren; Rückmeldung landet im übergebenen Element
     hudText,                                                          // HTML der Tiefenanzeige für einen Meterstand
     regieLaeuft: () => regieLaeuft,
     skin: weltId => SK.aktuell(weltId || welt),                       // { id, name, emoji, art: "tiefe" | "weite" | "hoehe", … }

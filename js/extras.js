@@ -44,14 +44,16 @@ window.K = window.K || {};
 
   /* ---------------- 1. Alle Antworten ---------------- */
   // Eine Darstellung für Auflösung und Ergebnis-Seite.
-  // eigene = { anzeige, stufe } oder null (wird hervorgehoben)
+  // eigene = { anzeige, stufe }, eine Liste davon (Fischzug) oder null – wird hervorgehoben
   function antwortenHTML(frage, weltId, eigene) {
     const eintraege = (frage && frage.eintraege) || [];
     const stufen = K.welt(weltId).stufen;
-    let markiert = false; // nur einmal hervorheben, auch wenn die Anzeige doppelt vorkommt
+    const offen = (Array.isArray(eigene) ? eigene : eigene ? [eigene] : []).slice(); // jede nur einmal hervorheben, auch wenn die Anzeige doppelt vorkommt
     const istEigen = e => {
-      if (markiert || !eigene || e.anzeige !== eigene.anzeige || e.stufe !== eigene.stufe) return false;
-      return (markiert = true);
+      const i = offen.findIndex(x => x && e.anzeige === x.anzeige && e.stufe === x.stufe);
+      if (i < 0) return false;
+      offen.splice(i, 1);
+      return true;
     };
     let html = "";
     OBEN_NACH_UNTEN.forEach(stufe => {
@@ -86,7 +88,8 @@ window.K = window.K || {};
     const d = antwortenDlg, n = (frage.eintraege || []).length;
     d.titel.textContent = frage.text;
     let kopf = `<p class="ex-info">${n} Antworten zählen in dieser Frage.`;
-    if (eigene && eigene.anzeige) kopf += ` Deine: <b>${esc(eigene.anzeige)}</b>.`;
+    if (Array.isArray(eigene)) kopf += eigene.length ? ` <b>${eigene.length}</b> davon hattest du (★).` : ` Du hattest keine davon.`;
+    else if (eigene && eigene.anzeige) kopf += ` Deine: <b>${esc(eigene.anzeige)}</b>.`;
     else kopf += ` Du hattest keine Antwort.`;
     kopf += `</p>`;
     d.body.innerHTML = kopf + antwortenHTML(frage, weltId, eigene);
@@ -99,6 +102,8 @@ window.K = window.K || {};
     d.zu.focus();
     zeigeEigene(d.body);
   }
+
+  K.extras = { zeigeAlleAntworten }; // für andere Module (js/fischzug.js)
 
   // In der Auflösung: einklappbar, Inhalt erst beim ersten Aufklappen
   K.an("antwort", d => {

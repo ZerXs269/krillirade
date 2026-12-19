@@ -120,15 +120,18 @@ window.K = window.K || {};
       const kat = String(frage.kat).slice(0, 60);
       if (W.kats[kat] || Object.keys(W.kats).length < 500) W.kats[kat] = (W.kats[kat] || 0) + 1;
     }
-    if ((stufe === "krill" || stufe === "tief") && frage && /^[a-z0-9]{1,16}$/.test(String(frage.id))) {
-      const feld = stufe === "krill" ? "k" : "t";
-      const e = W.sammlung[frage.id] || (W.sammlung[frage.id] = { k: [], t: [] });
-      const n = norm(anzeige);
-      if (n && !e[feld].some(a => norm(a) === n)) {
-        e[feld].push(String(anzeige).slice(0, 120));
-        if (stufe === "krill") zaehlK[welt]++; else zaehlT[welt]++;
-      }
-    }
+    sammle(p, welt, frage, stufe, anzeige);
+  }
+  // seltene Antwort (zwei oberste Stufen) in die Sammlung legen; gibt true zurück, wenn sie neu war
+  function sammle(p, welt, frage, stufe, anzeige) {
+    if ((stufe !== "krill" && stufe !== "tief") || !anzeige || !frage || !/^[a-z0-9]{1,16}$/.test(String(frage.id))) return false;
+    const W = p.welten[welt], feld = stufe === "krill" ? "k" : "t";
+    const e = W.sammlung[frage.id] || (W.sammlung[frage.id] = { k: [], t: [] });
+    const n = norm(anzeige);
+    if (!n || e[feld].some(a => norm(a) === n)) return false;
+    e[feld].push(String(anzeige).slice(0, 120));
+    if (stufe === "krill") zaehlK[welt]++; else zaehlT[welt]++;
+    return true;
   }
 
   // Serie neu berechnen und längste merken
@@ -247,7 +250,16 @@ window.K = window.K || {};
     { id: "nachteule", symbol: "🌙", name: "Nachteule", text: "Beantworte nachts zwischen 0 und 4 Uhr eine Frage.", geheim: true,
       test: (p, c) => c.nacht === true },
     { id: "dreifach", symbol: "🎰", name: "Dreifach-Krill", text: "Finde in einer Runde dreimal die seltenste Stufe.",
-      test: (p, c) => !!(c.runde && c.runde.antworten.filter(a => a.stufe === "krill").length >= 3) }
+      test: (p, c) => !!(c.runde && c.runde.antworten.filter(a => a.stufe === "krill").length >= 3) },
+    // Fischzug / Goldrausch (js/fischzug.js): c.fz = { anzahl, meter, krill, gewonnen }
+    { id: "fz-erster", symbol: "🎣", name: "Petri Heil", text: "Beende deinen ersten Fischzug.",
+      test: (p, c) => !!c.fz },
+    { id: "fz-15", symbol: "🧺", name: "Volles Netz", text: "Hol in einem Fischzug 15 Antworten.",
+      test: (p, c) => !!(c.fz && c.fz.anzahl >= 15) },
+    { id: "fz-krill-3", symbol: "🍤", name: "Krillschwarm", text: "Finde in einem Fischzug dreimal die seltenste Stufe.",
+      test: (p, c) => !!(c.fz && c.fz.krill >= 3) },
+    { id: "fz-leer", symbol: "🥾", name: "Alter Stiefel", text: "Beende einen Fischzug, ohne dass etwas im Netz landet.", geheim: true,
+      test: (p, c) => !!(c.fz && c.fz.anzahl === 0) }
   ];
   const ERFOLG = {}; ERFOLGE.forEach(e => { ERFOLG[e.id] = e; });
 
@@ -273,8 +285,13 @@ window.K = window.K || {};
     "serie-3": (w, tx) => ({ name: "Warm" + tx.getan }),
     "serie-100": (w, tx) => ({ name: "Hundert Tage " + tx.mass }),
     "beide-welten": (w, tx) => ({ name: "Zwei-Welten-" + tx.person }),
-    "blitz": w => ({ text: `Finde eine Antwort der Stufe „${sn(w, "rar")}“ oder besser in unter 4 Sekunden.` })
+    "blitz": w => ({ text: `Finde eine Antwort der Stufe „${sn(w, "rar")}“ oder besser in unter 4 Sekunden.` }),
+    "fz-erster": w => (w === "mine" ? { name: "Glück auf", text: "Beende deinen ersten Goldrausch." } : {}),
+    "fz-15": w => (w === "mine" ? { name: "Volle Lore", text: "Hol in einem Goldrausch 15 Antworten." } : {}),
+    "fz-krill-3": w => ({ text: `Finde in einem ${fzName(w)} dreimal die Stufe „${sn(w, "krill")}“.` }),
+    "fz-leer": w => (w === "mine" ? { name: "Taubes Gestein", text: "Beende einen Goldrausch, ohne dass etwas in der Lore landet." } : {})
   };
+  const fzName = w => (K.fischzug ? K.fischzug.texte(w).name : "Fischzug");
   function zonenErfolg(w, sk, idx, ab) {
     const z = zonenVon(w)[idx], n = ZONEN_NAMEN[w + "/" + sk.art] || ZONEN_NAMEN["meer/tiefe"];
     return { name: n[idx - 3], text: `Erreiche in einer Runde die Zone „${z.name}“ (ab ${zahlM(ab, w)}).` };
@@ -404,6 +421,17 @@ window.K = window.K || {};
 
   K.an("start", d => { zeichneStart(d.welt); });
   K.an("welt", d => { zeichneStart(d.welt); });
+
+  // Fischzug / Goldrausch: zählt nicht in die Rundenstatistik, aber seltene Funde wandern in die Sammlung
+  K.an("fischzug", d => {
+    const p = lade(), welt = gueltigeWelt(d.welt), funde = Array.isArray(d.funde) ? d.funde : [];
+    funde.forEach(f => { if (f && STUFEN.includes(f.stufe)) sammle(p, welt, d.frage, f.stufe, f.anzeige); });
+    // (ein gewonnener Fischzug zählt nicht für „Platz an der Sonne“ – der gehört Duell und Tagesgang)
+    const neu = pruefeErfolge(p, { typ: "fischzug",
+      fz: { anzahl: funde.length, meter: zahl(d.meter), krill: funde.filter(f => f && f.stufe === "krill").length, gewonnen: !!d.gewonnen } });
+    speichere();
+    meldeNeu(null, neu, welt);
+  });
 
   function meldeNeu(runde, neu, welt) {
     if (!neu.length) return;
@@ -548,6 +576,8 @@ window.K = window.K || {};
     if (!dlg.open) { try { dlg.showModal(); } catch (e) { dlg.setAttribute("open", ""); } }
     const t = dlg.querySelector('[role="tab"][aria-selected="true"]');
     if (t) t.focus();
+    // Andockstelle für andere Module (z. B. die Liste vermisster Antworten aus js/vermisst.js)
+    K.melde("logbuch", { host: dlg.querySelector("#lbExtras"), welt: zust.welt });
   }
 
   function baueDialog() {
@@ -592,7 +622,8 @@ window.K = window.K || {};
           </div>
           <div class="lb-meldung" id="lbMeldung" role="status" aria-live="polite"></div>
         </div>
-      </details>`;
+      </details>
+      <div class="lb-extras" id="lbExtras"></div>`;
     document.body.appendChild(dlg);
 
     dlg.querySelector(".lb-zu").addEventListener("click", () => dlg.close());
@@ -892,8 +923,15 @@ window.K = window.K || {};
     return g;
   }
   // gibt den bereinigten Wert zurück oder undefined (Eintrag wird weggelassen)
+  // Andere Module melden ihre Speicher-Schlüssel samt Prüf-Funktion in K.speicherFormate an (js/fischzug.js, js/vermisst.js)
+  const fremdFormat = k => {
+    const name = k.slice("krilliarde:".length), f = K.speicherFormate;
+    return f && Object.prototype.hasOwnProperty.call(f, name) && typeof f[name] === "function" ? f[name] : null;
+  };
   function saeubereWert(k, v) {
     const name = k.slice("krilliarde:".length);
+    const fremd = fremdFormat(k);
+    if (fremd) return fremd(v);
     if (name === "ich") { v = objekt(v); return /^[a-z0-9]{4,16}$/.test(v.id) ? { id: v.id, name: kurz(v.name, 20) } : undefined; }
     if (name === "welt") return v === "meer" || v === "mine" ? v : undefined;
     if (name === "ton") return typeof v === "boolean" ? v : undefined;
@@ -933,7 +971,7 @@ window.K = window.K || {};
       if (summe > MAX_WERT) return nein("Der Spielstand ist zu groß (mehr als etwa 2 MB).");
       let wert;
       try { wert = JSON.parse(v); } catch (e) { return nein("Der Code enthält einen kaputten Eintrag."); }
-      if (!SCHLUESSEL_RE.test(k)) { ignoriert++; continue; }   // unbekannt (z. B. aus einer neueren Version): weglassen
+      if (!SCHLUESSEL_RE.test(k) && !fremdFormat(k)) { ignoriert++; continue; }   // unbekannt (z. B. aus einer neueren Version): weglassen
       const sauber = saeubereWert(k, wert);
       if (sauber === undefined) { ignoriert++; continue; }
       daten[k] = JSON.stringify(sauber);
