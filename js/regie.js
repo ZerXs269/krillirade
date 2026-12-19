@@ -163,6 +163,7 @@
     sz.D = []; for (let j = 0; j < n; j++) sz.D.push((stufe === "krill" ? 260 : 290) + (stufe === "krill" ? 40 : 55) * j);
     sz.Dc = besser ? 0 : (welt === "mine" ? 240 : 260);
     sz.DETACH = 180;
+    sz.tempo = stufe === "krill" ? .8 : .74; // Zeitlupe-Faktor der Szenenzeit: kleiner = ruhiger
     sz.segStart = []; let tt = sz.DETACH; for (let j = 0; j < n; j++) { sz.segStart.push(tt); tt += sz.D[j]; }
     sz.segStart.push(tt);
     sz.tFangEnde = tt + sz.Dc;
@@ -182,13 +183,15 @@
     window.addEventListener("keydown", taste, true);
     window.addEventListener("pointerdown", zeiger, true);
     document.addEventListener("visibilitychange", versteckt);
-    const dies = sz; sz.sicher = setTimeout(() => { if (sz === dies) ende(); }, 6000);
+    const dies = sz; sz.sicher = setTimeout(() => { if (sz === dies) ende(); }, 9000);
     R(0, .5, .022, 520);
     sz.last = performance.now();
     sz.raf = requestAnimationFrame(rahmen);
   }
 
   const plane = (t, f) => sz.ev.push({ t, f });
+  const NACHHALL = 230;  // Szenenzeit, die der Treffer stehen bleibt, bevor die Karte übernimmt
+  const IMPACT = 210;    // ms, die die Impact-Bilder beim Krill stehen
 
   /* ---------- Ablaufplan: die Leiter ---------- */
   function planeLeiter() {
@@ -235,14 +238,14 @@
     });
     sz.tBiss = t0 + 110 + 120;
     plane(sz.tBiss, () => {
-      sz.halt = 60; R(0, .05, .1, 2400); N(240, 0, .1, "square", .05, 90);
+      sz.halt = 90; R(0, .05, .1, 2400); N(240, 0, .1, "square", .05, 90);
       sz.wort.vis = false; sz.wort.getragen = true;
       // das Wort ist weg – nur ein kleiner Gelb-Knall
       zerplatzen(sz.wort.x, sz.wort.y, "#f6d743", .5);
       sz.shake = 5;
     });
     plane(sz.tBiss + 180, () => { N(520, 0, .22, "triangle", .035, 160); });
-    sz.tFangEnde = sz.tBiss + 120;
+    sz.tFangEnde = sz.tBiss + 120 + NACHHALL;
   }
 
   /* ================================================================
@@ -332,7 +335,7 @@
     if (c) { c.fund = true; c.fest = sz.t; }
     sz.wesen = sz.wesen.filter(w => w.typ === "biss" || w.typ === "fisch" && false);
     if (!c) popFund(sz.stufe === "plankton" ? "plankton" : "schwarm", bx, by);
-    sz.halt = k ? 130 : 60;
+    sz.halt = k ? IMPACT : 90;
     sz.shake = k ? 9 : 5;
     G().wackeln(k ? 10 : sz.stufe === "tief" ? 7 : 4);
     // Schnapp-Klang
@@ -343,7 +346,7 @@
       N(1046.5, .08, .35, "square", .035); N(1568, .12, .35, "square", .03); N(2093, .16, .5, "triangle", .03);
       plane(sz.t + 30, () => finale());
     } else {
-      plane(sz.t + 40, () => uebergabe());
+      plane(sz.t + NACHHALL, () => uebergabe());
     }
   }
 
@@ -370,7 +373,7 @@
   function finale() {
     const s = sz;
     sz.dunkelBoost = 1; sz.tFin = sz.t;
-    clearTimeout(sz.sicher); sz.sicher = setTimeout(() => { if (sz === s) ende(); }, 3600); // Notbremse ab hier neu: Finale (höchstens 2 s) plus Übergabe
+    clearTimeout(sz.sicher); sz.sicher = setTimeout(() => { if (sz === s) ende(); }, 4800); // Notbremse ab hier neu: Finale (höchstens 3 s) plus Übergabe
     const x = W / 2, y = H * .34, breite = Math.min(W * .86, 620);
     const z = $("tiefeZahl"), zr = z ? z.getBoundingClientRect() : null;
     const ziel = zr ? { x: zr.left + zr.width / 2, y: zr.top + zr.height / 2 } : { x: W / 2, y: 30 };
@@ -378,13 +381,13 @@
     try {
       if (K.schwarm && typeof K.schwarm.schreibe === "function") {
         sz.schwarmAktiv = true;
-        p = K.schwarm.schreibe("+1.000", { y: H * .34, breite, rein: 520, halten: 650, raus: 600, ziel });
+        p = K.schwarm.schreibe("+1.000", { y: H * .34, breite, rein: 650, halten: 1050, raus: 750, ziel });
       }
     } catch (e) { p = null; }
     if (!p || typeof p.then !== "function") p = eigeneSchrift(x, y, breite, ziel);
     const fertig = () => { if (sz === s) { s.schwarmAktiv = false; uebergabe(); } };
     p.then(fertig, fertig);
-    sz.netz = setTimeout(() => { if (sz === s && s.ueT < 0) { try { if (K.schwarm && K.schwarm.stopp) K.schwarm.stopp(); } catch (e) { /* egal */ } fertig(); } }, 2000);
+    sz.netz = setTimeout(() => { if (sz === s && s.ueT < 0) { try { if (K.schwarm && K.schwarm.stopp) K.schwarm.stopp(); } catch (e) { /* egal */ } fertig(); } }, 2950);
   }
 
   // Ersatz, falls es K.schwarm nicht gibt: Gold-Pixel schießen zur Schrift zusammen
@@ -461,10 +464,10 @@
     sz.fund = { typ: "fund", name: nm, s: m.s, w: m.w, h: m.h, x: W / 2, y: top + 2 * bs, t0: sz.t, nativ: 1, face: 1, spruenge: true, yRuhe: sz.fy + 6 };
     sz.wesen.push(sz.fund);
     const k = sz.stufe === "krill";
-    sz.halt = k ? 130 : 60; sz.shake = k ? 9 : 6; G().wackeln(k ? 10 : sz.stufe === "tief" ? 7 : 4);
+    sz.halt = k ? IMPACT : 90; sz.shake = k ? 9 : 6; G().wackeln(k ? 10 : sz.stufe === "tief" ? 7 : 4);
     R(0, .22, .14, 700); N(220, 0, .2, "square", .06, 70);
     N(LEITER[Math.min(4, sz.n)] * 2, .06, .25, "triangle", .04); if (sz.n >= 2) N(LEITER[Math.min(4, sz.n)] * 3, .12, .3, "square", .025);
-    if (k) { sz.impact = sz.wall; plane(sz.t + 30, () => finale()); } else plane(sz.t + 40, () => uebergabe());
+    if (k) { sz.impact = sz.wall; plane(sz.t + 30, () => finale()); } else plane(sz.t + NACHHALL, () => uebergabe());
     sz.nach = true;
   }
 
@@ -474,7 +477,7 @@
     sz.ueT = 0;
     const kr = $("frageKarte").getBoundingClientRect();
     sz.kz = { x: kr.left + kr.width / 2, y: kr.top + kr.height / 2 };
-    sz.ueDauer = sz.besser ? 130 : 170;
+    sz.ueDauer = sz.besser ? 160 : 200;
     // letzter Stand des Zählers (falls noch nicht ganz oben)
     setzeMeter(sz.mNach);
   }
@@ -494,7 +497,7 @@
     const s = sz;
     let wall = Math.min(64, Math.max(0, now - s.last)); s.last = now;
     s.wall += wall;
-    let dt = wall;
+    let dt = wall * (s.tempo || 1);
     if (s.halt > 0) { s.halt -= wall; dt = 0; }
     try {
       if (document.hidden || $("spiel").classList.contains("versteckt")) return ende();
@@ -612,7 +615,7 @@
       cx.rect(s.hud.left - 4, s.hud.top - 2, s.hud.width + 8, s.hud.height + 4);
       cx.clip("evenodd");
     }
-    if (s.impact != null && s.wall - s.impact < 130) { impactFrame(s.wall - s.impact); cx.restore(); return; }
+    if (s.impact != null && s.wall - s.impact < IMPACT) { impactFrame((s.wall - s.impact) * 130 / IMPACT); cx.restore(); return; }
     if (s.shake) cx.translate(Math.round(rnd(-s.shake, s.shake)), Math.round(rnd(-s.shake, s.shake)));
     const ueP = s.ueT >= 0 ? kl(s.ueT / s.ueDauer, 0, 1) : 0;
     cx.globalAlpha = 1 - ueP;
@@ -730,7 +733,7 @@
 
   function zeichneWesen(fundPass, ueP) {
     const s = sz, fin = s.tFin != null, f = fin ? aus((s.t - s.tFin) / 320) : 0;
-    const nick = fin ? (() => { const n = s.t - s.tFin - 1170; return n > 0 && n < 260 ? Math.sin(Math.PI * n / 260) * 14 : 0; })() : 0;
+    const nick = fin ? (() => { const n = s.t - s.tFin - 1360; return n > 0 && n < 260 ? Math.sin(Math.PI * n / 260) * 14 : 0; })() : 0;
     const grossF = s.mobil ? 1.6 : 2;
     for (const c of s.wesen) {
       const istFund = c === s.fund || (c.typ === "biss" && c.fund);

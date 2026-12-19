@@ -174,7 +174,7 @@ html:has(dialog.ex-dialog[open]) { overflow: hidden; }
 .ex-frage { position: absolute; left: 0; top: 2px; font: 600 12px/1.2 var(--ui); color: var(--gold); letter-spacing: 0; }
 .ex-renn .ex-punkt, .ex-renn .ex-label, .ex-renn .ex-conn { visibility: hidden; }
 .rn-buehne { position: absolute; inset: 0; pointer-events: none; z-index: 3; overflow: hidden; }
-.rn-tok { position: absolute; top: 0; width: 0; height: 0; transition: transform .42s cubic-bezier(.34,1.56,.64,1), left .36s ease-in-out; will-change: transform; }
+.rn-tok { position: absolute; top: 0; width: 0; height: 0; transition: transform .56s cubic-bezier(.34,1.56,.64,1), left .46s ease-in-out; will-change: transform; }
 .rn-in { position: absolute; left: 0; top: 0; }
 .rn-dot { position: absolute; left: -5px; top: -5px; width: 10px; height: 10px; background: var(--c); border: 2px solid #020c18; box-sizing: border-box; }
 .rn-tok.ich .rn-dot { left: -7px; top: -7px; width: 14px; height: 14px; }
@@ -203,7 +203,7 @@ body[data-welt="mine"] .rn-nm, body[data-welt="mine"] .rn-z { background: rgba(1
 @keyframes rn-blitz { 0%, 100% { background: var(--c); } 50% { background: #fff; } }
 .rn-tok.rn-sieg .rn-in { animation: rn-puls .3s ease-in-out 3; }
 @keyframes rn-puls { 50% { transform: scale(1.5); } }
-.rn-krone { position: absolute; top: 0; width: 0; height: 0; transition: transform .42s cubic-bezier(.34,1.56,.64,1), left .42s ease-in-out, opacity .2s; }
+.rn-krone { position: absolute; top: 0; width: 0; height: 0; transition: transform .56s cubic-bezier(.34,1.56,.64,1), left .56s ease-in-out, opacity .2s; }
 .rn-krone span { position: absolute; left: -9px; top: 0; font-size: 16px; line-height: 1; }
 .rn-krone.hops span { animation: rn-hop .45s ease-out; }
 @keyframes rn-hop { 40% { transform: translateY(-14px) rotate(-12deg); } 100% { transform: translateY(0); } }

@@ -888,7 +888,7 @@ window.K = window.K || {};
   // Nach Meer: Fluten (Wasser steigt mit Wellenkrone, löst sich gerastert von unten nach oben auf).
   // In die Mine: Zumauern (Blockreihen krachen herunter, die Mauer bricht von der Mitte her auf).
   // Das Ziel steht in der Farbe (spiel.js: Mine #1c140c, Meer #03162b); sonst zählt die andere Welt als Ziel.
-  const WECHSEL_ZU = 400, WECHSEL_AUF = 480;
+  const WECHSEL_ZU = 520, WECHSEL_AUF = 660;
   G.ueberblende = function (farbe, mitte) {
     if (G.ruhig) { mitte(); return; }
     const alt = szene.wechsel;

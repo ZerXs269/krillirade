@@ -422,7 +422,7 @@ window.K = window.K || {};
   }
 
   /* ---------------- 5. Replay-Rennen ---------------- */
-  const TAKT = 560, BEWEGUNG = 420;
+  const TAKT = 780, BEWEGUNG = 560;
   const FARBEN = ["#ff7a7a", "#6bd5ff", "#9dff6b", "#ff9de0", "#ffb86b", "#b69bff"];
   const NOTEN = [392, 440, 494, 523.25, 587.33, 659.25, 783.99];
   const klammer = y => Math.min(HOEHE - 8, Math.max(8, y));
