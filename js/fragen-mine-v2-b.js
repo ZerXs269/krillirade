@@ -86,7 +86,7 @@ window.K = window.K || {};
 
   { kat: "Technik", text: "Nenne einen alternativen Minecraft-Client oder Launcher.", a: `
     LabyMod; Lunar Client|Lunar; Badlion Client|Badlion; Feather Client|Feather ||
-    TLauncher; CurseForge|CurseForge App; Modrinth App|Modrinth; Prism Launcher|Prism; MultiMC; ATLauncher; Technic Launcher|Technic; GDLauncher; SKLauncher; FTB App|Feed the Beast App; PojavLauncher|Pojav ||
+    TLauncher; CurseForge|CurseForge App; Modrinth App|Modrinth; Prism Launcher|Prism; MultiMC; ATLauncher; Technic Launcher|Technic; GDLauncher; SKLauncher; FTB App|Feed the Beast App; PojavLauncher|Pojav; NoRisk Client|NoRisk|NRC|No Risk Client ||
     Essential; PolyMC; HMCL|Hello Minecraft Launcher; Wurst Client|Wurst; Meteor Client|Meteor; LiquidBounce; Vape; Sigma Client|Sigma ||
     5zig; Hyperium; Cheatbreaker; Impact Client|Impact; Aristois; Bedrock Launcher ||
     PCL|Plain Craft Launcher; Shiginima Launcher|Shiginima` },

@@ -202,6 +202,8 @@ Spieler schon gesehen haben. Dann die Änderung zurücknehmen, nicht den Test an
 
 ## Aufbau für Bastler
 
+> **Offene Baustelle:** Die Antwortlisten sind ohne Recherche entstanden und haben Lücken – was zu tun ist, steht in [`RECHERCHE.md`](RECHERCHE.md).
+
 | Datei | Aufgabe |
 |---|---|
 | `js/listen.js`, `js/fragen*.js` | Daten: Listen und Fragen |
