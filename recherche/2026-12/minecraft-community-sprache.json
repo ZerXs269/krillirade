@@ -1,0 +1,1583 @@
+{
+  "stand": "2026-12-21",
+  "fragen": [
+    {
+      "text": "Nenne einen Begriff aus der Minecraft-Community-Sprache.",
+      "quellen": [
+        "https://2b2t.miraheze.org/wiki/Terminology",
+        "https://ayocraft.de/regeln",
+        "https://de.minecraft.wiki/w/Handwerk",
+        "https://de.minecraft.wiki/w/Mehrspieler",
+        "https://de.minecraft.wiki/w/Verzauberter_goldener_Apfel",
+        "https://de.wikipedia.org/wiki/Computerspieler-Jargon",
+        "https://guildorder.com/de/games/minecraft/wiki/terminology",
+        "https://gurugamer.com/pc-console/how-to-play-bed-wars-in-minecraft-1-19-20841",
+        "https://howto.timolia.de/games/1vs1/",
+        "https://howto.timolia.de/general/bans/",
+        "https://howto.timolia.de/rules/games/",
+        "https://howto.timolia.de/rules/mods/",
+        "https://minecraft-server-lists.com/pages/glossary",
+        "https://minecraft.wiki/w/Tutorial:Game_terms",
+        "https://minecraft.wiki/w/Tutorial:Multiplayer_survival",
+        "https://minecraft.wiki/w/Tutorial:PvP_(Bedrock_Edition)",
+        "https://minecraft.wiki/w/Tutorial:PvP_(Java_Edition)",
+        "https://mineguard.pro/de/blog/lifesteal-smp-server-setup-guide",
+        "https://minehaus.gitbook.io/minehaus/tips-and-tricks/gamer-talk",
+        "https://minerank.com/pages/glossary",
+        "https://pika-network.net/threads/bedwars-glossary.577344/",
+        "https://pvptiers.gitbook.io/pvptiers-whitepaper/tier-list/summary",
+        "https://support-a0aabdc2.pika-network.net/articles/hacks-explained",
+        "https://support.pika-network.net/articles/screenshare-info",
+        "https://westeroscraft.com/docs/building/fundamentals/gradients",
+        "https://wiki.griefergames.net/allgemein/allgemein/regelwerk",
+        "https://wiki.griefergames.net/allgemein/allgemein/scamming",
+        "https://wiki.mixelpixel.net/regelwerk",
+        "https://wisehosting.com/glossary/hacked-client",
+        "https://www.g-portal.com/wiki/de/smp-minecraft-bedeutung-und-unterscheidungen/",
+        "https://www.landania.net/wiki/citybuild/citybuild",
+        "https://www.landania.net/wiki/citybuild/citybuild/middleman-mm-definition-und-funktion",
+        "https://www.lunarclient.com/news/the-ultimate-minecraft-bridging-guide-with-lunar-client",
+        "https://www.netzwelt.de/abkuerzung/180746-bedeutet-craften-bedeutung-verwendung.html",
+        "https://www.4netplayers.com/de/blog/minecraft/minecraft-flugmaschinen-transport-farmen-tnt/",
+        "https://www.shulkr.com/en/schematics/Zs8FLWtkggDW",
+        "https://hypixel.minecraft.wiki/w/Bed_Wars"
+      ],
+      "neu": [
+        {
+          "namen": [
+            "GG",
+            "Good Game"
+          ],
+          "stufe": "schwarm",
+          "quelle": "https://minecraft.wiki/w/Tutorial:Game_terms",
+          "beleg": "Glossar: GG = good game, oft mit EZ zusammen"
+        },
+        {
+          "namen": [
+            "OP",
+            "Overpowered"
+          ],
+          "stufe": "schwarm",
+          "quelle": "https://minecraft.wiki/w/Tutorial:Game_terms",
+          "beleg": "Glossar: OP u.a. fuer overpowered; Minehaus erklaert OP ebenso"
+        },
+        {
+          "namen": [
+            "EZ",
+            "Easy",
+            "GG EZ"
+          ],
+          "stufe": "rar",
+          "quelle": "https://minecraft.wiki/w/Tutorial:Game_terms",
+          "beleg": "Glossar: EZ = easy, Spott ueber das Koennen nach Runden"
+        },
+        {
+          "namen": [
+            "Vanilla",
+            "Vanilla Minecraft"
+          ],
+          "stufe": "schwarm",
+          "quelle": "https://guildorder.com/de/games/minecraft/wiki/terminology",
+          "beleg": "Vanilla = unveraendertes Spiel ohne Mods/Plugins"
+        },
+        {
+          "namen": [
+            "SMP",
+            "Survival Multiplayer",
+            "SMP Server"
+          ],
+          "stufe": "schwarm",
+          "quelle": "https://de.minecraft.wiki/w/Mehrspieler",
+          "beleg": "de-Wiki: SMP (Survival Multiplayer) als Servertyp"
+        },
+        {
+          "namen": [
+            "Base",
+            "Basis"
+          ],
+          "stufe": "rar",
+          "quelle": "https://minecraft.wiki/w/Tutorial:Game_terms",
+          "beleg": "Glossar: base = Zuhause des Spielers mit Lager und Werkstationen"
+        },
+        {
+          "namen": [
+            "Stack",
+            "Stacks",
+            "Stacken"
+          ],
+          "stufe": "rar",
+          "quelle": "https://minehaus.gitbook.io/minehaus/tips-and-tricks/gamer-talk",
+          "beleg": "Stack = voller Inventarslot, meist 64 Items"
+        },
+        {
+          "namen": [
+            "Dias",
+            "Dia"
+          ],
+          "stufe": "rar",
+          "quelle": "https://gurugamer.com/pc-console/how-to-play-bed-wars-in-minecraft-1-19-20841",
+          "beleg": "Slangliste: Dias = Kurzform fuer Diamanten; auch MWT (dim/dia)"
+        },
+        {
+          "namen": [
+            "Full Dia",
+            "Full Netherite",
+            "Full Neth",
+            "Full Iron"
+          ],
+          "stufe": "rar",
+          "quelle": "https://minecraft.wiki/w/Tutorial:Game_terms",
+          "beleg": "Glossar: full netherite/diamond/iron = kompletter Ruestungssatz"
+        },
+        {
+          "namen": [
+            "Pro",
+            "Pro Gamer"
+          ],
+          "stufe": "rar",
+          "quelle": "https://minecraft.wiki/w/Tutorial:Game_terms",
+          "beleg": "Glossar: pro = starker Spieler, Gegenteil von Noob"
+        },
+        {
+          "namen": [
+            "Cobble"
+          ],
+          "stufe": "tief",
+          "quelle": "https://minecraft.wiki/w/Tutorial:Game_terms",
+          "beleg": "Glossar: cobble = Kurzform fuer Cobblestone"
+        },
+        {
+          "namen": [
+            "Obby"
+          ],
+          "stufe": "tief",
+          "quelle": "https://minecraft.wiki/w/Tutorial:Game_terms",
+          "beleg": "Glossar: obby = Obsidian oder Hindernisparcours"
+        },
+        {
+          "namen": [
+            "E-Chest"
+          ],
+          "stufe": "tief",
+          "quelle": "https://minecraft.wiki/w/Tutorial:Game_terms",
+          "beleg": "Glossar: e-chest = Kurzform fuer Ender Chest"
+        },
+        {
+          "namen": [
+            "Dub"
+          ],
+          "stufe": "tief",
+          "quelle": "https://minecraft.wiki/w/Tutorial:Game_terms",
+          "beleg": "Glossar: dub = Doppeltruhe"
+        },
+        {
+          "namen": [
+            "Coords",
+            "Koords",
+            "Cords",
+            "Koordinaten"
+          ],
+          "stufe": "tief",
+          "quelle": "https://guildorder.com/de/games/minecraft/wiki/terminology",
+          "beleg": "Coords = XYZ-Angaben, die Spieler teilen"
+        },
+        {
+          "namen": [
+            "Caving"
+          ],
+          "stufe": "tief",
+          "quelle": "https://minehaus.gitbook.io/minehaus/tips-and-tricks/gamer-talk",
+          "beleg": "Caving = Hoehlen erkunden, um Ressourcen zu sammeln"
+        },
+        {
+          "namen": [
+            "Droppen",
+            "Drop",
+            "Drops"
+          ],
+          "stufe": "rar",
+          "quelle": "https://minehaus.gitbook.io/minehaus/tips-and-tricks/gamer-talk",
+          "beleg": "Drops = Items, die man meist von getoeteten Mobs bekommt; DEW: droppen"
+        },
+        {
+          "namen": [
+            "Toxic",
+            "Toxisch"
+          ],
+          "stufe": "rar",
+          "quelle": "https://minehaus.gitbook.io/minehaus/tips-and-tricks/gamer-talk",
+          "beleg": "Toxic = negatives Verhalten bzw. Spieler, die es zeigen"
+        },
+        {
+          "namen": [
+            "Cooldown",
+            "Abklingzeit"
+          ],
+          "stufe": "tief",
+          "quelle": "https://minehaus.gitbook.io/minehaus/tips-and-tricks/gamer-talk",
+          "beleg": "Cooldown = Wartezeit vor erneuter Nutzung"
+        },
+        {
+          "namen": [
+            "Ping"
+          ],
+          "stufe": "rar",
+          "quelle": "https://minehaus.gitbook.io/minehaus/tips-and-tricks/gamer-talk",
+          "beleg": "Ping = Laufzeit der Daten zum Spielserver"
+        },
+        {
+          "namen": [
+            "TPS",
+            "Ticks pro Sekunde",
+            "Ticks per Second"
+          ],
+          "stufe": "tief",
+          "quelle": "https://minecraft.wiki/w/Tutorial:Game_terms",
+          "beleg": "Glossar: TPS = Ticks pro Sekunde, unter 20 heisst Lag"
+        },
+        {
+          "namen": [
+            "PvE",
+            "Player vs Environment"
+          ],
+          "stufe": "tief",
+          "quelle": "https://minehaus.gitbook.io/minehaus/tips-and-tricks/gamer-talk",
+          "beleg": "PvE = Herausforderungen durch das Spiel statt durch Spieler"
+        },
+        {
+          "namen": [
+            "Relog",
+            "Reloggen",
+            "Rejoin",
+            "Rejoinen"
+          ],
+          "stufe": "tief",
+          "quelle": "https://minecraft.wiki/w/Tutorial:Game_terms",
+          "beleg": "Glossar: relog/rejoin = raus und wieder rein, um Fehler zu beheben"
+        },
+        {
+          "namen": [
+            "Shiften",
+            "Shifting",
+            "Sneaken",
+            "Sneak"
+          ],
+          "stufe": "rar",
+          "quelle": "https://minecraft.wiki/w/Tutorial:Game_terms",
+          "beleg": "Glossar: shifting = Ducken ueber die Shift-Taste"
+        },
+        {
+          "namen": [
+            "Spam",
+            "Spammen",
+            "Spamming"
+          ],
+          "stufe": "rar",
+          "quelle": "https://wiki.mixelpixel.net/regelwerk",
+          "beleg": "Regelwerk: Spam = gehaeufte gleiche Nachrichten; MWT spam/spam clicking"
+        },
+        {
+          "namen": [
+            "Nerfen",
+            "Nerf",
+            "Generft"
+          ],
+          "stufe": "rar",
+          "quelle": "https://minecraft.wiki/w/Tutorial:Game_terms",
+          "beleg": "Glossar: nerf = Spielelement schwaecher machen"
+        },
+        {
+          "namen": [
+            "Cheesen",
+            "Cheese"
+          ],
+          "stufe": "tief",
+          "quelle": "https://minecraft.wiki/w/Tutorial:Game_terms",
+          "beleg": "Glossar: cheese = Strategie, die fast jede Gefahr ausschaltet"
+        },
+        {
+          "namen": [
+            "Bugrock"
+          ],
+          "stufe": "tief",
+          "quelle": "https://minecraft.wiki/w/Tutorial:Game_terms",
+          "beleg": "Glossar: Spottname fuer die Bedrock Edition (bug + Bedrock)"
+        },
+        {
+          "namen": [
+            "Lagva"
+          ],
+          "stufe": "krill",
+          "quelle": "https://minecraft.wiki/w/Tutorial:Game_terms",
+          "beleg": "Glossar: Spottname aus Lag und Java Edition"
+        },
+        {
+          "namen": [
+            "Nicer Dicer"
+          ],
+          "stufe": "tief",
+          "quelle": "https://de.wikipedia.org/wiki/Computerspieler-Jargon",
+          "beleg": "Von Minecraft-YouTubern gepraegtes Lob nach gelungenem Spiel"
+        },
+        {
+          "namen": [
+            "Citybuild",
+            "CityBuild Server"
+          ],
+          "stufe": "rar",
+          "quelle": "https://wiki.griefergames.net/allgemein/allgemein/regelwerk",
+          "beleg": "GrieferGames-Regelwerk: Citybuild-Netzwerk"
+        },
+        {
+          "namen": [
+            "Freebuild"
+          ],
+          "stufe": "tief",
+          "quelle": "https://ayocraft.de/regeln",
+          "beleg": "Regeln: Freebuild = Bereich, in dem frei auf Grundstuecken gebaut wird"
+        },
+        {
+          "namen": [
+            "Farmwelt",
+            "Farmwelten"
+          ],
+          "stufe": "rar",
+          "quelle": "https://ayocraft.de/regeln",
+          "beleg": "Regeln: Farmwelt = Welt zur Ressourcenbeschaffung"
+        },
+        {
+          "namen": [
+            "Plot",
+            "Plots",
+            "Grundstück",
+            "Grundstücke"
+          ],
+          "stufe": "rar",
+          "quelle": "https://wiki.griefergames.net/allgemein/allgemein/regelwerk",
+          "beleg": "Regelwerk: Grundstueck = geschuetzter Spielerbereich; MIX nennt Plot"
+        },
+        {
+          "namen": [
+            "Claimen",
+            "Claim",
+            "Claims",
+            "Land Claim"
+          ],
+          "stufe": "rar",
+          "quelle": "https://minecraft-server-lists.com/pages/glossary",
+          "beleg": "Claim = Land schuetzen, damit nur Besitzer bauen duerfen"
+        },
+        {
+          "namen": [
+            "Lobby",
+            "Hub"
+          ],
+          "stufe": "rar",
+          "quelle": "https://minecraft-server-lists.com/pages/glossary",
+          "beleg": "Lobby/Hub = zentraler Bereich zur Spielauswahl"
+        },
+        {
+          "namen": [
+            "Warp",
+            "Warps"
+          ],
+          "stufe": "tief",
+          "quelle": "https://minecraft-server-lists.com/pages/glossary",
+          "beleg": "Warp = per Befehl erreichbarer gespeicherter Ort"
+        },
+        {
+          "namen": [
+            "TPA",
+            "Teleportanfrage"
+          ],
+          "stufe": "rar",
+          "quelle": "https://minerank.com/pages/glossary",
+          "beleg": "TPA = Anfrage, sich zu anderen Spielern zu teleportieren"
+        },
+        {
+          "namen": [
+            "TPA-Falle",
+            "TP-Falle",
+            "Teleport-Falle"
+          ],
+          "stufe": "tief",
+          "quelle": "https://wiki.griefergames.net/allgemein/allgemein/scamming",
+          "beleg": "Seite zu Scamming nennt Teleport-Fallen"
+        },
+        {
+          "namen": [
+            "Kit",
+            "Kits"
+          ],
+          "stufe": "rar",
+          "quelle": "https://howto.timolia.de/games/1vs1/",
+          "beleg": "1vs1: Kit = Ausruestung, mit der man kaempft"
+        },
+        {
+          "namen": [
+            "Scammen",
+            "Scamming",
+            "Scammer",
+            "Scam"
+          ],
+          "stufe": "rar",
+          "quelle": "https://wiki.griefergames.net/allgemein/allgemein/scamming",
+          "beleg": "GrieferGames: Scamming = Betrug unter Spielern"
+        },
+        {
+          "namen": [
+            "Bugusing",
+            "Bugusen",
+            "Buguser",
+            "Exploit",
+            "Exploiten"
+          ],
+          "stufe": "rar",
+          "quelle": "https://howto.timolia.de/rules/games/",
+          "beleg": "Regeln: Bugusing = bewusstes Ausnutzen von Spielfehlern"
+        },
+        {
+          "namen": [
+            "Bannen",
+            "Ban",
+            "Bann",
+            "Gebannt",
+            "Permaban",
+            "Netzwerkban"
+          ],
+          "stufe": "rar",
+          "quelle": "https://howto.timolia.de/general/bans/",
+          "beleg": "Regeln: Bann = Sperre wegen Regelverstoss"
+        },
+        {
+          "namen": [
+            "Entbannung",
+            "Entbannungsantrag",
+            "Unban"
+          ],
+          "stufe": "tief",
+          "quelle": "https://howto.timolia.de/general/bans/",
+          "beleg": "Entbannungsantrag wird per Supportticket gestellt"
+        },
+        {
+          "namen": [
+            "Kicken",
+            "Kick"
+          ],
+          "stufe": "tief",
+          "quelle": "https://minecraft-server-lists.com/pages/glossary",
+          "beleg": "Kick = Spieler voruebergehend vom Server werfen"
+        },
+        {
+          "namen": [
+            "Reporten",
+            "Report"
+          ],
+          "stufe": "tief",
+          "quelle": "https://howto.timolia.de/general/bans/",
+          "beleg": "Seite: Report/reporten = Regelverstoss melden"
+        },
+        {
+          "namen": [
+            "Voten",
+            "Vote",
+            "Voting"
+          ],
+          "stufe": "tief",
+          "quelle": "https://minecraft-server-lists.com/pages/glossary",
+          "beleg": "Vote = auf Serverlisten fuer Belohnungen abstimmen"
+        },
+        {
+          "namen": [
+            "Queue",
+            "Warteschlange"
+          ],
+          "stufe": "tief",
+          "quelle": "https://howto.timolia.de/games/1vs1/",
+          "beleg": "1vs1: Warteschlange (Queue) fuer automatische Gegnersuche"
+        },
+        {
+          "namen": [
+            "Rang",
+            "Rank",
+            "Ränge"
+          ],
+          "stufe": "tief",
+          "quelle": "https://minecraft-server-lists.com/pages/glossary",
+          "beleg": "Rank = Titel/Rechtegruppe als Chat-Praefix"
+        },
+        {
+          "namen": [
+            "Clan",
+            "Clans"
+          ],
+          "stufe": "tief",
+          "quelle": "https://wiki.griefergames.net/allgemein/allgemein/regelwerk",
+          "beleg": "Regelwerk: Clan = Spielergruppe"
+        },
+        {
+          "namen": [
+            "Crates",
+            "Lootcrate"
+          ],
+          "stufe": "tief",
+          "quelle": "https://minecraft-server-lists.com/pages/glossary",
+          "beleg": "Crates = mit Schluessel zu oeffnende Belohnungen"
+        },
+        {
+          "namen": [
+            "Staff"
+          ],
+          "stufe": "tief",
+          "quelle": "https://ayocraft.de/regeln",
+          "beleg": "Regeln: Das Serverteam heisst Staff"
+        },
+        {
+          "namen": [
+            "Moderator"
+          ],
+          "stufe": "rar",
+          "quelle": "https://minecraft.wiki/w/Tutorial:Game_terms",
+          "beleg": "Glossar: moderator/mod = Nutzer mit begrenzten Adminrechten"
+        },
+        {
+          "namen": [
+            "Supporter",
+            "Supp"
+          ],
+          "stufe": "tief",
+          "quelle": "https://howto.timolia.de/rules/games/",
+          "beleg": "Regeln: Supporter = Teammitglied, das Verstoesse bearbeitet"
+        },
+        {
+          "namen": [
+            "Alt-Account",
+            "Zweitaccount",
+            "Multi-Account",
+            "Multiaccounting"
+          ],
+          "stufe": "rar",
+          "quelle": "https://wiki.griefergames.net/allgemein/allgemein/regelwerk",
+          "beleg": "Regelwerk unterscheidet Alt- und Multi-Account (Zweitkonten)"
+        },
+        {
+          "namen": [
+            "Bannumgehung",
+            "Ban Evasion"
+          ],
+          "stufe": "tief",
+          "quelle": "https://wiki.griefergames.net/allgemein/allgemein/regelwerk",
+          "beleg": "Regelwerk: Umgehen von Bans mit Zweitaccounts"
+        },
+        {
+          "namen": [
+            "Semi-Vanilla"
+          ],
+          "stufe": "tief",
+          "quelle": "https://minecraft.wiki/w/Tutorial:Game_terms",
+          "beleg": "Glossar: semivanilla = veraenderter Server, der Vanilla-Clients annimmt"
+        },
+        {
+          "namen": [
+            "Anarchie",
+            "Anarchy",
+            "Anarchie-Server",
+            "Anarchy Server"
+          ],
+          "stufe": "tief",
+          "quelle": "https://www.g-portal.com/wiki/de/smp-minecraft-bedeutung-und-unterscheidungen/",
+          "beleg": "Anarchie-SMP = Server ohne Regeln"
+        },
+        {
+          "namen": [
+            "Rollback",
+            "Inventar-Rollback"
+          ],
+          "stufe": "tief",
+          "quelle": "https://minerank.com/pages/glossary",
+          "beleg": "Inventory Rollback = Inventar nach Fehlern wiederherstellen"
+        },
+        {
+          "namen": [
+            "Combat Log",
+            "Combat Logging",
+            "Combatloggen"
+          ],
+          "stufe": "rar",
+          "quelle": "https://minecraft.wiki/w/Tutorial:Game_terms",
+          "beleg": "Glossar: im Kampf ausloggen, um nicht zu sterben"
+        },
+        {
+          "namen": [
+            "Gapple",
+            "Gappen",
+            "Gapping",
+            "Pregapping"
+          ],
+          "stufe": "rar",
+          "quelle": "https://minecraft.wiki/w/Tutorial:Game_terms",
+          "beleg": "Glossar: gapple/gap = goldener Apfel; PVPB: Gapping"
+        },
+        {
+          "namen": [
+            "OP-Apfel",
+            "Notch-Apfel",
+            "Egap",
+            "God Apple",
+            "Notch Apple"
+          ],
+          "stufe": "tief",
+          "quelle": "https://de.minecraft.wiki/w/Verzauberter_goldener_Apfel",
+          "beleg": "de-Wiki Trivia: Spitznamen OP-Apfel und Notch-Apfel"
+        },
+        {
+          "namen": [
+            "Combo",
+            "Combos",
+            "Kombo"
+          ],
+          "stufe": "rar",
+          "quelle": "https://minecraft.wiki/w/Tutorial:PvP_(Java_Edition)",
+          "beleg": "Combo = Treffer aneinanderreihen, ohne dass der Gegner antwortet"
+        },
+        {
+          "namen": [
+            "Strafen",
+            "Strafing"
+          ],
+          "stufe": "tief",
+          "quelle": "https://minecraft.wiki/w/Tutorial:PvP_(Java_Edition)",
+          "beleg": "Strafing = seitliches Bewegen um den Gegner"
+        },
+        {
+          "namen": [
+            "S-Tap",
+            "S-Tapping"
+          ],
+          "stufe": "tief",
+          "quelle": "https://minecraft.wiki/w/Tutorial:PvP_(Java_Edition)",
+          "beleg": "S-Tap = nach dem Treffer kurz S druecken"
+        },
+        {
+          "namen": [
+            "Jump Reset",
+            "Jump Resetting"
+          ],
+          "stufe": "tief",
+          "quelle": "https://minecraft.wiki/w/Tutorial:PvP_(Java_Edition)",
+          "beleg": "Jump-Reset = beim Treffer springen, um Rueckstoss zu senken"
+        },
+        {
+          "namen": [
+            "Spacing",
+            "Outspacing"
+          ],
+          "stufe": "tief",
+          "quelle": "https://pika-network.net/threads/bedwars-glossary.577344/",
+          "beleg": "Spacing = richtigen Abstand halten; PVPJ outspacing"
+        },
+        {
+          "namen": [
+            "Rodden",
+            "Rodding"
+          ],
+          "stufe": "tief",
+          "quelle": "https://howto.timolia.de/rules/games/",
+          "beleg": "Regeln: Rodden = Kampf mit Angelrute hinauszoegern"
+        },
+        {
+          "namen": [
+            "Kiten",
+            "Kiting"
+          ],
+          "stufe": "tief",
+          "quelle": "https://howto.timolia.de/rules/games/",
+          "beleg": "Regeln: Kiting = Kaempfe durch Wasser oder Rodden verzoegern"
+        },
+        {
+          "namen": [
+            "Crystal PvP",
+            "CPvP",
+            "Crystaln",
+            "Crystal"
+          ],
+          "stufe": "rar",
+          "quelle": "https://minecraft.wiki/w/Tutorial:Game_terms",
+          "beleg": "Glossar: crystal PvP = PvP mit End-Kristallen"
+        },
+        {
+          "namen": [
+            "Totem poppen",
+            "Totem Pop",
+            "Pop",
+            "Popping"
+          ],
+          "stufe": "tief",
+          "quelle": "https://minecraft.wiki/w/Tutorial:Game_terms",
+          "beleg": "Glossar: pop = Totem der Unsterblichkeit verbrauchen"
+        },
+        {
+          "namen": [
+            "Toteming",
+            "Retotem",
+            "Retoteming"
+          ],
+          "stufe": "tief",
+          "quelle": "https://minecraft.wiki/w/Tutorial:PvP_(Java_Edition)",
+          "beleg": "Toteming = Totem in der Zweithand sofort nachlegen"
+        },
+        {
+          "namen": [
+            "Stun Slam",
+            "Stun Slamming"
+          ],
+          "stufe": "krill",
+          "quelle": "https://minecraft.wiki/w/Tutorial:PvP_(Java_Edition)",
+          "beleg": "Mace-Begriff: erst Axt, dann Smash"
+        },
+        {
+          "namen": [
+            "Attribute Swapping",
+            "Attribute Swap",
+            "Breach Swapping",
+            "Breach Swap"
+          ],
+          "stufe": "krill",
+          "quelle": "https://minecraft.wiki/w/Tutorial:PvP_(Java_Edition)",
+          "beleg": "Attribute swapping = Itemwechsel direkt nach dem Angriff"
+        },
+        {
+          "namen": [
+            "Pot PvP",
+            "Potten"
+          ],
+          "stufe": "tief",
+          "quelle": "https://minecraft.wiki/w/Tutorial:PvP_(Java_Edition)",
+          "beleg": "Pot PvP = Kit mit Heil-Wurftraenken"
+        },
+        {
+          "namen": [
+            "Mace PvP"
+          ],
+          "stufe": "tief",
+          "quelle": "https://minecraft.wiki/w/Tutorial:PvP_(Java_Edition)",
+          "beleg": "Mace PvP = Kit mit Streitkolben und Windkugeln"
+        },
+        {
+          "namen": [
+            "1vs1",
+            "1v1"
+          ],
+          "stufe": "rar",
+          "quelle": "https://howto.timolia.de/rules/games/",
+          "beleg": "Timolia: 1vs1 = Duellmodus mit Kits und Ranked"
+        },
+        {
+          "namen": [
+            "Ranked",
+            "Ranked-Modus"
+          ],
+          "stufe": "tief",
+          "quelle": "https://howto.timolia.de/games/1vs1/",
+          "beleg": "1vs1: Ranked = Wertungssystem mit Punkten"
+        },
+        {
+          "namen": [
+            "Elo"
+          ],
+          "stufe": "tief",
+          "quelle": "https://howto.timolia.de/games/1vs1/",
+          "beleg": "1vs1: verborgener Elo-Wert pro Kit"
+        },
+        {
+          "namen": [
+            "K/D",
+            "Kill-Death-Ratio"
+          ],
+          "stufe": "tief",
+          "quelle": "https://howto.timolia.de/games/1vs1/",
+          "beleg": "1vs1: K/D = Verhaeltnis Kills zu Toden"
+        },
+        {
+          "namen": [
+            "Winstreak",
+            "Siegesserie"
+          ],
+          "stufe": "tief",
+          "quelle": "https://howto.timolia.de/games/1vs1/",
+          "beleg": "1vs1: Winstreak = Siege in Folge"
+        },
+        {
+          "namen": [
+            "Bowspam",
+            "Bow Spamming",
+            "Bogenspam"
+          ],
+          "stufe": "tief",
+          "quelle": "https://minecraft.wiki/w/Tutorial:PvP_(Java_Edition)",
+          "beleg": "Bow spamming = ungespannte Pfeile schnell hintereinander"
+        },
+        {
+          "namen": [
+            "Bowboost",
+            "Bow Boosting"
+          ],
+          "stufe": "tief",
+          "quelle": "https://minecraft.wiki/w/Tutorial:PvP_(Bedrock_Edition)",
+          "beleg": "Bow boosting = sich mit eigenem Pfeil nach vorn schleudern"
+        },
+        {
+          "namen": [
+            "Pearlen",
+            "Pearl",
+            "Pearling"
+          ],
+          "stufe": "tief",
+          "quelle": "https://minecraft.wiki/w/Tutorial:Game_terms",
+          "beleg": "Glossar: pearl = Enderperle; pearl away = per Perle fliehen"
+        },
+        {
+          "namen": [
+            "Third Party",
+            "Third Partying"
+          ],
+          "stufe": "tief",
+          "quelle": "https://minecraft.wiki/w/Tutorial:PvP_(Bedrock_Edition)",
+          "beleg": "Third-partying = in einen laufenden Kampf einsteigen"
+        },
+        {
+          "namen": [
+            "Final Kill"
+          ],
+          "stufe": "tief",
+          "quelle": "https://hypixel.minecraft.wiki/w/Bed_Wars",
+          "beleg": "Bed-Wars-Seite erklärt den Final Kill."
+        },
+        {
+          "namen": [
+            "Deffen",
+            "Defense",
+            "Bed Defense",
+            "Bettschutz"
+          ],
+          "stufe": "tief",
+          "quelle": "https://gurugamer.com/pc-console/how-to-play-bed-wars-in-minecraft-1-19-20841",
+          "beleg": "Slang: Def/Defend = Bett bzw. Base schuetzen"
+        },
+        {
+          "namen": [
+            "Raiden",
+            "Raid",
+            "Raiding"
+          ],
+          "stufe": "rar",
+          "quelle": "https://minecraft.wiki/w/Tutorial:Game_terms",
+          "beleg": "Glossar: raiding = Ausraeumen im grossen Stil, v.a. Factions"
+        },
+        {
+          "namen": [
+            "Trappen",
+            "Trap",
+            "Trapping"
+          ],
+          "stufe": "rar",
+          "quelle": "https://minecraft.wiki/w/Tutorial:Multiplayer_survival",
+          "beleg": "Falle, die Spieler toeten oder einsperren soll; MIX: Trapping"
+        },
+        {
+          "namen": [
+            "Stash",
+            "Dupe Stash"
+          ],
+          "stufe": "tief",
+          "quelle": "https://2b2t.miraheze.org/wiki/Terminology",
+          "beleg": "Stash = gelagerte Items (dupe stash)"
+        },
+        {
+          "namen": [
+            "Lavacast"
+          ],
+          "stufe": "tief",
+          "quelle": "https://minecraft.wiki/w/Tutorial:Game_terms",
+          "beleg": "Glossar: Cobblestone-Gebilde aus Wasser auf Lava (Grief)"
+        },
+        {
+          "namen": [
+            "Megabase"
+          ],
+          "stufe": "tief",
+          "quelle": "https://2b2t.miraheze.org/wiki/Terminology",
+          "beleg": "Megabase = sehr grosse Base"
+        },
+        {
+          "namen": [
+            "Skybase"
+          ],
+          "stufe": "tief",
+          "quelle": "https://minecraft.wiki/w/Tutorial:PvP_(Java_Edition)",
+          "beleg": "Factions-Abschnitt nennt Skybase"
+        },
+        {
+          "namen": [
+            "Terraforming",
+            "Terraformen"
+          ],
+          "stufe": "rar",
+          "quelle": "https://www.4netplayers.com/de/blog/minecraft/minecraft-flugmaschinen-transport-farmen-tnt/",
+          "beleg": "Technik-Überblick nennt Terraforming."
+        },
+        {
+          "namen": [
+            "Gradient",
+            "Gradienting",
+            "Farbverlauf"
+          ],
+          "stufe": "tief",
+          "quelle": "https://westeroscraft.com/docs/building/fundamentals/gradients",
+          "beleg": "Bau-Fachbegriff: weicher Uebergang von hell nach dunkel"
+        },
+        {
+          "namen": [
+            "Blockpalette",
+            "Palette"
+          ],
+          "stufe": "tief",
+          "quelle": "https://westeroscraft.com/docs/building/fundamentals/gradients",
+          "beleg": "Palette = geordnete Blockauswahl von hell nach dunkel"
+        },
+        {
+          "namen": [
+            "Telly Bridge",
+            "Telly Bridging",
+            "Telly"
+          ],
+          "stufe": "tief",
+          "quelle": "https://www.lunarclient.com/news/the-ultimate-minecraft-bridging-guide-with-lunar-client",
+          "beleg": "Bridging-Methode: kurz runtersehen, setzen, hochschnappen"
+        },
+        {
+          "namen": [
+            "Breezily",
+            "Breezily Bridge"
+          ],
+          "stufe": "tief",
+          "quelle": "https://www.lunarclient.com/news/the-ultimate-minecraft-bridging-guide-with-lunar-client",
+          "beleg": "Bridging-Methode mit seitlichen Bewegungen"
+        },
+        {
+          "namen": [
+            "Moonwalk",
+            "Moonwalk Bridge"
+          ],
+          "stufe": "tief",
+          "quelle": "https://www.lunarclient.com/news/the-ultimate-minecraft-bridging-guide-with-lunar-client",
+          "beleg": "Bridging-Methode mit Seitwaertsschritten"
+        },
+        {
+          "namen": [
+            "Neo",
+            "Neo Jump"
+          ],
+          "stufe": "krill",
+          "quelle": "https://minecraft.wiki/w/Tutorial:Game_terms",
+          "beleg": "Glossar: neo = Parkoursprung um einen Block herum"
+        },
+        {
+          "namen": [
+            "Spleefen",
+            "Spleef"
+          ],
+          "stufe": "tief",
+          "quelle": "https://howto.timolia.de/rules/games/",
+          "beleg": "Regeln: Spleefen = Bloecke unter Mitspielern abbauen"
+        },
+        {
+          "namen": [
+            "Hackclient",
+            "Hacked Client",
+            "Cheat-Client",
+            "Ghost Client"
+          ],
+          "stufe": "rar",
+          "quelle": "https://wiki.mixelpixel.net/regelwerk",
+          "beleg": "Regelwerk: Hackclients wie Wurst sind verboten"
+        },
+        {
+          "namen": [
+            "Makro",
+            "Makros",
+            "Macro"
+          ],
+          "stufe": "tief",
+          "quelle": "https://howto.timolia.de/rules/mods/",
+          "beleg": "Verboten: Makros = kuenstlich manipulierte Eingaben"
+        },
+        {
+          "namen": [
+            "ESP",
+            "Wallhack",
+            "Tracers"
+          ],
+          "stufe": "tief",
+          "quelle": "https://support-a0aabdc2.pika-network.net/articles/hacks-explained",
+          "beleg": "Player ESP (Tracers) zeigt Spieler durch Bloecke"
+        },
+        {
+          "namen": [
+            "Freecam"
+          ],
+          "stufe": "tief",
+          "quelle": "https://2b2t.miraheze.org/wiki/Terminology",
+          "beleg": "Freecam = Kamera vom Koerper loesen"
+        },
+        {
+          "namen": [
+            "Fullbright"
+          ],
+          "stufe": "tief",
+          "quelle": "https://minecraft-server-lists.com/pages/glossary",
+          "beleg": "Fullbright = Client-Mod, die dunkle Bereiche hell macht"
+        },
+        {
+          "namen": [
+            "Scaffold"
+          ],
+          "stufe": "tief",
+          "quelle": "https://wisehosting.com/glossary/hacked-client",
+          "beleg": "Hackmodul: setzt beim Laufen automatisch Bloecke unter den Spieler"
+        },
+        {
+          "namen": [
+            "Bot",
+            "Bots"
+          ],
+          "stufe": "tief",
+          "quelle": "https://wiki.griefergames.net/allgemein/allgemein/regelwerk",
+          "beleg": "Regelwerk: vollautomatisierte Accounts gelten als Bots"
+        },
+        {
+          "namen": [
+            "Ghosten",
+            "Ghosting"
+          ],
+          "stufe": "tief",
+          "quelle": "https://de.wikipedia.org/wiki/Computerspieler-Jargon",
+          "beleg": "Ausgeschiedene geben Infos weiter; Eintrag nennt Minecraft"
+        },
+        {
+          "namen": [
+            "Boosten",
+            "Stats-Boosting",
+            "Boosting"
+          ],
+          "stufe": "tief",
+          "quelle": "https://howto.timolia.de/rules/games/",
+          "beleg": "Regeln: Stats-Boosting = Statistiken unfair verbessern"
+        },
+        {
+          "namen": [
+            "Carry",
+            "Carryen"
+          ],
+          "stufe": "tief",
+          "quelle": "https://gurugamer.com/pc-console/how-to-play-bed-wars-in-minecraft-1-19-20841",
+          "beleg": "Slang: Carry = Teammates gewinnen fuer dich"
+        },
+        {
+          "namen": [
+            "Killfarming"
+          ],
+          "stufe": "tief",
+          "quelle": "https://wiki.mixelpixel.net/regelwerk",
+          "beleg": "Regelwerk: sich absichtlich toeten lassen fuer Geld/Stats"
+        },
+        {
+          "namen": [
+            "Craften",
+            "Crafting"
+          ],
+          "stufe": "schwarm",
+          "quelle": "https://de.minecraft.wiki/w/Handwerk",
+          "beleg": "de-Wiki: Handwerk oder auch Crafting; netzwelt.de erklaert craften als Gamersprache"
+        },
+        {
+          "namen": [
+            "Enchanten",
+            "Enchanting"
+          ],
+          "stufe": "rar",
+          "quelle": "https://guildorder.com/de/games/minecraft/wiki/terminology",
+          "beleg": "Minecraft-Glossar fuehrt Enchanting; die eingedeutschte Verbform selbst steht dort nicht"
+        },
+        {
+          "namen": [
+            "Traden",
+            "Trading"
+          ],
+          "stufe": "tief",
+          "quelle": "https://minecraft.wiki/w/Tutorial:Multiplayer_survival",
+          "beleg": "Trading = Items mit anderen Spielern tauschen"
+        },
+        {
+          "namen": [
+            "TP",
+            "Teleport",
+            "Teleportieren",
+            "Porten",
+            "TPen"
+          ],
+          "stufe": "rar",
+          "quelle": "https://minehaus.gitbook.io/minehaus/tips-and-tricks/gamer-talk",
+          "beleg": "TP = sofort an einen Ort oder zu einem Spieler wechseln"
+        },
+        {
+          "namen": [
+            "Home",
+            "Sethome",
+            "Homepunkt"
+          ],
+          "stufe": "tief",
+          "quelle": "https://minecraft-server-lists.com/pages/glossary",
+          "beleg": "/home bringt zum gespeicherten Ort"
+        },
+        {
+          "namen": [
+            "Middleman"
+          ],
+          "stufe": "tief",
+          "quelle": "https://www.landania.net/wiki/citybuild/citybuild/middleman-mm-definition-und-funktion",
+          "beleg": "Vertrauensperson, die beim Handel Ware und Geld weiterreicht (Citybuild)"
+        },
+        {
+          "namen": [
+            "Perks"
+          ],
+          "stufe": "tief",
+          "quelle": "https://www.landania.net/wiki/citybuild/citybuild",
+          "beleg": "Citybuild-Wiki: freischaltbare Spielvorteile"
+        },
+        {
+          "namen": [
+            "Lifesteal",
+            "Lifesteal SMP"
+          ],
+          "stufe": "rar",
+          "quelle": "https://mineguard.pro/de/blog/lifesteal-smp-server-setup-guide",
+          "beleg": "Kill bringt ein Herz, das Opfer verliert eins"
+        },
+        {
+          "namen": [
+            "Safezone"
+          ],
+          "stufe": "tief",
+          "quelle": "https://mineguard.pro/de/blog/lifesteal-smp-server-setup-guide",
+          "beleg": "Safezone = PvP-freie Spawn-Zone"
+        },
+        {
+          "namen": [
+            "Tier Test",
+            "Tier Testing",
+            "Tier Tester",
+            "Tierlist",
+            "Tierliste"
+          ],
+          "stufe": "tief",
+          "quelle": "https://pvptiers.gitbook.io/pvptiers-whitepaper/tier-list/summary",
+          "beleg": "Suchtreffer: PvP-Raenge LT5 bis HT1, vergeben durch Tier-Tests"
+        },
+        {
+          "namen": [
+            "Screenshare",
+            "Screensharing"
+          ],
+          "stufe": "tief",
+          "quelle": "https://support.pika-network.net/articles/screenshare-info",
+          "beleg": "Staff prueft den PC eines Verdaechtigen per Bildschirmfreigabe"
+        },
+        {
+          "namen": [
+            "Triggerbot"
+          ],
+          "stufe": "tief",
+          "quelle": "https://howto.timolia.de/rules/mods/",
+          "beleg": "Verbotene Mods: Triggerbot, automatisierter Kampf"
+        },
+        {
+          "namen": [
+            "Auto-Totem"
+          ],
+          "stufe": "tief",
+          "quelle": "https://howto.timolia.de/rules/mods/",
+          "beleg": "Verbotene Mods: automatisches Wechseln des Totems"
+        },
+        {
+          "namen": [
+            "Velocity",
+            "Anti-Knockback",
+            "No Knockback"
+          ],
+          "stufe": "tief",
+          "quelle": "https://support-a0aabdc2.pika-network.net/articles/hacks-explained",
+          "beleg": "Hack, der erhaltenen Rueckstoss veraendert oder aufhebt"
+        },
+        {
+          "namen": [
+            "NoFall"
+          ],
+          "stufe": "tief",
+          "quelle": "https://wisehosting.com/glossary/hacked-client",
+          "beleg": "Glossar nennt NoFall unter den gaengigen Hacks"
+        },
+        {
+          "namen": [
+            "Bunny Hop",
+            "Bhop"
+          ],
+          "stufe": "tief",
+          "quelle": "https://support-a0aabdc2.pika-network.net/articles/hacks-explained",
+          "beleg": "Bunny Hop veraendert Springen gegen Rueckstoss und Verlangsamung"
+        },
+        {
+          "namen": [
+            "Gear",
+            "Geared"
+          ],
+          "stufe": "tief",
+          "quelle": "https://minecraft.wiki/w/Tutorial:Game_terms",
+          "beleg": "Glossar: gear = Ruestung bzw. Werkzeuge und Waffen"
+        },
+        {
+          "namen": [
+            "Maxed",
+            "Maxed out",
+            "Stacked"
+          ],
+          "stufe": "tief",
+          "quelle": "https://minecraft.wiki/w/Tutorial:Game_terms",
+          "beleg": "Glossar: maxed-out bzw. stacked = beste Ausruestung"
+        },
+        {
+          "namen": [
+            "Buff",
+            "Buffen",
+            "Gebufft"
+          ],
+          "stufe": "tief",
+          "quelle": "https://minecraft.wiki/w/Tutorial:Game_terms",
+          "beleg": "Glossar: buff = besondere Faehigkeit durch Mods oder Effekte; de.wikipedia-Jargon: Buff = Verstaerkung"
+        },
+        {
+          "namen": [
+            "Schematic",
+            "Schematics",
+            "Schematica"
+          ],
+          "stufe": "tief",
+          "quelle": "https://www.shulkr.com/en/schematics/Zs8FLWtkggDW",
+          "beleg": "Seite zu einem Minecraft-Schematic."
+        },
+        {
+          "namen": [
+            "Nether Hub"
+          ],
+          "stufe": "tief",
+          "quelle": "https://minerank.com/pages/glossary",
+          "beleg": "Glossar: Schnellreisenetz durch den Nether"
+        },
+        {
+          "namen": [
+            "Crossplay"
+          ],
+          "stufe": "tief",
+          "quelle": "https://minecraft-server-lists.com/pages/glossary",
+          "beleg": "Crossplay = Java- und Bedrock-Spieler spielen zusammen"
+        },
+        {
+          "namen": [
+            "Shield Disable",
+            "Disablen",
+            "Schild disablen"
+          ],
+          "stufe": "tief",
+          "quelle": "https://minecraft.wiki/w/Tutorial:PvP_(Java_Edition)",
+          "beleg": "Mit der Axt das Schild des Gegners ausschalten"
+        },
+        {
+          "namen": [
+            "Hit Crystal",
+            "Hit Crystalling"
+          ],
+          "stufe": "tief",
+          "quelle": "https://minecraft.wiki/w/Tutorial:PvP_(Java_Edition)",
+          "beleg": "Crystal-PvP: Gegner hochschlagen, dann Kristalle setzen"
+        },
+        {
+          "namen": [
+            "Safe Anchor"
+          ],
+          "stufe": "tief",
+          "quelle": "https://minecraft.wiki/w/Tutorial:PvP_(Java_Edition)",
+          "beleg": "Block zwischen sich und die Anker-Explosion setzen"
+        },
+        {
+          "namen": [
+            "Face Place",
+            "Face Placing"
+          ],
+          "stufe": "tief",
+          "quelle": "https://minecraft.wiki/w/Tutorial:PvP_(Java_Edition)",
+          "beleg": "Crystal-PvP-Technik; 2b2t-Wiki: Kristalle vor den Kopf setzen"
+        },
+        {
+          "namen": [
+            "Double Hand",
+            "Double Handing",
+            "D-Hand"
+          ],
+          "stufe": "tief",
+          "quelle": "https://minecraft.wiki/w/Tutorial:PvP_(Java_Edition)",
+          "beleg": "Zweites Totem per Hotkey als Reserve"
+        },
+        {
+          "namen": [
+            "Double Tap"
+          ],
+          "stufe": "tief",
+          "quelle": "https://minecraft.wiki/w/Tutorial:PvP_(Java_Edition)",
+          "beleg": "Schlag plus zwei Kristalle, um Totem zu brechen"
+        },
+        {
+          "namen": [
+            "Uppercut",
+            "Uppercutting"
+          ],
+          "stufe": "tief",
+          "quelle": "https://minecraft.wiki/w/Tutorial:PvP_(Java_Edition)",
+          "beleg": "Gegner von unten anspringen und hochschlagen"
+        },
+        {
+          "namen": [
+            "Headhitter",
+            "Headhitting"
+          ],
+          "stufe": "tief",
+          "quelle": "https://minecraft.wiki/w/Tutorial:PvP_(Bedrock_Edition)",
+          "beleg": "Bloecke ueber dem Kopf, die Rueckstoss nach oben bremsen"
+        },
+        {
+          "namen": [
+            "Mid",
+            "Middle"
+          ],
+          "stufe": "tief",
+          "quelle": "https://gurugamer.com/pc-console/how-to-play-bed-wars-in-minecraft-1-19-20841",
+          "beleg": "Bed Wars: Kurzform fuer die Kartenmitte"
+        },
+        {
+          "namen": [
+            "Teamwipe"
+          ],
+          "stufe": "tief",
+          "quelle": "https://gurugamer.com/pc-console/how-to-play-bed-wars-in-minecraft-1-19-20841",
+          "beleg": "Bett zerstoeren und dann das ganze Team ausschalten"
+        }
+      ],
+      "aliase": [
+        {
+          "zu": "Operator",
+          "namen": [
+            "Admin",
+            "Administrator"
+          ]
+        },
+        {
+          "zu": "Noob",
+          "namen": [
+            "Newbie",
+            "Newb"
+          ]
+        },
+        {
+          "zu": "Tryhard",
+          "namen": [
+            "Sweat",
+            "Sweaty",
+            "Schwitzer"
+          ]
+        },
+        {
+          "zu": "Spawnkill",
+          "namen": [
+            "Spawntrapping",
+            "Spawntrap",
+            "Spawntrappen"
+          ]
+        },
+        {
+          "zu": "Cheater",
+          "namen": [
+            "Cheating"
+          ]
+        },
+        {
+          "zu": "Hacker",
+          "namen": [
+            "Hacking",
+            "Hacks"
+          ]
+        },
+        {
+          "zu": "Bridging",
+          "namen": [
+            "Speedbridge",
+            "Speedbridging"
+          ]
+        },
+        {
+          "zu": "Pillaring",
+          "namen": [
+            "Nerd Pole",
+            "Nerd Poling"
+          ]
+        },
+        {
+          "zu": "Teaming",
+          "namen": [
+            "Crossteaming"
+          ]
+        },
+        {
+          "zu": "Smurf",
+          "namen": [
+            "Smurfing"
+          ]
+        },
+        {
+          "zu": "Camper",
+          "namen": [
+            "Vercampen"
+          ]
+        },
+        {
+          "zu": "W-Tap",
+          "namen": [
+            "Sprint Reset"
+          ]
+        },
+        {
+          "zu": "Parkour",
+          "namen": [
+            "Jump and Run",
+            "JnR"
+          ]
+        },
+        {
+          "zu": "Critical",
+          "namen": [
+            "Kritischer Treffer"
+          ]
+        },
+        {
+          "zu": "Hit Select",
+          "namen": [
+            "Hitselecting"
+          ]
+        },
+        {
+          "zu": "Dirt-Haus",
+          "namen": [
+            "Dreckshütte",
+            "Erdhütte"
+          ]
+        }
+      ],
+      "bedenken": [
+        "Dirt-Haus und Noob-Hütte meinen praktisch dasselbe und zaehlen derzeit als zwei Antworten.",
+        "Autokorrektur auf Allerweltswörtern: „Client“ zählt als Hackclient, „Bedrock“ als Bugrock."
+      ],
+      "gestrichen": [
+        {
+          "was": "Noobtower",
+          "grund": "keine Quelle gefunden, die den Begriff erklaert"
+        },
+        {
+          "was": "Joinen, Leveln, Leaken, Buggen, Glitchen, Flamen, Meta, Let's Play",
+          "grund": "allgemeiner Gaming-Jargon oder gar nicht belegt; keine Minecraft-/Server-Quelle"
+        },
+        {
+          "was": "CB, EC, AH",
+          "grund": "Kuerzel ohne Beleg als Minecraft-Begriff"
+        },
+        {
+          "was": "MM",
+          "grund": "Kuerzel doppeldeutig (Middleman / Murder Mystery); nur Middleman aufgenommen"
+        },
+        {
+          "was": "Poppen (allein)",
+          "grund": "im Deutschen vulgaer doppeldeutig; nur Totem poppen bzw. Pop"
+        },
+        {
+          "was": "SS",
+          "grund": "historisch belastetes Kuerzel; nur Screenshare"
+        },
+        {
+          "was": "D-Tap",
+          "grund": "doppeldeutig: Bedrock-Quelle meint einen Seitwaerts-Tipp, sonst oft Double Tap"
+        },
+        {
+          "was": "L, W, o7, WB, BRB",
+          "grund": "Ein-Buchstaben- bzw. allgemeine Chat-Kuerzel"
+        },
+        {
+          "was": "XP",
+          "grund": "reiner Spielinhalt"
+        },
+        {
+          "was": "Perimeter, Trading Hall, Mobfarm, AFK-Farm",
+          "grund": "gehoeren zur Frage Technik-Szene"
+        },
+        {
+          "was": "Skyblock, Bedwars, Factions, Prison, UHC",
+          "grund": "gehoeren zur Frage Server-Minigame"
+        },
+        {
+          "was": "NoDebuff",
+          "grund": "in den abgerufenen Seitenabschnitten nicht enthalten"
+        },
+        {
+          "was": "Ghast Station, Insiding, Chunkban, Bookban, Highway",
+          "grund": "sehr nischig, kaum von deutschsprachigen Spielern getippt"
+        },
+        {
+          "was": "Beleidigende 2b2t-Ausdruecke",
+          "grund": "abwertend/diskriminierend"
+        },
+        {
+          "was": "GS",
+          "grund": "zu kurzes Kürzel, zieht Fehleingaben an"
+        },
+        {
+          "was": "Def",
+          "grund": "zu kurzes Kürzel, zieht Fehleingaben an"
+        },
+        {
+          "was": "HT1",
+          "grund": "zu kurzes Kürzel, zieht Fehleingaben an"
+        },
+        {
+          "was": "LT1",
+          "grund": "zu kurzes Kürzel, zieht Fehleingaben an"
+        },
+        {
+          "was": "KB",
+          "grund": "zu kurzes Kürzel, zieht Fehleingaben an"
+        },
+        {
+          "was": "Serverteam (Schreibweise)",
+          "grund": "Nachprüfung: Die bloße Eingabe „Server“ wäre als Staff ergänzt worden."
+        }
+      ],
+      "notiz": "Tier Test, Terraforming und Final Kill nur ueber Suchtreffer belegt (Seiten nicht abrufbar). Enchanten ist nur als englisches Enchanting belegt."
+    }
+  ]
+}

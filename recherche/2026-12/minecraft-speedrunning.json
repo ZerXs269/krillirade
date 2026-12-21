@@ -1,0 +1,1739 @@
+{
+  "stand": "2026-12-21",
+  "fragen": [
+    {
+      "text": "Nenne einen Begriff aus dem Minecraft-Speedrunning.",
+      "quellen": [
+        "https://en.wikipedia.org/wiki/Minecraft_speedrunning",
+        "https://mcsr.miraheze.org/wiki/Stronghold_travel",
+        "https://wiki.mcsrranked.com/gameplay/seed",
+        "https://mcsr.miraheze.org/wiki/Ocean_strategies",
+        "https://mcsr.miraheze.org/wiki/1.16_RSG",
+        "https://mcsr.miraheze.org/wiki/Village_routing",
+        "https://wiki.mcsrranked.com/gameplay/rng",
+        "https://mcsr.miraheze.org/wiki/Endgame",
+        "https://mcsr.miraheze.org/wiki/Nether_fortress",
+        "https://www.g-portal.com/de/blog/wie-mache-ich-einen-speedrun-in-minecraft",
+        "https://mcsr.miraheze.org/wiki/One_cycle",
+        "https://minecraft.wiki/w/Tutorial:Speedrun",
+        "https://en.wikibooks.org/wiki/Minecraft_Speedrunning/Getting_Started",
+        "https://mcsr.miraheze.org/wiki/Practice_utilities",
+        "https://mcsr.miraheze.org/wiki/Hunger_resetting",
+        "https://mcsr.miraheze.org/wiki/Task_Overlap",
+        "https://mcsr.miraheze.org/wiki/Reset_efficiency",
+        "https://www.speedrun.com/api/v1/games/mc/categories",
+        "https://www.speedrun.com/api/v1/games/mcce/categories",
+        "https://github.com/DarwinBaker/AATool",
+        "https://mcsr.miraheze.org/wiki/Setup",
+        "https://mcsr.miraheze.org/wiki/E-ray",
+        "https://wiki.mcsrranked.com/gameplay/rules",
+        "https://github.com/Ninjabrain1/Ninjabrain-Bot",
+        "https://github.com/jojoe77777/Toolscreen",
+        "https://mcsr.miraheze.org/wiki/Search_crafting",
+        "https://mcsr.miraheze.org/wiki/Portals",
+        "https://mcsr.miraheze.org/wiki/Bastion_routing",
+        "https://mcsr.miraheze.org/wiki/Donkey_Kong",
+        "https://raw.githubusercontent.com/Minecraft-Java-Edition-Speedrunning/rules/main/rules.typ",
+        "https://wiki.mcsrranked.com/gameplay",
+        "https://github.com/Minecraft-Java-Edition-Speedrunning/rules/releases",
+        "https://github.com/DuncanRuns/Julti",
+        "https://github.com/DuncanRuns/Jingle",
+        "https://github.com/woofdoggo/resetti",
+        "https://github.com/tesselslate/waywall",
+        "https://github.com/contariaa/seedqueue",
+        "https://github.com/Minecraft-Java-Edition-Speedrunning/legal-mods",
+        "https://github.com/PaceMan-MCSR/PaceMan-Tracker",
+        "https://mc.sr/mods/",
+        "https://wiki.mcsrranked.com/gameplay/private_rooms",
+        "https://wiki.mcsrranked.com/gameplay/weekly_race",
+        "https://wiki.mcsrranked.com/playoffs",
+        "https://wiki.mcsrranked.com/playoffs/phase_point",
+        "https://wiki.mcsrranked.com/gameplay/matchmaking",
+        "https://wiki.mcsrranked.com/gameplay/elo_and_ranks",
+        "https://www.9minecraft.net/top-3-minecraft-god-seeds-good-for-speedrun-java-edition-1-21/",
+        "https://www.curseforge.com/minecraft/mc-mods/tasmod",
+        "https://github.com/LiveSplit/LiveSplit",
+        "https://de.minecraft.wiki/w/Bauwerk",
+        "https://de.minecraft.wiki/w/Tauschhandel",
+        "https://minecraft.wiki/w/Tutorial:Glossary"
+      ],
+      "neu": [
+        {
+          "namen": [
+            "Ender Pearl",
+            "Enderperle",
+            "Enderperlen",
+            "Pearl",
+            "Perle",
+            "Pearling"
+          ],
+          "stufe": "schwarm",
+          "quelle": "https://en.wikipedia.org/wiki/Minecraft_speedrunning",
+          "beleg": "Perlen von Endermen oder per Piglin-Handel, nötig für Enderaugen"
+        },
+        {
+          "namen": [
+            "Ender Dragon",
+            "Enderdrache",
+            "Drache"
+          ],
+          "stufe": "schwarm",
+          "quelle": "https://en.wikipedia.org/wiki/Minecraft_speedrunning",
+          "beleg": "Endboss, dessen Besiegen den Run beendet; g-portal nennt ihn auf Deutsch Enderdrache"
+        },
+        {
+          "namen": [
+            "Nether"
+          ],
+          "stufe": "schwarm",
+          "quelle": "https://en.wikipedia.org/wiki/Minecraft_speedrunning",
+          "beleg": "eine der drei Dimensionen eines Runs, 8:1-Abkürzung"
+        },
+        {
+          "namen": [
+            "Obsidian",
+            "Obi"
+          ],
+          "stufe": "rar",
+          "quelle": "https://mcsr.miraheze.org/wiki/Stronghold_travel",
+          "beleg": "Obsidian für Portale; Blind Travel braucht 10, Double Travel meist 20"
+        },
+        {
+          "namen": [
+            "Nether Portal",
+            "Netherportal"
+          ],
+          "stufe": "rar",
+          "quelle": "https://en.wikipedia.org/wiki/Minecraft_speedrunning",
+          "beleg": "aus Obsidian gebaut, um in den Nether zu kommen"
+        },
+        {
+          "namen": [
+            "End Portal",
+            "Endportal",
+            "Portalrahmen",
+            "Endportalrahmen",
+            "Endportalraum"
+          ],
+          "stufe": "rar",
+          "quelle": "https://en.wikipedia.org/wiki/Minecraft_speedrunning",
+          "beleg": "Portalraum, in dessen Rahmen Enderaugen gesetzt werden"
+        },
+        {
+          "namen": [
+            "End",
+            "The End",
+            "Ende"
+          ],
+          "stufe": "rar",
+          "quelle": "https://en.wikipedia.org/wiki/Minecraft_speedrunning",
+          "beleg": "dritte Dimension des Runs"
+        },
+        {
+          "namen": [
+            "Overworld",
+            "Oberwelt"
+          ],
+          "stufe": "rar",
+          "quelle": "https://en.wikipedia.org/wiki/Minecraft_speedrunning",
+          "beleg": "eine der drei Dimensionen eines Runs"
+        },
+        {
+          "namen": [
+            "Village",
+            "Dorf",
+            "Village Routing",
+            "Village Strats",
+            "Village Strategy"
+          ],
+          "stufe": "rar",
+          "quelle": "https://wiki.mcsrranked.com/gameplay/seed",
+          "beleg": "einer der Overworld-Seedtypen bei MCSR Ranked; Village routing"
+        },
+        {
+          "namen": [
+            "Shipwreck",
+            "Schiffswrack"
+          ],
+          "stufe": "rar",
+          "quelle": "https://mcsr.miraheze.org/wiki/Ocean_strategies",
+          "beleg": "Eisen und Essen in Ocean strategies; Seedtyp bei Ranked"
+        },
+        {
+          "namen": [
+            "Desert Temple",
+            "Wüstentempel",
+            "Desert Pyramid"
+          ],
+          "stufe": "tief",
+          "quelle": "https://wiki.mcsrranked.com/gameplay/seed",
+          "beleg": "Overworld-Seedtyp bei MCSR Ranked"
+        },
+        {
+          "namen": [
+            "Ocean Monument",
+            "Ozeanmonument",
+            "Monument"
+          ],
+          "stufe": "tief",
+          "quelle": "https://mcsr.miraheze.org/wiki/Ocean_strategies",
+          "beleg": "optionale Quelle für Goldblöcke"
+        },
+        {
+          "namen": [
+            "Magma Ravine",
+            "Ravine",
+            "Schlucht",
+            "Magmaschlucht"
+          ],
+          "stufe": "tief",
+          "quelle": "https://mcsr.miraheze.org/wiki/1.16_RSG",
+          "beleg": "Ort für ein Netherportal mit Magmablöcken"
+        },
+        {
+          "namen": [
+            "Enderman",
+            "Endermen",
+            "Endermann"
+          ],
+          "stufe": "rar",
+          "quelle": "https://en.wikipedia.org/wiki/Minecraft_speedrunning",
+          "beleg": "Quelle für Enderperlen; Warped-Forest-Strategie"
+        },
+        {
+          "namen": [
+            "Iron Golem",
+            "Eisengolem",
+            "Golem"
+          ],
+          "stufe": "tief",
+          "quelle": "https://mcsr.miraheze.org/wiki/Village_routing",
+          "beleg": "Dorfmob, liefert Eisen"
+        },
+        {
+          "namen": [
+            "Hoglin"
+          ],
+          "stufe": "tief",
+          "quelle": "https://wiki.mcsrranked.com/gameplay/rng",
+          "beleg": "Essens-Drops von Hoglins sind bei Ranked standardisiert"
+        },
+        {
+          "namen": [
+            "Silverfish",
+            "Silverfish Spawner",
+            "Silberfischchen"
+          ],
+          "stufe": "tief",
+          "quelle": "https://mcsr.miraheze.org/wiki/Endgame",
+          "beleg": "Silverfish-Spawner verrät im Pie Chart den Portalraum"
+        },
+        {
+          "namen": [
+            "Blaze Spawner",
+            "Spawner",
+            "Lohenspawner"
+          ],
+          "stufe": "tief",
+          "quelle": "https://mcsr.miraheze.org/wiki/Nether_fortress",
+          "beleg": "Spawner in der Netherfestung für Lohenruten"
+        },
+        {
+          "namen": [
+            "Blaze Powder",
+            "Lohenstaub"
+          ],
+          "stufe": "tief",
+          "quelle": "https://www.g-portal.com/de/blog/wie-mache-ich-einen-speedrun-in-minecraft",
+          "beleg": "Zutat für Enderaugen"
+        },
+        {
+          "namen": [
+            "End Crystal",
+            "Enderkristall",
+            "Crystals",
+            "Kristalle"
+          ],
+          "stufe": "rar",
+          "quelle": "https://mcsr.miraheze.org/wiki/One_cycle",
+          "beleg": "Kristalle heilen den Drachen, werden zerstört, um den Perch zu fördern"
+        },
+        {
+          "namen": [
+            "End Spikes",
+            "Obsidian Towers",
+            "Towers",
+            "Obsidiansäulen",
+            "End Pillars"
+          ],
+          "stufe": "tief",
+          "quelle": "https://en.wikipedia.org/wiki/Minecraft_speedrunning",
+          "beleg": "Obsidiansäulen, die beim Zero Cycle erklettert werden"
+        },
+        {
+          "namen": [
+            "End Fountain",
+            "Fountain",
+            "Endbrunnen",
+            "Exit Portal"
+          ],
+          "stufe": "tief",
+          "quelle": "https://mcsr.miraheze.org/wiki/One_cycle",
+          "beleg": "Brunnen, auf dem der Drache landet; dort werden Betten gezündet"
+        },
+        {
+          "namen": [
+            "Credits",
+            "Abspann"
+          ],
+          "stufe": "tief",
+          "quelle": "https://en.wikipedia.org/wiki/Minecraft_speedrunning",
+          "beleg": "Credits als Ende des Runs"
+        },
+        {
+          "namen": [
+            "Bucket",
+            "Eimer",
+            "Water Bucket",
+            "Wassereimer",
+            "Lava Bucket",
+            "Lavaeimer"
+          ],
+          "stufe": "rar",
+          "quelle": "https://mcsr.miraheze.org/wiki/Ocean_strategies",
+          "beleg": "Eimer ist fürs Portal unverzichtbar"
+        },
+        {
+          "namen": [
+            "Boat",
+            "Boot"
+          ],
+          "stufe": "rar",
+          "quelle": "https://mcsr.miraheze.org/wiki/Ocean_strategies",
+          "beleg": "Boot zum Scouten; Boat trapping von Endermen"
+        },
+        {
+          "namen": [
+            "Fire Resistance",
+            "Feuerresistenz",
+            "Fire Res",
+            "Fire Resistance Potion",
+            "Feuerresistenztrank"
+          ],
+          "stufe": "rar",
+          "quelle": "https://en.wikipedia.org/wiki/Minecraft_speedrunning",
+          "beleg": "Tränke als Schutz vor Lohen"
+        },
+        {
+          "namen": [
+            "Respawn Anchor",
+            "Anchor",
+            "Seelenanker"
+          ],
+          "stufe": "tief",
+          "quelle": "https://mcsr.miraheze.org/wiki/One_cycle",
+          "beleg": "explodiert im End, Alternative zu Betten; auch Death Reset"
+        },
+        {
+          "namen": [
+            "Warped Forest",
+            "Wirrwald"
+          ],
+          "stufe": "tief",
+          "quelle": "https://minecraft.wiki/w/Tutorial:Speedrun",
+          "beleg": "Warped-Forest-Strategie: Endermen für Perlen"
+        },
+        {
+          "namen": [
+            "Seed",
+            "World Seed"
+          ],
+          "stufe": "rar",
+          "quelle": "https://en.wikibooks.org/wiki/Minecraft_Speedrunning/Getting_Started",
+          "beleg": "Welt-Kennung, beim Einreichen anzugeben"
+        },
+        {
+          "namen": [
+            "F3",
+            "Debug Screen",
+            "Debug Menu",
+            "F3+C",
+            "F3-Menü"
+          ],
+          "stufe": "rar",
+          "quelle": "https://en.wikipedia.org/wiki/Minecraft_speedrunning",
+          "beleg": "Debug-Menü (F3) zum Finden von Schätzen, Bastionen, Spawnern"
+        },
+        {
+          "namen": [
+            "Route",
+            "Routing"
+          ],
+          "stufe": "rar",
+          "quelle": "https://mcsr.miraheze.org/wiki/1.16_RSG",
+          "beleg": "Overworld routing, Bastion routing"
+        },
+        {
+          "namen": [
+            "Category",
+            "Kategorie"
+          ],
+          "stufe": "tief",
+          "quelle": "https://en.wikibooks.org/wiki/Minecraft_Speedrunning/Getting_Started",
+          "beleg": "Kategorien auf speedrun.com"
+        },
+        {
+          "namen": [
+            "Practice",
+            "Training",
+            "Üben"
+          ],
+          "stufe": "tief",
+          "quelle": "https://mcsr.miraheze.org/wiki/Practice_utilities",
+          "beleg": "Practice maps und Tools zum Üben einzelner Splits"
+        },
+        {
+          "namen": [
+            "Practice Map",
+            "Practice Maps"
+          ],
+          "stufe": "tief",
+          "quelle": "https://mcsr.miraheze.org/wiki/Practice_utilities",
+          "beleg": "Liste von MCSR-Übungswelten"
+        },
+        {
+          "namen": [
+            "Endfight",
+            "End Fight",
+            "Dragon Fight",
+            "Drachenkampf"
+          ],
+          "stufe": "rar",
+          "quelle": "https://mcsr.miraheze.org/wiki/Endgame",
+          "beleg": "Endfight: Drache besiegen und Ausgangsportal betreten"
+        },
+        {
+          "namen": [
+            "Death Reset",
+            "Hunger Reset",
+            "Hunger Resetting"
+          ],
+          "stufe": "tief",
+          "quelle": "https://mcsr.miraheze.org/wiki/Hunger_resetting",
+          "beleg": "absichtlich sterben, um Hunger und Leben aufzufüllen"
+        },
+        {
+          "namen": [
+            "Task Overlap"
+          ],
+          "stufe": "tief",
+          "quelle": "https://mcsr.miraheze.org/wiki/Task_Overlap",
+          "beleg": "mehrere Aktionen gleichzeitig erledigen"
+        },
+        {
+          "namen": [
+            "Highroll",
+            "Highrolling"
+          ],
+          "stufe": "tief",
+          "quelle": "https://mcsr.miraheze.org/wiki/Reset_efficiency",
+          "beleg": "Entscheidung, die auf günstiges RNG setzt"
+        },
+        {
+          "namen": [
+            "Lowroll",
+            "Lowrolling"
+          ],
+          "stufe": "tief",
+          "quelle": "https://mcsr.miraheze.org/wiki/Reset_efficiency",
+          "beleg": "Gegenstück zu Highrolling"
+        },
+        {
+          "namen": [
+            "Timeloss",
+            "Time Loss",
+            "Zeitverlust"
+          ],
+          "stufe": "tief",
+          "quelle": "https://mcsr.miraheze.org/wiki/Stronghold_travel",
+          "beleg": "Timeloss als verlorene Zeit durch Umwege"
+        },
+        {
+          "namen": [
+            "NPH",
+            "Nether per Hour"
+          ],
+          "stufe": "tief",
+          "quelle": "https://mcsr.miraheze.org/wiki/Reset_efficiency",
+          "beleg": "Nether-Eintritte pro Stunde"
+        },
+        {
+          "namen": [
+            "Coop",
+            "Co-op",
+            "Koop"
+          ],
+          "stufe": "rar",
+          "quelle": "https://www.speedrun.com/api/v1/games/mc/categories",
+          "beleg": "Any% Glitchless Co-op und All Advancements Co-op"
+        },
+        {
+          "namen": [
+            "Peaceful"
+          ],
+          "stufe": "tief",
+          "quelle": "https://www.speedrun.com/api/v1/games/mc/categories",
+          "beleg": "Kategorien Any% (Peaceful) und Any% Glitchless (Peaceful)"
+        },
+        {
+          "namen": [
+            "Glitched",
+            "Any% Glitched"
+          ],
+          "stufe": "tief",
+          "quelle": "https://minecraft.wiki/w/Tutorial:Speedrun",
+          "beleg": "Gegenstück zu Glitchless; eigener Glitched-Regelsatz"
+        },
+        {
+          "namen": [
+            "All Bosses",
+            "Kill Bosses",
+            "Kill All Bosses"
+          ],
+          "stufe": "tief",
+          "quelle": "https://www.speedrun.com/api/v1/games/mcce/categories",
+          "beleg": "Category Extension Kill Bosses / All Bosses"
+        },
+        {
+          "namen": [
+            "All Blocks"
+          ],
+          "stufe": "tief",
+          "quelle": "https://github.com/DarwinBaker/AATool",
+          "beleg": "von AATool unterstützte Speedrun-Kategorie"
+        },
+        {
+          "namen": [
+            "All Portals"
+          ],
+          "stufe": "tief",
+          "quelle": "https://www.speedrun.com/api/v1/games/mcce/categories",
+          "beleg": "Category Extension All Portals"
+        },
+        {
+          "namen": [
+            "All Swords"
+          ],
+          "stufe": "tief",
+          "quelle": "https://www.speedrun.com/api/v1/games/mcce/categories",
+          "beleg": "Category Extension All Swords"
+        },
+        {
+          "namen": [
+            "All Wool"
+          ],
+          "stufe": "tief",
+          "quelle": "https://www.speedrun.com/api/v1/games/mcce/categories",
+          "beleg": "Category Extension All Wool"
+        },
+        {
+          "namen": [
+            "How Did We Get Here",
+            "HDWGH"
+          ],
+          "stufe": "tief",
+          "quelle": "https://www.speedrun.com/api/v1/games/mcce/categories",
+          "beleg": "Category Extension How Did We Get Here?"
+        },
+        {
+          "namen": [
+            "Half%",
+            "Half Percent"
+          ],
+          "stufe": "tief",
+          "quelle": "https://www.speedrun.com/api/v1/games/mcce/categories",
+          "beleg": "Category Extension Half%"
+        },
+        {
+          "namen": [
+            "Hero of the Village",
+            "Dorfheld"
+          ],
+          "stufe": "tief",
+          "quelle": "https://www.speedrun.com/api/v1/games/mcce/categories",
+          "beleg": "Category Extension Hero of the Village"
+        },
+        {
+          "namen": [
+            "Arbalistic"
+          ],
+          "stufe": "tief",
+          "quelle": "https://www.speedrun.com/api/v1/games/mcce/categories",
+          "beleg": "Category Extension Arbalistic"
+        },
+        {
+          "namen": [
+            "Icarus"
+          ],
+          "stufe": "tief",
+          "quelle": "https://minecraft.wiki/w/Tutorial:Speedrun",
+          "beleg": "Kategorie mit Elytra und Raketen ab Start"
+        },
+        {
+          "namen": [
+            "Category Extensions",
+            "Category Extension",
+            "Catext",
+            "Catexts"
+          ],
+          "stufe": "tief",
+          "quelle": "https://minecraft.wiki/w/Tutorial:Speedrun",
+          "beleg": "catexts: alternative Ziele jenseits der Hauptkategorien"
+        },
+        {
+          "namen": [
+            "Filtered Seed",
+            "FSG",
+            "Seed Filter",
+            "Filtered Seed Glitchless"
+          ],
+          "stufe": "tief",
+          "quelle": "https://wiki.mcsrranked.com/gameplay/seed",
+          "beleg": "MCSR-Ranked-Wiki erklärt Filtered Seeds."
+        },
+        {
+          "namen": [
+            "Wall",
+            "The Wall",
+            "Wall Resetting",
+            "Wall Reset"
+          ],
+          "stufe": "tief",
+          "quelle": "https://minecraft.wiki/w/Tutorial:Speedrun",
+          "beleg": "viele Instanzen/Welten nebeneinander anzeigen und von dort resetten"
+        },
+        {
+          "namen": [
+            "Multi Instance",
+            "Multi Instancing",
+            "Instance",
+            "Instanz"
+          ],
+          "stufe": "tief",
+          "quelle": "https://minecraft.wiki/w/Tutorial:Speedrun",
+          "beleg": "mehrere Spielinstanzen laufen lassen und wechseln"
+        },
+        {
+          "namen": [
+            "Macro",
+            "Makro",
+            "Reset Macro"
+          ],
+          "stufe": "tief",
+          "quelle": "https://mcsr.miraheze.org/wiki/Setup",
+          "beleg": "Reset Macro, Eye Zoom Macro, Resize macro"
+        },
+        {
+          "namen": [
+            "Preemptive"
+          ],
+          "stufe": "tief",
+          "quelle": "https://mcsr.miraheze.org/wiki/1.16_RSG",
+          "beleg": "Portalraum vorab per Pie Chart orten"
+        },
+        {
+          "namen": [
+            "E-Ray"
+          ],
+          "stufe": "tief",
+          "quelle": "https://mcsr.miraheze.org/wiki/E-ray",
+          "beleg": "Bastion per F3-Entitätenzähler orten"
+        },
+        {
+          "namen": [
+            "Pie-Ray"
+          ],
+          "stufe": "tief",
+          "quelle": "https://minecraft.wiki/w/Tutorial:Speedrun",
+          "beleg": "fortgeschrittene Technik zum Finden von Strukturen"
+        },
+        {
+          "namen": [
+            "Piedar"
+          ],
+          "stufe": "tief",
+          "quelle": "https://mcsr.miraheze.org/wiki/1.16_RSG",
+          "beleg": "Festung per Pie Chart orten"
+        },
+        {
+          "namen": [
+            "Glowdar"
+          ],
+          "stufe": "tief",
+          "quelle": "https://mcsr.miraheze.org/wiki/1.16_RSG",
+          "beleg": "Strategie zum Orten der Festung, oft bei Treasure-Bastion"
+        },
+        {
+          "namen": [
+            "Spawnerless"
+          ],
+          "stufe": "tief",
+          "quelle": "https://mcsr.miraheze.org/wiki/Nether_fortress",
+          "beleg": "Lohenruten ohne Spawner holen"
+        },
+        {
+          "namen": [
+            "Blaze Bed",
+            "Blaze Bedding"
+          ],
+          "stufe": "tief",
+          "quelle": "https://mcsr.miraheze.org/wiki/Nether_fortress",
+          "beleg": "mit Bett-Explosion den Spawner freiräumen"
+        },
+        {
+          "namen": [
+            "Halfbow"
+          ],
+          "stufe": "tief",
+          "quelle": "https://mcsr.miraheze.org/wiki/Endgame",
+          "beleg": "halb gespannter Bogen, um Kristalle früh zu zerstören"
+        },
+        {
+          "namen": [
+            "Instaperch",
+            "Insta Perch"
+          ],
+          "stufe": "tief",
+          "quelle": "https://mcsr.miraheze.org/wiki/One_cycle",
+          "beleg": "Drachen sofort zum Landen zwingen"
+        },
+        {
+          "namen": [
+            "Ground Zero",
+            "Ground Zero Cycle"
+          ],
+          "stufe": "tief",
+          "quelle": "https://minecraft.wiki/w/Tutorial:Speedrun",
+          "beleg": "schnellere 1.16+-Methode im End; MCSR-Wiki-Tutorial Ground-Zero"
+        },
+        {
+          "namen": [
+            "Oneshot",
+            "One Shot"
+          ],
+          "stufe": "tief",
+          "quelle": "https://wiki.mcsrranked.com/gameplay/rules",
+          "beleg": "erlaubter Glitch und Endfight-Tutorial bei Ranked"
+        },
+        {
+          "namen": [
+            "Double Travel"
+          ],
+          "stufe": "tief",
+          "quelle": "https://mcsr.miraheze.org/wiki/Stronghold_travel",
+          "beleg": "zweites Netherportal direkt in die Stronghold"
+        },
+        {
+          "namen": [
+            "Divine Travel",
+            "Divine"
+          ],
+          "stufe": "tief",
+          "quelle": "https://wiki.mcsrranked.com/gameplay/seed",
+          "beleg": "Strategie, die aus Seed-Merkmalen die Stronghold-Lage errät"
+        },
+        {
+          "namen": [
+            "Perfect Travel"
+          ],
+          "stufe": "tief",
+          "quelle": "https://github.com/Ninjabrain1/Ninjabrain-Bot",
+          "beleg": "Ninjabrain-README nennt Perfect travel als Technik"
+        },
+        {
+          "namen": [
+            "Educated Travel"
+          ],
+          "stufe": "tief",
+          "quelle": "https://minecraft.wiki/w/Tutorial:Speedrun",
+          "beleg": "Stronghold-Entfernung aus zwei Augenwürfen schätzen"
+        },
+        {
+          "namen": [
+            "Pearl Hang"
+          ],
+          "stufe": "tief",
+          "quelle": "https://mcsr.miraheze.org/wiki/Stronghold_travel",
+          "beleg": "Enderperle in Zielrichtung werfen und hängen bleiben"
+        },
+        {
+          "namen": [
+            "Pearl Clip",
+            "Pearl Clipping",
+            "Ender Pearl Clipping"
+          ],
+          "stufe": "tief",
+          "quelle": "https://mcsr.miraheze.org/wiki/1.16_RSG",
+          "beleg": "erlaubter Glitch: mit Perle durch Blöcke"
+        },
+        {
+          "namen": [
+            "Eye Measuring",
+            "Eye Measurement",
+            "Measuring"
+          ],
+          "stufe": "tief",
+          "quelle": "https://mcsr.miraheze.org/wiki/Stronghold_travel",
+          "beleg": "Enderauge-Würfe ausmessen, um die Stronghold zu bestimmen"
+        },
+        {
+          "namen": [
+            "Eye Zoom",
+            "EyeZoom",
+            "EyeSee",
+            "Eye Zoom Macro"
+          ],
+          "stufe": "tief",
+          "quelle": "https://github.com/jojoe77777/Toolscreen",
+          "beleg": "vergrößert die Fadenkreuz-Umgebung beim Augenmessen"
+        },
+        {
+          "namen": [
+            "Search Crafting",
+            "Searchcraft",
+            "Searchcrafting"
+          ],
+          "stufe": "tief",
+          "quelle": "https://mcsr.miraheze.org/wiki/Search_crafting",
+          "beleg": "Rezeptbuch-Suche zum schnellen Craften"
+        },
+        {
+          "namen": [
+            "Hypermodern"
+          ],
+          "stufe": "tief",
+          "quelle": "https://minecraft.wiki/w/Tutorial:Speedrun",
+          "beleg": "Küstenspawn-Strategie mit Schiffswrack und Magmaschlucht"
+        },
+        {
+          "namen": [
+            "Golem Pillar"
+          ],
+          "stufe": "tief",
+          "quelle": "https://mcsr.miraheze.org/wiki/Village_routing",
+          "beleg": "Turm bauen, um den Eisengolem zu töten"
+        },
+        {
+          "namen": [
+            "Magma Portal",
+            "Ravine Portal"
+          ],
+          "stufe": "tief",
+          "quelle": "https://mcsr.miraheze.org/wiki/1.16_RSG",
+          "beleg": "Netherportal mit Magmablöcken in der Schlucht"
+        },
+        {
+          "namen": [
+            "Woodlight"
+          ],
+          "stufe": "tief",
+          "quelle": "https://mcsr.miraheze.org/wiki/Portals",
+          "beleg": "Portal mit Brettern und Feuer entzünden"
+        },
+        {
+          "namen": [
+            "Housing",
+            "Housing Bastion"
+          ],
+          "stufe": "tief",
+          "quelle": "https://wiki.mcsrranked.com/gameplay/seed",
+          "beleg": "Bastion-Typ Housing"
+        },
+        {
+          "namen": [
+            "Stables",
+            "Stables Bastion"
+          ],
+          "stufe": "tief",
+          "quelle": "https://minecraft.wiki/w/Tutorial:Speedrun",
+          "beleg": "Bastion-Typ Stables"
+        },
+        {
+          "namen": [
+            "Bridge",
+            "Bridge Bastion"
+          ],
+          "stufe": "tief",
+          "quelle": "https://minecraft.wiki/w/Tutorial:Speedrun",
+          "beleg": "Bastion-Typ Bridge"
+        },
+        {
+          "namen": [
+            "Treasure",
+            "Treasure Bastion"
+          ],
+          "stufe": "tief",
+          "quelle": "https://minecraft.wiki/w/Tutorial:Speedrun",
+          "beleg": "Bastion-Typ Treasure"
+        },
+        {
+          "namen": [
+            "Rampart",
+            "Triple Chest",
+            "Triple Rampart"
+          ],
+          "stufe": "tief",
+          "quelle": "https://mcsr.miraheze.org/wiki/Bastion_routing",
+          "beleg": "Ramparts mit Triple-Kisten benennen Bastion-Routen"
+        },
+        {
+          "namen": [
+            "Donkey Kong"
+          ],
+          "stufe": "tief",
+          "quelle": "https://mcsr.miraheze.org/wiki/Donkey_Kong",
+          "beleg": "leichte Route für die Bridge-Bastion"
+        },
+        {
+          "namen": [
+            "Soul Skating"
+          ],
+          "stufe": "tief",
+          "quelle": "https://wiki.mcsrranked.com/gameplay/rules",
+          "beleg": "bei Ranked erlaubter Glitch"
+        },
+        {
+          "namen": [
+            "Lava Blip"
+          ],
+          "stufe": "tief",
+          "quelle": "https://raw.githubusercontent.com/Minecraft-Java-Edition-Speedrunning/rules/main/rules.typ",
+          "beleg": "erlaubter bzw. verbotener Lava-Glitch (synced/desynced)"
+        },
+        {
+          "namen": [
+            "Fast Looting",
+            "Fast Loot",
+            "Fast Looting Chest"
+          ],
+          "stufe": "tief",
+          "quelle": "https://wiki.mcsrranked.com/gameplay",
+          "beleg": "Useful Technique: Truhen schnell ausräumen"
+        },
+        {
+          "namen": [
+            "Bed Warp"
+          ],
+          "stufe": "tief",
+          "quelle": "https://raw.githubusercontent.com/Minecraft-Java-Edition-Speedrunning/rules/main/rules.typ",
+          "beleg": "in den Regeln als erlaubter Glitch geführt"
+        },
+        {
+          "namen": [
+            "Ghost Bucket"
+          ],
+          "stufe": "tief",
+          "quelle": "https://wiki.mcsrranked.com/gameplay/rules",
+          "beleg": "bei Ranked erlaubter Glitch"
+        },
+        {
+          "namen": [
+            "Credits Warp"
+          ],
+          "stufe": "tief",
+          "quelle": "https://github.com/Minecraft-Java-Edition-Speedrunning/rules/releases",
+          "beleg": "cross-world glitch, nur in glitched erlaubt"
+        },
+        {
+          "namen": [
+            "Ninjabrain Bot",
+            "Ninjabrain",
+            "Nbot",
+            "Stronghold Calculator"
+          ],
+          "stufe": "rar",
+          "quelle": "https://github.com/Ninjabrain1/Ninjabrain-Bot",
+          "beleg": "Stronghold-Rechner für Speedruns"
+        },
+        {
+          "namen": [
+            "ContariaCalc"
+          ],
+          "stufe": "tief",
+          "quelle": "https://minecraft.wiki/w/Tutorial:Speedrun",
+          "beleg": "Stronghold-Rechner für Trading-Runs"
+        },
+        {
+          "namen": [
+            "Julti"
+          ],
+          "stufe": "tief",
+          "quelle": "https://github.com/DuncanRuns/Julti",
+          "beleg": "Programm für mehrere Instanzen"
+        },
+        {
+          "namen": [
+            "Jingle"
+          ],
+          "stufe": "tief",
+          "quelle": "https://github.com/DuncanRuns/Jingle",
+          "beleg": "Speedrun-Anwendung für eine Instanz"
+        },
+        {
+          "namen": [
+            "resetti"
+          ],
+          "stufe": "tief",
+          "quelle": "https://github.com/woofdoggo/resetti",
+          "beleg": "Reset-Makro für Linux"
+        },
+        {
+          "namen": [
+            "waywall"
+          ],
+          "stufe": "tief",
+          "quelle": "https://github.com/tesselslate/waywall",
+          "beleg": "Wayland-Compositor mit Speedrun-Funktionen"
+        },
+        {
+          "namen": [
+            "SlackowWall"
+          ],
+          "stufe": "krill",
+          "quelle": "https://wiki.mcsrranked.com/gameplay/rules",
+          "beleg": "bei Ranked als Legal Tool geführt"
+        },
+        {
+          "namen": [
+            "Toolscreen"
+          ],
+          "stufe": "tief",
+          "quelle": "https://github.com/jojoe77777/Toolscreen",
+          "beleg": "Overlay- und Mirroring-Tool für Speedruns"
+        },
+        {
+          "namen": [
+            "SeedQueue"
+          ],
+          "stufe": "tief",
+          "quelle": "https://github.com/contariaa/seedqueue",
+          "beleg": "Mod erzeugt mehrere Welten gleichzeitig, mit Wall screen"
+        },
+        {
+          "namen": [
+            "Atum"
+          ],
+          "stufe": "tief",
+          "quelle": "https://minecraft.wiki/w/Tutorial:Speedrun",
+          "beleg": "Fabric-Mod für schnelles Resetten"
+        },
+        {
+          "namen": [
+            "WorldPreview"
+          ],
+          "stufe": "tief",
+          "quelle": "https://github.com/woofdoggo/resetti",
+          "beleg": "resetti läuft mit oder ohne WorldPreview"
+        },
+        {
+          "namen": [
+            "Sodium"
+          ],
+          "stufe": "tief",
+          "quelle": "https://github.com/Minecraft-Java-Edition-Speedrunning/legal-mods",
+          "beleg": "Beispiel-Mod im README der legal-mods"
+        },
+        {
+          "namen": [
+            "StandardSettings"
+          ],
+          "stufe": "tief",
+          "quelle": "https://github.com/DuncanRuns/Jingle",
+          "beleg": "im Jingle-README als verwandtes Werkzeug (Standard Settings) genannt"
+        },
+        {
+          "namen": [
+            "SpeedRunIGT",
+            "Speedrun IGT"
+          ],
+          "stufe": "tief",
+          "quelle": "https://github.com/DuncanRuns/Jingle",
+          "beleg": "In-Game-Timer-Mod der Szene"
+        },
+        {
+          "namen": [
+            "PaceMan",
+            "PaceMan.gg",
+            "Paceman Tracker"
+          ],
+          "stufe": "tief",
+          "quelle": "https://github.com/PaceMan-MCSR/PaceMan-Tracker",
+          "beleg": "Tracker lädt Runs zu PaceMan.gg hoch"
+        },
+        {
+          "namen": [
+            "AATool"
+          ],
+          "stufe": "tief",
+          "quelle": "https://github.com/DarwinBaker/AATool",
+          "beleg": "Tracker für All Advancements"
+        },
+        {
+          "namen": [
+            "MiniPracticeKit",
+            "MPK"
+          ],
+          "stufe": "tief",
+          "quelle": "https://mcsr.miraheze.org/wiki/Practice_utilities",
+          "beleg": "Hotbar-Kit zum Üben von Splits"
+        },
+        {
+          "namen": [
+            "PeepoPractice"
+          ],
+          "stufe": "krill",
+          "quelle": "https://mcsr.miraheze.org/wiki/Practice_utilities",
+          "beleg": "Mod zum Üben einzelner Splits"
+        },
+        {
+          "namen": [
+            "MCSR Launcher"
+          ],
+          "stufe": "tief",
+          "quelle": "https://mc.sr/mods/",
+          "beleg": "Launcher der Szene"
+        },
+        {
+          "namen": [
+            "ModCheck"
+          ],
+          "stufe": "krill",
+          "quelle": "https://github.com/Minecraft-Java-Edition-Speedrunning/legal-mods",
+          "beleg": "README der legal-mods verweist auf ModCheck"
+        },
+        {
+          "namen": [
+            "Ninjalink"
+          ],
+          "stufe": "krill",
+          "quelle": "https://github.com/Minecraft-Java-Edition-Speedrunning/rules/releases",
+          "beleg": "DuncanRuns-Tool auf der Whitelist"
+        },
+        {
+          "namen": [
+            "Private Room",
+            "Private Rooms"
+          ],
+          "stufe": "tief",
+          "quelle": "https://wiki.mcsrranked.com/gameplay/private_rooms",
+          "beleg": "Ranked-Modus mit eigenen Einstellungen"
+        },
+        {
+          "namen": [
+            "Weekly Race"
+          ],
+          "stufe": "tief",
+          "quelle": "https://wiki.mcsrranked.com/gameplay/weekly_race",
+          "beleg": "wöchentliches Rennen auf handverlesenem Seed"
+        },
+        {
+          "namen": [
+            "Playoffs",
+            "MCSR Ranked Playoffs"
+          ],
+          "stufe": "tief",
+          "quelle": "https://wiki.mcsrranked.com/playoffs",
+          "beleg": "offizielles Turnier von MCSR Ranked"
+        },
+        {
+          "namen": [
+            "Phase Points",
+            "Phase Point"
+          ],
+          "stufe": "krill",
+          "quelle": "https://wiki.mcsrranked.com/playoffs/phase_point",
+          "beleg": "Punkte je Phase für die Playoff-Qualifikation"
+        },
+        {
+          "namen": [
+            "Forfeit"
+          ],
+          "stufe": "tief",
+          "quelle": "https://wiki.mcsrranked.com/gameplay/matchmaking",
+          "beleg": "Aufgeben eines Ranked-Matches"
+        },
+        {
+          "namen": [
+            "Elo Decay",
+            "Decay"
+          ],
+          "stufe": "krill",
+          "quelle": "https://wiki.mcsrranked.com/gameplay/elo_and_ranks",
+          "beleg": "Elo-Verfall bei Inaktivität"
+        },
+        {
+          "namen": [
+            "Placement Matches",
+            "Placements"
+          ],
+          "stufe": "tief",
+          "quelle": "https://wiki.mcsrranked.com/gameplay/elo_and_ranks",
+          "beleg": "Einstufungsspiele vor der Elo-Wertung"
+        },
+        {
+          "namen": [
+            "RNG Standardization",
+            "Standardized RNG"
+          ],
+          "stufe": "krill",
+          "quelle": "https://wiki.mcsrranked.com/gameplay/rng",
+          "beleg": "gleiche Zufallswerte für beide Spieler"
+        },
+        {
+          "namen": [
+            "World Championship",
+            "MCSR World Championship"
+          ],
+          "stufe": "tief",
+          "quelle": "https://en.wikipedia.org/wiki/Minecraft_speedrunning",
+          "beleg": "MCSR-Weltmeisterschaft 2026, Gastgeber Ludwig"
+        },
+        {
+          "namen": [
+            "MLG",
+            "Water Clutch",
+            "Water Bucket Clutch",
+            "MLG Water",
+            "Wasser MLG",
+            "Clutch"
+          ],
+          "stufe": "tief",
+          "quelle": "https://minecraft.wiki/w/Tutorial:Glossary",
+          "beleg": "Glossar: MLG / clutch."
+        },
+        {
+          "namen": [
+            "Grind",
+            "Grinding"
+          ],
+          "stufe": "tief",
+          "quelle": "https://mcsr.miraheze.org/wiki/Reset_efficiency",
+          "beleg": "Grind Simulator für Runner verlinkt"
+        },
+        {
+          "namen": [
+            "God Seed",
+            "Godseed"
+          ],
+          "stufe": "tief",
+          "quelle": "https://www.9minecraft.net/top-3-minecraft-god-seeds-good-for-speedrun-java-edition-1-21/",
+          "beleg": "Suchtreffer: Titel nennt Speedrun God Seeds"
+        },
+        {
+          "namen": [
+            "TAS",
+            "Tool-Assisted Speedrun",
+            "Tool Assisted"
+          ],
+          "stufe": "tief",
+          "quelle": "https://www.curseforge.com/minecraft/mc-mods/tasmod",
+          "beleg": "Suchtreffer: TASmod erstellt tool-assisted Speedruns für Java Edition"
+        },
+        {
+          "namen": [
+            "Sum of Best",
+            "Sum of Best Segments"
+          ],
+          "stufe": "tief",
+          "quelle": "https://github.com/LiveSplit/LiveSplit",
+          "beleg": "LiveSplit-Vergleichswert Sum of Best Segments"
+        },
+        {
+          "namen": [
+            "Auto Splitter",
+            "Autosplitter"
+          ],
+          "stufe": "tief",
+          "quelle": "https://github.com/LiveSplit/LiveSplit",
+          "beleg": "Auto Splitting in LiveSplit"
+        },
+        {
+          "namen": [
+            "Retime",
+            "Retiming"
+          ],
+          "stufe": "tief",
+          "quelle": "https://raw.githubusercontent.com/Minecraft-Java-Edition-Speedrunning/rules/main/rules.typ",
+          "beleg": "Nachmessen der Zeit durch Verifier (retiming)"
+        },
+        {
+          "namen": [
+            "Legal Mods"
+          ],
+          "stufe": "tief",
+          "quelle": "https://github.com/Minecraft-Java-Edition-Speedrunning/legal-mods",
+          "beleg": "zentrale Liste der erlaubten Mods"
+        },
+        {
+          "namen": [
+            "Pre 1.9",
+            "Pre 1.8"
+          ],
+          "stufe": "tief",
+          "quelle": "https://minecraft.wiki/w/Tutorial:Speedrun",
+          "beleg": "Versionskategorie Pre 1.9"
+        },
+        {
+          "namen": [
+            "Boat Trapping",
+            "Boat Trap"
+          ],
+          "stufe": "tief",
+          "quelle": "https://minecraft.wiki/w/Tutorial:Speedrun",
+          "beleg": "Endermen in Booten fangen"
+        },
+        {
+          "namen": [
+            "Ocean Strats",
+            "Ocean Strategies",
+            "Ocean"
+          ],
+          "stufe": "tief",
+          "quelle": "https://mcsr.miraheze.org/wiki/Ocean_strategies",
+          "beleg": "wichtigste Overworld-Strategie in 1.16 RSG"
+        },
+        {
+          "namen": [
+            "Lava Dowsing"
+          ],
+          "stufe": "tief",
+          "quelle": "https://mcsr.miraheze.org/wiki/Village_routing",
+          "beleg": "Lava unter der Erde aufspüren"
+        },
+        {
+          "namen": [
+            "Shield Cycle"
+          ],
+          "stufe": "tief",
+          "quelle": "https://minecraft.wiki/w/Tutorial:Speedrun",
+          "beleg": "Endfight-Methode in 1.9 bis 1.12"
+        },
+        {
+          "namen": [
+            "Stealth Cycle"
+          ],
+          "stufe": "tief",
+          "quelle": "https://raw.githubusercontent.com/Minecraft-Java-Edition-Speedrunning/rules/main/rules.typ",
+          "beleg": "Endfight-Methode, in den Mod-Regeln genannt"
+        },
+        {
+          "namen": [
+            "X-Surfing"
+          ],
+          "stufe": "tief",
+          "quelle": "https://raw.githubusercontent.com/Minecraft-Java-Edition-Speedrunning/rules/main/rules.typ",
+          "beleg": "erlaubter Glitch in Glitchless"
+        },
+        {
+          "namen": [
+            "Predictive Rodding"
+          ],
+          "stufe": "tief",
+          "quelle": "https://raw.githubusercontent.com/Minecraft-Java-Edition-Speedrunning/rules/main/rules.typ",
+          "beleg": "erlaubter Glitch in Glitchless"
+        },
+        {
+          "namen": [
+            "Void Trading"
+          ],
+          "stufe": "tief",
+          "quelle": "https://raw.githubusercontent.com/Minecraft-Java-Edition-Speedrunning/rules/main/rules.typ",
+          "beleg": "in Glitchless verbotener Glitch"
+        },
+        {
+          "namen": [
+            "Double Eating"
+          ],
+          "stufe": "tief",
+          "quelle": "https://raw.githubusercontent.com/Minecraft-Java-Edition-Speedrunning/rules/main/rules.typ",
+          "beleg": "erlaubter Glitch in Glitchless"
+        },
+        {
+          "namen": [
+            "Planar Fog",
+            "Planar Fog Abuse"
+          ],
+          "stufe": "tief",
+          "quelle": "https://wiki.mcsrranked.com/gameplay/rules",
+          "beleg": "bei Ranked erlaubter Glitch"
+        },
+        {
+          "namen": [
+            "Offhand Clutch"
+          ],
+          "stufe": "tief",
+          "quelle": "https://raw.githubusercontent.com/Minecraft-Java-Edition-Speedrunning/rules/main/rules.typ",
+          "beleg": "in Glitchless verbotener Glitch"
+        },
+        {
+          "namen": [
+            "Sticky Boat Clutch",
+            "Boat Clutch"
+          ],
+          "stufe": "tief",
+          "quelle": "https://wiki.mcsrranked.com/gameplay/rules",
+          "beleg": "bei Ranked erlaubter Glitch"
+        },
+        {
+          "namen": [
+            "Ghost Block",
+            "Ghost Blocks"
+          ],
+          "stufe": "tief",
+          "quelle": "https://wiki.mcsrranked.com/gameplay/rules",
+          "beleg": "bei Ranked verbotener Glitch"
+        },
+        {
+          "namen": [
+            "Minecart Boosting"
+          ],
+          "stufe": "tief",
+          "quelle": "https://raw.githubusercontent.com/Minecraft-Java-Edition-Speedrunning/rules/main/rules.typ",
+          "beleg": "erlaubter Glitch in Glitchless"
+        },
+        {
+          "namen": [
+            "Airplace"
+          ],
+          "stufe": "tief",
+          "quelle": "https://wiki.mcsrranked.com/gameplay/rules",
+          "beleg": "bei Ranked erlaubter Glitch"
+        }
+      ],
+      "aliase": [
+        {
+          "zu": "RSG",
+          "namen": [
+            "Random Seed"
+          ]
+        },
+        {
+          "zu": "SSG",
+          "namen": [
+            "Set Seed"
+          ]
+        },
+        {
+          "zu": "Reset",
+          "namen": [
+            "Resetting",
+            "Neustart",
+            "Zurücksetzen"
+          ]
+        },
+        {
+          "zu": "Blind Travel",
+          "namen": [
+            "Blind Portal",
+            "Blind Coords"
+          ]
+        },
+        {
+          "zu": "Piglin-Handel",
+          "namen": [
+            "Piglins",
+            "Tauschhandel",
+            "Tauschen",
+            "Piglin Trading",
+            "Trade",
+            "Trades",
+            "Gold Trade",
+            "Pearl Trade"
+          ]
+        },
+        {
+          "zu": "Bastion",
+          "namen": [
+            "Bastionsruine",
+            "Bastion Remnant"
+          ]
+        },
+        {
+          "zu": "Ruined Portal",
+          "namen": [
+            "Portalruine"
+          ]
+        },
+        {
+          "zu": "Stronghold",
+          "namen": [
+            "Festung"
+          ]
+        },
+        {
+          "zu": "Bed Bombing",
+          "namen": [
+            "Bed",
+            "Beds",
+            "Bett",
+            "Betten",
+            "Bett-Explosion",
+            "Bed Explosion",
+            "Bettenbombe"
+          ]
+        },
+        {
+          "zu": "Split",
+          "namen": [
+            "Zwischenzeit",
+            "Splitzeit"
+          ]
+        },
+        {
+          "zu": "Timer",
+          "namen": [
+            "Speedrun Timer"
+          ]
+        },
+        {
+          "zu": "IGT",
+          "namen": [
+            "Ingame Zeit"
+          ]
+        },
+        {
+          "zu": "RTA",
+          "namen": [
+            "Echtzeit"
+          ]
+        },
+        {
+          "zu": "Nether Roof",
+          "namen": [
+            "Netherdach"
+          ]
+        },
+        {
+          "zu": "Portal Room",
+          "namen": [
+            "Portal"
+          ]
+        },
+        {
+          "zu": "Personal Best",
+          "namen": [
+            "Bestzeit",
+            "Persönliche Bestzeit"
+          ]
+        },
+        {
+          "zu": "RNG",
+          "namen": [
+            "Glück"
+          ]
+        },
+        {
+          "zu": "Eye of Ender",
+          "namen": [
+            "Auge des Enders",
+            "Ender"
+          ]
+        },
+        {
+          "zu": "World Record",
+          "namen": [
+            "Weltrekord",
+            "Rekord"
+          ]
+        },
+        {
+          "zu": "Lava Pool",
+          "namen": [
+            "Lavasee"
+          ]
+        },
+        {
+          "zu": "All Advancements",
+          "namen": [
+            "All Achievements"
+          ]
+        },
+        {
+          "zu": "Leaderboard",
+          "namen": [
+            "Rangliste",
+            "Bestenliste"
+          ]
+        },
+        {
+          "zu": "MCSR Ranked",
+          "namen": [
+            "Ranked",
+            "MCSR",
+            "Ranked Mode"
+          ]
+        },
+        {
+          "zu": "Blaze Rods",
+          "namen": [
+            "Blazes",
+            "Lohe",
+            "Rods"
+          ]
+        },
+        {
+          "zu": "1.16.1",
+          "namen": [
+            "1.16"
+          ]
+        },
+        {
+          "zu": "Buried Treasure",
+          "namen": [
+            "Vergrabener Schatz",
+            "BT"
+          ]
+        },
+        {
+          "zu": "Fortress",
+          "namen": [
+            "Fort"
+          ]
+        },
+        {
+          "zu": "Zero Cycling",
+          "namen": [
+            "Zero"
+          ]
+        },
+        {
+          "zu": "Boat Eye",
+          "namen": [
+            "Boat Measurement"
+          ]
+        },
+        {
+          "zu": "Any%",
+          "namen": [
+            "Any Percent"
+          ]
+        },
+        {
+          "zu": "All Advancements",
+          "namen": [
+            "Alle Fortschritte"
+          ]
+        },
+        {
+          "zu": "Dragon Perch",
+          "namen": [
+            "Dragon"
+          ]
+        }
+      ],
+      "bedenken": [
+        "Dragon Perch: die bloße Eingabe Dragon wurde bisher per Autokorrektur hier verbucht; mit dem neuen Eintrag Ender Dragon gehört sie dorthin (als Schreibweise gemeldet, sonst würde sie gar nicht mehr erkannt).",
+        "Die Autokorrektur verbuchte bisher Nether bei Nether Roof, Eimer bei Timer und Blind Portal bei Ruined Portal; das beheben die Nachträge. „Glitch“ zählt weiter als Glitchless, weil gespielte Tage daran hängen, obwohl es das Gegenteil meint."
+      ],
+      "gestrichen": [
+        {
+          "was": "Namen von Speedrunnern (Dream, Couriway usw.)",
+          "grund": "laut Auftrag keine Antwort"
+        },
+        {
+          "was": "Manhunt",
+          "grund": "eigenes Spielformat (Jäger gegen Speedrunner), kein Speedrun-Fachbegriff"
+        },
+        {
+          "was": "Coal, Iron, Gold, Emerald, Diamond, Netherite als Ranked-Ränge",
+          "grund": "Materialnamen, als Speedrun-Antwort missverständlich"
+        },
+        {
+          "was": "Prism Launcher, MultiMC, OptiFine, Fabric, OBS, AutoHotKey",
+          "grund": "allgemeine Programme, nicht speedrun-spezifisch"
+        },
+        {
+          "was": "FOV, Render Distance, Entity Distance, Koordinaten",
+          "grund": "allgemeine Spieleinstellungen"
+        },
+        {
+          "was": "Draftout, MCSR Tandem, Frontcage",
+          "grund": "Nebenformate bzw. Hilfsseiten, kein Fachbegriff"
+        },
+        {
+          "was": "Gold Split",
+          "grund": "in keiner Quelle gesehen; zählt heute schon als Split"
+        },
+        {
+          "was": "1.7.10, 1.8.9, 1.15",
+          "grund": "bloße Versionsnummern"
+        },
+        {
+          "was": "chunkcacher, anchiale, antiresourcereload, LazyStronghold",
+          "grund": "zu nischig, um getippt zu werden"
+        },
+        {
+          "was": "Insomniac, Classic, Magma Towers, Tower und Trading Strategy",
+          "grund": "alte Spezialstrategien bzw. zu allgemeine Wörter"
+        },
+        {
+          "was": "Dragon als Schreibweise von Ender Dragon",
+          "grund": "wurde bisher zu Dragon Perch ergänzt"
+        },
+        {
+          "was": "Flint and Steel",
+          "grund": "Rohstoff/Gegenstand, kein Speedrun-Begriff"
+        },
+        {
+          "was": "Flint",
+          "grund": "Rohstoff/Gegenstand, kein Speedrun-Begriff"
+        },
+        {
+          "was": "Gravel",
+          "grund": "Rohstoff/Gegenstand, kein Speedrun-Begriff"
+        },
+        {
+          "was": "TNT",
+          "grund": "Rohstoff/Gegenstand, kein Speedrun-Begriff"
+        },
+        {
+          "was": "Gold",
+          "grund": "Rohstoff/Gegenstand, kein Speedrun-Begriff"
+        },
+        {
+          "was": "Iron",
+          "grund": "Rohstoff/Gegenstand, kein Speedrun-Begriff"
+        },
+        {
+          "was": "String",
+          "grund": "Rohstoff/Gegenstand, kein Speedrun-Begriff"
+        },
+        {
+          "was": "Crying Obsidian",
+          "grund": "Rohstoff/Gegenstand, kein Speedrun-Begriff"
+        },
+        {
+          "was": "Glowstone",
+          "grund": "Rohstoff/Gegenstand, kein Speedrun-Begriff"
+        },
+        {
+          "was": "Gold Armor",
+          "grund": "Rohstoff/Gegenstand, kein Speedrun-Begriff"
+        },
+        {
+          "was": "Glitch / Bug",
+          "grund": "„Glitch“ wurde bisher zu Glitchless ergänzt (stille Umdeutung), allgemeines Wort"
+        },
+        {
+          "was": "Choke",
+          "grund": "Kein Beleg: Die Quelle ist nicht mehr abrufbar (410), keine andere gefunden."
+        },
+        {
+          "was": "Thin BT",
+          "grund": "Kein Beleg: speedrun.com verweigert den Abruf, keine andere Quelle gefunden."
+        }
+      ],
+      "notiz": "Keine deutschsprachige Glossar-Quelle gefunden; deutsche Schreibweisen nach de.minecraft.wiki, g-portal und Spielsprache. Viele Ranked- und Regelseiten sind nur teilweise lesbar gewesen."
+    }
+  ]
+}

@@ -1,0 +1,509 @@
+{
+  "stand": "2026-12-21",
+  "fragen": [
+    {
+      "text": "Nenne einen bekannten Shader (Shaderpack) für Minecraft.",
+      "quellen": [
+        "https://www.curseforge.com/minecraft/search?class=shaders&sortBy=total+downloads&pageSize=50",
+        "https://www.techradar.com/uk/how-to/best-minecraft-shaders",
+        "https://filmora.wondershare.de/minecraft/beste-top-minecraft-shader.html",
+        "https://www.pcgamesn.com/minecraft/minecraft-shaders-best-graphics-mods",
+        "https://shaderlabs.org/wiki/Shaderpacks",
+        "https://beebom.com/best-minecraft-shaders",
+        "https://gdlauncher.com/de/blog/best-shaders-2026",
+        "https://earlygame.com/de/guides/gaming/the-15-best-minecraft-shaders-to-use-in-2025",
+        "https://www.curseforge.com/minecraft/search?class=shaders&sortBy=total+downloads&pageSize=50&page=2",
+        "https://api.modrinth.com/v2/search?facets=[[%22project_type:shader%22]]&index=downloads&limit=100&offset=0",
+        "https://awesome.ecosyste.ms/projects/mcbeeringi.github.io%2Fesbe-2g",
+        "https://blog.curseforge.com/best-minecraft-bedrock-shaders/",
+        "https://github.com/BetterRTX",
+        "https://www.sportskeeda.com/minecraft/5-best-minecraft-1-16-version-shaders-pocket-edition-2021",
+        "https://www.pocketgamer.com/minecraft/best-shaders/",
+        "https://www.minecraftforum.net/forums/mapping-and-modding-java-edition/minecraft-mods/1286604-shaders-mod-updated-by-karyonix",
+        "https://github.com/depressed-pho/natural-mystic-shaders"
+      ],
+      "neu": [
+        {
+          "namen": [
+            "Mellow Shader",
+            "Mellow Shaders"
+          ],
+          "stufe": "tief",
+          "quelle": "https://www.curseforge.com/minecraft/search?class=shaders&sortBy=total+downloads&pageSize=50",
+          "beleg": "CurseForge-Rangliste: 13,1 Mio.; auch in der EarlyGame-Liste"
+        },
+        {
+          "namen": [
+            "Insanity Shader",
+            "Insanity Shaders"
+          ],
+          "stufe": "tief",
+          "quelle": "https://www.curseforge.com/minecraft/search?class=shaders&sortBy=total+downloads&pageSize=50",
+          "beleg": "CurseForge-Rangliste: 37,5 Mio.; Horror-Shader"
+        },
+        {
+          "namen": [
+            "Pastel Shaders"
+          ],
+          "stufe": "tief",
+          "quelle": "https://www.curseforge.com/minecraft/search?class=shaders&sortBy=total+downloads&pageSize=50",
+          "beleg": "CurseForge-Rangliste: 22,8 Mio."
+        },
+        {
+          "namen": [
+            "Hysteria Shaders"
+          ],
+          "stufe": "tief",
+          "quelle": "https://www.curseforge.com/minecraft/search?class=shaders&sortBy=total+downloads&pageSize=50",
+          "beleg": "CurseForge-Rangliste: 20,4 Mio."
+        },
+        {
+          "namen": [
+            "Spooklementary",
+            "Spooklementary Shaders"
+          ],
+          "stufe": "tief",
+          "quelle": "https://www.curseforge.com/minecraft/search?class=shaders&sortBy=total+downloads&pageSize=50",
+          "beleg": "CurseForge-Rangliste: 14,7 Mio.; Complementary-Ableger als eigenes Paket (shaderlabs)"
+        },
+        {
+          "namen": [
+            "Potato Shaders",
+            "Potato Shader"
+          ],
+          "stufe": "tief",
+          "quelle": "https://www.techradar.com/uk/how-to/best-minecraft-shaders",
+          "beleg": "in der Bestenliste genannt; CurseForge 9,1 Mio."
+        },
+        {
+          "namen": [
+            "Vanilla Plus Shaders"
+          ],
+          "stufe": "tief",
+          "quelle": "https://www.techradar.com/uk/how-to/best-minecraft-shaders",
+          "beleg": "in der Bestenliste genannt; CurseForge 5,1 Mio."
+        },
+        {
+          "namen": [
+            "Miniature Shader",
+            "Miniature Shaders"
+          ],
+          "stufe": "tief",
+          "quelle": "https://www.curseforge.com/minecraft/search?class=shaders&sortBy=total+downloads&pageSize=50",
+          "beleg": "CurseForge-Rangliste: 4,6 Mio."
+        },
+        {
+          "namen": [
+            "Voyager Shader",
+            "Voyager Shaders",
+            "Voyager Shader 2.0"
+          ],
+          "stufe": "tief",
+          "quelle": "https://filmora.wondershare.de/minecraft/beste-top-minecraft-shader.html",
+          "beleg": "deutsche Liste nennt Voyager; CurseForge 'Voyager shader 2.0' 1,9 Mio."
+        },
+        {
+          "namen": [
+            "Sildur's Basic Shaders"
+          ],
+          "stufe": "tief",
+          "quelle": "https://www.curseforge.com/minecraft/search?class=shaders&sortBy=total+downloads&pageSize=50",
+          "beleg": "eigenes, leichtes Sildur-Paket neben Vibrant und Enhanced Default; CurseForge 3,0 Mio."
+        },
+        {
+          "namen": [
+            "Body Camera Shader",
+            "Bodycam Shader"
+          ],
+          "stufe": "tief",
+          "quelle": "https://www.pcgamesn.com/minecraft/minecraft-shaders-best-graphics-mods",
+          "beleg": "in der Liste genannt; CurseForge 2,6 Mio."
+        },
+        {
+          "namen": [
+            "Noble Shaders"
+          ],
+          "stufe": "tief",
+          "quelle": "https://shaderlabs.org/wiki/Shaderpacks",
+          "beleg": "Shaderpack von Belmu; CurseForge 2,2 Mio."
+        },
+        {
+          "namen": [
+            "Visual Vibrance"
+          ],
+          "stufe": "tief",
+          "quelle": "https://beebom.com/best-minecraft-shaders",
+          "beleg": "in der Bestenliste genannt; Modrinth 2,8 Mio."
+        },
+        {
+          "namen": [
+            "Tea Shaders",
+            "Tea Shader"
+          ],
+          "stufe": "tief",
+          "quelle": "https://gdlauncher.com/de/blog/best-shaders-2026",
+          "beleg": "deutsche Seite beschreibt Tea Shaders; CurseForge 1,6 Mio."
+        },
+        {
+          "namen": [
+            "Beyond Belief Shaders",
+            "Beyond Belief"
+          ],
+          "stufe": "tief",
+          "quelle": "https://www.curseforge.com/minecraft/search?class=shaders&sortBy=total+downloads&pageSize=50",
+          "beleg": "CurseForge-Rangliste: 3,7 Mio."
+        },
+        {
+          "namen": [
+            "DrDestens Shaders",
+            "DrDestens MCShaders"
+          ],
+          "stufe": "tief",
+          "quelle": "https://www.curseforge.com/minecraft/search?class=shaders&sortBy=total+downloads&pageSize=50",
+          "beleg": "CurseForge-Rangliste: 'DrDestens MCShaders' 3,0 Mio."
+        },
+        {
+          "namen": [
+            "Simplicissimus Shader"
+          ],
+          "stufe": "tief",
+          "quelle": "https://earlygame.com/de/guides/gaming/the-15-best-minecraft-shaders-to-use-in-2025",
+          "beleg": "deutsche Liste; CurseForge 2,4 Mio."
+        },
+        {
+          "namen": [
+            "Cursed Fog"
+          ],
+          "stufe": "tief",
+          "quelle": "https://www.pcgamesn.com/minecraft/minecraft-shaders-best-graphics-mods",
+          "beleg": "in der Liste genannt; CurseForge 1,9 Mio."
+        },
+        {
+          "namen": [
+            "Reverie Shader",
+            "Reverie"
+          ],
+          "stufe": "tief",
+          "quelle": "https://www.pcgamesn.com/minecraft/minecraft-shaders-best-graphics-mods",
+          "beleg": "in der Liste genannt; CurseForge 2,0 Mio."
+        },
+        {
+          "namen": [
+            "I Like Vanilla"
+          ],
+          "stufe": "tief",
+          "quelle": "https://www.curseforge.com/minecraft/search?class=shaders&sortBy=total+downloads&pageSize=50",
+          "beleg": "CurseForge-Rangliste: 1,2 Mio.; Modrinth 3,2 Mio."
+        },
+        {
+          "namen": [
+            "IterationT",
+            "Iteration Shaders",
+            "IterationT Shaders"
+          ],
+          "stufe": "tief",
+          "quelle": "https://beebom.com/best-minecraft-shaders",
+          "beleg": "Liste nennt 'Iteration Shaders' (IterationT)"
+        },
+        {
+          "namen": [
+            "Luminara Shader",
+            "Luminara"
+          ],
+          "stufe": "tief",
+          "quelle": "https://www.pcgamesn.com/minecraft/minecraft-shaders-best-graphics-mods",
+          "beleg": "in der Liste genannt; Beebom: 'Luminara Shader Lite'"
+        },
+        {
+          "namen": [
+            "Pegasus Shaders"
+          ],
+          "stufe": "tief",
+          "quelle": "https://www.curseforge.com/minecraft/search?class=shaders&sortBy=total+downloads&pageSize=50&page=2",
+          "beleg": "CurseForge-Rangliste: 809 Tsd."
+        },
+        {
+          "namen": [
+            "RedHat Shaders"
+          ],
+          "stufe": "tief",
+          "quelle": "https://www.curseforge.com/minecraft/search?class=shaders&sortBy=total+downloads&pageSize=50",
+          "beleg": "CurseForge-Rangliste: 2,9 Mio."
+        },
+        {
+          "namen": [
+            "FastPBR",
+            "FastPBR Shader"
+          ],
+          "stufe": "tief",
+          "quelle": "https://www.curseforge.com/minecraft/search?class=shaders&sortBy=total+downloads&pageSize=50",
+          "beleg": "CurseForge-Rangliste: 2,1 Mio."
+        },
+        {
+          "namen": [
+            "SORA Shaders"
+          ],
+          "stufe": "tief",
+          "quelle": "https://www.curseforge.com/minecraft/search?class=shaders&sortBy=total+downloads&pageSize=50",
+          "beleg": "CurseForge-Rangliste: 'SORA Shaders' 1,4 Mio.; bisher fälschlich als Solas gewertet"
+        },
+        {
+          "namen": [
+            "OPAL Shaders"
+          ],
+          "stufe": "tief",
+          "quelle": "https://www.curseforge.com/minecraft/search?class=shaders&sortBy=total+downloads&pageSize=50&page=2",
+          "beleg": "CurseForge-Rangliste: 665 Tsd.; bisher fälschlich als Kappa gewertet"
+        },
+        {
+          "namen": [
+            "Bloop Shaders"
+          ],
+          "stufe": "krill",
+          "quelle": "https://api.modrinth.com/v2/search?facets=[[%22project_type:shader%22]]&index=downloads&limit=100&offset=0",
+          "beleg": "Modrinth 2,0 Mio.; bisher fälschlich als Bliss gewertet"
+        },
+        {
+          "namen": [
+            "YoFPS",
+            "YoFPS Shader"
+          ],
+          "stufe": "krill",
+          "quelle": "https://www.curseforge.com/minecraft/search?class=shaders&sortBy=total+downloads&pageSize=50&page=2",
+          "beleg": "CurseForge: 'YoFPS Shader (Chocapic13 Edit)'"
+        },
+        {
+          "namen": [
+            "ESBE Shader",
+            "ESBE",
+            "ESBE 2G",
+            "ESBE 3G"
+          ],
+          "stufe": "tief",
+          "quelle": "https://awesome.ecosyste.ms/projects/mcbeeringi.github.io%2Fesbe-2g",
+          "beleg": "Suchtreffer: ESBE 2G Shader für Minecraft Bedrock, Nachfolger ESBE 3G"
+        },
+        {
+          "namen": [
+            "Newb Shader",
+            "Newb X Legacy"
+          ],
+          "stufe": "tief",
+          "quelle": "https://blog.curseforge.com/best-minecraft-bedrock-shaders/",
+          "beleg": "Bedrock-Shaderliste: 'Newb Shader' und Ableger"
+        },
+        {
+          "namen": [
+            "BetterRTX"
+          ],
+          "stufe": "tief",
+          "quelle": "https://github.com/BetterRTX",
+          "beleg": "Community-Shader-Mod für Raytracing in Minecraft Bedrock"
+        },
+        {
+          "namen": [
+            "Natural Mystic",
+            "Natural Mystic Shader"
+          ],
+          "stufe": "tief",
+          "quelle": "https://github.com/depressed-pho/natural-mystic-shaders",
+          "beleg": "Shaderpack für Bedrock."
+        },
+        {
+          "namen": [
+            "EVO Shader"
+          ],
+          "stufe": "tief",
+          "quelle": "https://www.pocketgamer.com/minecraft/best-shaders/",
+          "beleg": "Liste für die Pocket Edition nennt 'EVO Shader'"
+        },
+        {
+          "namen": [
+            "Naelego's Cel Shaders"
+          ],
+          "stufe": "krill",
+          "quelle": "https://www.techradar.com/uk/how-to/best-minecraft-shaders",
+          "beleg": "in der Liste genannt; alter Klassiker (auch Minecraftforum)"
+        },
+        {
+          "namen": [
+            "Triliton's Shaders"
+          ],
+          "stufe": "krill",
+          "quelle": "https://www.techradar.com/uk/how-to/best-minecraft-shaders",
+          "beleg": "in der Liste genannt (auch shaderlabs)"
+        },
+        {
+          "namen": [
+            "Acid Shaders"
+          ],
+          "stufe": "krill",
+          "quelle": "https://www.minecraftforum.net/forums/mapping-and-modding-java-edition/minecraft-mods/1286604-shaders-mod-updated-by-karyonix",
+          "beleg": "erster Beitrag nennt 'bruceatsr44's Acid Shaders'"
+        },
+        {
+          "namen": [
+            "Soft Voxels",
+            "Soft Voxels Lite"
+          ],
+          "stufe": "krill",
+          "quelle": "https://shaderlabs.org/wiki/Shaderpacks",
+          "beleg": "Shaderpack-Liste: 'Soft Voxels' und 'Soft Voxels Lite'"
+        },
+        {
+          "namen": [
+            "RenderPearl"
+          ],
+          "stufe": "krill",
+          "quelle": "https://www.curseforge.com/minecraft/search?class=shaders&sortBy=total+downloads&pageSize=50&page=2",
+          "beleg": "CurseForge-Rangliste: 425 Tsd.; Modrinth 1,5 Mio."
+        }
+      ],
+      "aliase": [
+        {
+          "zu": "Complementary Reimagined",
+          "namen": [
+            "Complementary Reimagined Shaders",
+            "Complementary Shaders Reimagined"
+          ]
+        },
+        {
+          "zu": "Complementary Unbound",
+          "namen": [
+            "Complementary Unbound Shaders",
+            "Complementary Shaders Unbound"
+          ]
+        },
+        {
+          "zu": "Euphoria Patches",
+          "namen": [
+            "Complementary Euphoria Patches"
+          ]
+        },
+        {
+          "zu": "Sildur's Enhanced Default",
+          "namen": [
+            "Sildur's Enhanced Default Shaders"
+          ]
+        },
+        {
+          "zu": "Sildur's Vibrant Shaders",
+          "namen": [
+            "Vibrant Shaders"
+          ]
+        },
+        {
+          "zu": "SEUS",
+          "namen": [
+            "SEUS Renewed",
+            "SEUS Shader",
+            "SEUS Shaders"
+          ]
+        },
+        {
+          "zu": "Super Duper Vanilla",
+          "namen": [
+            "Super Duper Vanilla Shaders"
+          ]
+        },
+        {
+          "zu": "Rethinking Voxels",
+          "namen": [
+            "Rethinking Voxels Shaders"
+          ]
+        },
+        {
+          "zu": "BSL Shaders",
+          "namen": [
+            "BSL Classic",
+            "BSL Shaders Classic"
+          ]
+        },
+        {
+          "zu": "Nostalgia Shader",
+          "namen": [
+            "NostalgiaVX"
+          ]
+        },
+        {
+          "zu": "Ebin Shaders",
+          "namen": [
+            "Ebin Resurrected"
+          ]
+        },
+        {
+          "zu": "Continuum",
+          "namen": [
+            "Continuum RT"
+          ]
+        },
+        {
+          "zu": "MakeUp Ultra Fast",
+          "namen": [
+            "MakeUp Shaders"
+          ]
+        }
+      ],
+      "bedenken": [
+        "'Iris Shaders' wird zurzeit als Tippfehler zu 'Bliss Shaders' gewertet, obwohl Iris der Shader-Lader ist.",
+        "'GLSL Shaders' wird als 'BSL Shaders' und 'yShaders' als 'Bliss Shaders' gewertet (Autokorrektur auf etwas anderes).",
+        "'SEUS Shader' wird bisher als 'Solas Shader' gewertet; die Schreibweisen 'SEUS Shader(s)' unter SEUS beheben das und sind nötig, wenn 'Tea Shaders' dazukommt (sonst ginge 'SEUS Shaders' an Tea Shaders)."
+      ],
+      "gestrichen": [
+        {
+          "was": "Iris / OptiFine / GLSL Shaders Mod",
+          "grund": "Lader bzw. Mods, keine Shaderpacks"
+        },
+        {
+          "was": "Vibrant Visuals",
+          "grund": "eingebauter Grafikmodus der Bedrock Edition laut minecraft.wiki, kein Shaderpack"
+        },
+        {
+          "was": "RTX / Raytracing",
+          "grund": "Technik, kein Shaderpack"
+        },
+        {
+          "was": "Super Duper Graphics Pack",
+          "grund": "abgesagtes Projekt, nie erschienen"
+        },
+        {
+          "was": "Lagless Shaders",
+          "grund": "nur eine knappe Nennung (Filmora), keine eigene Seite gefunden; unklar, ob Paket oder Kategorie"
+        },
+        {
+          "was": "UShader",
+          "grund": "Autokorrektur würde die bloße Eingabe 'Shader' als UShader werten"
+        },
+        {
+          "was": "Fullbright / No Fog / Night Vision / Clarity",
+          "grund": "Hilfs-Effekte, keine Shaderpacks im üblichen Sinn"
+        },
+        {
+          "was": "VanillAA",
+          "grund": "reiner Kantenglättungs-Shader, wird als Shaderpack kaum genannt"
+        },
+        {
+          "was": "KappaPT / Chocapic13 High Performance",
+          "grund": "Varianten vorhandener Pakete, Autokorrektur trifft die richtige Antwort"
+        },
+        {
+          "was": "E-LITE, Lux, Aurora's, Glimmer, Exposa, Musk Rose, Builder's QOL, Just Colored Lighting, Lumina u.a.",
+          "grund": "echte, aber sehr unbekannte Pakete; bewusst weggelassen"
+        },
+        {
+          "was": "Mystica, Lumenix, Prizma Visuals, BSLB, Revolution Vibrant Visuals",
+          "grund": "sehr junge Bedrock-Pakete für Vibrant Visuals, kaum bekannt"
+        },
+        {
+          "was": "Arc Shader",
+          "grund": "Autokorrektur würde 'RTX Shader' darauf werten"
+        },
+        {
+          "was": "MrMeep's Shaders",
+          "grund": "alt und kaum bekannt; Autokorrektur würde 'MakeUp Shaders' darauf werten"
+        }
+      ],
+      "notiz": "Stufen nach Bekanntheit geschätzt, Downloadzahlen nur als Anhaltspunkt. In-Memory-Probe: alle Schreibweisen treffen genau ihre Antwort. Randfälle durch die Nachträge: 'Vanilla Shaders' zählt dann als Vanilla Plus Shaders, 'PE Shader' als Tea Shaders, das bloße 'Better' als BetterRTX."
+    }
+  ]
+}

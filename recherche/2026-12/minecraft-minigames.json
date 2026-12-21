@@ -1,0 +1,1034 @@
+{
+  "stand": "2026-12-21",
+  "fragen": [
+    {
+      "text": "Nenne ein Server-Minigame.",
+      "quellen": [
+        "https://raw.githubusercontent.com/LabyMod/server-media/master/minecraft_servers/greev/manifest.json",
+        "https://raw.githubusercontent.com/LabyMod/server-media/master/minecraft_servers/gommehd/manifest.json",
+        "https://modrinth.com/plugin/endergames",
+        "https://modrinth.com/plugin/varo",
+        "https://raw.githubusercontent.com/LabyMod/server-media/master/minecraft_servers/twerion/manifest.json",
+        "https://minecraft-server-lists.com/gommehdnet",
+        "https://raw.githubusercontent.com/LabyMod/server-media/master/minecraft_servers/mcmanhunt/manifest.json",
+        "https://ionos.com/digitalguide/server/know-how/servers-of-minecraft",
+        "https://raw.githubusercontent.com/LabyMod/server-media/master/minecraft_servers/thevace/manifest.json",
+        "https://raw.githubusercontent.com/LabyMod/server-media/master/minecraft_servers/dyhntastic/manifest.json",
+        "https://minecraft-server-lists.com/gommehd-network",
+        "https://de.wikipedia.org/wiki/GommeHD.net",
+        "https://raw.githubusercontent.com/LabyMod/server-media/master/minecraft_servers/mcplayhd/manifest.json",
+        "https://raw.githubusercontent.com/LabyMod/server-media/master/minecraft_servers/hglabor/manifest.json",
+        "https://raw.githubusercontent.com/LabyMod/server-media/master/minecraft_servers/cytooxien/manifest.json",
+        "https://playlegend.net/?lang=de",
+        "https://cytooxien.net/wiki/minecraft-party",
+        "https://playlegend.net/legend/?lang=en",
+        "https://minecraft.buzz/server/playlegend-network",
+        "https://timolia.de/en/games",
+        "https://howto.timolia.de/games/intime/",
+        "https://howto.timolia.de/games/brainbow/",
+        "https://howto.timolia.de/games/tspiele/",
+        "https://howto.timolia.de/games/mineception/",
+        "https://howto.timolia.de/games/dna/",
+        "https://namu.moe/w/Mineplex",
+        "https://raw.githubusercontent.com/LabyMod/server-media/master/minecraft_servers/mineplex/manifest.json",
+        "https://cdn.jsdelivr.net/npm/hive-bedrock-data@4.4.1/lib/games/wars.js",
+        "https://cdn.jsdelivr.net/npm/hive-bedrock-data@4.4.1/lib/games/drop.js",
+        "https://cdn.jsdelivr.net/npm/hive-bedrock-data@4.4.1/lib/games/ground.js",
+        "https://cdn.jsdelivr.net/npm/hive-bedrock-data@4.4.1/lib/games/grav.js",
+        "https://raw.githubusercontent.com/LabyMod/server-media/master/minecraft_servers/cubecraft/manifest.json",
+        "https://minecraft-mp.com/server-s24755",
+        "https://hypixel.net/games",
+        "https://hypixel.net/threads/disasters-v1-0-official-release.6006962/",
+        "https://hypixel.net/threads/ravengard-prototype-release-0-4-0.6179579/",
+        "https://raw.githubusercontent.com/LabyMod/server-media/master/minecraft_servers/hypixel/manifest.json",
+        "https://api.hypixel.net/v2/resources/games",
+        "https://en.wikipedia.org/wiki/MC_Championship",
+        "https://ggservers.com/blog/top-10-minecraft-bedrock-edition-servers-in-2025/",
+        "https://hangar.papermc.io/SoRadGaming/SquidGame",
+        "https://api.github.com/search/repositories?q=%22hardcore+games%22+minecraft+plugin&per_page=15",
+        "https://www.cytooxien.net/en/random-item-battle-release",
+        "https://cytooxien.net/minecraft-party-chaos-update",
+        "https://pvprp.com/guides/crystal-pvp-and-box-pvp-texture-packs",
+        "https://minecraft-mp.com/type/crystal-pvp/",
+        "https://modrinth.com/mod/axodtc",
+        "https://craftlist.org/dyhntastic",
+        "https://minecraft-server-lists.com/cubecraft-games-1",
+        "https://ggservers.com/blog/top-5-minecraft-bridging-servers-in-2025/",
+        "http://dropdownguides.weebly.com/draw-my-thing.html"
+      ],
+      "neu": [
+        {
+          "namen": [
+            "Cores",
+            "Destroy the Core"
+          ],
+          "stufe": "rar",
+          "quelle": "https://raw.githubusercontent.com/LabyMod/server-media/master/minecraft_servers/greev/manifest.json",
+          "beleg": "Spielmodus Cores bei Greev (auch GommeHD-Liste); modrinth.com/mod/axodtc beschreibt Destroy The Core mit Cores."
+        },
+        {
+          "namen": [
+            "JumpLeague"
+          ],
+          "stufe": "rar",
+          "quelle": "https://raw.githubusercontent.com/LabyMod/server-media/master/minecraft_servers/gommehd/manifest.json",
+          "beleg": "Spielmodus JumpLeague im GommeHD-Eintrag (auch Greev)."
+        },
+        {
+          "namen": [
+            "EnderGames"
+          ],
+          "stufe": "rar",
+          "quelle": "https://modrinth.com/plugin/endergames",
+          "beleg": "Früherer GommeHD-Modus: Kit-Survival-Games mit Teleport-Thema."
+        },
+        {
+          "namen": [
+            "Quick Survival Games",
+            "QSG"
+          ],
+          "stufe": "tief",
+          "quelle": "https://raw.githubusercontent.com/LabyMod/server-media/master/minecraft_servers/greev/manifest.json",
+          "beleg": "Greev führt den Modus QSG; die GommeHD-Liste (minecraft-server-lists.com) nennt QuickSurvivalGames."
+        },
+        {
+          "namen": [
+            "CityBuild"
+          ],
+          "stufe": "rar",
+          "quelle": "https://raw.githubusercontent.com/LabyMod/server-media/master/minecraft_servers/gommehd/manifest.json",
+          "beleg": "Spielmodus CityBuild bei GommeHD, GrieferGames und anderen deutschen Servern."
+        },
+        {
+          "namen": [
+            "Varo"
+          ],
+          "stufe": "rar",
+          "quelle": "https://modrinth.com/plugin/varo",
+          "beleg": "Plugin für den Spielmodus Varo auf Spigot/Paper-Servern."
+        },
+        {
+          "namen": [
+            "OneBlock"
+          ],
+          "stufe": "rar",
+          "quelle": "https://raw.githubusercontent.com/LabyMod/server-media/master/minecraft_servers/twerion/manifest.json",
+          "beleg": "Spielmodus OneBlock bei Twerion (auch Craftplay)."
+        },
+        {
+          "namen": [
+            "Lifesteal",
+            "Lifesteal SMP"
+          ],
+          "stufe": "rar",
+          "quelle": "https://raw.githubusercontent.com/LabyMod/server-media/master/minecraft_servers/twerion/manifest.json",
+          "beleg": "Spielmodus Lifesteal SMP bei Twerion, Lifesteal bei ColdGames."
+        },
+        {
+          "namen": [
+            "SkyPvP"
+          ],
+          "stufe": "rar",
+          "quelle": "https://raw.githubusercontent.com/LabyMod/server-media/master/minecraft_servers/twerion/manifest.json",
+          "beleg": "Spielmodus SkyPvP bei Twerion und BlocksMC."
+        },
+        {
+          "namen": [
+            "BuildFFA"
+          ],
+          "stufe": "rar",
+          "quelle": "https://raw.githubusercontent.com/LabyMod/server-media/master/minecraft_servers/twerion/manifest.json",
+          "beleg": "Spielmodus BuildFFA bei Twerion (GommeHD: FFA Build)."
+        },
+        {
+          "namen": [
+            "Practice",
+            "Practice PvP",
+            "PvP Practice",
+            "PvP Training"
+          ],
+          "stufe": "tief",
+          "quelle": "https://raw.githubusercontent.com/LabyMod/server-media/master/minecraft_servers/twerion/manifest.json",
+          "beleg": "Spielmodus Practice bei Twerion; GommeHD-Liste nennt PVP-Training."
+        },
+        {
+          "namen": [
+            "Stickfight"
+          ],
+          "stufe": "tief",
+          "quelle": "https://minecraft-server-lists.com/gommehdnet",
+          "beleg": "Minispiel Stickfight in der GommeHD-Beschreibung."
+        },
+        {
+          "namen": [
+            "Rush"
+          ],
+          "stufe": "tief",
+          "quelle": "https://raw.githubusercontent.com/LabyMod/server-media/master/minecraft_servers/greev/manifest.json",
+          "beleg": "Eigener Spielmodus Rush neben MLGRush bei Greev."
+        },
+        {
+          "namen": [
+            "Manhunt",
+            "Minecraft Manhunt"
+          ],
+          "stufe": "rar",
+          "quelle": "https://raw.githubusercontent.com/LabyMod/server-media/master/minecraft_servers/mcmanhunt/manifest.json",
+          "beleg": "Spielmodus Manhunt."
+        },
+        {
+          "namen": [
+            "Among Us",
+            "Among Slimes",
+            "Suspicious"
+          ],
+          "stufe": "rar",
+          "quelle": "https://ionos.com/digitalguide/server/know-how/servers-of-minecraft",
+          "beleg": "Among-Us-Minigame auf Minecraft-Servern; Timolia (Suspicious) und CubeCraft (Among Slimes) haben eigene Fassungen."
+        },
+        {
+          "namen": [
+            "FastBridge",
+            "FastBuilder",
+            "FastBuilders",
+            "Fast Bridging"
+          ],
+          "stufe": "tief",
+          "quelle": "https://raw.githubusercontent.com/LabyMod/server-media/master/minecraft_servers/greev/manifest.json",
+          "beleg": "Spielmodus FastBridge bei Greev; MCPlayHD hat mit FastBuilder bzw. Fast Bridging ein Brückenbau-Training (ggservers.com), Twerion führt FastBuilders."
+        },
+        {
+          "namen": [
+            "WoolBattle"
+          ],
+          "stufe": "tief",
+          "quelle": "https://raw.githubusercontent.com/LabyMod/server-media/master/minecraft_servers/thevace/manifest.json",
+          "beleg": "Spielmodus WoolBattle."
+        },
+        {
+          "namen": [
+            "Fireball Fight"
+          ],
+          "stufe": "tief",
+          "quelle": "https://raw.githubusercontent.com/LabyMod/server-media/master/minecraft_servers/dyhntastic/manifest.json",
+          "beleg": "Spielmodus FireBallFight beim deutschen Server DyHntastic."
+        },
+        {
+          "namen": [
+            "ItemChaos"
+          ],
+          "stufe": "tief",
+          "quelle": "https://raw.githubusercontent.com/LabyMod/server-media/master/minecraft_servers/gommehd/manifest.json",
+          "beleg": "Spielmodus ItemChaos bei GommeHD (auch DyHntastic)."
+        },
+        {
+          "namen": [
+            "LavaEscape"
+          ],
+          "stufe": "tief",
+          "quelle": "https://raw.githubusercontent.com/LabyMod/server-media/master/minecraft_servers/gommehd/manifest.json",
+          "beleg": "Spielmodus LavaEscape bei GommeHD."
+        },
+        {
+          "namen": [
+            "MoneyMaker"
+          ],
+          "stufe": "tief",
+          "quelle": "https://raw.githubusercontent.com/LabyMod/server-media/master/minecraft_servers/gommehd/manifest.json",
+          "beleg": "Spielmodus MoneyMaker bei GommeHD."
+        },
+        {
+          "namen": [
+            "RageMode"
+          ],
+          "stufe": "tief",
+          "quelle": "https://minecraft-server-lists.com/gommehd-network",
+          "beleg": "Spielmodus RageMode in der GommeHD-Liste."
+        },
+        {
+          "namen": [
+            "Conquest"
+          ],
+          "stufe": "tief",
+          "quelle": "https://minecraft-server-lists.com/gommehd-network",
+          "beleg": "Spielmodus Conquest in der GommeHD-Liste."
+        },
+        {
+          "namen": [
+            "Surf"
+          ],
+          "stufe": "tief",
+          "quelle": "https://minecraft-server-lists.com/gommehd-network",
+          "beleg": "Spielmodus Surf in der GommeHD-Liste."
+        },
+        {
+          "namen": [
+            "King of the Ladder"
+          ],
+          "stufe": "tief",
+          "quelle": "https://de.wikipedia.org/wiki/GommeHD.net",
+          "beleg": "Laut Artikel auf GommeHD spielbar."
+        },
+        {
+          "namen": [
+            "Minesweeper"
+          ],
+          "stufe": "tief",
+          "quelle": "https://raw.githubusercontent.com/LabyMod/server-media/master/minecraft_servers/mcplayhd/manifest.json",
+          "beleg": "Spielmodus Minesweeper (McPlayHD, Greev)."
+        },
+        {
+          "namen": [
+            "Moorhuhn"
+          ],
+          "stufe": "tief",
+          "quelle": "https://raw.githubusercontent.com/LabyMod/server-media/master/minecraft_servers/mcplayhd/manifest.json",
+          "beleg": "Spielmodus Moorhuhn bei McPlayHD."
+        },
+        {
+          "namen": [
+            "Subway Surfers"
+          ],
+          "stufe": "tief",
+          "quelle": "https://raw.githubusercontent.com/LabyMod/server-media/master/minecraft_servers/hglabor/manifest.json",
+          "beleg": "Spielmodus Subway Surfers bei HGLabor."
+        },
+        {
+          "namen": [
+            "Only Up"
+          ],
+          "stufe": "tief",
+          "quelle": "https://raw.githubusercontent.com/LabyMod/server-media/master/minecraft_servers/cytooxien/manifest.json",
+          "beleg": "Spielmodus Only Up! bei Cytooxien (auch PlayLegend)."
+        },
+        {
+          "namen": [
+            "Cactus Clicker",
+            "Cactus Tycoon"
+          ],
+          "stufe": "tief",
+          "quelle": "https://playlegend.net/?lang=de",
+          "beleg": "Cactus Clicker bei PlayLegend; Cytooxien führt Cactus Tycoon als aktuellen Modus (cytooxien.net/time-for-change)."
+        },
+        {
+          "namen": [
+            "Minecraft Party"
+          ],
+          "stufe": "tief",
+          "quelle": "https://cytooxien.net/wiki/minecraft-party",
+          "beleg": "Partyspiel von Cytooxien mit Spielbrett und über 40 Minispielen."
+        },
+        {
+          "namen": [
+            "Get Down"
+          ],
+          "stufe": "tief",
+          "quelle": "https://playlegend.net/legend/?lang=en",
+          "beleg": "PlayLegend-Modus: Abwärtsparcours, danach PvP."
+        },
+        {
+          "namen": [
+            "Border Battle"
+          ],
+          "stufe": "tief",
+          "quelle": "https://minecraft.buzz/server/playlegend-network",
+          "beleg": "Modus in der PlayLegend-Beschreibung."
+        },
+        {
+          "namen": [
+            "Splun"
+          ],
+          "stufe": "tief",
+          "quelle": "https://timolia.de/en/games",
+          "beleg": "Timolia: Plattformspiel, berührte Blöcke verschwinden."
+        },
+        {
+          "namen": [
+            "JumpWorld"
+          ],
+          "stufe": "tief",
+          "quelle": "https://timolia.de/en/games",
+          "beleg": "Timolia: Jump'n'Run-Maps bauen und spielen."
+        },
+        {
+          "namen": [
+            "Castles"
+          ],
+          "stufe": "tief",
+          "quelle": "https://timolia.de/en/games",
+          "beleg": "Timolia: Team-Strategie, Banner erobern und Basis schützen."
+        },
+        {
+          "namen": [
+            "SurvivalQuest"
+          ],
+          "stufe": "tief",
+          "quelle": "https://timolia.de/en/games",
+          "beleg": "Timolia: Aufgaben in zufälliger Welt lösen."
+        },
+        {
+          "namen": [
+            "InTime"
+          ],
+          "stufe": "tief",
+          "quelle": "https://howto.timolia.de/games/intime/",
+          "beleg": "Timolia: Lebenszeit ist die Währung."
+        },
+        {
+          "namen": [
+            "BrainBow"
+          ],
+          "stufe": "tief",
+          "quelle": "https://howto.timolia.de/games/brainbow/",
+          "beleg": "Timolia: Bogenschießen in Teams (derzeit nicht verfügbar)."
+        },
+        {
+          "namen": [
+            "TSpiele",
+            "Timolianische Spiele"
+          ],
+          "stufe": "tief",
+          "quelle": "https://howto.timolia.de/games/tspiele/",
+          "beleg": "Timolia: Kampf von bis zu 24 Spielern mit Beacons (nicht mehr verfügbar)."
+        },
+        {
+          "namen": [
+            "Mineception"
+          ],
+          "stufe": "tief",
+          "quelle": "https://howto.timolia.de/games/mineception/",
+          "beleg": "Timolia: Teamspiel auf endloser Map (derzeit nicht verfügbar)."
+        },
+        {
+          "namen": [
+            "DNA"
+          ],
+          "stufe": "tief",
+          "quelle": "https://howto.timolia.de/games/dna/",
+          "beleg": "Timolia: Jump-and-Run-Wettlauf in die Höhe (derzeit nicht verfügbar)."
+        },
+        {
+          "namen": [
+            "Draw My Thing",
+            "Montagsmaler",
+            "Draw It"
+          ],
+          "stufe": "rar",
+          "quelle": "http://dropdownguides.weebly.com/draw-my-thing.html",
+          "beleg": "Minigame auf Mineplex."
+        },
+        {
+          "namen": [
+            "Speed Builders"
+          ],
+          "stufe": "tief",
+          "quelle": "https://namu.moe/w/Mineplex",
+          "beleg": "Mineplex: Bauwerk merken und nachbauen, der Ungenaueste fliegt raus."
+        },
+        {
+          "namen": [
+            "Super Smash Mobs",
+            "Smash Mobs"
+          ],
+          "stufe": "tief",
+          "quelle": "https://namu.moe/w/Mineplex",
+          "beleg": "Mineplex: Kampf als Minecraft-Mobs mit eigenen Fähigkeiten."
+        },
+        {
+          "namen": [
+            "Turf Wars"
+          ],
+          "stufe": "tief",
+          "quelle": "https://namu.moe/w/Mineplex",
+          "beleg": "Mineplex: Teams erobern Gebiet."
+        },
+        {
+          "namen": [
+            "Micro Battles",
+            "Micro Battle"
+          ],
+          "stufe": "tief",
+          "quelle": "https://namu.moe/w/Mineplex",
+          "beleg": "Mineplex: vier Teams, der Boden verschwindet."
+        },
+        {
+          "namen": [
+            "Dragon Escape"
+          ],
+          "stufe": "tief",
+          "quelle": "https://raw.githubusercontent.com/LabyMod/server-media/master/minecraft_servers/mineplex/manifest.json",
+          "beleg": "Spielmodus im Mineplex-Eintrag."
+        },
+        {
+          "namen": [
+            "Champions"
+          ],
+          "stufe": "tief",
+          "quelle": "https://namu.moe/w/Mineplex",
+          "beleg": "Mineplex: PvP mit Klassen und Fähigkeiten."
+        },
+        {
+          "namen": [
+            "Clans"
+          ],
+          "stufe": "tief",
+          "quelle": "https://namu.moe/w/Mineplex",
+          "beleg": "Mineplex: Clans in offener Welt, Raids."
+        },
+        {
+          "namen": [
+            "Mine-Strike"
+          ],
+          "stufe": "tief",
+          "quelle": "https://namu.moe/w/Mineplex",
+          "beleg": "Mineplex: an CS:GO angelehnter Shooter."
+        },
+        {
+          "namen": [
+            "Treasure Wars"
+          ],
+          "stufe": "tief",
+          "quelle": "https://cdn.jsdelivr.net/npm/hive-bedrock-data@4.4.1/lib/games/wars.js",
+          "beleg": "The Hive: BedWars-Variante mit Schätzen statt Betten."
+        },
+        {
+          "namen": [
+            "Block Drop"
+          ],
+          "stufe": "tief",
+          "quelle": "https://cdn.jsdelivr.net/npm/hive-bedrock-data@4.4.1/lib/games/drop.js",
+          "beleg": "The Hive: Parkour in zerfallender Arena."
+        },
+        {
+          "namen": [
+            "Ground Wars"
+          ],
+          "stufe": "tief",
+          "quelle": "https://cdn.jsdelivr.net/npm/hive-bedrock-data@4.4.1/lib/games/ground.js",
+          "beleg": "The Hive: Kampf um Gebiet."
+        },
+        {
+          "namen": [
+            "Gravity"
+          ],
+          "stufe": "tief",
+          "quelle": "https://cdn.jsdelivr.net/npm/hive-bedrock-data@4.4.1/lib/games/grav.js",
+          "beleg": "The Hive: nach unten fallen und heil ankommen."
+        },
+        {
+          "namen": [
+            "Pillars of Fortune"
+          ],
+          "stufe": "rar",
+          "quelle": "https://raw.githubusercontent.com/LabyMod/server-media/master/minecraft_servers/cubecraft/manifest.json",
+          "beleg": "Spielmodus bei CubeCraft (auch BlocksMC)."
+        },
+        {
+          "namen": [
+            "Lucky Islands"
+          ],
+          "stufe": "tief",
+          "quelle": "https://raw.githubusercontent.com/LabyMod/server-media/master/minecraft_servers/cubecraft/manifest.json",
+          "beleg": "Spielmodus bei CubeCraft."
+        },
+        {
+          "namen": [
+            "MinerWare"
+          ],
+          "stufe": "tief",
+          "quelle": "https://minecraft-mp.com/server-s24755",
+          "beleg": "CubeCraft-Spiel laut Serverbeschreibung."
+        },
+        {
+          "namen": [
+            "BlockWars"
+          ],
+          "stufe": "tief",
+          "quelle": "https://minecraft-mp.com/server-s24755",
+          "beleg": "CubeCraft: BlockWars (Bridges, CTF, Core)."
+        },
+        {
+          "namen": [
+            "VampireZ"
+          ],
+          "stufe": "tief",
+          "quelle": "https://hypixel.net/games",
+          "beleg": "Spiel auf der Hypixel-Spieleseite."
+        },
+        {
+          "namen": [
+            "Arena Brawl"
+          ],
+          "stufe": "tief",
+          "quelle": "https://hypixel.net/games",
+          "beleg": "Spiel auf der Hypixel-Spieleseite."
+        },
+        {
+          "namen": [
+            "Turbo Kart Racers"
+          ],
+          "stufe": "tief",
+          "quelle": "https://hypixel.net/games",
+          "beleg": "Spiel auf der Hypixel-Spieleseite."
+        },
+        {
+          "namen": [
+            "TNT Games"
+          ],
+          "stufe": "tief",
+          "quelle": "https://hypixel.net/games",
+          "beleg": "Spiel (The TNT Games) auf der Hypixel-Spieleseite."
+        },
+        {
+          "namen": [
+            "Disasters",
+            "Disaster"
+          ],
+          "stufe": "tief",
+          "quelle": "https://hypixel.net/threads/disasters-v1-0-official-release.6006962/",
+          "beleg": "Hypixel-Arcade-Spiel, 1.0 am 16.12.2025: Katastrophen überleben."
+        },
+        {
+          "namen": [
+            "Ravengard"
+          ],
+          "stufe": "tief",
+          "quelle": "https://hypixel.net/threads/ravengard-prototype-release-0-4-0.6179579/",
+          "beleg": "2026: klassenbasierter Dungeon-Actionmodus im Prototype-Lobby von Hypixel."
+        },
+        {
+          "namen": [
+            "Housing"
+          ],
+          "stufe": "tief",
+          "quelle": "https://raw.githubusercontent.com/LabyMod/server-media/master/minecraft_servers/hypixel/manifest.json",
+          "beleg": "Hypixel-Spielmodus Housing (wird heute als Boxing fehlkorrigiert)."
+        },
+        {
+          "namen": [
+            "Creeper Attack"
+          ],
+          "stufe": "tief",
+          "quelle": "https://raw.githubusercontent.com/LabyMod/server-media/master/minecraft_servers/hypixel/manifest.json",
+          "beleg": "Hypixel-Arcade-Modus."
+        },
+        {
+          "namen": [
+            "Bounty Hunters"
+          ],
+          "stufe": "tief",
+          "quelle": "https://raw.githubusercontent.com/LabyMod/server-media/master/minecraft_servers/hypixel/manifest.json",
+          "beleg": "Hypixel-Arcade-Modus."
+        },
+        {
+          "namen": [
+            "Pixel Party"
+          ],
+          "stufe": "tief",
+          "quelle": "https://raw.githubusercontent.com/LabyMod/server-media/master/minecraft_servers/hypixel/manifest.json",
+          "beleg": "Hypixel-Arcade-Modus."
+        },
+        {
+          "namen": [
+            "Capture the Wool"
+          ],
+          "stufe": "tief",
+          "quelle": "https://raw.githubusercontent.com/LabyMod/server-media/master/minecraft_servers/hypixel/manifest.json",
+          "beleg": "Hypixel-Arcade-Modus."
+        },
+        {
+          "namen": [
+            "Sheep Wars"
+          ],
+          "stufe": "tief",
+          "quelle": "https://api.hypixel.net/v2/resources/games",
+          "beleg": "Hypixel Wool Games: Sheep Wars."
+        },
+        {
+          "namen": [
+            "PvP Run"
+          ],
+          "stufe": "tief",
+          "quelle": "https://raw.githubusercontent.com/LabyMod/server-media/master/minecraft_servers/hypixel/manifest.json",
+          "beleg": "Hypixel TNT Games: PVP Run."
+        },
+        {
+          "namen": [
+            "Football",
+            "Fußball"
+          ],
+          "stufe": "tief",
+          "quelle": "https://raw.githubusercontent.com/LabyMod/server-media/master/minecraft_servers/hypixel/manifest.json",
+          "beleg": "Hypixel-Arcade-Modus Football."
+        },
+        {
+          "namen": [
+            "Ace Race"
+          ],
+          "stufe": "tief",
+          "quelle": "https://en.wikipedia.org/wiki/MC_Championship",
+          "beleg": "MCC-Spiel: Rennen mit Power-ups."
+        },
+        {
+          "namen": [
+            "Battle Box"
+          ],
+          "stufe": "tief",
+          "quelle": "https://en.wikipedia.org/wiki/MC_Championship",
+          "beleg": "MCC-Spiel: Fläche füllen oder Gegner ausschalten."
+        },
+        {
+          "namen": [
+            "Build Mart",
+            "Big Sales at Build Mart"
+          ],
+          "stufe": "tief",
+          "quelle": "https://en.wikipedia.org/wiki/MC_Championship",
+          "beleg": "MCC-Spiel: Bauwerke nachbauen."
+        },
+        {
+          "namen": [
+            "Dodgebolt"
+          ],
+          "stufe": "tief",
+          "quelle": "https://en.wikipedia.org/wiki/MC_Championship",
+          "beleg": "MCC-Finale: Duell mit Bögen und Pfeilen."
+        },
+        {
+          "namen": [
+            "Parkour Tag"
+          ],
+          "stufe": "tief",
+          "quelle": "https://en.wikipedia.org/wiki/MC_Championship",
+          "beleg": "MCC-Spiel: Fangen auf Parkour-Kurs."
+        },
+        {
+          "namen": [
+            "TGTTOS",
+            "To Get to the Other Side",
+            "TGTTOSAWAF"
+          ],
+          "stufe": "tief",
+          "quelle": "https://en.wikipedia.org/wiki/MC_Championship",
+          "beleg": "MCC-Spiel: Wettrennen über mehrere Maps."
+        },
+        {
+          "namen": [
+            "Sky Battle"
+          ],
+          "stufe": "tief",
+          "quelle": "https://en.wikipedia.org/wiki/MC_Championship",
+          "beleg": "MCC-Spiel: Kampf auf schwebenden Bauten."
+        },
+        {
+          "namen": [
+            "Sands of Time"
+          ],
+          "stufe": "tief",
+          "quelle": "https://en.wikipedia.org/wiki/MC_Championship",
+          "beleg": "MCC-Spiel: Dungeon unter Zeitdruck."
+        },
+        {
+          "namen": [
+            "Meltdown"
+          ],
+          "stufe": "tief",
+          "quelle": "https://en.wikipedia.org/wiki/MC_Championship",
+          "beleg": "MCC-Spiel: Gegner mit Bögen einfrieren."
+        },
+        {
+          "namen": [
+            "Grid Runners"
+          ],
+          "stufe": "tief",
+          "quelle": "https://en.wikipedia.org/wiki/MC_Championship",
+          "beleg": "MCC-Spiel: Aufgabenräume im Team."
+        },
+        {
+          "namen": [
+            "Railroad Rush"
+          ],
+          "stufe": "tief",
+          "quelle": "https://en.wikipedia.org/wiki/MC_Championship",
+          "beleg": "MCC-Spiel: längste Schienenstrecke bauen."
+        },
+        {
+          "namen": [
+            "Dynaball"
+          ],
+          "stufe": "tief",
+          "quelle": "https://en.wikipedia.org/wiki/MC_Championship",
+          "beleg": "MCC-Island-Spiel: zwei Teams mit TNT."
+        },
+        {
+          "namen": [
+            "Core Wars"
+          ],
+          "stufe": "tief",
+          "quelle": "https://ggservers.com/blog/top-10-minecraft-bedrock-edition-servers-in-2025/",
+          "beleg": "Galaxite-Minigame (Bedrock); wird heute als Cake Wars fehlkorrigiert."
+        },
+        {
+          "namen": [
+            "Hyper Racers"
+          ],
+          "stufe": "tief",
+          "quelle": "https://ggservers.com/blog/top-10-minecraft-bedrock-edition-servers-in-2025/",
+          "beleg": "Galaxite-Minigame (Bedrock)."
+        },
+        {
+          "namen": [
+            "Fill the Gaps"
+          ],
+          "stufe": "tief",
+          "quelle": "https://ggservers.com/blog/top-10-minecraft-bedrock-edition-servers-in-2025/",
+          "beleg": "Galaxite-Minigame (Bedrock)."
+        },
+        {
+          "namen": [
+            "Squid Game"
+          ],
+          "stufe": "rar",
+          "quelle": "https://hangar.papermc.io/SoRadGaming/SquidGame",
+          "beleg": "Squid-Game-Minigame-Plugin für Minecraft-Server."
+        },
+        {
+          "namen": [
+            "Red Light Green Light",
+            "Rotes Licht Grünes Licht"
+          ],
+          "stufe": "tief",
+          "quelle": "https://hangar.papermc.io/SoRadGaming/SquidGame",
+          "beleg": "Eigenes Spiel im Squid-Game-Plugin (auch Mineplex Nano Games)."
+        },
+        {
+          "namen": [
+            "Hardcore Games"
+          ],
+          "stufe": "tief",
+          "quelle": "https://api.github.com/search/repositories?q=%22hardcore+games%22+minecraft+plugin&per_page=15",
+          "beleg": "Hardcore-Games-Plugins für Minecraft-PvP (spigot-hg-plugin, PeytzPvP)."
+        },
+        {
+          "namen": [
+            "Random Item Battle",
+            "Lucky Towers"
+          ],
+          "stufe": "tief",
+          "quelle": "https://www.cytooxien.net/en/random-item-battle-release",
+          "beleg": "Eigenständiges Cytooxien-Minigame seit 14.08.2025, hervorgegangen aus Lucky Towers."
+        },
+        {
+          "namen": [
+            "Floor is Lava",
+            "Boden ist Lava"
+          ],
+          "stufe": "rar",
+          "quelle": "https://cytooxien.net/minecraft-party-chaos-update",
+          "beleg": "Floor is Lava als Minispiel in Cytooxiens Minecraft Party (Stand März 2026)."
+        },
+        {
+          "namen": [
+            "Hot Potato",
+            "Heiße Kartoffel"
+          ],
+          "stufe": "tief",
+          "quelle": "https://cytooxien.net/minecraft-party-chaos-update",
+          "beleg": "Minispiel Heiße Kartoffel / Hot Potato (Cytooxien, Mineplex Nano Games)."
+        },
+        {
+          "namen": [
+            "Musical Chairs",
+            "Reise nach Jerusalem"
+          ],
+          "stufe": "tief",
+          "quelle": "https://cytooxien.net/minecraft-party-chaos-update",
+          "beleg": "Minispiel Musical Chairs in Cytooxiens Minecraft Party."
+        },
+        {
+          "namen": [
+            "Laser Tag"
+          ],
+          "stufe": "tief",
+          "quelle": "https://cytooxien.net/minecraft-party-chaos-update",
+          "beleg": "Minispiel Laser Tag in Cytooxiens Minecraft Party."
+        },
+        {
+          "namen": [
+            "Horse Race",
+            "Horse Racing",
+            "Pferderennen"
+          ],
+          "stufe": "tief",
+          "quelle": "https://cytooxien.net/minecraft-party-chaos-update",
+          "beleg": "Minispiel Horse Race in Cytooxiens Minecraft Party."
+        },
+        {
+          "namen": [
+            "BoxPvP"
+          ],
+          "stufe": "tief",
+          "quelle": "https://pvprp.com/guides/crystal-pvp-and-box-pvp-texture-packs",
+          "beleg": "Box PvP: Servermodus aus Farmen, Ausrüsten und Kampf in einer Arena."
+        },
+        {
+          "namen": [
+            "Crystal PvP"
+          ],
+          "stufe": "tief",
+          "quelle": "https://minecraft-mp.com/type/crystal-pvp/",
+          "beleg": "Suchtreffer: eigene Serverkategorie Crystal PvP (Kampf mit Endkristallen)."
+        }
+      ],
+      "aliase": [
+        {
+          "zu": "Duels",
+          "namen": [
+            "1vs1",
+            "1v1",
+            "1 gegen 1"
+          ]
+        },
+        {
+          "zu": "Hide and Seek",
+          "namen": [
+            "Versteckspiel"
+          ]
+        },
+        {
+          "zu": "Dodgeball",
+          "namen": [
+            "Völkerball"
+          ]
+        },
+        {
+          "zu": "TTT",
+          "namen": [
+            "Trouble in Minecraft"
+          ]
+        },
+        {
+          "zu": "Eggwars",
+          "namen": [
+            "MoneyWars"
+          ]
+        },
+        {
+          "zu": "KnockbackFFA",
+          "namen": [
+            "KnockIt",
+            "KnockPVP"
+          ]
+        },
+        {
+          "zu": "Smash Heroes",
+          "namen": [
+            "Smash"
+          ]
+        },
+        {
+          "zu": "UHC",
+          "namen": [
+            "UHC Champions"
+          ]
+        },
+        {
+          "zu": "Lucky Block Wars",
+          "namen": [
+            "Lucky Block Battle"
+          ]
+        },
+        {
+          "zu": "Battle Royale",
+          "namen": [
+            "Skyzone"
+          ]
+        },
+        {
+          "zu": "Build Battle",
+          "namen": [
+            "Master Builders",
+            "Build"
+          ]
+        }
+      ],
+      "bedenken": [
+        "Nebenwirkung beim Einpflegen: Abgekürzte Eingaben wie Battle, Dodge, Speed und Dragon werden nicht mehr zu einer Antwort ergänzt, weil sie jetzt mehrdeutig sind. Survival und Capture sind als Schreibweisen erhalten.",
+        "Nebenwirkung: „Ice Race“ gilt als Tippfehler von Ace Race (gemeint ist eher Eisboot-Rennen, also Bootrennen), „Spiel“ als Tippfehler von TSpiele.",
+        "HG steht bewusst bei Hunger Games (niedrige Wertung): auf Servern kann es auch Hardcore Games heißen.",
+        "Die Schreibweise Build zu Build Battle soll nur verhindern, dass die Eingabe als Tippfehler von BuildFFA zählt.",
+        "„Survival“ wird über „Survival Games“ als Hunger Games (Plankton) gewertet, obwohl damit meist der Servertyp gemeint ist. Als Schreibweise festgehalten, weil es schon vorher so zählte.",
+        "'Just Build' wird per Tippfehlerkorrektur als Guess the Build gewertet; kein Beleg, dass beides dasselbe ist.",
+        "'Housing', 'Core Wars', 'Dodgebolt', 'Parkour Tag', 'EnderGames' und 'Quick Survival Games' werden heute auf andere Spiele korrigiert (Boxing, Cake Wars, Dodgeball, Parkour, Hunger Games, Blitz SG); die neuen Einträge beheben das.",
+        "MasterBuilders (GommeHD) als Schreibweise zu Build Battle: nur für die Mineplex-Fassung ist belegt, dass es ein Bauwettbewerb ist; die genauen GommeHD-Regeln waren nicht abrufbar."
+      ],
+      "gestrichen": [
+        {
+          "was": "Slender",
+          "grund": "Belegt (McPlayHD), aber die Eingabe Ender würde dann als Tippfehler davon gelten."
+        },
+        {
+          "was": "SMP, Survival, Creative, Anarchie, Freebuild, PlotWorld, Farmwelt, Roleplay, RPG, Towny, Pixelmon, Cobblemon",
+          "grund": "Server- oder Welttyp, kein Minigame (Grundsatzfrage; CityBuild, OneBlock und Lifesteal wurden wie Skyblock und Factions als Spielmodi aufgenommen)."
+        },
+        {
+          "was": "Mario Party",
+          "grund": "Kein Beleg als Modusname auf einem Server; Cytooxien nennt Mario Party bei Minecraft Party nicht."
+        },
+        {
+          "was": "Cookies (GommeHD)",
+          "grund": "Steht nur als Wort in einer Serverliste, unklar, was für ein Modus das ist."
+        },
+        {
+          "was": "AuraPvP",
+          "grund": "In der Quelle als Event geführt."
+        },
+        {
+          "was": "Gommunity",
+          "grund": "Community-Bereich, kein Spielmodus."
+        },
+        {
+          "was": "MazeSG, Pot SG, CWDuel, Reduce, Clutch",
+          "grund": "Server-Kürzel oder Trainingsübungen, kaum als Antwort zu erwarten."
+        },
+        {
+          "was": "Nano Games, Mixed Arcade",
+          "grund": "Rotation aus Kleinspielen; Arcade Games ist schon drin."
+        },
+        {
+          "was": "Bomb Lobbers",
+          "grund": "Nur aus einer Suchzusammenfassung, sehr nischig."
+        },
+        {
+          "was": "Just Build, SecretGames, Conquer, Realms, Timejump",
+          "grund": "Nicht belegt, Sammelbegriff oder ohne Beschreibung."
+        },
+        {
+          "was": "Mob Game, Ghost Invasion, SkyClash, Crazy Walls",
+          "grund": "Eingestellt und kaum bekannt."
+        },
+        {
+          "was": "Death Swap, Block Shuffle, Lava Rising, Cookie Clicker",
+          "grund": "Keine Quelle als Server-Modus gefunden."
+        },
+        {
+          "was": "Gens, ElytraPvP, TNTBall, Kitrush, Creeper Defense, Grinch Simulator",
+          "grund": "Sehr nischig oder Abgrenzung zu vorhandenen Einträgen unklar."
+        },
+        {
+          "was": "Memorize, Nether Escape, Frosty Path, Colorful Chaos, Too Many Items, Shooting Range, Replika, Up High",
+          "grund": "Servereigene Kleinspiele innerhalb von Minecraft Party."
+        },
+        {
+          "was": "HG",
+          "grund": "zu kurzes Kürzel, zieht Fehleingaben an"
+        },
+        {
+          "was": "4rena",
+          "grund": "Nachprüfung: Das bloße Wort „Arena“ wäre per Tippfehlerkorrektur als 4rena gezählt worden."
+        }
+      ],
+      "notiz": "gommehd.net, cubecraft.net, playhive.com und die Fandom-Wikis verweigern den Abruf; GommeHD-Modi stammen aus LabyMod-Daten und Serverlisten, manche dürften eingestellt sein. Neue Modi 2025/2026 bei GommeHD, CubeCraft und The Hive wurden nicht gefunden."
+    }
+  ]
+}

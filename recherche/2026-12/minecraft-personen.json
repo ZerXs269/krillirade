@@ -1,0 +1,615 @@
+{
+  "stand": "2026-12-21",
+  "fragen": [
+    {
+      "text": "Nenne eine Person, die an Minecraft mitgewirkt hat (bei Mojang, an der Musik oder an der Grafik).",
+      "quellen": [
+        "https://minecraft.wiki/w/Nir_Vaknin",
+        "https://minecraft.wiki/w/Music",
+        "https://minecraft.wiki/w/Erik_Broes",
+        "https://minecraft.wiki/w/Brandon_Pearce",
+        "https://minecraft.wiki/w/List_of_Mojang_Studios_employees",
+        "https://minecraft.wiki/w/List_of_Mojang_Studios_employees?action=raw",
+        "https://minecraft.wiki/w/Gareth_Coker",
+        "https://minecraft.wiki/w/End_Poem",
+        "https://news.xbox.com/en-us/2026/10/08/new-leadership-appointments-and-xbox-division/",
+        "https://minecraft.wiki/w/Katie_Scott",
+        "https://minecraft.wiki/w/Template:Navbox_employees?action=raw",
+        "https://de.minecraft.wiki/w/Mojang_Studios",
+        "https://minecraft.wiki/w/Jon_Maiga",
+        "https://minecraft.wiki/w/Johan_Johnson",
+        "https://minecraft.wiki/w/Music_Disc_Lava_Chicken",
+        "https://minecraft.wiki/w/Brandon_Pearce"
+      ],
+      "neu": [
+        {
+          "namen": [
+            "Junkboy",
+            "Markus Toivonen",
+            "Toivonen",
+            "jnkboy"
+          ],
+          "stufe": "rar",
+          "quelle": "https://minecraft.wiki/w/List_of_Mojang_Studios_employees",
+          "beleg": "Markus 'Junkboy' Toivonen, Creative Director Art; laut deutschem Wiki Grafiker und Mitarbeiter seit 2010"
+        },
+        {
+          "namen": [
+            "Brandon Pearce",
+            "Pearce"
+          ],
+          "stufe": "tief",
+          "quelle": "https://minecraft.wiki/w/Brandon_Pearce",
+          "beleg": "Game Designer bei Mojang seit Januar 2020, Spitzname kingbdogz; Strider, Deep Dark, Warden"
+        },
+        {
+          "namen": [
+            "gnembon",
+            "Jacek Wołkowicz",
+            "Wolkowicz",
+            "Jacek Wolkowicz"
+          ],
+          "stufe": "tief",
+          "quelle": "https://minecraft.wiki/w/List_of_Mojang_Studios_employees",
+          "beleg": "Jacek 'gnembon' Wołkowicz, Technical Lead im Bereich Programmierung"
+        },
+        {
+          "namen": [
+            "Cojomax99",
+            "Cojomax",
+            "Cory Scheviak",
+            "Scheviak"
+          ],
+          "stufe": "tief",
+          "quelle": "https://minecraft.wiki/w/List_of_Mojang_Studios_employees",
+          "beleg": "Cory 'Cojomax99' Scheviak, Lead Game Designer"
+        },
+        {
+          "namen": [
+            "Xilefian",
+            "Felix Jones"
+          ],
+          "stufe": "tief",
+          "quelle": "https://minecraft.wiki/w/List_of_Mojang_Studios_employees",
+          "beleg": "Felix 'Xilefian' Jones, Technical Lead"
+        },
+        {
+          "namen": [
+            "boq",
+            "Bartosz Bok"
+          ],
+          "stufe": "tief",
+          "quelle": "https://minecraft.wiki/w/List_of_Mojang_Studios_employees",
+          "beleg": "Bartosz Bok (boq), Software-Entwickler"
+        },
+        {
+          "namen": [
+            "Georgii Gavrichev",
+            "Gavrichev"
+          ],
+          "stufe": "krill",
+          "quelle": "https://minecraft.wiki/w/List_of_Mojang_Studios_employees",
+          "beleg": "Georgii 'fry' Gavrichev, Software-Entwickler"
+        },
+        {
+          "namen": [
+            "Peter Hont"
+          ],
+          "stufe": "tief",
+          "quelle": "https://minecraft.wiki/w/List_of_Mojang_Studios_employees?action=raw",
+          "beleg": "Audio Director bei Mojang"
+        },
+        {
+          "namen": [
+            "Gareth Coker",
+            "Coker"
+          ],
+          "stufe": "tief",
+          "quelle": "https://minecraft.wiki/w/Gareth_Coker",
+          "beleg": "Komponist der Minispiel- und Mash-up-Soundtracks der Legacy Console Edition"
+        },
+        {
+          "namen": [
+            "Julian Gough",
+            "Gough"
+          ],
+          "stufe": "tief",
+          "quelle": "https://minecraft.wiki/w/End_Poem",
+          "beleg": "Autor des End Poem (Abspanntext des Spiels)"
+        },
+        {
+          "namen": [
+            "Kayleen Walters"
+          ],
+          "stufe": "tief",
+          "quelle": "https://news.xbox.com/en-us/2026/10/08/new-leadership-appointments-and-xbox-division/",
+          "beleg": "Leitete Mojang bis Oktober 2026, danach Präsidentin der Xbox-Sparte XP"
+        },
+        {
+          "namen": [
+            "Maria Angelidou-Smith",
+            "Angelidou-Smith"
+          ],
+          "stufe": "tief",
+          "quelle": "https://news.xbox.com/en-us/2026/10/08/new-leadership-appointments-and-xbox-division/",
+          "beleg": "Seit 19. Oktober 2026 CEO von Mojang"
+        },
+        {
+          "namen": [
+            "Katie Scott"
+          ],
+          "stufe": "tief",
+          "quelle": "https://minecraft.wiki/w/Katie_Scott",
+          "beleg": "Head of Vanilla Minecraft, Start Februar 2026"
+        },
+        {
+          "namen": [
+            "Åsa Bredin",
+            "Bredin"
+          ],
+          "stufe": "tief",
+          "quelle": "https://minecraft.wiki/w/List_of_Mojang_Studios_employees?action=raw",
+          "beleg": "Frühere Studioleiterin von Mojang (Former employees)"
+        },
+        {
+          "namen": [
+            "Matt Booty"
+          ],
+          "stufe": "tief",
+          "quelle": "https://minecraft.wiki/w/List_of_Mojang_Studios_employees?action=raw",
+          "beleg": "Unter den früheren Mitarbeitern als Head of Minecraft geführt"
+        },
+        {
+          "namen": [
+            "MortMort",
+            "Morten Rasmussen"
+          ],
+          "stufe": "tief",
+          "quelle": "https://minecraft.wiki/w/List_of_Mojang_Studios_employees",
+          "beleg": "Morten 'MortMort' Rasmussen, Artist bei Mojang"
+        },
+        {
+          "namen": [
+            "Johan Aronsson",
+            "Aronsson"
+          ],
+          "stufe": "tief",
+          "quelle": "https://minecraft.wiki/w/List_of_Mojang_Studios_employees",
+          "beleg": "Creative Lead im Bereich Visual Arts"
+        },
+        {
+          "namen": [
+            "Mattis Grahm",
+            "BomuBoi"
+          ],
+          "stufe": "tief",
+          "quelle": "https://minecraft.wiki/w/Template:Navbox_employees?action=raw",
+          "beleg": "Mattis Grahm (BomuBoi), Künstler bei Mojang"
+        },
+        {
+          "namen": [
+            "Hayden Scott-Baron",
+            "Scott-Baron",
+            "Dock"
+          ],
+          "stufe": "tief",
+          "quelle": "https://de.minecraft.wiki/w/Mojang_Studios",
+          "beleg": "Erster angestellter Künstler (2009–2010), Spitzname Dock"
+        },
+        {
+          "namen": [
+            "ProfMobius",
+            "Thomas Guimbretière"
+          ],
+          "stufe": "tief",
+          "quelle": "https://minecraft.wiki/w/List_of_Mojang_Studios_employees?action=raw",
+          "beleg": "Früherer Spieleentwickler (Minecraft)"
+        },
+        {
+          "namen": [
+            "TheMogMiner",
+            "Ryan Holtz"
+          ],
+          "stufe": "tief",
+          "quelle": "https://minecraft.wiki/w/List_of_Mojang_Studios_employees?action=raw",
+          "beleg": "Früherer Spieleentwickler (Java Edition)"
+        },
+        {
+          "namen": [
+            "Aron Nieminen",
+            "Nieminen",
+            "degussa"
+          ],
+          "stufe": "tief",
+          "quelle": "https://minecraft.wiki/w/List_of_Mojang_Studios_employees?action=raw",
+          "beleg": "Früherer Spieleentwickler (Minecraft und Caller's Bane)"
+        },
+        {
+          "namen": [
+            "Jon Kågström",
+            "Jon Maiga",
+            "Kågström"
+          ],
+          "stufe": "tief",
+          "quelle": "https://minecraft.wiki/w/Jon_Maiga",
+          "beleg": "Software-Entwickler seit 2011: Mob-KI, Ozelots/Katzen"
+        },
+        {
+          "namen": [
+            "Tommaso Checchi",
+            "tommo"
+          ],
+          "stufe": "tief",
+          "quelle": "https://minecraft.wiki/w/List_of_Mojang_Studios_employees?action=raw",
+          "beleg": "Früherer Software-Architekt"
+        },
+        {
+          "namen": [
+            "Wollay",
+            "Wolfram von Funck"
+          ],
+          "stufe": "tief",
+          "quelle": "https://minecraft.wiki/w/List_of_Mojang_Studios_employees?action=raw",
+          "beleg": "Früherer Spieleentwickler bei Mojang"
+        },
+        {
+          "namen": [
+            "peterix",
+            "Petr Mrázek"
+          ],
+          "stufe": "tief",
+          "quelle": "https://minecraft.wiki/w/List_of_Mojang_Studios_employees?action=raw",
+          "beleg": "Früherer Launcher-Entwickler"
+        },
+        {
+          "namen": [
+            "EvilSeph",
+            "Warren Loo"
+          ],
+          "stufe": "tief",
+          "quelle": "https://de.minecraft.wiki/w/Mojang_Studios",
+          "beleg": "Früherer Bukkit-Leiter, von Mojang übernommen; laut Liste Assistant Producer"
+        },
+        {
+          "namen": [
+            "HelenAngel",
+            "Helen Zbihlyj"
+          ],
+          "stufe": "tief",
+          "quelle": "https://minecraft.wiki/w/List_of_Mojang_Studios_employees?action=raw",
+          "beleg": "Frühere Community-Managerin"
+        },
+        {
+          "namen": [
+            "Marc Watson",
+            "Marc_IRL"
+          ],
+          "stufe": "tief",
+          "quelle": "https://minecraft.wiki/w/List_of_Mojang_Studios_employees?action=raw",
+          "beleg": "Product Manager, bekannt als marc_IRL"
+        },
+        {
+          "namen": [
+            "Mega_Spud",
+            "Jay Wells"
+          ],
+          "stufe": "tief",
+          "quelle": "https://minecraft.wiki/w/List_of_Mojang_Studios_employees?action=raw",
+          "beleg": "Community Manager (Fehlerportal Mojira)"
+        },
+        {
+          "namen": [
+            "Moesh",
+            "Matthew Dryden"
+          ],
+          "stufe": "tief",
+          "quelle": "https://de.minecraft.wiki/w/Mojang_Studios",
+          "beleg": "Matthew Dryden (Moesh), Inhalt und Community; laut Navbox Entwickler"
+        },
+        {
+          "namen": [
+            "Tom Koselnik Olovsson",
+            "Olovsson"
+          ],
+          "stufe": "krill",
+          "quelle": "https://minecraft.wiki/w/List_of_Mojang_Studios_employees?action=raw",
+          "beleg": "Sounddesigner bei Mojang"
+        },
+        {
+          "namen": [
+            "Sandra Karlsson"
+          ],
+          "stufe": "krill",
+          "quelle": "https://minecraft.wiki/w/List_of_Mojang_Studios_employees?action=raw",
+          "beleg": "Sounddesignerin bei Mojang"
+        },
+        {
+          "namen": [
+            "Thareeq Roshan"
+          ],
+          "stufe": "krill",
+          "quelle": "https://minecraft.wiki/w/List_of_Mojang_Studios_employees?action=raw",
+          "beleg": "Sounddesigner bei Mojang"
+        },
+        {
+          "namen": [
+            "Jack Black"
+          ],
+          "stufe": "tief",
+          "quelle": "https://minecraft.wiki/w/Music_Disc_Lava_Chicken",
+          "beleg": "Als ursprünglicher Songschreiber der Schallplatte Lava Chicken aufgeführt (Cover von Hyper Potions)"
+        },
+        {
+          "namen": [
+            "FiskFille"
+          ],
+          "stufe": "tief",
+          "quelle": "https://minecraft.wiki/w/Template:Navbox_employees?action=raw",
+          "beleg": "In der Mitarbeiter-Navbox unter den aktuellen Spieleentwicklern"
+        },
+        {
+          "namen": [
+            "Gegy"
+          ],
+          "stufe": "tief",
+          "quelle": "https://minecraft.wiki/w/Template:Navbox_employees?action=raw",
+          "beleg": "In der Mitarbeiter-Navbox unter den aktuellen Spieleentwicklern"
+        },
+        {
+          "namen": [
+            "Adrian Östergård",
+            "Östergård"
+          ],
+          "stufe": "tief",
+          "quelle": "https://minecraft.wiki/w/List_of_Mojang_Studios_employees?action=raw",
+          "beleg": "Producer bei Mojang"
+        },
+        {
+          "namen": [
+            "Owen Jones",
+            "Bopogamel"
+          ],
+          "stufe": "tief",
+          "quelle": "https://minecraft.wiki/w/List_of_Mojang_Studios_employees?action=raw",
+          "beleg": "Director of Creative Communications"
+        },
+        {
+          "namen": [
+            "Måns Olson"
+          ],
+          "stufe": "tief",
+          "quelle": "https://minecraft.wiki/w/List_of_Mojang_Studios_employees",
+          "beleg": "Creative Director Games, früher an Caller's Bane"
+        },
+        {
+          "namen": [
+            "Torfi Frans Olafsson",
+            "Torfi Olafsson",
+            "Olafsson"
+          ],
+          "stufe": "tief",
+          "quelle": "https://minecraft.wiki/w/List_of_Mojang_Studios_employees",
+          "beleg": "Creative Director Entertainment"
+        },
+        {
+          "namen": [
+            "Tobias Möllstam"
+          ],
+          "stufe": "tief",
+          "quelle": "https://minecraft.wiki/w/List_of_Mojang_Studios_employees?action=raw",
+          "beleg": "Früherer Spieleentwickler bei Mojang"
+        },
+        {
+          "namen": [
+            "Johan Bernhardsson"
+          ],
+          "stufe": "tief",
+          "quelle": "https://minecraft.wiki/w/List_of_Mojang_Studios_employees?action=raw",
+          "beleg": "Früherer Spieleentwickler (Java Edition)"
+        },
+        {
+          "namen": [
+            "Maria Lemón"
+          ],
+          "stufe": "tief",
+          "quelle": "https://minecraft.wiki/w/List_of_Mojang_Studios_employees?action=raw",
+          "beleg": "Frühere Spieleentwicklerin (Java Edition)"
+        },
+        {
+          "namen": [
+            "Chris Nordgren"
+          ],
+          "stufe": "tief",
+          "quelle": "https://minecraft.wiki/w/List_of_Mojang_Studios_employees",
+          "beleg": "Artist im Bereich Visual Arts"
+        },
+        {
+          "namen": [
+            "Ninni Landin"
+          ],
+          "stufe": "tief",
+          "quelle": "https://minecraft.wiki/w/List_of_Mojang_Studios_employees",
+          "beleg": "Art Director"
+        },
+        {
+          "namen": [
+            "Paul Spooner"
+          ],
+          "stufe": "tief",
+          "quelle": "https://minecraft.wiki/w/List_of_Mojang_Studios_employees?action=raw",
+          "beleg": "Half laut Liste bei der Entwicklung der Bäume"
+        }
+      ],
+      "aliase": [
+        {
+          "zu": "Nir Vaknin",
+          "namen": [
+            "Ulraf",
+            "Vaknin"
+          ]
+        },
+        {
+          "zu": "fingerspit",
+          "namen": [
+            "Paula Ruiz"
+          ]
+        },
+        {
+          "zu": "Hyper Potions",
+          "namen": [
+            "Ian Tsuchiura",
+            "Tsuchiura"
+          ]
+        },
+        {
+          "zu": "Daniel Kaplan",
+          "namen": [
+            "Kappische",
+            "Kaplan"
+          ]
+        },
+        {
+          "zu": "Lydia Winters",
+          "namen": [
+            "Winters"
+          ]
+        },
+        {
+          "zu": "Samuel Åberg",
+          "namen": [
+            "slamp0000",
+            "Åberg"
+          ]
+        },
+        {
+          "zu": "Jasper Boerstra",
+          "namen": [
+            "Boerstra"
+          ]
+        },
+        {
+          "zu": "Lena Raine",
+          "namen": [
+            "Raine"
+          ]
+        },
+        {
+          "zu": "Amos Roddy",
+          "namen": [
+            "Roddy"
+          ]
+        },
+        {
+          "zu": "Sarah Boeving",
+          "namen": [
+            "Boeving"
+          ]
+        },
+        {
+          "zu": "Mikael Hedberg",
+          "namen": [
+            "Hedberg"
+          ]
+        },
+        {
+          "zu": "Searge",
+          "namen": [
+            "Stoyke"
+          ]
+        },
+        {
+          "zu": "Grumm",
+          "namen": [
+            "Broes"
+          ]
+        },
+        {
+          "zu": "Dinnerbone",
+          "namen": [
+            "Adams"
+          ]
+        },
+        {
+          "zu": "Agnes Larsson",
+          "namen": [
+            "Larsson"
+          ]
+        },
+        {
+          "zu": "Helen Chiang",
+          "namen": [
+            "Chiang"
+          ]
+        },
+        {
+          "zu": "Jonas Mårtensson",
+          "namen": [
+            "Mårtensson"
+          ]
+        },
+        {
+          "zu": "Brandon Pearce",
+          "namen": [
+            "Kingbdogz"
+          ]
+        }
+      ],
+      "bedenken": [],
+      "gestrichen": [
+        {
+          "was": "kingbdogz als Schreibweise von Brandon Pearce",
+          "grund": "trifft heute EXAKT „Nir Vaknin“, siehe bedenken"
+        },
+        {
+          "was": "Deadmau5",
+          "grund": "laut Wiki sollte er mitwirken, seine Arbeit kam aber nicht ins Spiel"
+        },
+        {
+          "was": "Laura Shigihara, Nifflas, Aeralie Brighton u. a.",
+          "grund": "nur als Gäste oder Remixer in Albumtiteln genannt, Beitrag zum Spiel nicht belegt"
+        },
+        {
+          "was": "fry",
+          "grund": "drei Buchstaben, gewöhnliches Wort"
+        },
+        {
+          "was": "Antimo & Welles",
+          "grund": "nur in der Musiker-Navbox genannt, Beitrag in keiner abgerufenen Quelle sichtbar"
+        },
+        {
+          "was": "Crispin Hands",
+          "grund": "nur Suchtreffer ohne eindeutig zuzuordnende Seite (Komponist des Ablegers Minecraft Legends)"
+        },
+        {
+          "was": "Rolf Jansson",
+          "grund": "Mitgründer der Firma laut deutschem Wiki, Mitwirkung an Minecraft nicht belegt"
+        },
+        {
+          "was": "Saxs Persson",
+          "grund": "kaum bekannt; Vertipper wie Max Persson würden statt Markus Persson als Krill gewertet"
+        },
+        {
+          "was": "Daniel Frisk",
+          "grund": "kaum bekannt; verkürztes Daniel Rosenfeld würde auf ihn umgelenkt"
+        },
+        {
+          "was": "JahKob (Jakob Porser)",
+          "grund": "klingt wie Jakob, der bloße Vorname würde dadurch zählen"
+        },
+        {
+          "was": "Jared Hess",
+          "grund": "wie Jack Black als Urheber der Lava-Chicken-Vorlage geführt, aber Filmregisseur und kaum als Antwort zu erwarten"
+        },
+        {
+          "was": "Johan Johnson",
+          "grund": "nur Musik zum Ableger Minecraft Dungeons belegt"
+        },
+        {
+          "was": "MinecraftChick (Schreibweise)",
+          "grund": "Nachprüfung: Das bloße „Minecraft“ wäre als Lydia Winters ergänzt worden."
+        }
+      ],
+      "notiz": "Grenzfälle zum Prüfen: Jack Black (nur Songschreiber der Vorlage einer Ingame-Schallplatte), Julian Gough (Text, weder Musik noch Grafik), Johan Johnson (nur Ableger Dungeons). Die 27 Bestandseinträge wurden abgeglichen, nur die Kingbdogz-Zuordnung weicht ab. Korrektur am 21.12.2026 (vom Nutzer entschieden): „Kingbdogz“ stand als Schreibweise bei Nir Vaknin (= „Ulraf“) und gehört zu Brandon Pearce. Beide Antworten sind Tiefsee, die Punkte bleiben gleich."
+    }
+  ]
+}

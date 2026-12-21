@@ -1,0 +1,632 @@
+{
+  "stand": "2026-12-21",
+  "fragen": [
+    {
+      "text": "Nenne einen bekannten Minecraft-Server oder ein Servernetzwerk.",
+      "quellen": [
+        "https://discord.com/servers/hugosmp-1394793308533817655",
+        "https://minecraft-server.eu/serverlist",
+        "https://playlegend.net",
+        "https://www.minecraft-serverlist.net/",
+        "https://raw.githubusercontent.com/LabyMod/server-media/master/minecraft_servers/twerion/manifest.json",
+        "https://raw.githubusercontent.com/LabyMod/server-media/master/minecraft_servers/mcplayhd/manifest.json",
+        "https://raw.githubusercontent.com/LabyMod/server-media/master/minecraft_servers/greev/manifest.json",
+        "https://raw.githubusercontent.com/LabyMod/server-media/master/minecraft_servers/hglabor/manifest.json",
+        "https://raw.githubusercontent.com/LabyMod/server-media/master/minecraft_servers/castcrafter/manifest.json",
+        "https://steamcommunity.com/groups/kadcon",
+        "https://de.wikipedia.org/wiki/Rewinside",
+        "https://discordbotlist.com/servers/neruxvace/join",
+        "https://earlygame.com/de/guides/gaming/alte-minecraft-projekte-die-wir-immer-noch-lieben",
+        "https://respawnhost.com/de/news/fitnacraft-2026-start/",
+        "https://en.wikipedia.org/wiki/Minecraft_server",
+        "https://minecraft-mp.com/",
+        "https://modrinth.com/server/hoplite",
+        "https://minecraft-mp.com/server-s276705",
+        "https://www.bisecthosting.com/de-de/blog/top-5-best-minecraft-bedwars-servers",
+        "https://www.techradar.com/how-to/best-minecraft-servers",
+        "https://www.pcgamesn.com/minecraft/15-best-minecraft-servers",
+        "https://www.fosslinux.com/91381/the-15-best-minecraft-faction-servers.htm",
+        "https://minecraftservers.org/server/99574",
+        "https://madelinemiller.dev/blog/decade-of-minecraft-multiplayer/",
+        "https://www.lunarclient.com/news/lunar-client-acquires-badlion-client",
+        "https://mcresourcepile.github.io/addon-project/wiki/history/ocn",
+        "https://www.g-portal.com/wiki/en/minecraft-anarchy-server/",
+        "https://www.6b6t.org/en/blog/the-best-minecraft-anarchy-server-in-2024-2",
+        "https://www.8b8t.me/about",
+        "https://support.nethergames.org/closure-announcement",
+        "https://mcpedl.org/servers/",
+        "https://minecraft.wiki/w/Featured_servers",
+        "https://en.wikipedia.org/wiki/Grian_(YouTuber)",
+        "https://myftb.de/",
+        "https://mcgamernetwork.net/",
+        "https://minecraftservers.org/server/617839",
+        "https://www.minecraftforum.net/forums/minecraft-java-edition/discussion/183574-what-is-mindcrack"
+      ],
+      "neu": [
+        {
+          "namen": [
+            "HugoSMP",
+            "HugoSMP.net"
+          ],
+          "stufe": "schwarm",
+          "quelle": "https://discord.com/servers/hugosmp-1394793308533817655",
+          "beleg": "SMP von LetsHugo (Discord seit Juli 2025), Java und Bedrock, rund 113.000 Mitglieder"
+        },
+        {
+          "namen": [
+            "OPSUCHT",
+            "OpSucht.net"
+          ],
+          "stufe": "rar",
+          "quelle": "https://minecraft-server.eu/serverlist",
+          "beleg": "deutscher CityBuild-/Wirtschaftsserver, Platz 2 der Liste, über 1200 Spieler online"
+        },
+        {
+          "namen": [
+            "PlayLegend",
+            "PlayLegend.net"
+          ],
+          "stufe": "rar",
+          "quelle": "https://playlegend.net",
+          "beleg": "deutscher Server, als YouTuber-Projekt entstanden, laut Seite seit über fünf Jahren beliebt"
+        },
+        {
+          "namen": [
+            "BlockBande"
+          ],
+          "stufe": "tief",
+          "quelle": "https://minecraft-server.eu/serverlist",
+          "beleg": "CityBuild-Server von iCrimax, Java und Bedrock, mehrere hundert Spieler"
+        },
+        {
+          "namen": [
+            "Cubeside",
+            "Cubeside.de"
+          ],
+          "stufe": "tief",
+          "quelle": "https://www.minecraft-serverlist.net/",
+          "beleg": "deutscher Server (Freebuild, Creative, Minigames); laut Suchtreffern seit April 2011, einer der ältesten"
+        },
+        {
+          "namen": [
+            "GermanMiner",
+            "GermanMinerDE"
+          ],
+          "stufe": "tief",
+          "quelle": "https://minecraft-server.eu/serverlist",
+          "beleg": "deutscher Reallife-Server mit Wirtschaft und Fraktionen"
+        },
+        {
+          "namen": [
+            "UnicaCity"
+          ],
+          "stufe": "tief",
+          "quelle": "https://www.minecraft-serverlist.net/",
+          "beleg": "deutscher Reallife- und Roleplay-Server"
+        },
+        {
+          "namen": [
+            "PrimeBlocks"
+          ],
+          "stufe": "tief",
+          "quelle": "https://minecraft-server.eu/serverlist",
+          "beleg": "deutscher CityBuild-Server für Java und Pocket Edition"
+        },
+        {
+          "namen": [
+            "MixelPixel"
+          ],
+          "stufe": "tief",
+          "quelle": "https://minecraft-server.eu/serverlist",
+          "beleg": "deutscher CityBuild-Server für Java und Bedrock"
+        },
+        {
+          "namen": [
+            "MineVale"
+          ],
+          "stufe": "tief",
+          "quelle": "https://minecraft-server.eu/serverlist",
+          "beleg": "deutscher CityBuild-Server für Java und Bedrock (bisher als Mineville korrigiert)"
+        },
+        {
+          "namen": [
+            "Twerion"
+          ],
+          "stufe": "tief",
+          "quelle": "https://raw.githubusercontent.com/LabyMod/server-media/master/minecraft_servers/twerion/manifest.json",
+          "beleg": "deutsches Netzwerk mit CityBuild, OneBlock, Lifesteal, BedWars u. a."
+        },
+        {
+          "namen": [
+            "Landania"
+          ],
+          "stufe": "tief",
+          "quelle": "https://minecraft-server.eu/serverlist",
+          "beleg": "CityBuild- und Realms-Netzwerk, Java und Bedrock"
+        },
+        {
+          "namen": [
+            "EliteSkyblock"
+          ],
+          "stufe": "tief",
+          "quelle": "https://minecraft-server.eu/serverlist",
+          "beleg": "deutscher Skyblock-Only-Server für Java und Bedrock"
+        },
+        {
+          "namen": [
+            "McPlayHD"
+          ],
+          "stufe": "tief",
+          "quelle": "https://raw.githubusercontent.com/LabyMod/server-media/master/minecraft_servers/mcplayhd/manifest.json",
+          "beleg": "Server mit FastBuilder, Parkour, BedWars, Moorhuhn, deutschsprachig"
+        },
+        {
+          "namen": [
+            "Greev.eu",
+            "Greev"
+          ],
+          "stufe": "tief",
+          "quelle": "https://raw.githubusercontent.com/LabyMod/server-media/master/minecraft_servers/greev/manifest.json",
+          "beleg": "deutsches Netzwerk mit MLGRush, KnockPVP, BedWars u. a."
+        },
+        {
+          "namen": [
+            "HGLabor"
+          ],
+          "stufe": "tief",
+          "quelle": "https://raw.githubusercontent.com/LabyMod/server-media/master/minecraft_servers/hglabor/manifest.json",
+          "beleg": "Server unter hglabor.de mit den Modi HG und Duels"
+        },
+        {
+          "namen": [
+            "CastCrafter Server",
+            "CastCrafter"
+          ],
+          "stufe": "tief",
+          "quelle": "https://raw.githubusercontent.com/LabyMod/server-media/master/minecraft_servers/castcrafter/manifest.json",
+          "beleg": "Community-Server von CastCrafter, deutschsprachig, Survival und Events"
+        },
+        {
+          "namen": [
+            "Kadcon"
+          ],
+          "stufe": "krill",
+          "quelle": "https://steamcommunity.com/groups/kadcon",
+          "beleg": "Suchtreffer: deutsche Community Kadcon.de (Gruppe seit 2013) mit mehreren Minecraft-Servern"
+        },
+        {
+          "namen": [
+            "MyFTB"
+          ],
+          "stufe": "krill",
+          "quelle": "https://myftb.de/",
+          "beleg": "Selbstbeschreibung: deutsches Modded-Netzwerk."
+        },
+        {
+          "namen": [
+            "Rewinside.tv",
+            "Rewinside",
+            "Rewinside Server"
+          ],
+          "stufe": "rar",
+          "quelle": "https://de.wikipedia.org/wiki/Rewinside",
+          "beleg": "Netzwerk von Rewinside, Ende 2016 bis 31.03.2021"
+        },
+        {
+          "namen": [
+            "NeruxVace"
+          ],
+          "stufe": "tief",
+          "quelle": "https://discordbotlist.com/servers/neruxvace/join",
+          "beleg": "offizieller Discord des deutschen Minecraft-Netzwerks NeruxVace.net"
+        },
+        {
+          "namen": [
+            "Varo",
+            "Minecraft Varo"
+          ],
+          "stufe": "rar",
+          "quelle": "https://earlygame.com/de/guides/gaming/alte-minecraft-projekte-die-wir-immer-noch-lieben",
+          "beleg": "laut Artikel das beliebteste deutsche Minecraft-Projekt (Survival-Battle-Royale in Duos)"
+        },
+        {
+          "namen": [
+            "Minecraft Leben"
+          ],
+          "stufe": "tief",
+          "quelle": "https://earlygame.com/de/guides/gaming/alte-minecraft-projekte-die-wir-immer-noch-lieben",
+          "beleg": "Survival-Rollenspiel-Projekt mit vielen deutschen YouTubern"
+        },
+        {
+          "namen": [
+            "Minecraft Hero",
+            "He:Ro"
+          ],
+          "stufe": "tief",
+          "quelle": "https://earlygame.com/de/guides/gaming/alte-minecraft-projekte-die-wir-immer-noch-lieben",
+          "beleg": "Rollenspiel-Projekt deutscher YouTuber auf dem Hexxit-Modpack"
+        },
+        {
+          "namen": [
+            "Fitnacraft"
+          ],
+          "stufe": "tief",
+          "quelle": "https://respawnhost.com/de/news/fitnacraft-2026-start/",
+          "beleg": "jährlicher Projektserver von Rohat, Ausgabe 2026 ab 1. November"
+        },
+        {
+          "namen": [
+            "Build the Earth",
+            "BTE Germany"
+          ],
+          "stufe": "rar",
+          "quelle": "https://en.wikipedia.org/wiki/Minecraft_server",
+          "beleg": "öffentliches Projekt, die Erde 1:1 nachzubauen (seit 2020)"
+        },
+        {
+          "namen": [
+            "The Uncensored Library",
+            "Uncensored Library",
+            "Unzensierte Bibliothek"
+          ],
+          "stufe": "tief",
+          "quelle": "https://en.wikipedia.org/wiki/Minecraft_server",
+          "beleg": "Server und Karte von Reporter ohne Grenzen gegen Zensur"
+        },
+        {
+          "namen": [
+            "MCC Island"
+          ],
+          "stufe": "tief",
+          "quelle": "https://en.wikipedia.org/wiki/Minecraft_server",
+          "beleg": "öffentlicher Minigame-Server zur MC Championship (2023)"
+        },
+        {
+          "namen": [
+            "Autcraft"
+          ],
+          "stufe": "tief",
+          "quelle": "https://en.wikipedia.org/wiki/Minecraft_server",
+          "beleg": "Server als geschützter Ort für Kinder mit Autismus (bisher als Funcraft korrigiert)"
+        },
+        {
+          "namen": [
+            "MinecraftOnline"
+          ],
+          "stufe": "krill",
+          "quelle": "https://en.wikipedia.org/wiki/Minecraft_server",
+          "beleg": "Survival-Server seit 2010, Welt ohne Reset"
+        },
+        {
+          "namen": [
+            "Greenfield"
+          ],
+          "stufe": "krill",
+          "quelle": "https://en.wikipedia.org/wiki/Minecraft_server",
+          "beleg": "Kreativserver, baut Los Angeles im Maßstab 1:1"
+        },
+        {
+          "namen": [
+            "EarthMC"
+          ],
+          "stufe": "tief",
+          "quelle": "https://minecraft-mp.com/",
+          "beleg": "Platz 1 der gerankten Liste auf minecraft-mp.com, über 500 Spieler"
+        },
+        {
+          "namen": [
+            "Hoplite"
+          ],
+          "stufe": "tief",
+          "quelle": "https://modrinth.com/server/hoplite",
+          "beleg": "großer Battle-Royale-Server (hoplite.gg)"
+        },
+        {
+          "namen": [
+            "Origin Realms"
+          ],
+          "stufe": "tief",
+          "quelle": "https://minecraft-mp.com/server-s276705",
+          "beleg": "Java-Server mit eigenen Blöcken und Biomen (bisher als Minecraft Realms korrigiert)"
+        },
+        {
+          "namen": [
+            "JartexNetwork",
+            "Jartex"
+          ],
+          "stufe": "tief",
+          "quelle": "https://www.bisecthosting.com/de-de/blog/top-5-best-minecraft-bedwars-servers",
+          "beleg": "Netzwerk in der Top 5 der BedWars-Server"
+        },
+        {
+          "namen": [
+            "Purple Prison"
+          ],
+          "stufe": "tief",
+          "quelle": "https://www.techradar.com/how-to/best-minecraft-servers",
+          "beleg": "bekannter Prison-Server"
+        },
+        {
+          "namen": [
+            "WesterosCraft"
+          ],
+          "stufe": "tief",
+          "quelle": "https://www.pcgamesn.com/minecraft/15-best-minecraft-servers",
+          "beleg": "Kreativserver mit Nachbau der Welt von Game of Thrones"
+        },
+        {
+          "namen": [
+            "Minecraft Middle-Earth",
+            "Minecraft Mittelerde"
+          ],
+          "stufe": "tief",
+          "quelle": "https://www.pcgamesn.com/minecraft/15-best-minecraft-servers",
+          "beleg": "Server mit Nachbau von Tolkiens Mittelerde"
+        },
+        {
+          "namen": [
+            "Minewind"
+          ],
+          "stufe": "tief",
+          "quelle": "https://www.pcgamesn.com/minecraft/15-best-minecraft-servers",
+          "beleg": "harter Survival-Server mit PvP (bisher als Mineland korrigiert)"
+        },
+        {
+          "namen": [
+            "MassiveCraft"
+          ],
+          "stufe": "tief",
+          "quelle": "https://www.fosslinux.com/91381/the-15-best-minecraft-faction-servers.htm",
+          "beleg": "alter Factions-RPG-Server"
+        },
+        {
+          "namen": [
+            "CosmicPvP"
+          ],
+          "stufe": "tief",
+          "quelle": "https://www.fosslinux.com/91381/the-15-best-minecraft-faction-servers.htm",
+          "beleg": "bekanntes Factions-Netzwerk, laut Artikel 2023 geschlossen"
+        },
+        {
+          "namen": [
+            "TheArchon",
+            "Archon"
+          ],
+          "stufe": "tief",
+          "quelle": "https://minecraftservers.org/server/99574",
+          "beleg": "Factions-Server TheArchon (in der Liste offline); ältere Reviews nennen ihn einen der größten"
+        },
+        {
+          "namen": [
+            "Shotbow",
+            "Shotbow Network"
+          ],
+          "stufe": "tief",
+          "quelle": "https://madelinemiller.dev/blog/decade-of-minecraft-multiplayer/",
+          "beleg": "ältestes Servernetzwerk (2012), Heimat von MineZ"
+        },
+        {
+          "namen": [
+            "MCGamer",
+            "MCSG",
+            "MCGamer Network"
+          ],
+          "stufe": "tief",
+          "quelle": "https://mcgamernetwork.net/",
+          "beleg": "MCGamer Network, Survival Games."
+        },
+        {
+          "namen": [
+            "Badlion Network",
+            "Badlion"
+          ],
+          "stufe": "tief",
+          "quelle": "https://www.lunarclient.com/news/lunar-client-acquires-badlion-client",
+          "beleg": "ehemaliger PvP-Server, laut Lunar keine Rückkehr geplant"
+        },
+        {
+          "namen": [
+            "Overcast Network",
+            "Overcast Community"
+          ],
+          "stufe": "tief",
+          "quelle": "https://mcresourcepile.github.io/addon-project/wiki/history/ocn",
+          "beleg": "Suchtreffer: PvP-Netzwerk 2012 bis 2017, Nachfolger Overcast Community (oc.tc)"
+        },
+        {
+          "namen": [
+            "9b9t"
+          ],
+          "stufe": "tief",
+          "quelle": "https://www.g-portal.com/wiki/en/minecraft-anarchy-server/",
+          "beleg": "bekannter Anarchie-Server"
+        },
+        {
+          "namen": [
+            "6b6t"
+          ],
+          "stufe": "tief",
+          "quelle": "https://www.6b6t.org/en/blog/the-best-minecraft-anarchy-server-in-2024-2",
+          "beleg": "Anarchie-Server seit Januar 2022, Java und Bedrock"
+        },
+        {
+          "namen": [
+            "8b8t"
+          ],
+          "stufe": "tief",
+          "quelle": "https://www.8b8t.me/about",
+          "beleg": "Survival-Server ohne nennenswerte Moderation seit 2016, 8b8t.me"
+        },
+        {
+          "namen": [
+            "NetherGames"
+          ],
+          "stufe": "tief",
+          "quelle": "https://support.nethergames.org/closure-announcement",
+          "beleg": "bekanntes Bedrock-Minigame-Netzwerk, geschlossen am 28.06.2026"
+        },
+        {
+          "namen": [
+            "Zeqa"
+          ],
+          "stufe": "tief",
+          "quelle": "https://mcpedl.org/servers/",
+          "beleg": "Bedrock-PvP-Server mit Duellen und FFA"
+        },
+        {
+          "namen": [
+            "Galaxite"
+          ],
+          "stufe": "tief",
+          "quelle": "https://minecraft.wiki/w/Featured_servers",
+          "beleg": "Featured Server der Bedrock Edition seit 2020"
+        },
+        {
+          "namen": [
+            "SoulSteel"
+          ],
+          "stufe": "tief",
+          "quelle": "https://minecraft.wiki/w/Featured_servers",
+          "beleg": "Featured Server von Noxcrew seit Oktober 2025"
+        },
+        {
+          "namen": [
+            "MegaSMP"
+          ],
+          "stufe": "tief",
+          "quelle": "https://minecraft.wiki/w/Featured_servers",
+          "beleg": "Featured Server (InPvP) seit März 2026"
+        },
+        {
+          "namen": [
+            "Life Series",
+            "3rd Life",
+            "Third Life",
+            "Last Life",
+            "Double Life",
+            "Limited Life",
+            "Secret Life",
+            "Wild Life",
+            "Life SMP"
+          ],
+          "stufe": "tief",
+          "quelle": "https://en.wikipedia.org/wiki/Grian_(YouTuber)",
+          "beleg": "von Grian gegründete Hardcore-SMP-Reihe seit 2021"
+        },
+        {
+          "namen": [
+            "SMP Earth"
+          ],
+          "stufe": "tief",
+          "quelle": "https://minecraftservers.org/server/617839",
+          "beleg": "SMPEarth war ein privater Server."
+        },
+        {
+          "namen": [
+            "Mindcrack"
+          ],
+          "stufe": "tief",
+          "quelle": "https://www.minecraftforum.net/forums/minecraft-java-edition/discussion/183574-what-is-mindcrack",
+          "beleg": "Mindcrack: privater Server, 2010 von Guude gestartet."
+        }
+      ],
+      "aliase": [
+        {
+          "zu": "The Hive",
+          "namen": [
+            "HiveMC",
+            "PlayHive"
+          ]
+        },
+        {
+          "zu": "2b2t",
+          "namen": [
+            "2builders2tools"
+          ]
+        },
+        {
+          "zu": "Dream SMP",
+          "namen": [
+            "DSMP"
+          ]
+        },
+        {
+          "zu": "QSMP",
+          "namen": [
+            "Quackity SMP"
+          ]
+        }
+      ],
+      "bedenken": [
+        "0b0t (krill) und das neue 8b8t: laut https://www.8b8t.me/about wurde 8b8t 2016 ursprünglich als 0b0t gegründet; andere Seiten widersprechen sich (Umweg über 6b6t). 8b8t ist trotzdem als eigene Antwort gemeldet, weil Spieler den Namen als eigenen Server tippen."
+      ],
+      "gestrichen": [
+        {
+          "was": "BauSucht, MineSucht",
+          "grund": "in zwei bzw. einer Suche kein Treffer zu einem Server dieses Namens"
+        },
+        {
+          "was": "Revayd, McOne, BergwerkLABS",
+          "grund": "kein Beleg für ein öffentliches Spielernetzwerk (bei bergwerkLABS nur Plugin-Code)"
+        },
+        {
+          "was": "Terraconia, Jenominers, Stone-Universe, Secretcraft, ElderCraft, CreateCraft, OpenMC, SoliaSMP, Srino, Newwind, UnlimitedWorld, FarmMC, KeepHodl, Meloncity, Zerjin",
+          "grund": "nur Serverlisten-Einträge, Bekanntheit nicht belegt"
+        },
+        {
+          "was": "TheVace, TerraMC, SpieleOase, Swacrew, Lockcraft, Dyhntastic, Craftergang, GermanSMP, GamesMC, Lunarie, Melvin501",
+          "grund": "bei LabyMod geführt, aber Bekanntheit fraglich"
+        },
+        {
+          "was": "OPBlocks, TalonMC, BagelSMP, MineBerry, MCHub, LemonCloud, Minecadia, Advancius, InsanityCraft, Minr, MineSuperior, The Mining Dead, BlossomCraft",
+          "grund": "internationale Verzeichnisserver, bei deutschen Spielern kaum bekannt"
+        },
+        {
+          "was": "Paladium, NationsGlory, Hyping, Rinaorc, UniversoCraft, CraftRise, SonOyuncu, Karmaland, TortillaLand, CreatorSMP",
+          "grund": "französisch-, spanisch-, türkisch- oder niederländischsprachige Szene, hier praktisch nie getippt"
+        },
+        {
+          "was": "MCPVP",
+          "grund": "Status und Art nur über Suchschnipsel ohne verlässliche Angaben"
+        },
+        {
+          "was": "Minecraft Freedom, Aura, Galaxy, MEGA, PietSmiet PIROL",
+          "grund": "einzelne Videoreihen bzw. Events, als Server zu schwach belegt"
+        },
+        {
+          "was": "Mob Maze, GenWars, OneBlockOnline, Dimension Clash, Treasure Hunt, Rob a Mob, Farm It!, Colosseum Nova, Enchanted, Pixel Paradise",
+          "grund": "Bedrock-Featured-Spielmodi, sehr neu oder kaum als Servername bekannt"
+        },
+        {
+          "was": "Minecraft Monday, Squid Craft Games",
+          "grund": "Turniere, keine Server"
+        },
+        {
+          "was": "Aternos",
+          "grund": "Hoster, kein einzelner Server oder Netzwerk"
+        },
+        {
+          "was": "Craft Attack 14, Craft-Attack-Community-Server",
+          "grund": "einzelne Staffel bzw. Nachahmer"
+        },
+        {
+          "was": "7b7t, NerdNu, EcoCityCraft, Blockeley, Larp SMP, SaicoPvP, PirateCraft, Minescape",
+          "grund": "sehr nischig"
+        },
+        {
+          "was": "MineZ (Schreibweise)",
+          "grund": "Nachprüfung: Zog die Ergänzungen „Minep…“ (Mineplex), „Minev…“, „Minel…“ und „Mines…“ und jedes ähnliche Fünf-Buchstaben-Wort zu Shotbow."
+        },
+        {
+          "was": "Origins SMP",
+          "grund": "Als Beleg fand sich nur der Listeneintrag eines anderen, kleinen Servers gleichen Namens."
+        },
+        {
+          "was": "Kohi",
+          "grund": "Kein Beleg: Die Quelle verweigert den Abruf (403), keine andere abrufbare Seite gefunden. Nach Möglichkeit später von Hand prüfen."
+        }
+      ],
+      "notiz": "Zu ehemaligen deutschen Netzwerken ist wenig belegbar (nur Rewinside und NeruxVace gefunden). Aliase sind gängige Schreibweisen ohne eigene Quelle. Quellen mit Beleg 'Suchtreffer' nennen den Namen nur im Suchergebnis; welcher Link die Aussage trug, ist dort teils nicht eindeutig."
+    }
+  ]
+}

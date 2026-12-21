@@ -1,0 +1,561 @@
+{
+  "stand": "2026-12-21",
+  "fragen": [
+    {
+      "text": "Nenne ein Texturenpaket (Resource Pack) für Minecraft.",
+      "quellen": [
+        "https://texture-packs.com/de/resourcepack-de/zickzack/",
+        "https://www.curseforge.com/minecraft/search?class=texture-packs&sortBy=total+downloads&pageSize=50",
+        "https://www.techradar.com/uk/how-to/best-minecraft-texture-packs",
+        "https://beebom.com/best-minecraft-texture-packs/",
+        "https://www.pcgamesn.com/minecraft/15-best-minecraft-texture-packs",
+        "https://api.modrinth.com/v2/search?facets=[[%22project_type:resourcepack%22]]&index=downloads&limit=100&offset=0",
+        "https://musthavemods.com/minecraft-texture-packs/",
+        "https://mein-mmo.de/minecraft-top-5-texturen-pakete/",
+        "https://texture-packs.com/de/resourcepack-de/stegi/",
+        "https://texture-packs.com/resourcepack/huahwi/",
+        "https://games.gg/de/news/die-besten-minecraft-texture-packs-f%C3%BCr-java-und-bedrock/",
+        "https://minecraft.wiki/w/Plastic_Texture_Pack",
+        "https://minecraft.wiki/w/City_Texture_Pack",
+        "https://gameranx.com/features/id/21002/article/best-minecraft-texture-packs-of-2014/",
+        "https://api.modrinth.com/v2/search?query=f8thful&facets=[[%22project_type:resourcepack%22]]&limit=6",
+        "https://texture-packs.com/de/resourcepack-de/wichtiger/",
+        "https://minecraft.wiki/w/Programmer_Art",
+        "https://raw.githubusercontent.com/InventivetalentDev/minecraft-assets/1.21.4/assets/minecraft/lang/de_de.json",
+        "https://faithfulpack.net/faithful-rebrand",
+        "https://resourcepacks24.de/",
+        "https://resourcepacks24.de/resourcepack/154823",
+        "https://minecraft-resourcepacks.com/huahwi-pvp-texture-pack/",
+        "https://www.modhoster.de/mods/gronkh-s-original-texture-pack",
+        "https://resourcepacks24.de/resourcepack/782916",
+        "https://resourcepacks24.de/resourcepack/346310"
+      ],
+      "neu": [
+        {
+          "namen": [
+            "ZickZack",
+            "ZickZack Pack",
+            "ZickZack Texture Pack",
+            "BastiGHG Pack",
+            "BastiGHG Texture Pack"
+          ],
+          "stufe": "rar",
+          "quelle": "https://resourcepacks24.de/",
+          "beleg": "Liste führt das Paket „Zickzack v9“."
+        },
+        {
+          "namen": [
+            "Low On Fire",
+            "Low Fire",
+            "Low Fire Pack"
+          ],
+          "stufe": "rar",
+          "quelle": "https://www.curseforge.com/minecraft/search?class=texture-packs&sortBy=total+downloads&pageSize=50",
+          "beleg": "CurseForge 20,6 Mio., Modrinth 18,7 Mio.; bei PvP-Spielern verbreitet"
+        },
+        {
+          "namen": [
+            "Faithless"
+          ],
+          "stufe": "tief",
+          "quelle": "https://www.techradar.com/uk/how-to/best-minecraft-texture-packs",
+          "beleg": "in der Bestenliste genannt; Modrinth 554 Tsd."
+        },
+        {
+          "namen": [
+            "Jicklus"
+          ],
+          "stufe": "tief",
+          "quelle": "https://www.techradar.com/uk/how-to/best-minecraft-texture-packs",
+          "beleg": "in der Bestenliste genannt (auch PCGamesN)"
+        },
+        {
+          "namen": [
+            "Epic Adventures"
+          ],
+          "stufe": "tief",
+          "quelle": "https://beebom.com/best-minecraft-texture-packs/",
+          "beleg": "in der Bestenliste genannt (auch TechRadar, Filmora)"
+        },
+        {
+          "namen": [
+            "Fresh Moves"
+          ],
+          "stufe": "tief",
+          "quelle": "https://www.curseforge.com/minecraft/search?class=texture-packs&sortBy=total+downloads&pageSize=50",
+          "beleg": "CurseForge 26,9 Mio.; Animations-Pack"
+        },
+        {
+          "namen": [
+            "Fast Better Grass"
+          ],
+          "stufe": "tief",
+          "quelle": "https://www.pcgamesn.com/minecraft/15-best-minecraft-texture-packs",
+          "beleg": "in der Bestenliste genannt; CurseForge 12,2 Mio."
+        },
+        {
+          "namen": [
+            "Glowing Ores",
+            "New Glowing Ores"
+          ],
+          "stufe": "tief",
+          "quelle": "https://api.modrinth.com/v2/search?facets=[[%22project_type:resourcepack%22]]&index=downloads&limit=100&offset=0",
+          "beleg": "Modrinth: 'New Glowing Ores' 9,2 Mio."
+        },
+        {
+          "namen": [
+            "Fullbright UB",
+            "Fullbright"
+          ],
+          "stufe": "tief",
+          "quelle": "https://api.modrinth.com/v2/search?facets=[[%22project_type:resourcepack%22]]&index=downloads&limit=100&offset=0",
+          "beleg": "Modrinth: 'Fullbright UB' 13,1 Mio."
+        },
+        {
+          "namen": [
+            "Mandala's GUI",
+            "Mandala's GUI Dark Mode"
+          ],
+          "stufe": "tief",
+          "quelle": "https://www.curseforge.com/minecraft/search?class=texture-packs&sortBy=total+downloads&pageSize=50",
+          "beleg": "CurseForge: 'Mandala's GUI - Dark mode' 43,1 Mio."
+        },
+        {
+          "namen": [
+            "Fancy Crops",
+            "Bee's Fancy Crops"
+          ],
+          "stufe": "tief",
+          "quelle": "https://www.curseforge.com/minecraft/search?class=texture-packs&sortBy=total+downloads&pageSize=50",
+          "beleg": "CurseForge: '(Bee's) Fancy Crops' 19,2 Mio."
+        },
+        {
+          "namen": [
+            "Tooniverse"
+          ],
+          "stufe": "tief",
+          "quelle": "https://beebom.com/best-minecraft-texture-packs/",
+          "beleg": "in der Bestenliste genannt (auch PCGamesN, GameStar)"
+        },
+        {
+          "namen": [
+            "ModernArch"
+          ],
+          "stufe": "tief",
+          "quelle": "https://beebom.com/best-minecraft-texture-packs/",
+          "beleg": "in der Bestenliste genannt"
+        },
+        {
+          "namen": [
+            "Whimscape"
+          ],
+          "stufe": "tief",
+          "quelle": "https://www.pcgamesn.com/minecraft/15-best-minecraft-texture-packs",
+          "beleg": "in der Bestenliste genannt; Modrinth 1,2 Mio."
+        },
+        {
+          "namen": [
+            "Optimum Realism"
+          ],
+          "stufe": "tief",
+          "quelle": "https://www.pcgamesn.com/minecraft/15-best-minecraft-texture-packs",
+          "beleg": "in der Bestenliste genannt"
+        },
+        {
+          "namen": [
+            "BetterVanillaBuilding"
+          ],
+          "stufe": "tief",
+          "quelle": "https://musthavemods.com/minecraft-texture-packs/",
+          "beleg": "in der Liste genannt; Modrinth 475 Tsd."
+        },
+        {
+          "namen": [
+            "OzoCraft",
+            "Ozocraft Remix"
+          ],
+          "stufe": "tief",
+          "quelle": "https://mein-mmo.de/minecraft-top-5-texturen-pakete/",
+          "beleg": "deutsche Liste nennt OzoCraft"
+        },
+        {
+          "namen": [
+            "Clarity Pack",
+            "Clarity Texture Pack",
+            "Clarity Resource Pack"
+          ],
+          "stufe": "tief",
+          "quelle": "https://www.techradar.com/uk/how-to/best-minecraft-texture-packs",
+          "beleg": "in der Bestenliste genannt; eigener Name gegenüber Clarity-Ablegern"
+        },
+        {
+          "namen": [
+            "StegPack",
+            "Stegi Pack",
+            "Stegi Texture Pack"
+          ],
+          "stufe": "tief",
+          "quelle": "https://resourcepacks24.de/resourcepack/154823",
+          "beleg": "StegPack Resource Pack."
+        },
+        {
+          "namen": [
+            "Huahwi"
+          ],
+          "stufe": "tief",
+          "quelle": "https://minecraft-resourcepacks.com/huahwi-pvp-texture-pack/",
+          "beleg": "Huahwi PvP Texture Pack."
+        },
+        {
+          "namen": [
+            "Gronkh Pack",
+            "Gronkh Texture Pack"
+          ],
+          "stufe": "tief",
+          "quelle": "https://www.modhoster.de/mods/gronkh-s-original-texture-pack",
+          "beleg": "Original-Texturenpaket von Gronkh."
+        },
+        {
+          "namen": [
+            "FurfSky Reborn",
+            "FurfSky",
+            "FurSky Reborn"
+          ],
+          "stufe": "tief",
+          "quelle": "https://api.modrinth.com/v2/search?facets=[[%22project_type:resourcepack%22]]&index=downloads&limit=100&offset=0",
+          "beleg": "Modrinth: Hypixel-SkyBlock-Pack 'FurSky Reborn' 4,1 Mio."
+        },
+        {
+          "namen": [
+            "Hypixel Plus"
+          ],
+          "stufe": "tief",
+          "quelle": "https://api.modrinth.com/v2/search?facets=[[%22project_type:resourcepack%22]]&index=downloads&limit=100&offset=0",
+          "beleg": "Modrinth: 'Hypixel Plus' 2,2 Mio."
+        },
+        {
+          "namen": [
+            "Kelly's RTX"
+          ],
+          "stufe": "tief",
+          "quelle": "https://games.gg/de/news/die-besten-minecraft-texture-packs-f%C3%BCr-java-und-bedrock/",
+          "beleg": "deutsche Liste nennt Kelly's RTX"
+        },
+        {
+          "namen": [
+            "Plastic Texture Pack",
+            "Plastik Texturpaket"
+          ],
+          "stufe": "tief",
+          "quelle": "https://minecraft.wiki/w/Plastic_Texture_Pack",
+          "beleg": "offizielles Texturenpaket (Konsole, Bedrock)"
+        },
+        {
+          "namen": [
+            "City Texture Pack"
+          ],
+          "stufe": "tief",
+          "quelle": "https://minecraft.wiki/w/City_Texture_Pack",
+          "beleg": "offizielles Texturenpaket laut Minecraft Wiki"
+        },
+        {
+          "namen": [
+            "Fantasy Texture Pack"
+          ],
+          "stufe": "tief",
+          "quelle": "https://minecraft.wiki/w/City_Texture_Pack",
+          "beleg": "offizielles Texturenpaket laut Navigationsleiste der Wiki-Seite"
+        },
+        {
+          "namen": [
+            "Natural Texture Pack"
+          ],
+          "stufe": "tief",
+          "quelle": "https://minecraft.wiki/w/City_Texture_Pack",
+          "beleg": "offizielles Texturenpaket laut Navigationsleiste der Wiki-Seite"
+        },
+        {
+          "namen": [
+            "Candy Texture Pack"
+          ],
+          "stufe": "tief",
+          "quelle": "https://minecraft.wiki/w/City_Texture_Pack",
+          "beleg": "offizielles Texturenpaket laut Navigationsleiste der Wiki-Seite"
+        },
+        {
+          "namen": [
+            "Cartoon Texture Pack"
+          ],
+          "stufe": "tief",
+          "quelle": "https://minecraft.wiki/w/City_Texture_Pack",
+          "beleg": "offizielles Texturenpaket laut Navigationsleiste der Wiki-Seite"
+        },
+        {
+          "namen": [
+            "Steampunk Texture Pack"
+          ],
+          "stufe": "tief",
+          "quelle": "https://minecraft.wiki/w/City_Texture_Pack",
+          "beleg": "offizielles Texturenpaket laut Navigationsleiste der Wiki-Seite"
+        },
+        {
+          "namen": [
+            "Pattern Texture Pack"
+          ],
+          "stufe": "tief",
+          "quelle": "https://minecraft.wiki/w/City_Texture_Pack",
+          "beleg": "offizielles Texturenpaket laut Navigationsleiste der Wiki-Seite"
+        },
+        {
+          "namen": [
+            "Super Cute Texture Pack"
+          ],
+          "stufe": "tief",
+          "quelle": "https://minecraft.wiki/w/City_Texture_Pack",
+          "beleg": "offizielles Texturenpaket laut Navigationsleiste der Wiki-Seite"
+        },
+        {
+          "namen": [
+            "Visible Ores"
+          ],
+          "stufe": "tief",
+          "quelle": "https://beebom.com/best-minecraft-texture-packs/",
+          "beleg": "in der Liste genannt ('Visible Ores'); CurseForge 11,6 Mio."
+        },
+        {
+          "namen": [
+            "Visual Enchantments"
+          ],
+          "stufe": "tief",
+          "quelle": "https://www.pcgamesn.com/minecraft/15-best-minecraft-texture-packs",
+          "beleg": "in der Liste genannt; Modrinth 698 Tsd."
+        },
+        {
+          "namen": [
+            "oCd",
+            "rE-oCd"
+          ],
+          "stufe": "tief",
+          "quelle": "https://gameranx.com/features/id/21002/article/best-minecraft-texture-packs-of-2014/",
+          "beleg": "Liste nennt 'oCd Texture Pack'; Fortsetzung rE-oCd auf Modrinth"
+        },
+        {
+          "namen": [
+            "F8thful"
+          ],
+          "stufe": "tief",
+          "quelle": "https://api.modrinth.com/v2/search?query=f8thful&facets=[[%22project_type:resourcepack%22]]&limit=6",
+          "beleg": "Modrinth: 'F8thful', 8x8-Pack; bisher fälschlich als Faithful gewertet"
+        },
+        {
+          "namen": [
+            "Immersive Interfaces"
+          ],
+          "stufe": "tief",
+          "quelle": "https://beebom.com/best-minecraft-texture-packs/",
+          "beleg": "in der Liste genannt (auch PCGamesN)"
+        },
+        {
+          "namen": [
+            "Dig's Simple Pack"
+          ],
+          "stufe": "tief",
+          "quelle": "https://beebom.com/best-minecraft-texture-packs/",
+          "beleg": "in der Liste genannt; Modrinth 170 Tsd."
+        },
+        {
+          "namen": [
+            "Dandelion X"
+          ],
+          "stufe": "tief",
+          "quelle": "https://beebom.com/best-minecraft-texture-packs/",
+          "beleg": "in der Liste genannt (auch musthavemods)"
+        },
+        {
+          "namen": [
+            "FiftiesCraft"
+          ],
+          "stufe": "tief",
+          "quelle": "https://www.pcgamesn.com/minecraft/15-best-minecraft-texture-packs",
+          "beleg": "in der Liste genannt"
+        },
+        {
+          "namen": [
+            "Wayukian",
+            "New Wayukian"
+          ],
+          "stufe": "krill",
+          "quelle": "https://mein-mmo.de/minecraft-top-5-texturen-pakete/",
+          "beleg": "deutsche Liste: 'New Wayukian', Fortsetzung von 'Wayukian'"
+        },
+        {
+          "namen": [
+            "Winthor Medieval",
+            "Winthor"
+          ],
+          "stufe": "krill",
+          "quelle": "https://mein-mmo.de/minecraft-top-5-texturen-pakete/",
+          "beleg": "Leserkommentar auf der mein-mmo-Seite nennt Winthor Medieval"
+        },
+        {
+          "namen": [
+            "Wichtiger Pack",
+            "Wichtiger Texture Pack"
+          ],
+          "stufe": "krill",
+          "quelle": "https://resourcepacks24.de/resourcepack/782916",
+          "beleg": "Wichtiger 5K Resource Pack."
+        },
+        {
+          "namen": [
+            "GermanLetsPlay Pack",
+            "GermanLetsPlay Texture Pack"
+          ],
+          "stufe": "krill",
+          "quelle": "https://resourcepacks24.de/resourcepack/346310",
+          "beleg": "Originales GermanLetsPlay-Paket."
+        },
+        {
+          "namen": [
+            "Anemoia"
+          ],
+          "stufe": "krill",
+          "quelle": "https://www.techradar.com/uk/how-to/best-minecraft-texture-packs",
+          "beleg": "in der Bestenliste genannt"
+        }
+      ],
+      "aliase": [
+        {
+          "zu": "Programmer Art",
+          "namen": [
+            "Programmiererkunst",
+            "Classic Texture Pack",
+            "Minecraft Classic Texture Pack"
+          ]
+        },
+        {
+          "zu": "Faithful",
+          "namen": [
+            "Compliance",
+            "Compliance 32x",
+            "Compliance 64x"
+          ]
+        },
+        {
+          "zu": "PureBDcraft",
+          "namen": [
+            "BDcraft"
+          ]
+        },
+        {
+          "zu": "Misa's Realistic",
+          "namen": [
+            "Misa's Realistic Texture Pack",
+            "Misa's Realistic Overhaul",
+            "Misas Realismus",
+            "Misa Texture Pack"
+          ]
+        },
+        {
+          "zu": "LB Photo Realism",
+          "namen": [
+            "LB Photo Realism Reload"
+          ]
+        },
+        {
+          "zu": "Ovo's Rustic",
+          "namen": [
+            "Ovo's Rustic Redemption"
+          ]
+        },
+        {
+          "zu": "Better Leaves",
+          "namen": [
+            "Motschen's Better Leaves"
+          ]
+        },
+        {
+          "zu": "Xray Ultimate",
+          "namen": [
+            "Xray",
+            "Xray Pack"
+          ]
+        },
+        {
+          "zu": "Default 3D",
+          "namen": [
+            "3D Default"
+          ]
+        },
+        {
+          "zu": "Golden Days",
+          "namen": [
+            "Golden Days Base"
+          ]
+        },
+        {
+          "zu": "R3D Craft",
+          "namen": [
+            "3D Craft"
+          ]
+        }
+      ],
+      "bedenken": [
+        "'Default' wird zurzeit als Tippfehler zu 'Default 3D' gewertet, gemeint ist damit meist das Standardpaket.",
+        "'Vanilla' wird per Ergänzung als 'Vanilla Tweaks' gewertet, gemeint sein kann auch das Standardpaket.",
+        "'BDcraft' (Marke von PureBDcraft) wird heute als R3D Craft gewertet; die neue Schreibweise behebt das. '3D Craft' ist unter R3D Craft ergänzt, damit dieser Vertipper nicht zu PureBDcraft wandert."
+      ],
+      "gestrichen": [
+        {
+          "was": "Standard / Default",
+          "grund": "das eingebaute Grundpaket; als Ratespiel-Antwort zweifelhaft, deshalb weggelassen"
+        },
+        {
+          "was": "MeineKraft (als Schreibweise)",
+          "grund": "Autokorrektur würde 'Minecraft' als MeineKraft werten; das Pack steht als 'Gronkh Pack' drin"
+        },
+        {
+          "was": "GLP Pack, oCd Pack (Schreibweisen)",
+          "grund": "zu kurzer Kern, die Autokorrektur würde z. B. 'PvP Pack' darauf werten"
+        },
+        {
+          "was": "Realistico",
+          "grund": "Autokorrektur würde das bloße Wort 'Realistic' darauf werten"
+        },
+        {
+          "was": "Stratum, Mythic, Unity, Ashen",
+          "grund": "gewöhnliche Wörter und nur schwach belegt oder sehr unbekannt"
+        },
+        {
+          "was": "Paluten Pack",
+          "grund": "laut Suchtreffer nutzt Paluten das Standardpaket"
+        },
+        {
+          "was": "Dner / ConCrafter / Rewinside / Sturmwaffel Pack",
+          "grund": "kein Beleg für ein eigenes Pack gefunden"
+        },
+        {
+          "was": "Night Vision, Connected Glass, Clear Glass",
+          "grund": "Gattungsbegriffe, kein bestimmtes Paket"
+        },
+        {
+          "was": "Mod-Ergänzungen (Cobblemon, Ashen-Support, Repurposed Structures, Übersetzungen)",
+          "grund": "Zusätze zu Mods, als Antwort unüblich"
+        },
+        {
+          "was": "Annahstas Beastrinia, Retro NES, MineBricks, Girlcraft, Romecraft, Glimmar's Steampunk u.a.",
+          "grund": "sehr unbekannt oder sehr alt; bewusst weggelassen"
+        },
+        {
+          "was": "Trailer Texture Pack",
+          "grund": "kein bestimmtes Paket belegt"
+        },
+        {
+          "was": "Depixel",
+          "grund": "Autokorrektur würde das bloße Wort 'Pixel' darauf werten"
+        }
+      ],
+      "notiz": "Deutsche YouTuber-Packs sind nur über Suchtreffer belegt (texture-packs.com lehnt direkte Abrufe ab). 'MeineKraft' bewusst nicht als Schreibweise. Randfälle durch die Nachträge: das bloße 'Craft' zählt dann als PureBDcraft, 'faith' nicht mehr als Faithful."
+    }
+  ]
+}

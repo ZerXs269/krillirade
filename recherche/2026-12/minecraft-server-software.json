@@ -1,0 +1,2702 @@
+{
+  "stand": "2026-12-21",
+  "fragen": [
+    {
+      "text": "Nenne eine Server-Software oder ein Server-Plugin für Minecraft.",
+      "quellen": [
+        "https://github.com/pelican-eggs/eggs/blob/master/game_eggs/minecraft/java",
+        "https://admincraftwiki.pages.dev/docs/server-setup/server-software",
+        "https://raw.githubusercontent.com/LeStegii/server-software/master/java/PLUGINS.md",
+        "https://github.com/Paul2708/spigot-plugin-resources/blob/master/chapters/servers.md",
+        "https://bstats.org/api/v1/plugins/1/charts/serverSoftware/data",
+        "https://docker-minecraft-server.readthedocs.io/en/latest/types-and-platforms/server-types/hybrids/",
+        "https://api.github.com/repos/MohistMC/Youer",
+        "https://raw.githubusercontent.com/LeStegii/server-software/master/java/MODS%2BPLUGINS.md",
+        "https://docker-minecraft-server.readthedocs.io/en/latest/types-and-platforms/server-types/others/",
+        "https://raw.githubusercontent.com/LeStegii/server-software/master/java/PROXIES.md",
+        "https://api.github.com/repos/minekube/gate",
+        "https://raw.githubusercontent.com/LeStegii/server-software/master/java/VANILLA.md",
+        "https://wiki.bedrock.dev/servers/server-software",
+        "https://raw.githubusercontent.com/LeStegii/server-software/master/bedrock/PLUGINS.md",
+        "https://github.com/liteldev/levilamina",
+        "https://api.spiget.org/v2/resources?size=100&page=1&sort=-downloads&fields=name,downloads,tag,premium",
+        "https://api.spiget.org/v2/resources?size=100&page=4&sort=-downloads&fields=name,downloads,tag,premium",
+        "https://api.modrinth.com/v2/search?facets=%5B%5B%22project_type:plugin%22%5D%5D&index=downloads&limit=100&offset=0",
+        "https://api.spiget.org/v2/resources?size=100&page=2&sort=-downloads&fields=name,downloads,tag,premium",
+        "https://zap-hosting.com/de/help/articles/minecraft-anti-cheat",
+        "https://hangar.papermc.io/api/v1/projects?limit=25&offset=0&sort=-downloads",
+        "https://api.modrinth.com/v2/search?facets=%5B%5B%22project_type:plugin%22%5D%5D&index=downloads&limit=100&offset=100",
+        "https://api.spiget.org/v2/search/resources/ajQueue?field=name&size=4&sort=-downloads&fields=name,downloads,tag,premium",
+        "https://api.spiget.org/v2/resources/premium?size=100&page=1&sort=-downloads&fields=name,downloads,tag,premium,price",
+        "https://api.modrinth.com/v2/search?facets=%5B%5B%22project_type:plugin%22%5D%5D&index=downloads&limit=100&offset=200",
+        "https://api.spiget.org/v2/resources?size=100&page=3&sort=-downloads&fields=name,downloads,tag,premium",
+        "https://api.spiget.org/v2/resources?size=100&page=6&sort=-downloads&fields=name,downloads,tag,premium",
+        "https://api.spiget.org/v2/resources?size=100&page=5&sort=-downloads&fields=name,downloads,tag,premium",
+        "https://api.modrinth.com/v2/search?facets=%5B%5B%22project_type:plugin%22%5D%5D&index=downloads&limit=100&offset=300",
+        "https://github.com/konsolas/AAC-Issues",
+        "https://github.com/CloudNetService/CloudNet",
+        "https://hangar.papermc.io/SimpleCloud/SimpleCloud",
+        "https://hangar.papermc.io/TimoCloud/TimoCloud",
+        "https://api.spiget.org/v2/search/resources/PoloCloud?field=name&size=4&sort=-downloads&fields=name,downloads,tag,premium",
+        "https://api.spiget.org/v2/search/resources/DKBans?field=name&size=4&sort=-downloads&fields=name,downloads,tag,premium",
+        "https://api.spiget.org/v2/search/resources/DKCoins?field=name&size=4&sort=-downloads&fields=name,downloads,tag,premium",
+        "https://api.spiget.org/v2/search/resources/BungeePerms?field=name&size=4&sort=-downloads&fields=name,downloads,tag,premium",
+        "https://api.spiget.org/v2/search/resources/CoinsAPI?field=name&size=4&sort=-downloads&fields=name,downloads,tag,premium",
+        "https://nodecraft.com/support/games/minecraft/plugins/how-to-manually-install-tebex-for-minecraft",
+        "https://api.spiget.org/v2/search/resources/Prism?field=name&size=4&sort=-downloads&fields=name,downloads,tag,premium",
+        "https://api.spiget.org/v2/search/resources/VoxelSniper?field=name&size=4&sort=-downloads&fields=name,downloads,tag,premium",
+        "https://api.spiget.org/v2/search/resources/TrainCarts?field=name&size=4&sort=-downloads&fields=name,downloads,tag,premium",
+        "https://api.spiget.org/v2/search/resources/Movecraft?field=name&size=4&sort=-downloads&fields=name,downloads,tag,premium",
+        "https://api.spiget.org/v2/search/resources/HeavySpleef?field=name&size=4&sort=-downloads&fields=name,downloads,tag,premium",
+        "https://api.spiget.org/v2/search/resources/WildStacker?field=name&size=4&sort=-downloads&fields=name,downloads,tag,premium",
+        "https://api.spiget.org/v2/search/resources/Intave?field=name&size=4&sort=-downloads&fields=name,downloads,tag,premium",
+        "https://api.spiget.org/v2/search/resources/Hawk?field=name&size=4&sort=-downloads&fields=name,downloads,tag,premium",
+        "https://api.spiget.org/v2/search/resources/Horizon?field=name&size=4&sort=-downloads&fields=name,downloads,tag,premium",
+        "https://api.spiget.org/v2/search/resources/Kauri?field=name&size=4&sort=-downloads&fields=name,downloads,tag,premium",
+        "https://api.spiget.org/v2/search/resources/Vacan?field=name&size=4&sort=-downloads&fields=name,downloads,tag,premium",
+        "https://api.spiget.org/v2/resources?size=100&page=7&sort=-downloads&fields=name,downloads,tag,premium",
+        "https://api.spiget.org/v2/resources?size=100&page=8&sort=-downloads&fields=name,downloads,tag,premium",
+        "https://hangar.papermc.io/api/v1/projects?limit=25&offset=50&sort=-downloads",
+        "https://hangar.papermc.io/api/v1/projects?limit=25&offset=25&sort=-downloads",
+        "https://hangar.papermc.io/api/v1/projects?limit=25&offset=75&sort=-downloads",
+        "https://hangar.papermc.io/api/v1/projects?limit=25&offset=100&sort=-downloads",
+        "https://api.github.com/repos/MultiPaper/ShreddedPaper",
+        "https://raw.githubusercontent.com/LeStegii/server-software/master/java/FOLIA.md",
+        "https://github.com/LophineLabs/Lophine",
+        "https://api.github.com/repos/Bloom-host/Petal",
+        "https://api.github.com/repos/Quozul/PicoLimbo",
+        "https://github.com/Steel-Foundation",
+        "https://github.com/ViaVersion/ViaProxy",
+        "https://www.github.com/TheMetaCloudService/MetaCloud",
+        "https://api.github.com/repos/ReformCloud/ReformCloud",
+        "https://github.com/RediCloud/cloud-v1",
+        "https://prexor-cloud-website.pages.dev/",
+        "https://alternativeto.net/software/crafty-controller/",
+        "https://alternativeto.net/software/multicraft/",
+        "https://www.akamai.com/cloud/guides/minecraft-with-mcmyadmin-on-debian/",
+        "https://www.techbloat.com/software/polar-anticheat/",
+        "https://www.techbloat.com/software/verus-anticheat/",
+        "https://api.spiget.org/v2/search/resources/Karhu?field=name&size=4&sort=-downloads&fields=name,downloads,tag,premium",
+        "https://www.nexomc.com",
+        "https://api.spiget.org/v2/search/resources/CraftEngine?field=name&size=4&sort=-downloads&fields=name,downloads,tag,premium",
+        "https://api.spiget.org/v2/search/resources/SlimeWorldManager?field=name&size=4&sort=-downloads&fields=name,downloads,tag,premium",
+        "https://modrinth.com/plugin/craftbook",
+        "https://api.spiget.org/v2/search/resources/ChestCommands?field=name&size=4&sort=-downloads&fields=name,downloads,tag,premium",
+        "https://api.spiget.org/v2/resources/premium?size=100&page=2&sort=-downloads&fields=name,downloads,tag,premium,price",
+        "https://api.spiget.org/v2/search/resources/EazyNick?field=name&size=4&sort=-downloads&fields=name,downloads,tag,premium",
+        "https://api.spiget.org/v2/search/resources/BetterNick?field=name&size=4&sort=-downloads&fields=name,downloads,tag,premium",
+        "https://multicraft.org/",
+        "https://www.mcmyadmin.com/",
+        "https://idealistic.company/spartan/"
+      ],
+      "neu": [
+        {
+          "namen": [
+            "Forge",
+            "Forge-Server"
+          ],
+          "stufe": "schwarm",
+          "quelle": "https://github.com/pelican-eggs/eggs/blob/master/game_eggs/minecraft/java",
+          "beleg": "Egg-Ordner forge unter den Java-Server-Eggs; Stegii MODS.md: Server für Forge-Mods"
+        },
+        {
+          "namen": [
+            "Fabric",
+            "Fabric-Server"
+          ],
+          "stufe": "schwarm",
+          "quelle": "https://github.com/pelican-eggs/eggs/blob/master/game_eggs/minecraft/java",
+          "beleg": "Egg-Ordner fabric; Admincraft: Modding-Server und API"
+        },
+        {
+          "namen": [
+            "Vanilla",
+            "Vanilla-Server",
+            "Mojang-Server",
+            "server.jar"
+          ],
+          "stufe": "schwarm",
+          "quelle": "https://admincraftwiki.pages.dev/docs/server-setup/server-software",
+          "beleg": "offizielle unveränderte Server-Software von Mojang"
+        },
+        {
+          "namen": [
+            "NeoForge"
+          ],
+          "stufe": "rar",
+          "quelle": "https://github.com/pelican-eggs/eggs/blob/master/game_eggs/minecraft/java",
+          "beleg": "Egg-Ordner neoforge; Admincraft: Fork von Forge"
+        },
+        {
+          "namen": [
+            "Quilt",
+            "QuiltMC"
+          ],
+          "stufe": "tief",
+          "quelle": "https://github.com/pelican-eggs/eggs/blob/master/game_eggs/minecraft/java",
+          "beleg": "Egg-Ordner quilt; Stegii: Server für Quilt- und Fabric-Mods"
+        },
+        {
+          "namen": [
+            "Pufferfish"
+          ],
+          "stufe": "rar",
+          "quelle": "https://admincraftwiki.pages.dev/docs/server-setup/server-software",
+          "beleg": "Fork von Paper mit Performance-Patches"
+        },
+        {
+          "namen": [
+            "Leaf",
+            "Leaf-Server"
+          ],
+          "stufe": "tief",
+          "quelle": "https://raw.githubusercontent.com/LeStegii/server-software/master/java/PLUGINS.md",
+          "beleg": "Paper-Familie, Fork von Gale"
+        },
+        {
+          "namen": [
+            "Leaves",
+            "LeavesMC"
+          ],
+          "stufe": "tief",
+          "quelle": "https://raw.githubusercontent.com/LeStegii/server-software/master/java/PLUGINS.md",
+          "beleg": "Fork von Paper, repariert Vanilla-Verhalten"
+        },
+        {
+          "namen": [
+            "Gale"
+          ],
+          "stufe": "tief",
+          "quelle": "https://raw.githubusercontent.com/LeStegii/server-software/master/java/PLUGINS.md",
+          "beleg": "in der Liste als Basis von Leaf; bStats führt Gale als Server-Software"
+        },
+        {
+          "namen": [
+            "Tuinity"
+          ],
+          "stufe": "tief",
+          "quelle": "https://github.com/Paul2708/spigot-plugin-resources/blob/master/chapters/servers.md",
+          "beleg": "Paper-Fork für hohe Spielerzahlen"
+        },
+        {
+          "namen": [
+            "Airplane"
+          ],
+          "stufe": "tief",
+          "quelle": "https://github.com/Paul2708/spigot-plugin-resources/blob/master/chapters/servers.md",
+          "beleg": "Bukkit-Implementierung auf Tuinity-Basis"
+        },
+        {
+          "namen": [
+            "Canvas",
+            "CanvasMC"
+          ],
+          "stufe": "tief",
+          "quelle": "https://bstats.org/api/v1/plugins/1/charts/serverSoftware/data",
+          "beleg": "bStats zählt Canvas als Server-Software"
+        },
+        {
+          "namen": [
+            "DivineMC"
+          ],
+          "stufe": "tief",
+          "quelle": "https://raw.githubusercontent.com/LeStegii/server-software/master/java/PLUGINS.md",
+          "beleg": "Fork von Purpur"
+        },
+        {
+          "namen": [
+            "MultiPaper"
+          ],
+          "stufe": "tief",
+          "quelle": "https://admincraftwiki.pages.dev/docs/server-setup/server-software",
+          "beleg": "Fork von Purpur, verteilt Welten auf mehrere Server"
+        },
+        {
+          "namen": [
+            "TacoSpigot"
+          ],
+          "stufe": "tief",
+          "quelle": "https://github.com/Paul2708/spigot-plugin-resources/blob/master/chapters/servers.md",
+          "beleg": "Performance-Fork von Paper, nicht mehr gepflegt"
+        },
+        {
+          "namen": [
+            "PandaSpigot"
+          ],
+          "stufe": "tief",
+          "quelle": "https://admincraftwiki.pages.dev/docs/server-setup/server-software",
+          "beleg": "gepflegter 1.8-Spigot-Fork"
+        },
+        {
+          "namen": [
+            "WindSpigot"
+          ],
+          "stufe": "tief",
+          "quelle": "https://admincraftwiki.pages.dev/docs/server-setup/server-software",
+          "beleg": "gepflegter 1.8-Spigot-Fork"
+        },
+        {
+          "namen": [
+            "NachoSpigot"
+          ],
+          "stufe": "tief",
+          "quelle": "https://admincraftwiki.pages.dev/docs/server-setup/server-software",
+          "beleg": "1.8-Spigot-Fork"
+        },
+        {
+          "namen": [
+            "Cheetah",
+            "GommeHD Cheetah"
+          ],
+          "stufe": "tief",
+          "quelle": "https://raw.githubusercontent.com/LeStegii/server-software/master/java/PLUGINS.md",
+          "beleg": "Paper-Fork des deutschen Netzwerks GommeHD"
+        },
+        {
+          "namen": [
+            "Yatopia"
+          ],
+          "stufe": "tief",
+          "quelle": "https://github.com/Paul2708/spigot-plugin-resources/blob/master/chapters/servers.md",
+          "beleg": "fasst Code vieler Paper-Forks zusammen"
+        },
+        {
+          "namen": [
+            "SportPaper"
+          ],
+          "stufe": "tief",
+          "quelle": "https://raw.githubusercontent.com/LeStegii/server-software/master/java/PLUGINS.md",
+          "beleg": "Paper-Fork 1.8 für das Stratus-Netzwerk"
+        },
+        {
+          "namen": [
+            "Akarin"
+          ],
+          "stufe": "tief",
+          "quelle": "https://github.com/Paul2708/spigot-plugin-resources/blob/master/chapters/servers.md",
+          "beleg": "Server-Software auf Tuinity-Basis"
+        },
+        {
+          "namen": [
+            "PlazmaBukkit",
+            "Plazma"
+          ],
+          "stufe": "tief",
+          "quelle": "https://raw.githubusercontent.com/LeStegii/server-software/master/java/PLUGINS.md",
+          "beleg": "Server-Software-Fork (Nachfolger von Fusion)"
+        },
+        {
+          "namen": [
+            "SparklyPaper"
+          ],
+          "stufe": "tief",
+          "quelle": "https://raw.githubusercontent.com/LeStegii/server-software/master/java/PLUGINS.md",
+          "beleg": "Paper-Fork von SparklyPower"
+        },
+        {
+          "namen": [
+            "AdvancedSlimePaper",
+            "Advanced Slime Paper",
+            "Advanced Slime World Manager",
+            "ASWM"
+          ],
+          "stufe": "tief",
+          "quelle": "https://bstats.org/api/v1/plugins/1/charts/serverSoftware/data",
+          "beleg": "Paper-Fork für das Slime-Format"
+        },
+        {
+          "namen": [
+            "UniverseSpigot"
+          ],
+          "stufe": "tief",
+          "quelle": "https://bstats.org/api/v1/plugins/1/charts/serverSoftware/data",
+          "beleg": "bStats zählt UniverseSpigot als Server-Software"
+        },
+        {
+          "namen": [
+            "Magma",
+            "Magma Maintained"
+          ],
+          "stufe": "tief",
+          "quelle": "https://docker-minecraft-server.readthedocs.io/en/latest/types-and-platforms/server-types/hybrids/",
+          "beleg": "Hybrid aus Forge und Paper, Projekt beendet"
+        },
+        {
+          "namen": [
+            "Ketting"
+          ],
+          "stufe": "tief",
+          "quelle": "https://docker-minecraft-server.readthedocs.io/en/latest/types-and-platforms/server-types/hybrids/",
+          "beleg": "Magma-Alternative für 1.20.1 und neuer"
+        },
+        {
+          "namen": [
+            "Youer"
+          ],
+          "stufe": "tief",
+          "quelle": "https://api.github.com/repos/MohistMC/Youer",
+          "beleg": "NeoForge-Hybrid-Server mit Paper/Purpur-API"
+        },
+        {
+          "namen": [
+            "CatServer"
+          ],
+          "stufe": "tief",
+          "quelle": "https://raw.githubusercontent.com/LeStegii/server-software/master/java/MODS%2BPLUGINS.md",
+          "beleg": "Forge-Mods und Bukkit-Plugins auf einem Server"
+        },
+        {
+          "namen": [
+            "Banner-Server",
+            "MohistMC Banner",
+            "Mohist Banner"
+          ],
+          "stufe": "tief",
+          "quelle": "https://raw.githubusercontent.com/LeStegii/server-software/master/java/MODS%2BPLUGINS.md",
+          "beleg": "Fabric-Mod, die Bukkit-Plugins erlaubt"
+        },
+        {
+          "namen": [
+            "Cardboard"
+          ],
+          "stufe": "tief",
+          "quelle": "https://raw.githubusercontent.com/LeStegii/server-software/master/java/MODS%2BPLUGINS.md",
+          "beleg": "Fabric-Mod für Bukkit/Spigot/Paper-Plugins"
+        },
+        {
+          "namen": [
+            "Crucible"
+          ],
+          "stufe": "tief",
+          "quelle": "https://docker-minecraft-server.readthedocs.io/en/latest/types-and-platforms/server-types/others/",
+          "beleg": "Server für 1.7.10"
+        },
+        {
+          "namen": [
+            "Travertine"
+          ],
+          "stufe": "tief",
+          "quelle": "https://raw.githubusercontent.com/LeStegii/server-software/master/java/PROXIES.md",
+          "beleg": "Waterfall mit 1.7-Unterstützung"
+        },
+        {
+          "namen": [
+            "FlameCord"
+          ],
+          "stufe": "tief",
+          "quelle": "https://raw.githubusercontent.com/LeStegii/server-software/master/java/PROXIES.md",
+          "beleg": "Fork von Waterfall (Proxy)"
+        },
+        {
+          "namen": [
+            "Gate-Proxy",
+            "Minekube Gate",
+            "Gate"
+          ],
+          "stufe": "tief",
+          "quelle": "https://api.github.com/repos/minekube/gate",
+          "beleg": "Minecraft-Proxy"
+        },
+        {
+          "namen": [
+            "LilyPad",
+            "JLilyPad",
+            "GoLilyPad"
+          ],
+          "stufe": "tief",
+          "quelle": "https://raw.githubusercontent.com/LeStegii/server-software/master/java/PROXIES.md",
+          "beleg": "Stegii nennt JLilyPad und GoLilyPad als Umsetzungen des LilyPad-Proxys"
+        },
+        {
+          "namen": [
+            "Waterdog",
+            "WaterdogPE"
+          ],
+          "stufe": "tief",
+          "quelle": "https://github.com/Paul2708/spigot-plugin-resources/blob/master/chapters/servers.md",
+          "beleg": "Waterfall-Fork mit Bedrock-Unterstützung"
+        },
+        {
+          "namen": [
+            "Lightfall"
+          ],
+          "stufe": "tief",
+          "quelle": "https://raw.githubusercontent.com/LeStegii/server-software/master/java/PROXIES.md",
+          "beleg": "Waterfall-Fork mit Forge-Unterstützung"
+        },
+        {
+          "namen": [
+            "VanillaCord"
+          ],
+          "stufe": "tief",
+          "quelle": "https://raw.githubusercontent.com/LeStegii/server-software/master/java/PROXIES.md",
+          "beleg": "IP-Forwarding für Vanilla-Server hinter BungeeCord"
+        },
+        {
+          "namen": [
+            "Velocity-CTD"
+          ],
+          "stufe": "tief",
+          "quelle": "https://admincraftwiki.pages.dev/docs/server-setup/server-software",
+          "beleg": "Fork von Velocity"
+        },
+        {
+          "namen": [
+            "HexaCord"
+          ],
+          "stufe": "tief",
+          "quelle": "https://raw.githubusercontent.com/LeStegii/server-software/master/java/PROXIES.md",
+          "beleg": "Bungeecord mit 1.7-Unterstützung"
+        },
+        {
+          "namen": [
+            "Pumpkin",
+            "PumpkinMC"
+          ],
+          "stufe": "tief",
+          "quelle": "https://admincraftwiki.pages.dev/docs/server-setup/server-software",
+          "beleg": "in Rust geschriebener Server"
+        },
+        {
+          "namen": [
+            "FerrumC"
+          ],
+          "stufe": "tief",
+          "quelle": "https://admincraftwiki.pages.dev/docs/server-setup/server-software",
+          "beleg": "Rust-Server als Vanilla-Ersatz"
+        },
+        {
+          "namen": [
+            "Krypton"
+          ],
+          "stufe": "tief",
+          "quelle": "https://github.com/pelican-eggs/eggs/blob/master/game_eggs/minecraft/java",
+          "beleg": "Egg-Ordner krypton; Stegii: Server in Kotlin"
+        },
+        {
+          "namen": [
+            "Limbo",
+            "Limbo-Server"
+          ],
+          "stufe": "tief",
+          "quelle": "https://github.com/pelican-eggs/eggs/blob/master/game_eggs/minecraft/java",
+          "beleg": "Egg-Ordner limbo; Warteraum-Server"
+        },
+        {
+          "namen": [
+            "NanoLimbo"
+          ],
+          "stufe": "tief",
+          "quelle": "https://github.com/pelican-eggs/eggs/blob/master/game_eggs/minecraft/java",
+          "beleg": "Egg-Ordner nanolimbo"
+        },
+        {
+          "namen": [
+            "MCHPRS"
+          ],
+          "stufe": "tief",
+          "quelle": "https://raw.githubusercontent.com/LeStegii/server-software/master/java/VANILLA.md",
+          "beleg": "Neuimplementierung in Rust für Redstone"
+        },
+        {
+          "namen": [
+            "Cleanstone"
+          ],
+          "stufe": "krill",
+          "quelle": "https://github.com/Paul2708/spigot-plugin-resources/blob/master/chapters/servers.md",
+          "beleg": "alternativer Server auf Spring-Basis"
+        },
+        {
+          "namen": [
+            "Obsidian-Server"
+          ],
+          "stufe": "tief",
+          "quelle": "https://admincraftwiki.pages.dev/docs/server-setup/server-software",
+          "beleg": "C#-Implementierung mit Plugin-System"
+        },
+        {
+          "namen": [
+            "hMod"
+          ],
+          "stufe": "tief",
+          "quelle": "https://raw.githubusercontent.com/LeStegii/server-software/master/java/PLUGINS.md",
+          "beleg": "Server-Mod und API der Beta-Zeit"
+        },
+        {
+          "namen": [
+            "CanaryMod"
+          ],
+          "stufe": "tief",
+          "quelle": "https://raw.githubusercontent.com/LeStegii/server-software/master/java/PLUGINS.md",
+          "beleg": "Fork von hMod"
+        },
+        {
+          "namen": [
+            "Project Poseidon",
+            "Poseidon"
+          ],
+          "stufe": "tief",
+          "quelle": "https://docker-minecraft-server.readthedocs.io/en/latest/types-and-platforms/server-types/others/",
+          "beleg": "Server für Beta 1.7.3"
+        },
+        {
+          "namen": [
+            "PowerNukkitX"
+          ],
+          "stufe": "tief",
+          "quelle": "https://wiki.bedrock.dev/servers/server-software",
+          "beleg": "Java-Server für Bedrock"
+        },
+        {
+          "namen": [
+            "PowerNukkit"
+          ],
+          "stufe": "tief",
+          "quelle": "https://raw.githubusercontent.com/LeStegii/server-software/master/bedrock/PLUGINS.md",
+          "beleg": "Fork von NukkitX"
+        },
+        {
+          "namen": [
+            "Cloudburst"
+          ],
+          "stufe": "tief",
+          "quelle": "https://wiki.bedrock.dev/servers/server-software",
+          "beleg": "Bedrock-Server in Java, Fork von Nukkit"
+        },
+        {
+          "namen": [
+            "Dragonfly"
+          ],
+          "stufe": "tief",
+          "quelle": "https://raw.githubusercontent.com/LeStegii/server-software/master/bedrock/PLUGINS.md",
+          "beleg": "Bedrock-Server in Go"
+        },
+        {
+          "namen": [
+            "Endstone"
+          ],
+          "stufe": "tief",
+          "quelle": "https://wiki.bedrock.dev/servers/server-software",
+          "beleg": "BDS-basierte Server-Software mit Plugin-API"
+        },
+        {
+          "namen": [
+            "LeviLamina",
+            "LiteLoaderBDS",
+            "LiteLoader BDS"
+          ],
+          "stufe": "tief",
+          "quelle": "https://github.com/liteldev/levilamina",
+          "beleg": "Suchtreffer: Plugin-Loader für BDS, früher LiteLoaderBDS"
+        },
+        {
+          "namen": [
+            "Nukkit-MOT"
+          ],
+          "stufe": "tief",
+          "quelle": "https://wiki.bedrock.dev/servers/server-software",
+          "beleg": "Java-Fork von Nukkit"
+        },
+        {
+          "namen": [
+            "Allay-Server",
+            "AllayMC"
+          ],
+          "stufe": "tief",
+          "quelle": "https://wiki.bedrock.dev/servers/server-software",
+          "beleg": "neuer Bedrock-Server in Java"
+        },
+        {
+          "namen": [
+            "BetterAltay",
+            "Altay"
+          ],
+          "stufe": "tief",
+          "quelle": "https://wiki.bedrock.dev/servers/server-software",
+          "beleg": "PHP-Bedrock-Server"
+        },
+        {
+          "namen": [
+            "GoMint"
+          ],
+          "stufe": "tief",
+          "quelle": "https://wiki.bedrock.dev/servers/server-software",
+          "beleg": "Bedrock-Server in Java, eingestellt"
+        },
+        {
+          "namen": [
+            "JukeboxMC"
+          ],
+          "stufe": "tief",
+          "quelle": "https://wiki.bedrock.dev/servers/server-software",
+          "beleg": "Bedrock-Server in Java, eingestellt"
+        },
+        {
+          "namen": [
+            "BDSX"
+          ],
+          "stufe": "tief",
+          "quelle": "https://wiki.bedrock.dev/servers/server-software",
+          "beleg": "Node.js-Schicht für BDS, eingestellt"
+        },
+        {
+          "namen": [
+            "Genisys",
+            "GenisysPro"
+          ],
+          "stufe": "tief",
+          "quelle": "https://wiki.bedrock.dev/servers/server-software",
+          "beleg": "PHP-Server, eingestellt"
+        },
+        {
+          "namen": [
+            "PlotSquared",
+            "Plot Squared"
+          ],
+          "stufe": "rar",
+          "quelle": "https://api.spiget.org/v2/resources?size=100&page=1&sort=-downloads&fields=name,downloads,tag,premium",
+          "beleg": "Plot-Plugin in der Spiget-Downloadliste"
+        },
+        {
+          "namen": [
+            "PlotMe"
+          ],
+          "stufe": "tief",
+          "quelle": "https://api.spiget.org/v2/resources?size=100&page=4&sort=-downloads&fields=name,downloads,tag,premium",
+          "beleg": "PlotMe in der Spiget-Downloadliste"
+        },
+        {
+          "namen": [
+            "FastAsyncWorldEdit",
+            "FAWE",
+            "Fast Async WorldEdit"
+          ],
+          "stufe": "rar",
+          "quelle": "https://api.modrinth.com/v2/search?facets=%5B%5B%22project_type:plugin%22%5D%5D&index=downloads&limit=100&offset=0",
+          "beleg": "Plugin in Modrinth-Downloadliste"
+        },
+        {
+          "namen": [
+            "AsyncWorldEdit"
+          ],
+          "stufe": "tief",
+          "quelle": "https://api.spiget.org/v2/resources?size=100&page=2&sort=-downloads&fields=name,downloads,tag,premium",
+          "beleg": "Async-WorldEdit-Plugin"
+        },
+        {
+          "namen": [
+            "Simple Voice Chat"
+          ],
+          "stufe": "rar",
+          "quelle": "https://api.modrinth.com/v2/search?facets=%5B%5B%22project_type:plugin%22%5D%5D&index=downloads&limit=100&offset=0",
+          "beleg": "Server-Plugin und Mod für Sprachchat"
+        },
+        {
+          "namen": [
+            "Plasmo Voice",
+            "Plasmo Voice Chat"
+          ],
+          "stufe": "tief",
+          "quelle": "https://api.modrinth.com/v2/search?facets=%5B%5B%22project_type:plugin%22%5D%5D&index=downloads&limit=100&offset=0",
+          "beleg": "Sprachchat-Plugin"
+        },
+        {
+          "namen": [
+            "SkinsRestorer",
+            "SkinRestorer"
+          ],
+          "stufe": "rar",
+          "quelle": "https://api.spiget.org/v2/resources?size=100&page=1&sort=-downloads&fields=name,downloads,tag,premium",
+          "beleg": "meistgeladenes Spiget-Plugin"
+        },
+        {
+          "namen": [
+            "ViaRewind"
+          ],
+          "stufe": "rar",
+          "quelle": "https://api.modrinth.com/v2/search?facets=%5B%5B%22project_type:plugin%22%5D%5D&index=downloads&limit=100&offset=0",
+          "beleg": "Zusatz zu ViaVersion für 1.7/1.8-Clients"
+        },
+        {
+          "namen": [
+            "GrimAC",
+            "Grim Anticheat",
+            "Grim"
+          ],
+          "stufe": "rar",
+          "quelle": "https://zap-hosting.com/de/help/articles/minecraft-anti-cheat",
+          "beleg": "kostenloses Open-Source-Anti-Cheat"
+        },
+        {
+          "namen": [
+            "Themis",
+            "Themis Anti Cheat"
+          ],
+          "stufe": "tief",
+          "quelle": "https://api.spiget.org/v2/resources?size=100&page=4&sort=-downloads&fields=name,downloads,tag,premium",
+          "beleg": "Anti-Cheat-Plugin"
+        },
+        {
+          "namen": [
+            "VeinMiner",
+            "Vein Miner"
+          ],
+          "stufe": "tief",
+          "quelle": "https://api.modrinth.com/v2/search?facets=%5B%5B%22project_type:plugin%22%5D%5D&index=downloads&limit=100&offset=0",
+          "beleg": "meistgeladenes Modrinth-Plugin"
+        },
+        {
+          "namen": [
+            "PacketEvents"
+          ],
+          "stufe": "tief",
+          "quelle": "https://api.modrinth.com/v2/search?facets=%5B%5B%22project_type:plugin%22%5D%5D&index=downloads&limit=100&offset=0",
+          "beleg": "Paket-Bibliothek als Plugin"
+        },
+        {
+          "namen": [
+            "Maintenance-Plugin",
+            "Maintenance"
+          ],
+          "stufe": "tief",
+          "quelle": "https://hangar.papermc.io/api/v1/projects?limit=25&offset=0&sort=-downloads",
+          "beleg": "Wartungsmodus-Plugin von kennytv"
+        },
+        {
+          "namen": [
+            "FancyNpcs",
+            "Fancy NPCs"
+          ],
+          "stufe": "tief",
+          "quelle": "https://api.modrinth.com/v2/search?facets=%5B%5B%22project_type:plugin%22%5D%5D&index=downloads&limit=100&offset=0",
+          "beleg": "NPC-Plugin"
+        },
+        {
+          "namen": [
+            "FancyHolograms"
+          ],
+          "stufe": "tief",
+          "quelle": "https://api.modrinth.com/v2/search?facets=%5B%5B%22project_type:plugin%22%5D%5D&index=downloads&limit=100&offset=0",
+          "beleg": "Hologramm-Plugin"
+        },
+        {
+          "namen": [
+            "Terra",
+            "Terra Generator"
+          ],
+          "stufe": "tief",
+          "quelle": "https://api.modrinth.com/v2/search?facets=%5B%5B%22project_type:plugin%22%5D%5D&index=downloads&limit=100&offset=0",
+          "beleg": "Weltgenerator-Plugin"
+        },
+        {
+          "namen": [
+            "LifeStealZ",
+            "LifeSteal-Plugin",
+            "LifeSteal"
+          ],
+          "stufe": "tief",
+          "quelle": "https://api.modrinth.com/v2/search?facets=%5B%5B%22project_type:plugin%22%5D%5D&index=downloads&limit=100&offset=0",
+          "beleg": "LifeSteal-SMP-Plugin"
+        },
+        {
+          "namen": [
+            "InvSee++",
+            "InvSee"
+          ],
+          "stufe": "tief",
+          "quelle": "https://api.modrinth.com/v2/search?facets=%5B%5B%22project_type:plugin%22%5D%5D&index=downloads&limit=100&offset=0",
+          "beleg": "Inventare einsehen"
+        },
+        {
+          "namen": [
+            "NBT-API"
+          ],
+          "stufe": "tief",
+          "quelle": "https://api.modrinth.com/v2/search?facets=%5B%5B%22project_type:plugin%22%5D%5D&index=downloads&limit=100&offset=0",
+          "beleg": "NBT-Bibliothek"
+        },
+        {
+          "namen": [
+            "LagFixer"
+          ],
+          "stufe": "tief",
+          "quelle": "https://api.modrinth.com/v2/search?facets=%5B%5B%22project_type:plugin%22%5D%5D&index=downloads&limit=100&offset=0",
+          "beleg": "Performance-Plugin"
+        },
+        {
+          "namen": [
+            "TabTPS"
+          ],
+          "stufe": "tief",
+          "quelle": "https://api.modrinth.com/v2/search?facets=%5B%5B%22project_type:plugin%22%5D%5D&index=downloads&limit=100&offset=0",
+          "beleg": "TPS-Anzeige"
+        },
+        {
+          "namen": [
+            "CrazyCrates",
+            "Crazy Crates"
+          ],
+          "stufe": "tief",
+          "quelle": "https://api.modrinth.com/v2/search?facets=%5B%5B%22project_type:plugin%22%5D%5D&index=downloads&limit=100&offset=0",
+          "beleg": "Kisten-Plugin"
+        },
+        {
+          "namen": [
+            "MiniMOTD"
+          ],
+          "stufe": "tief",
+          "quelle": "https://api.modrinth.com/v2/search?facets=%5B%5B%22project_type:plugin%22%5D%5D&index=downloads&limit=100&offset=0",
+          "beleg": "MOTD-Plugin"
+        },
+        {
+          "namen": [
+            "SkBee"
+          ],
+          "stufe": "tief",
+          "quelle": "https://api.modrinth.com/v2/search?facets=%5B%5B%22project_type:plugin%22%5D%5D&index=downloads&limit=100&offset=0",
+          "beleg": "Skript-Addon"
+        },
+        {
+          "namen": [
+            "ImageFrame"
+          ],
+          "stufe": "tief",
+          "quelle": "https://api.modrinth.com/v2/search?facets=%5B%5B%22project_type:plugin%22%5D%5D&index=downloads&limit=100&offset=0",
+          "beleg": "Bilder auf Karten"
+        },
+        {
+          "namen": [
+            "ImageOnMap"
+          ],
+          "stufe": "tief",
+          "quelle": "https://api.spiget.org/v2/resources?size=100&page=1&sort=-downloads&fields=name,downloads,tag,premium",
+          "beleg": "Bilder auf Karten"
+        },
+        {
+          "namen": [
+            "QuickShop",
+            "QuickShop-Hikari"
+          ],
+          "stufe": "tief",
+          "quelle": "https://api.modrinth.com/v2/search?facets=%5B%5B%22project_type:plugin%22%5D%5D&index=downloads&limit=100&offset=0",
+          "beleg": "Shop-Plugin"
+        },
+        {
+          "namen": [
+            "PowerRanks"
+          ],
+          "stufe": "tief",
+          "quelle": "https://api.modrinth.com/v2/search?facets=%5B%5B%22project_type:plugin%22%5D%5D&index=downloads&limit=100&offset=0",
+          "beleg": "Rang-Plugin"
+        },
+        {
+          "namen": [
+            "HuskHomes"
+          ],
+          "stufe": "tief",
+          "quelle": "https://api.modrinth.com/v2/search?facets=%5B%5B%22project_type:plugin%22%5D%5D&index=downloads&limit=100&offset=0",
+          "beleg": "Homes und Warps"
+        },
+        {
+          "namen": [
+            "GSit"
+          ],
+          "stufe": "tief",
+          "quelle": "https://api.spiget.org/v2/resources?size=100&page=1&sort=-downloads&fields=name,downloads,tag,premium",
+          "beleg": "Sitzen auf Blöcken"
+        },
+        {
+          "namen": [
+            "AuraSkills",
+            "Aurelium Skills"
+          ],
+          "stufe": "tief",
+          "quelle": "https://api.modrinth.com/v2/search?facets=%5B%5B%22project_type:plugin%22%5D%5D&index=downloads&limit=100&offset=0",
+          "beleg": "RPG-Skills, früher Aurelium Skills"
+        },
+        {
+          "namen": [
+            "Orebfuscator"
+          ],
+          "stufe": "tief",
+          "quelle": "https://api.modrinth.com/v2/search?facets=%5B%5B%22project_type:plugin%22%5D%5D&index=downloads&limit=100&offset=0",
+          "beleg": "Anti-X-Ray"
+        },
+        {
+          "namen": [
+            "VaultUnlocked"
+          ],
+          "stufe": "tief",
+          "quelle": "https://api.modrinth.com/v2/search?facets=%5B%5B%22project_type:plugin%22%5D%5D&index=downloads&limit=100&offset=100",
+          "beleg": "Nachfolge-Fork von Vault"
+        },
+        {
+          "namen": [
+            "CrazyEnchantments",
+            "Crazy Enchantments"
+          ],
+          "stufe": "tief",
+          "quelle": "https://api.modrinth.com/v2/search?facets=%5B%5B%22project_type:plugin%22%5D%5D&index=downloads&limit=100&offset=100",
+          "beleg": "Verzauberungs-Plugin"
+        },
+        {
+          "namen": [
+            "ajLeaderboards"
+          ],
+          "stufe": "tief",
+          "quelle": "https://api.modrinth.com/v2/search?facets=%5B%5B%22project_type:plugin%22%5D%5D&index=downloads&limit=100&offset=100",
+          "beleg": "Bestenlisten"
+        },
+        {
+          "namen": [
+            "ajQueue"
+          ],
+          "stufe": "tief",
+          "quelle": "https://api.spiget.org/v2/search/resources/ajQueue?field=name&size=4&sort=-downloads&fields=name,downloads,tag,premium",
+          "beleg": "Warteschlange für Netzwerke"
+        },
+        {
+          "namen": [
+            "Typewriter"
+          ],
+          "stufe": "tief",
+          "quelle": "https://api.modrinth.com/v2/search?facets=%5B%5B%22project_type:plugin%22%5D%5D&index=downloads&limit=100&offset=100",
+          "beleg": "Story-/NPC-Plugin"
+        },
+        {
+          "namen": [
+            "ExecutableItems"
+          ],
+          "stufe": "tief",
+          "quelle": "https://api.modrinth.com/v2/search?facets=%5B%5B%22project_type:plugin%22%5D%5D&index=downloads&limit=100&offset=100",
+          "beleg": "eigene Items"
+        },
+        {
+          "namen": [
+            "ExcellentCrates"
+          ],
+          "stufe": "tief",
+          "quelle": "https://api.modrinth.com/v2/search?facets=%5B%5B%22project_type:plugin%22%5D%5D&index=downloads&limit=100&offset=100",
+          "beleg": "Kisten-Plugin"
+        },
+        {
+          "namen": [
+            "DeluxeMenus"
+          ],
+          "stufe": "tief",
+          "quelle": "https://api.modrinth.com/v2/search?facets=%5B%5B%22project_type:plugin%22%5D%5D&index=downloads&limit=100&offset=100",
+          "beleg": "Menü-Plugin"
+        },
+        {
+          "namen": [
+            "DeluxeHub"
+          ],
+          "stufe": "tief",
+          "quelle": "https://api.modrinth.com/v2/search?facets=%5B%5B%22project_type:plugin%22%5D%5D&index=downloads&limit=100&offset=100",
+          "beleg": "Lobby-Plugin"
+        },
+        {
+          "namen": [
+            "LibreLogin"
+          ],
+          "stufe": "tief",
+          "quelle": "https://api.modrinth.com/v2/search?facets=%5B%5B%22project_type:plugin%22%5D%5D&index=downloads&limit=100&offset=100",
+          "beleg": "Login-Plugin"
+        },
+        {
+          "namen": [
+            "InteractiveChat"
+          ],
+          "stufe": "tief",
+          "quelle": "https://api.modrinth.com/v2/search?facets=%5B%5B%22project_type:plugin%22%5D%5D&index=downloads&limit=100&offset=100",
+          "beleg": "Chat-Plugin"
+        },
+        {
+          "namen": [
+            "CommandAPI"
+          ],
+          "stufe": "tief",
+          "quelle": "https://api.modrinth.com/v2/search?facets=%5B%5B%22project_type:plugin%22%5D%5D&index=downloads&limit=100&offset=100",
+          "beleg": "Befehls-Bibliothek"
+        },
+        {
+          "namen": [
+            "EliteMobs"
+          ],
+          "stufe": "tief",
+          "quelle": "https://api.modrinth.com/v2/search?facets=%5B%5B%22project_type:plugin%22%5D%5D&index=downloads&limit=100&offset=100",
+          "beleg": "eigene Bosse"
+        },
+        {
+          "namen": [
+            "BetterHud"
+          ],
+          "stufe": "tief",
+          "quelle": "https://api.modrinth.com/v2/search?facets=%5B%5B%22project_type:plugin%22%5D%5D&index=downloads&limit=100&offset=100",
+          "beleg": "HUD-Plugin"
+        },
+        {
+          "namen": [
+            "ModelEngine",
+            "Model Engine"
+          ],
+          "stufe": "tief",
+          "quelle": "https://api.spiget.org/v2/resources/premium?size=100&page=1&sort=-downloads&fields=name,downloads,tag,premium,price",
+          "beleg": "3D-Modelle (Legacy Model Engine in der Premium-Liste)"
+        },
+        {
+          "namen": [
+            "BetterModel"
+          ],
+          "stufe": "tief",
+          "quelle": "https://api.modrinth.com/v2/search?facets=%5B%5B%22project_type:plugin%22%5D%5D&index=downloads&limit=100&offset=100",
+          "beleg": "Modell-Plugin"
+        },
+        {
+          "namen": [
+            "BreweryX",
+            "Brewery"
+          ],
+          "stufe": "tief",
+          "quelle": "https://api.modrinth.com/v2/search?facets=%5B%5B%22project_type:plugin%22%5D%5D&index=downloads&limit=100&offset=200",
+          "beleg": "Brau-Plugin"
+        },
+        {
+          "namen": [
+            "squaremap"
+          ],
+          "stufe": "tief",
+          "quelle": "https://hangar.papermc.io/api/v1/projects?limit=25&offset=0&sort=-downloads",
+          "beleg": "Weltkarte im Browser"
+        },
+        {
+          "namen": [
+            "Pl3xMap"
+          ],
+          "stufe": "tief",
+          "quelle": "https://api.modrinth.com/v2/search?facets=%5B%5B%22project_type:plugin%22%5D%5D&index=downloads&limit=100&offset=100",
+          "beleg": "Weltkarte im Browser"
+        },
+        {
+          "namen": [
+            "Plan Player Analytics",
+            "Player Analytics"
+          ],
+          "stufe": "tief",
+          "quelle": "https://api.modrinth.com/v2/search?facets=%5B%5B%22project_type:plugin%22%5D%5D&index=downloads&limit=100&offset=200",
+          "beleg": "Spielerstatistik-Plugin Plan"
+        },
+        {
+          "namen": [
+            "Negativity"
+          ],
+          "stufe": "tief",
+          "quelle": "https://api.spiget.org/v2/resources?size=100&page=3&sort=-downloads&fields=name,downloads,tag,premium",
+          "beleg": "Anti-Cheat AC - Negativity"
+        },
+        {
+          "namen": [
+            "CMI",
+            "CMILib"
+          ],
+          "stufe": "tief",
+          "quelle": "https://api.spiget.org/v2/resources/premium?size=100&page=1&sort=-downloads&fields=name,downloads,tag,premium,price",
+          "beleg": "Befehlssammlung (CMI in der Premium-Liste, CMILib in Spiget)"
+        },
+        {
+          "namen": [
+            "Factions",
+            "FactionsUUID"
+          ],
+          "stufe": "rar",
+          "quelle": "https://api.spiget.org/v2/resources?size=100&page=1&sort=-downloads&fields=name,downloads,tag,premium",
+          "beleg": "Fraktions-Plugin"
+        },
+        {
+          "namen": [
+            "SaberFactions"
+          ],
+          "stufe": "tief",
+          "quelle": "https://api.spiget.org/v2/resources?size=100&page=3&sort=-downloads&fields=name,downloads,tag,premium",
+          "beleg": "Factions-Fork"
+        },
+        {
+          "namen": [
+            "BentoBox",
+            "BSkyBlock"
+          ],
+          "stufe": "tief",
+          "quelle": "https://api.modrinth.com/v2/search?facets=%5B%5B%22project_type:plugin%22%5D%5D&index=downloads&limit=100&offset=200",
+          "beleg": "Skyblock-Plattform"
+        },
+        {
+          "namen": [
+            "ASkyBlock"
+          ],
+          "stufe": "tief",
+          "quelle": "https://api.spiget.org/v2/resources?size=100&page=1&sort=-downloads&fields=name,downloads,tag,premium",
+          "beleg": "Skyblock-Plugin"
+        },
+        {
+          "namen": [
+            "uSkyBlock"
+          ],
+          "stufe": "tief",
+          "quelle": "https://api.spiget.org/v2/resources?size=100&page=6&sort=-downloads&fields=name,downloads,tag,premium",
+          "beleg": "Skyblock-Plugin"
+        },
+        {
+          "namen": [
+            "SuperiorSkyblock",
+            "SuperiorSkyblock2"
+          ],
+          "stufe": "tief",
+          "quelle": "https://api.spiget.org/v2/resources?size=100&page=5&sort=-downloads&fields=name,downloads,tag,premium",
+          "beleg": "Skyblock-Kern"
+        },
+        {
+          "namen": [
+            "Iridium Skyblock",
+            "IridiumSkyblock"
+          ],
+          "stufe": "tief",
+          "quelle": "https://api.spiget.org/v2/resources?size=100&page=2&sort=-downloads&fields=name,downloads,tag,premium",
+          "beleg": "Skyblock-Plugin"
+        },
+        {
+          "namen": [
+            "AdvancedBan"
+          ],
+          "stufe": "tief",
+          "quelle": "https://api.spiget.org/v2/resources?size=100&page=1&sort=-downloads&fields=name,downloads,tag,premium",
+          "beleg": "Ban-Plugin"
+        },
+        {
+          "namen": [
+            "LibertyBans"
+          ],
+          "stufe": "tief",
+          "quelle": "https://api.modrinth.com/v2/search?facets=%5B%5B%22project_type:plugin%22%5D%5D&index=downloads&limit=100&offset=300",
+          "beleg": "Ban-Plugin"
+        },
+        {
+          "namen": [
+            "Party and Friends",
+            "Party & Friends"
+          ],
+          "stufe": "tief",
+          "quelle": "https://api.spiget.org/v2/resources?size=100&page=6&sort=-downloads&fields=name,downloads,tag,premium",
+          "beleg": "Freunde-System für BungeeCord"
+        },
+        {
+          "namen": [
+            "BungeeTabListPlus"
+          ],
+          "stufe": "tief",
+          "quelle": "https://api.spiget.org/v2/resources?size=100&page=4&sort=-downloads&fields=name,downloads,tag,premium",
+          "beleg": "Tabliste für BungeeCord"
+        },
+        {
+          "namen": [
+            "Bedwars-Rel",
+            "BedwarsRel",
+            "BedWars Reloaded"
+          ],
+          "stufe": "tief",
+          "quelle": "https://api.spiget.org/v2/resources?size=100&page=2&sort=-downloads&fields=name,downloads,tag,premium",
+          "beleg": "BedWars-Plugin"
+        },
+        {
+          "namen": [
+            "BedWars1058"
+          ],
+          "stufe": "tief",
+          "quelle": "https://api.spiget.org/v2/resources?size=100&page=2&sort=-downloads&fields=name,downloads,tag,premium",
+          "beleg": "BedWars-Plugin"
+        },
+        {
+          "namen": [
+            "Screaming BedWars",
+            "ScreamingBedWars"
+          ],
+          "stufe": "tief",
+          "quelle": "https://api.spiget.org/v2/resources?size=100&page=1&sort=-downloads&fields=name,downloads,tag,premium",
+          "beleg": "BedWars-Plugin"
+        },
+        {
+          "namen": [
+            "MBedwars",
+            "Marcely's Bedwars",
+            "Marcely BedWars"
+          ],
+          "stufe": "tief",
+          "quelle": "https://api.spiget.org/v2/resources/premium?size=100&page=1&sort=-downloads&fields=name,downloads,tag,premium,price",
+          "beleg": "BedWars-Plugin"
+        },
+        {
+          "namen": [
+            "SkyWarsReloaded",
+            "SkyWars Reloaded"
+          ],
+          "stufe": "tief",
+          "quelle": "https://api.spiget.org/v2/resources?size=100&page=4&sort=-downloads&fields=name,downloads,tag,premium",
+          "beleg": "SkyWars-Plugin"
+        },
+        {
+          "namen": [
+            "LockettePro",
+            "Lockette"
+          ],
+          "stufe": "tief",
+          "quelle": "https://api.spiget.org/v2/resources?size=100&page=3&sort=-downloads&fields=name,downloads,tag,premium",
+          "beleg": "Schild-Schloss-Plugin"
+        },
+        {
+          "namen": [
+            "LWC",
+            "Modern LWC",
+            "LWC Extended",
+            "LWCX"
+          ],
+          "stufe": "tief",
+          "quelle": "https://api.spiget.org/v2/resources?size=100&page=4&sort=-downloads&fields=name,downloads,tag,premium",
+          "beleg": "Kisten-Schutz-Plugin"
+        },
+        {
+          "namen": [
+            "RedProtect"
+          ],
+          "stufe": "tief",
+          "quelle": "https://api.spiget.org/v2/resources?size=100&page=1&sort=-downloads&fields=name,downloads,tag,premium",
+          "beleg": "Grundstücksschutz"
+        },
+        {
+          "namen": [
+            "ProtectionStones"
+          ],
+          "stufe": "tief",
+          "quelle": "https://api.spiget.org/v2/resources?size=100&page=2&sort=-downloads&fields=name,downloads,tag,premium",
+          "beleg": "Schutz per Block"
+        },
+        {
+          "namen": [
+            "GriefDefender"
+          ],
+          "stufe": "tief",
+          "quelle": "https://api.spiget.org/v2/resources/premium?size=100&page=1&sort=-downloads&fields=name,downloads,tag,premium,price",
+          "beleg": "Claim-Plugin"
+        },
+        {
+          "namen": [
+            "Residence"
+          ],
+          "stufe": "tief",
+          "quelle": "https://api.spiget.org/v2/resources/premium?size=100&page=1&sort=-downloads&fields=name,downloads,tag,premium,price",
+          "beleg": "Grundstücks-Plugin in der Premium-Liste"
+        },
+        {
+          "namen": [
+            "LevelledMobs"
+          ],
+          "stufe": "tief",
+          "quelle": "https://api.spiget.org/v2/resources?size=100&page=2&sort=-downloads&fields=name,downloads,tag,premium",
+          "beleg": "Mobs mit Leveln"
+        },
+        {
+          "namen": [
+            "PlayerPoints"
+          ],
+          "stufe": "tief",
+          "quelle": "https://api.spiget.org/v2/resources?size=100&page=3&sort=-downloads&fields=name,downloads,tag,premium",
+          "beleg": "Punkte-Währung"
+        },
+        {
+          "namen": [
+            "zMenu"
+          ],
+          "stufe": "tief",
+          "quelle": "https://api.modrinth.com/v2/search?facets=%5B%5B%22project_type:plugin%22%5D%5D&index=downloads&limit=100&offset=300",
+          "beleg": "Menü-Plugin"
+        },
+        {
+          "namen": [
+            "Velocitab"
+          ],
+          "stufe": "tief",
+          "quelle": "https://api.modrinth.com/v2/search?facets=%5B%5B%22project_type:plugin%22%5D%5D&index=downloads&limit=100&offset=300",
+          "beleg": "Tabliste für Velocity"
+        },
+        {
+          "namen": [
+            "CarbonChat",
+            "Carbon Chat"
+          ],
+          "stufe": "tief",
+          "quelle": "https://api.modrinth.com/v2/search?facets=%5B%5B%22project_type:plugin%22%5D%5D&index=downloads&limit=100&offset=300",
+          "beleg": "Chat-Plugin"
+        },
+        {
+          "namen": [
+            "VentureChat"
+          ],
+          "stufe": "tief",
+          "quelle": "https://api.spiget.org/v2/resources?size=100&page=3&sort=-downloads&fields=name,downloads,tag,premium",
+          "beleg": "Chat-Plugin"
+        },
+        {
+          "namen": [
+            "ChatControl"
+          ],
+          "stufe": "tief",
+          "quelle": "https://api.spiget.org/v2/resources?size=100&page=1&sort=-downloads&fields=name,downloads,tag,premium",
+          "beleg": "Chat-Plugin"
+        },
+        {
+          "namen": [
+            "TreeCapitator",
+            "Treecapitator"
+          ],
+          "stufe": "tief",
+          "quelle": "https://api.spiget.org/v2/resources?size=100&page=1&sort=-downloads&fields=name,downloads,tag,premium",
+          "beleg": "Bäume fällen"
+        },
+        {
+          "namen": [
+            "SmoothTimber"
+          ],
+          "stufe": "tief",
+          "quelle": "https://api.spiget.org/v2/resources?size=100&page=1&sort=-downloads&fields=name,downloads,tag,premium",
+          "beleg": "Bäume fällen"
+        },
+        {
+          "namen": [
+            "TitleManager"
+          ],
+          "stufe": "tief",
+          "quelle": "https://api.spiget.org/v2/resources?size=100&page=1&sort=-downloads&fields=name,downloads,tag,premium",
+          "beleg": "Titel, Tabliste, Scoreboard"
+        },
+        {
+          "namen": [
+            "NametagEdit"
+          ],
+          "stufe": "tief",
+          "quelle": "https://api.spiget.org/v2/resources?size=100&page=1&sort=-downloads&fields=name,downloads,tag,premium",
+          "beleg": "Namensschilder"
+        },
+        {
+          "namen": [
+            "Lib's Disguises",
+            "LibsDisguises"
+          ],
+          "stufe": "tief",
+          "quelle": "https://api.spiget.org/v2/resources?size=100&page=1&sort=-downloads&fields=name,downloads,tag,premium",
+          "beleg": "Verkleidungs-Plugin"
+        },
+        {
+          "namen": [
+            "CombatLogX"
+          ],
+          "stufe": "tief",
+          "quelle": "https://api.spiget.org/v2/resources?size=100&page=1&sort=-downloads&fields=name,downloads,tag,premium",
+          "beleg": "Combat-Log-Schutz"
+        },
+        {
+          "namen": [
+            "PvPManager"
+          ],
+          "stufe": "tief",
+          "quelle": "https://api.spiget.org/v2/resources?size=100&page=3&sort=-downloads&fields=name,downloads,tag,premium",
+          "beleg": "PvP-Verwaltung"
+        },
+        {
+          "namen": [
+            "GroupManager"
+          ],
+          "stufe": "tief",
+          "quelle": "https://api.spiget.org/v2/resources?size=100&page=1&sort=-downloads&fields=name,downloads,tag,premium",
+          "beleg": "altes Rechte-Plugin"
+        },
+        {
+          "namen": [
+            "OpenAudioMc"
+          ],
+          "stufe": "tief",
+          "quelle": "https://api.spiget.org/v2/resources?size=100&page=1&sort=-downloads&fields=name,downloads,tag,premium",
+          "beleg": "Sprachchat und Musik ohne Mods"
+        },
+        {
+          "namen": [
+            "GadgetsMenu"
+          ],
+          "stufe": "tief",
+          "quelle": "https://api.spiget.org/v2/resources?size=100&page=1&sort=-downloads&fields=name,downloads,tag,premium",
+          "beleg": "Lobby-Gadgets"
+        },
+        {
+          "namen": [
+            "UltraCosmetics",
+            "Ultra Cosmetics"
+          ],
+          "stufe": "tief",
+          "quelle": "https://api.spiget.org/v2/resources?size=100&page=2&sort=-downloads&fields=name,downloads,tag,premium",
+          "beleg": "Kosmetik-Plugin"
+        },
+        {
+          "namen": [
+            "AngelChest"
+          ],
+          "stufe": "tief",
+          "quelle": "https://api.spiget.org/v2/resources?size=100&page=2&sort=-downloads&fields=name,downloads,tag,premium",
+          "beleg": "Todeskiste"
+        },
+        {
+          "namen": [
+            "ChestSort"
+          ],
+          "stufe": "tief",
+          "quelle": "https://api.spiget.org/v2/resources?size=100&page=2&sort=-downloads&fields=name,downloads,tag,premium",
+          "beleg": "Kisten sortieren"
+        },
+        {
+          "namen": [
+            "ProjectKorra"
+          ],
+          "stufe": "tief",
+          "quelle": "https://api.spiget.org/v2/resources?size=100&page=2&sort=-downloads&fields=name,downloads,tag,premium",
+          "beleg": "Bending-Plugin"
+        },
+        {
+          "namen": [
+            "Minepacks"
+          ],
+          "stufe": "tief",
+          "quelle": "https://api.spiget.org/v2/resources?size=100&page=2&sort=-downloads&fields=name,downloads,tag,premium",
+          "beleg": "Rucksack-Plugin"
+        },
+        {
+          "namen": [
+            "MyPet"
+          ],
+          "stufe": "tief",
+          "quelle": "https://api.spiget.org/v2/resources?size=100&page=2&sort=-downloads&fields=name,downloads,tag,premium",
+          "beleg": "Haustier-Plugin"
+        },
+        {
+          "namen": [
+            "ServerListPlus"
+          ],
+          "stufe": "tief",
+          "quelle": "https://api.spiget.org/v2/resources?size=100&page=2&sort=-downloads&fields=name,downloads,tag,premium",
+          "beleg": "Serverlisten-Anzeige"
+        },
+        {
+          "namen": [
+            "Skoice"
+          ],
+          "stufe": "tief",
+          "quelle": "https://api.spiget.org/v2/resources?size=100&page=2&sort=-downloads&fields=name,downloads,tag,premium",
+          "beleg": "Sprachchat über Discord"
+        },
+        {
+          "namen": [
+            "VotingPlugin"
+          ],
+          "stufe": "tief",
+          "quelle": "https://api.spiget.org/v2/resources?size=100&page=3&sort=-downloads&fields=name,downloads,tag,premium",
+          "beleg": "Vote-Plugin"
+        },
+        {
+          "namen": [
+            "NoLagg"
+          ],
+          "stufe": "krill",
+          "quelle": "https://api.spiget.org/v2/resources?size=100&page=3&sort=-downloads&fields=name,downloads,tag,premium",
+          "beleg": "Lag-Plugin"
+        },
+        {
+          "namen": [
+            "BKCommonLib"
+          ],
+          "stufe": "tief",
+          "quelle": "https://api.spiget.org/v2/resources?size=100&page=3&sort=-downloads&fields=name,downloads,tag,premium",
+          "beleg": "Bibliothek"
+        },
+        {
+          "namen": [
+            "ShopChest"
+          ],
+          "stufe": "tief",
+          "quelle": "https://api.spiget.org/v2/resources?size=100&page=3&sort=-downloads&fields=name,downloads,tag,premium",
+          "beleg": "Kisten-Shop"
+        },
+        {
+          "namen": [
+            "CrackShot"
+          ],
+          "stufe": "tief",
+          "quelle": "https://api.spiget.org/v2/resources?size=100&page=3&sort=-downloads&fields=name,downloads,tag,premium",
+          "beleg": "Waffen-Plugin"
+        },
+        {
+          "namen": [
+            "QualityArmory",
+            "Quality Armory"
+          ],
+          "stufe": "tief",
+          "quelle": "https://api.spiget.org/v2/resources?size=100&page=1&sort=-downloads&fields=name,downloads,tag,premium",
+          "beleg": "Waffen-Plugin"
+        },
+        {
+          "namen": [
+            "DungeonsXL"
+          ],
+          "stufe": "tief",
+          "quelle": "https://api.spiget.org/v2/resources?size=100&page=3&sort=-downloads&fields=name,downloads,tag,premium",
+          "beleg": "Dungeon-Plugin"
+        },
+        {
+          "namen": [
+            "StackMob"
+          ],
+          "stufe": "tief",
+          "quelle": "https://api.spiget.org/v2/resources?size=100&page=3&sort=-downloads&fields=name,downloads,tag,premium",
+          "beleg": "Mobs stapeln"
+        },
+        {
+          "namen": [
+            "Head Database",
+            "HeadDatabase",
+            "HeadDB"
+          ],
+          "stufe": "tief",
+          "quelle": "https://api.spiget.org/v2/resources/premium?size=100&page=1&sort=-downloads&fields=name,downloads,tag,premium,price",
+          "beleg": "Kopf-Datenbank"
+        },
+        {
+          "namen": [
+            "MTVehicles"
+          ],
+          "stufe": "tief",
+          "quelle": "https://api.spiget.org/v2/resources?size=100&page=1&sort=-downloads&fields=name,downloads,tag,premium",
+          "beleg": "Fahrzeug-Plugin"
+        },
+        {
+          "namen": [
+            "AAC",
+            "Advanced Anti Cheat"
+          ],
+          "stufe": "tief",
+          "quelle": "https://github.com/konsolas/AAC-Issues",
+          "beleg": "Anti-Cheat-Plugin AAC von konsolas"
+        },
+        {
+          "namen": [
+            "CloudNet",
+            "CloudNet v3",
+            "CloudNet v4"
+          ],
+          "stufe": "rar",
+          "quelle": "https://github.com/CloudNetService/CloudNet",
+          "beleg": "Cloud-System für Minecraft-Netzwerke"
+        },
+        {
+          "namen": [
+            "SimpleCloud"
+          ],
+          "stufe": "tief",
+          "quelle": "https://hangar.papermc.io/SimpleCloud/SimpleCloud",
+          "beleg": "Cloud-System für Minecraft-Server und Proxys"
+        },
+        {
+          "namen": [
+            "TimoCloud"
+          ],
+          "stufe": "tief",
+          "quelle": "https://hangar.papermc.io/TimoCloud/TimoCloud",
+          "beleg": "Cloud-System (Server- und Proxy-Verwaltung)"
+        },
+        {
+          "namen": [
+            "PoloCloud"
+          ],
+          "stufe": "tief",
+          "quelle": "https://api.spiget.org/v2/search/resources/PoloCloud?field=name&size=4&sort=-downloads&fields=name,downloads,tag,premium",
+          "beleg": "Spiget: PoloCloud - A modern CloudSystem"
+        },
+        {
+          "namen": [
+            "DKBans"
+          ],
+          "stufe": "tief",
+          "quelle": "https://api.spiget.org/v2/search/resources/DKBans?field=name&size=4&sort=-downloads&fields=name,downloads,tag,premium",
+          "beleg": "Ban-System (Spiget-Suche)"
+        },
+        {
+          "namen": [
+            "DKCoins"
+          ],
+          "stufe": "tief",
+          "quelle": "https://api.spiget.org/v2/search/resources/DKCoins?field=name&size=4&sort=-downloads&fields=name,downloads,tag,premium",
+          "beleg": "Coin-System (Spiget-Suche)"
+        },
+        {
+          "namen": [
+            "BungeePerms"
+          ],
+          "stufe": "tief",
+          "quelle": "https://api.spiget.org/v2/search/resources/BungeePerms?field=name&size=4&sort=-downloads&fields=name,downloads,tag,premium",
+          "beleg": "Rechte-Plugin für BungeeCord (Spiget-Suche)"
+        },
+        {
+          "namen": [
+            "CoinsAPI"
+          ],
+          "stufe": "tief",
+          "quelle": "https://api.spiget.org/v2/search/resources/CoinsAPI?field=name&size=4&sort=-downloads&fields=name,downloads,tag,premium",
+          "beleg": "Coin-Plugin und Schnittstelle (Spiget-Suche)"
+        },
+        {
+          "namen": [
+            "Tebex",
+            "Buycraft",
+            "BuycraftX"
+          ],
+          "stufe": "tief",
+          "quelle": "https://nodecraft.com/support/games/minecraft/plugins/how-to-manually-install-tebex-for-minecraft",
+          "beleg": "Suchtreffer: Tebex ist das frühere Buycraft, Webshop-Plugin für Server"
+        },
+        {
+          "namen": [
+            "Prism"
+          ],
+          "stufe": "tief",
+          "quelle": "https://api.spiget.org/v2/search/resources/Prism?field=name&size=4&sort=-downloads&fields=name,downloads,tag,premium",
+          "beleg": "Rollback- und Logging-Plugin (Spiget-Suche)"
+        },
+        {
+          "namen": [
+            "VoxelSniper"
+          ],
+          "stufe": "tief",
+          "quelle": "https://api.spiget.org/v2/search/resources/VoxelSniper?field=name&size=4&sort=-downloads&fields=name,downloads,tag,premium",
+          "beleg": "Bau-Pinsel-Plugin (Spiget-Suche)"
+        },
+        {
+          "namen": [
+            "TrainCarts"
+          ],
+          "stufe": "tief",
+          "quelle": "https://api.spiget.org/v2/search/resources/TrainCarts?field=name&size=4&sort=-downloads&fields=name,downloads,tag,premium",
+          "beleg": "Zug-Plugin (Spiget-Suche)"
+        },
+        {
+          "namen": [
+            "HeavySpleef"
+          ],
+          "stufe": "tief",
+          "quelle": "https://api.spiget.org/v2/search/resources/HeavySpleef?field=name&size=4&sort=-downloads&fields=name,downloads,tag,premium",
+          "beleg": "Spleef-Plugin (Spiget-Suche)"
+        },
+        {
+          "namen": [
+            "WildStacker"
+          ],
+          "stufe": "tief",
+          "quelle": "https://api.spiget.org/v2/search/resources/WildStacker?field=name&size=4&sort=-downloads&fields=name,downloads,tag,premium",
+          "beleg": "Stapel-Plugin (Spiget-Suche)"
+        },
+        {
+          "namen": [
+            "Intave",
+            "Intave Anticheat"
+          ],
+          "stufe": "tief",
+          "quelle": "https://api.spiget.org/v2/search/resources/Intave?field=name&size=4&sort=-downloads&fields=name,downloads,tag,premium",
+          "beleg": "Anti-Cheat-Plugin (Spiget-Suche)"
+        },
+        {
+          "namen": [
+            "Vacan"
+          ],
+          "stufe": "tief",
+          "quelle": "https://api.spiget.org/v2/search/resources/Vacan?field=name&size=4&sort=-downloads&fields=name,downloads,tag,premium",
+          "beleg": "Anti-Cheat (Spiget-Suche)"
+        },
+        {
+          "namen": [
+            "ChangeSkin"
+          ],
+          "stufe": "tief",
+          "quelle": "https://api.spiget.org/v2/resources?size=100&page=1&sort=-downloads&fields=name,downloads,tag,premium",
+          "beleg": "Skin-Plugin"
+        },
+        {
+          "namen": [
+            "SuperVanish",
+            "PremiumVanish"
+          ],
+          "stufe": "tief",
+          "quelle": "https://api.spiget.org/v2/resources?size=100&page=1&sort=-downloads&fields=name,downloads,tag,premium",
+          "beleg": "Vanish-Plugin"
+        },
+        {
+          "namen": [
+            "BetterRTP"
+          ],
+          "stufe": "tief",
+          "quelle": "https://api.spiget.org/v2/resources?size=100&page=1&sort=-downloads&fields=name,downloads,tag,premium",
+          "beleg": "Zufalls-Teleport"
+        },
+        {
+          "namen": [
+            "EconomyShopGUI"
+          ],
+          "stufe": "tief",
+          "quelle": "https://api.spiget.org/v2/resources?size=100&page=1&sort=-downloads&fields=name,downloads,tag,premium",
+          "beleg": "Shop-Plugin"
+        },
+        {
+          "namen": [
+            "ShopGUI+",
+            "ShopGUIPlus"
+          ],
+          "stufe": "tief",
+          "quelle": "https://api.spiget.org/v2/resources/premium?size=100&page=1&sort=-downloads&fields=name,downloads,tag,premium,price",
+          "beleg": "Shop-Plugin in der Premium-Liste"
+        },
+        {
+          "namen": [
+            "OpeNLogin",
+            "nLogin"
+          ],
+          "stufe": "tief",
+          "quelle": "https://api.spiget.org/v2/resources?size=100&page=1&sort=-downloads&fields=name,downloads,tag,premium",
+          "beleg": "Login-Plugin"
+        },
+        {
+          "namen": [
+            "LoginSecurity"
+          ],
+          "stufe": "tief",
+          "quelle": "https://api.spiget.org/v2/resources?size=100&page=1&sort=-downloads&fields=name,downloads,tag,premium",
+          "beleg": "Login-Plugin"
+        },
+        {
+          "namen": [
+            "FastLogin"
+          ],
+          "stufe": "tief",
+          "quelle": "https://api.spiget.org/v2/resources?size=100&page=2&sort=-downloads&fields=name,downloads,tag,premium",
+          "beleg": "Auto-Login für Premium-Accounts"
+        },
+        {
+          "namen": [
+            "ZNPCs",
+            "ZNPCsPlus"
+          ],
+          "stufe": "tief",
+          "quelle": "https://api.spiget.org/v2/resources?size=100&page=3&sort=-downloads&fields=name,downloads,tag,premium",
+          "beleg": "NPC-Plugin"
+        },
+        {
+          "namen": [
+            "LogBlock"
+          ],
+          "stufe": "tief",
+          "quelle": "https://api.spiget.org/v2/resources?size=100&page=3&sort=-downloads&fields=name,downloads,tag,premium",
+          "beleg": "Block-Logging"
+        },
+        {
+          "namen": [
+            "goBrush"
+          ],
+          "stufe": "tief",
+          "quelle": "https://api.spiget.org/v2/resources?size=100&page=3&sort=-downloads&fields=name,downloads,tag,premium",
+          "beleg": "Terrain-Pinsel"
+        },
+        {
+          "namen": [
+            "goPaint"
+          ],
+          "stufe": "tief",
+          "quelle": "https://api.spiget.org/v2/resources?size=100&page=6&sort=-downloads&fields=name,downloads,tag,premium",
+          "beleg": "Mal-Pinsel für Builder"
+        },
+        {
+          "namen": [
+            "BetonQuest"
+          ],
+          "stufe": "tief",
+          "quelle": "https://api.spiget.org/v2/resources?size=100&page=7&sort=-downloads&fields=name,downloads,tag,premium",
+          "beleg": "Quest-Plugin"
+        },
+        {
+          "namen": [
+            "BeautyQuests"
+          ],
+          "stufe": "tief",
+          "quelle": "https://api.spiget.org/v2/resources?size=100&page=4&sort=-downloads&fields=name,downloads,tag,premium",
+          "beleg": "Quest-Plugin"
+        },
+        {
+          "namen": [
+            "MMOItems",
+            "MMOCore"
+          ],
+          "stufe": "tief",
+          "quelle": "https://api.spiget.org/v2/resources/premium?size=100&page=1&sort=-downloads&fields=name,downloads,tag,premium,price",
+          "beleg": "RPG-Plugins in der Premium-Liste"
+        },
+        {
+          "namen": [
+            "FeatherBoard"
+          ],
+          "stufe": "tief",
+          "quelle": "https://api.spiget.org/v2/resources/premium?size=100&page=1&sort=-downloads&fields=name,downloads,tag,premium,price",
+          "beleg": "Scoreboard-Plugin"
+        },
+        {
+          "namen": [
+            "PlayerVaultsX",
+            "PlayerVaults"
+          ],
+          "stufe": "tief",
+          "quelle": "https://api.spiget.org/v2/resources/premium?size=100&page=1&sort=-downloads&fields=name,downloads,tag,premium,price",
+          "beleg": "virtuelle Truhen"
+        },
+        {
+          "namen": [
+            "Iris Dimension Engine"
+          ],
+          "stufe": "tief",
+          "quelle": "https://api.spiget.org/v2/resources/premium?size=100&page=1&sort=-downloads&fields=name,downloads,tag,premium,price",
+          "beleg": "Weltgenerator"
+        },
+        {
+          "namen": [
+            "Marriage Master"
+          ],
+          "stufe": "tief",
+          "quelle": "https://api.spiget.org/v2/resources?size=100&page=4&sort=-downloads&fields=name,downloads,tag,premium",
+          "beleg": "Heirats-Plugin"
+        },
+        {
+          "namen": [
+            "MobArena"
+          ],
+          "stufe": "tief",
+          "quelle": "https://api.spiget.org/v2/resources?size=100&page=8&sort=-downloads&fields=name,downloads,tag,premium",
+          "beleg": "Arena-Plugin"
+        },
+        {
+          "namen": [
+            "iConomy",
+            "iConomy-Reloaded"
+          ],
+          "stufe": "tief",
+          "quelle": "https://api.spiget.org/v2/resources?size=100&page=5&sort=-downloads&fields=name,downloads,tag,premium",
+          "beleg": "altes Wirtschafts-Plugin"
+        },
+        {
+          "namen": [
+            "XConomy"
+          ],
+          "stufe": "tief",
+          "quelle": "https://api.spiget.org/v2/resources?size=100&page=4&sort=-downloads&fields=name,downloads,tag,premium",
+          "beleg": "Wirtschafts-Plugin"
+        },
+        {
+          "namen": [
+            "BungeeGuard"
+          ],
+          "stufe": "tief",
+          "quelle": "https://api.spiget.org/v2/resources?size=100&page=6&sort=-downloads&fields=name,downloads,tag,premium",
+          "beleg": "Schutz für BungeeCord-Netzwerke"
+        },
+        {
+          "namen": [
+            "RoseStacker"
+          ],
+          "stufe": "tief",
+          "quelle": "https://api.spiget.org/v2/resources?size=100&page=6&sort=-downloads&fields=name,downloads,tag,premium",
+          "beleg": "Stapel-Plugin"
+        },
+        {
+          "namen": [
+            "EvenMoreFish"
+          ],
+          "stufe": "tief",
+          "quelle": "https://api.modrinth.com/v2/search?facets=%5B%5B%22project_type:plugin%22%5D%5D&index=downloads&limit=100&offset=300",
+          "beleg": "Angel-Plugin"
+        },
+        {
+          "namen": [
+            "ValhallaMMO"
+          ],
+          "stufe": "tief",
+          "quelle": "https://api.spiget.org/v2/resources?size=100&page=8&sort=-downloads&fields=name,downloads,tag,premium",
+          "beleg": "Skill-Plugin"
+        },
+        {
+          "namen": [
+            "zAuctionHouse",
+            "AuctionHouse",
+            "Auction House"
+          ],
+          "stufe": "tief",
+          "quelle": "https://api.spiget.org/v2/resources/premium?size=100&page=1&sort=-downloads&fields=name,downloads,tag,premium,price",
+          "beleg": "Auktionshaus-Plugin"
+        },
+        {
+          "namen": [
+            "SimpleClans"
+          ],
+          "stufe": "tief",
+          "quelle": "https://api.modrinth.com/v2/search?facets=%5B%5B%22project_type:plugin%22%5D%5D&index=downloads&limit=100&offset=200",
+          "beleg": "Clan-Plugin"
+        },
+        {
+          "namen": [
+            "LimboAPI",
+            "LimboAuth"
+          ],
+          "stufe": "tief",
+          "quelle": "https://api.modrinth.com/v2/search?facets=%5B%5B%22project_type:plugin%22%5D%5D&index=downloads&limit=100&offset=200",
+          "beleg": "Velocity-Plugins"
+        },
+        {
+          "namen": [
+            "Sonar"
+          ],
+          "stufe": "tief",
+          "quelle": "https://api.modrinth.com/v2/search?facets=%5B%5B%22project_type:plugin%22%5D%5D&index=downloads&limit=100&offset=200",
+          "beleg": "Anti-Bot-Plugin"
+        },
+        {
+          "namen": [
+            "MCXboxBroadcast"
+          ],
+          "stufe": "tief",
+          "quelle": "https://api.modrinth.com/v2/search?facets=%5B%5B%22project_type:plugin%22%5D%5D&index=downloads&limit=100&offset=200",
+          "beleg": "Server für Konsolenspieler sichtbar machen"
+        },
+        {
+          "namen": [
+            "GeyserExtras"
+          ],
+          "stufe": "tief",
+          "quelle": "https://api.modrinth.com/v2/search?facets=%5B%5B%22project_type:plugin%22%5D%5D&index=downloads&limit=100&offset=100",
+          "beleg": "Zusatz-Plugin zu Geyser, eingestellt"
+        },
+        {
+          "namen": [
+            "OnePlayerSleep",
+            "One Player Sleep"
+          ],
+          "stufe": "tief",
+          "quelle": "https://api.spiget.org/v2/resources?size=100&page=1&sort=-downloads&fields=name,downloads,tag,premium",
+          "beleg": "ein Spieler reicht zum Schlafen"
+        },
+        {
+          "namen": [
+            "PerWorldInventory",
+            "Per World Inventory"
+          ],
+          "stufe": "tief",
+          "quelle": "https://api.spiget.org/v2/resources?size=100&page=4&sort=-downloads&fields=name,downloads,tag,premium",
+          "beleg": "getrennte Inventare je Welt"
+        },
+        {
+          "namen": [
+            "PlayerKits"
+          ],
+          "stufe": "tief",
+          "quelle": "https://api.spiget.org/v2/resources?size=100&page=2&sort=-downloads&fields=name,downloads,tag,premium",
+          "beleg": "Kit-Plugin"
+        },
+        {
+          "namen": [
+            "PaperTweaks"
+          ],
+          "stufe": "tief",
+          "quelle": "https://hangar.papermc.io/api/v1/projects?limit=25&offset=50&sort=-downloads",
+          "beleg": "Vanilla-Verbesserungen"
+        },
+        {
+          "namen": [
+            "vane"
+          ],
+          "stufe": "tief",
+          "quelle": "https://hangar.papermc.io/api/v1/projects?limit=25&offset=50&sort=-downloads",
+          "beleg": "Vanilla-Erweiterung"
+        },
+        {
+          "namen": [
+            "LiveKit"
+          ],
+          "stufe": "tief",
+          "quelle": "https://hangar.papermc.io/api/v1/projects?limit=25&offset=25&sort=-downloads",
+          "beleg": "Live-Karte und Admin-Werkzeuge"
+        },
+        {
+          "namen": [
+            "Stargate"
+          ],
+          "stufe": "tief",
+          "quelle": "https://hangar.papermc.io/api/v1/projects?limit=25&offset=75&sort=-downloads",
+          "beleg": "Portal-Plugin"
+        },
+        {
+          "namen": [
+            "CommandPanels"
+          ],
+          "stufe": "tief",
+          "quelle": "https://hangar.papermc.io/api/v1/projects?limit=25&offset=75&sort=-downloads",
+          "beleg": "Menü-Plugin"
+        },
+        {
+          "namen": [
+            "EpicGuard"
+          ],
+          "stufe": "tief",
+          "quelle": "https://hangar.papermc.io/api/v1/projects?limit=25&offset=100&sort=-downloads",
+          "beleg": "Bot-Schutz"
+        },
+        {
+          "namen": [
+            "OldCombatMechanics"
+          ],
+          "stufe": "tief",
+          "quelle": "https://hangar.papermc.io/api/v1/projects?limit=25&offset=100&sort=-downloads",
+          "beleg": "altes Kampfsystem"
+        },
+        {
+          "namen": [
+            "BlockLocker"
+          ],
+          "stufe": "tief",
+          "quelle": "https://hangar.papermc.io/api/v1/projects?limit=25&offset=100&sort=-downloads",
+          "beleg": "Schild-Schloss"
+        },
+        {
+          "namen": [
+            "SilkSpawners"
+          ],
+          "stufe": "tief",
+          "quelle": "https://api.spiget.org/v2/resources?size=100&page=4&sort=-downloads&fields=name,downloads,tag,premium",
+          "beleg": "Spawner abbauen"
+        },
+        {
+          "namen": [
+            "AdvancedServerList"
+          ],
+          "stufe": "tief",
+          "quelle": "https://hangar.papermc.io/api/v1/projects?limit=25&offset=75&sort=-downloads",
+          "beleg": "Serverlisten-Anzeige"
+        },
+        {
+          "namen": [
+            "ShreddedPaper"
+          ],
+          "stufe": "tief",
+          "quelle": "https://api.github.com/repos/MultiPaper/ShreddedPaper",
+          "beleg": "Multithread-Fork von Paper (GitHub)"
+        },
+        {
+          "namen": [
+            "Luminol",
+            "LuminolMC"
+          ],
+          "stufe": "tief",
+          "quelle": "https://raw.githubusercontent.com/LeStegii/server-software/master/java/FOLIA.md",
+          "beleg": "Folia-Fork"
+        },
+        {
+          "namen": [
+            "Kaiiju"
+          ],
+          "stufe": "tief",
+          "quelle": "https://raw.githubusercontent.com/LeStegii/server-software/master/java/FOLIA.md",
+          "beleg": "Folia-Fork für Anarchy-Server"
+        },
+        {
+          "namen": [
+            "Lophine"
+          ],
+          "stufe": "krill",
+          "quelle": "https://github.com/LophineLabs/Lophine",
+          "beleg": "Fork von Folia"
+        },
+        {
+          "namen": [
+            "Petal"
+          ],
+          "stufe": "tief",
+          "quelle": "https://api.github.com/repos/Bloom-host/Petal",
+          "beleg": "Fork von Purpur, archiviert"
+        },
+        {
+          "namen": [
+            "PicoLimbo"
+          ],
+          "stufe": "tief",
+          "quelle": "https://api.github.com/repos/Quozul/PicoLimbo",
+          "beleg": "leichter Minecraft-Server in Rust"
+        },
+        {
+          "namen": [
+            "SteelMC"
+          ],
+          "stufe": "tief",
+          "quelle": "https://github.com/Steel-Foundation",
+          "beleg": "Suchtreffer: Java-Edition-Server in Rust, noch Pre-Alpha"
+        },
+        {
+          "namen": [
+            "MCPC+"
+          ],
+          "stufe": "tief",
+          "quelle": "https://raw.githubusercontent.com/LeStegii/server-software/master/java/MODS%2BPLUGINS.md",
+          "beleg": "Forge-Mods und Bukkit-Plugins, Vorläufer von Cauldron"
+        },
+        {
+          "namen": [
+            "ViaProxy"
+          ],
+          "stufe": "tief",
+          "quelle": "https://github.com/ViaVersion/ViaProxy",
+          "beleg": "eigenständiger Proxy für viele Versionen"
+        },
+        {
+          "namen": [
+            "MetaCloud"
+          ],
+          "stufe": "tief",
+          "quelle": "https://www.github.com/TheMetaCloudService/MetaCloud",
+          "beleg": "Suchtreffer: We are Metacloud, an open source Minecraft cloud system"
+        },
+        {
+          "namen": [
+            "ReformCloud"
+          ],
+          "stufe": "tief",
+          "quelle": "https://api.github.com/repos/ReformCloud/ReformCloud",
+          "beleg": "Cloud-System, archiviert"
+        },
+        {
+          "namen": [
+            "RediCloud"
+          ],
+          "stufe": "krill",
+          "quelle": "https://github.com/RediCloud/cloud-v1",
+          "beleg": "Suchtreffer: Cluster-Cloud-System auf Redis-Basis für Minecraft"
+        },
+        {
+          "namen": [
+            "PrexorCloud",
+            "Prexor Cloud"
+          ],
+          "stufe": "tief",
+          "quelle": "https://prexor-cloud-website.pages.dev/",
+          "beleg": "Suchtreffer: selbst gehostetes Cloud-System für Minecraft-Netzwerke, v1.0"
+        },
+        {
+          "namen": [
+            "Crafty Controller",
+            "Crafty"
+          ],
+          "stufe": "tief",
+          "quelle": "https://alternativeto.net/software/multicraft/",
+          "beleg": "Crafty: „a wrapper for a Minecraft server“."
+        },
+        {
+          "namen": [
+            "Multicraft"
+          ],
+          "stufe": "tief",
+          "quelle": "https://multicraft.org/",
+          "beleg": "Eigene Seite des Server-Panels."
+        },
+        {
+          "namen": [
+            "McMyAdmin"
+          ],
+          "stufe": "tief",
+          "quelle": "https://www.mcmyadmin.com/",
+          "beleg": "Web-Panel für Minecraft-Server."
+        },
+        {
+          "namen": [
+            "Polar Anticheat",
+            "Polar AC"
+          ],
+          "stufe": "tief",
+          "quelle": "https://www.techbloat.com/software/polar-anticheat/",
+          "beleg": "Suchtreffer: Polar ist ein Cloud-Anti-Cheat für Server"
+        },
+        {
+          "namen": [
+            "Verus",
+            "Verus Anticheat"
+          ],
+          "stufe": "tief",
+          "quelle": "https://www.techbloat.com/software/verus-anticheat/",
+          "beleg": "Suchtreffer: paketbasiertes Anti-Cheat"
+        },
+        {
+          "namen": [
+            "Karhu",
+            "Karhu Anticheat"
+          ],
+          "stufe": "tief",
+          "quelle": "https://api.spiget.org/v2/search/resources/Karhu?field=name&size=4&sort=-downloads&fields=name,downloads,tag,premium",
+          "beleg": "Spiget-Suche nennt eine Konfiguration für das Karhu-Anticheat"
+        },
+        {
+          "namen": [
+            "Spartan",
+            "Spartan AntiCheat"
+          ],
+          "stufe": "tief",
+          "quelle": "https://idealistic.company/spartan/",
+          "beleg": "Anti-Cheat für Minecraft-Server."
+        },
+        {
+          "namen": [
+            "Nexo",
+            "NexoMC"
+          ],
+          "stufe": "tief",
+          "quelle": "https://www.nexomc.com",
+          "beleg": "Plugin für eigene Items, Blöcke und Möbel"
+        },
+        {
+          "namen": [
+            "CraftEngine"
+          ],
+          "stufe": "tief",
+          "quelle": "https://api.spiget.org/v2/search/resources/CraftEngine?field=name&size=4&sort=-downloads&fields=name,downloads,tag,premium",
+          "beleg": "Framework-Plugin für eigene Items und Blöcke"
+        },
+        {
+          "namen": [
+            "SlimeWorldManager",
+            "Slime World Manager"
+          ],
+          "stufe": "tief",
+          "quelle": "https://api.spiget.org/v2/search/resources/SlimeWorldManager?field=name&size=4&sort=-downloads&fields=name,downloads,tag,premium",
+          "beleg": "Welten-Plugin im Slime-Format"
+        },
+        {
+          "namen": [
+            "CraftBook"
+          ],
+          "stufe": "tief",
+          "quelle": "https://modrinth.com/plugin/craftbook",
+          "beleg": "Server-Plugin für Brücken, Redstone und Loren"
+        },
+        {
+          "namen": [
+            "OpenInv"
+          ],
+          "stufe": "tief",
+          "quelle": "https://api.modrinth.com/v2/search?facets=%5B%5B%22project_type:plugin%22%5D%5D&index=downloads&limit=100&offset=200",
+          "beleg": "Inventare öffnen"
+        },
+        {
+          "namen": [
+            "Builder's Utilities",
+            "BuildersUtilities"
+          ],
+          "stufe": "tief",
+          "quelle": "https://api.spiget.org/v2/resources?size=100&page=3&sort=-downloads&fields=name,downloads,tag,premium",
+          "beleg": "Werkzeuge für Builder"
+        },
+        {
+          "namen": [
+            "BetterTeams",
+            "Better Teams"
+          ],
+          "stufe": "tief",
+          "quelle": "https://api.spiget.org/v2/resources?size=100&page=1&sort=-downloads&fields=name,downloads,tag,premium",
+          "beleg": "Team-Plugin"
+        },
+        {
+          "namen": [
+            "TerraformGenerator"
+          ],
+          "stufe": "tief",
+          "quelle": "https://api.spiget.org/v2/resources?size=100&page=2&sort=-downloads&fields=name,downloads,tag,premium",
+          "beleg": "Weltgenerator"
+        },
+        {
+          "namen": [
+            "DiscordIntegration",
+            "Discord Integration"
+          ],
+          "stufe": "tief",
+          "quelle": "https://api.modrinth.com/v2/search?facets=%5B%5B%22project_type:plugin%22%5D%5D&index=downloads&limit=100&offset=0",
+          "beleg": "Discord-Anbindung"
+        },
+        {
+          "namen": [
+            "Advanced Portals"
+          ],
+          "stufe": "tief",
+          "quelle": "https://api.spiget.org/v2/resources?size=100&page=3&sort=-downloads&fields=name,downloads,tag,premium",
+          "beleg": "Portal-Plugin"
+        },
+        {
+          "namen": [
+            "ChestCommands",
+            "Chest Commands"
+          ],
+          "stufe": "tief",
+          "quelle": "https://api.spiget.org/v2/search/resources/ChestCommands?field=name&size=4&sort=-downloads&fields=name,downloads,tag,premium",
+          "beleg": "Menü-Plugin"
+        },
+        {
+          "namen": [
+            "AreaShop"
+          ],
+          "stufe": "tief",
+          "quelle": "https://api.spiget.org/v2/resources?size=100&page=3&sort=-downloads&fields=name,downloads,tag,premium",
+          "beleg": "Grundstücke mieten und kaufen"
+        },
+        {
+          "namen": [
+            "AdvancedRegionMarket"
+          ],
+          "stufe": "tief",
+          "quelle": "https://api.spiget.org/v2/resources?size=100&page=3&sort=-downloads&fields=name,downloads,tag,premium",
+          "beleg": "Regionen verkaufen"
+        },
+        {
+          "namen": [
+            "AdvancedEnchantments"
+          ],
+          "stufe": "tief",
+          "quelle": "https://api.spiget.org/v2/resources/premium?size=100&page=1&sort=-downloads&fields=name,downloads,tag,premium,price",
+          "beleg": "Verzauberungs-Plugin"
+        },
+        {
+          "namen": [
+            "ExcellentEnchants"
+          ],
+          "stufe": "tief",
+          "quelle": "https://api.modrinth.com/v2/search?facets=%5B%5B%22project_type:plugin%22%5D%5D&index=downloads&limit=100&offset=200",
+          "beleg": "Verzauberungs-Plugin"
+        },
+        {
+          "namen": [
+            "Herochat"
+          ],
+          "stufe": "tief",
+          "quelle": "https://api.spiget.org/v2/resources/premium?size=100&page=2&sort=-downloads&fields=name,downloads,tag,premium,price",
+          "beleg": "Chat-Kanäle (Herochat Pro in der Premium-Liste)"
+        },
+        {
+          "namen": [
+            "EazyNick"
+          ],
+          "stufe": "tief",
+          "quelle": "https://api.spiget.org/v2/search/resources/EazyNick?field=name&size=4&sort=-downloads&fields=name,downloads,tag,premium",
+          "beleg": "Nick-Plugin (Spiget-Suche zeigt ein Addon dafür)"
+        },
+        {
+          "namen": [
+            "BetterNick"
+          ],
+          "stufe": "tief",
+          "quelle": "https://api.spiget.org/v2/search/resources/BetterNick?field=name&size=4&sort=-downloads&fields=name,downloads,tag,premium",
+          "beleg": "Nick-Plugin"
+        },
+        {
+          "namen": [
+            "ItemJoin"
+          ],
+          "stufe": "tief",
+          "quelle": "https://api.spiget.org/v2/resources?size=100&page=4&sort=-downloads&fields=name,downloads,tag,premium",
+          "beleg": "Items beim Beitritt"
+        },
+        {
+          "namen": [
+            "KingdomsX"
+          ],
+          "stufe": "tief",
+          "quelle": "https://api.spiget.org/v2/resources/premium?size=100&page=2&sort=-downloads&fields=name,downloads,tag,premium,price",
+          "beleg": "Königreiche-Plugin"
+        },
+        {
+          "namen": [
+            "DeluxeTags"
+          ],
+          "stufe": "tief",
+          "quelle": "https://api.spiget.org/v2/resources?size=100&page=3&sort=-downloads&fields=name,downloads,tag,premium",
+          "beleg": "Titel-/Tag-Plugin"
+        },
+        {
+          "namen": [
+            "BossShopPro",
+            "BossShop"
+          ],
+          "stufe": "tief",
+          "quelle": "https://api.spiget.org/v2/resources?size=100&page=4&sort=-downloads&fields=name,downloads,tag,premium",
+          "beleg": "GUI-Shop-Plugin"
+        },
+        {
+          "namen": [
+            "PetBlocks"
+          ],
+          "stufe": "tief",
+          "quelle": "https://api.spiget.org/v2/resources?size=100&page=4&sort=-downloads&fields=name,downloads,tag,premium",
+          "beleg": "Haustier-Blöcke"
+        },
+        {
+          "namen": [
+            "SimplePets"
+          ],
+          "stufe": "tief",
+          "quelle": "https://api.spiget.org/v2/resources?size=100&page=5&sort=-downloads&fields=name,downloads,tag,premium",
+          "beleg": "Haustier-Plugin"
+        },
+        {
+          "namen": [
+            "MobStacker"
+          ],
+          "stufe": "tief",
+          "quelle": "https://api.spiget.org/v2/resources?size=100&page=5&sort=-downloads&fields=name,downloads,tag,premium",
+          "beleg": "Mobs stapeln"
+        },
+        {
+          "namen": [
+            "CrazyAuctions",
+            "Crazy Auctions"
+          ],
+          "stufe": "tief",
+          "quelle": "https://api.modrinth.com/v2/search?facets=%5B%5B%22project_type:plugin%22%5D%5D&index=downloads&limit=100&offset=100",
+          "beleg": "Auktions-Plugin"
+        },
+        {
+          "namen": [
+            "StrikePractice"
+          ],
+          "stufe": "tief",
+          "quelle": "https://api.spiget.org/v2/resources/premium?size=100&page=1&sort=-downloads&fields=name,downloads,tag,premium,price",
+          "beleg": "PvP-Practice-Plugin"
+        },
+        {
+          "namen": [
+            "Staff++"
+          ],
+          "stufe": "tief",
+          "quelle": "https://api.spiget.org/v2/resources?size=100&page=6&sort=-downloads&fields=name,downloads,tag,premium",
+          "beleg": "Moderations-Plugin"
+        },
+        {
+          "namen": [
+            "AlwaysOnline"
+          ],
+          "stufe": "tief",
+          "quelle": "https://api.spiget.org/v2/resources?size=100&page=1&sort=-downloads&fields=name,downloads,tag,premium",
+          "beleg": "Server ohne Mojang-Anmeldedienst weiterbetreiben"
+        },
+        {
+          "namen": [
+            "TreeAssist"
+          ],
+          "stufe": "tief",
+          "quelle": "https://api.spiget.org/v2/resources?size=100&page=1&sort=-downloads&fields=name,downloads,tag,premium",
+          "beleg": "Bäume fällen"
+        },
+        {
+          "namen": [
+            "SmartSpawner"
+          ],
+          "stufe": "tief",
+          "quelle": "https://api.modrinth.com/v2/search?facets=%5B%5B%22project_type:plugin%22%5D%5D&index=downloads&limit=100&offset=0",
+          "beleg": "Spawner-Plugin"
+        },
+        {
+          "namen": [
+            "AxGraves"
+          ],
+          "stufe": "tief",
+          "quelle": "https://api.modrinth.com/v2/search?facets=%5B%5B%22project_type:plugin%22%5D%5D&index=downloads&limit=100&offset=0",
+          "beleg": "Grab-Plugin"
+        },
+        {
+          "namen": [
+            "SimpleScore"
+          ],
+          "stufe": "tief",
+          "quelle": "https://api.modrinth.com/v2/search?facets=%5B%5B%22project_type:plugin%22%5D%5D&index=downloads&limit=100&offset=100",
+          "beleg": "Scoreboard-Plugin"
+        },
+        {
+          "namen": [
+            "InventoryRollbackPlus"
+          ],
+          "stufe": "tief",
+          "quelle": "https://api.modrinth.com/v2/search?facets=%5B%5B%22project_type:plugin%22%5D%5D&index=downloads&limit=100&offset=100",
+          "beleg": "Inventare wiederherstellen"
+        }
+      ],
+      "aliase": [
+        {
+          "zu": "Paper",
+          "namen": [
+            "PaperSpigot"
+          ]
+        },
+        {
+          "zu": "Sponge",
+          "namen": [
+            "SpongeForge",
+            "SpongeVanilla",
+            "SpongeAPI"
+          ]
+        },
+        {
+          "zu": "PocketMine-MP",
+          "namen": [
+            "PMMP"
+          ]
+        },
+        {
+          "zu": "Nukkit",
+          "namen": [
+            "NukkitX",
+            "Cloudburst Nukkit"
+          ]
+        },
+        {
+          "zu": "ClearLag",
+          "namen": [
+            "ClearLagg"
+          ]
+        },
+        {
+          "zu": "AuthMe",
+          "namen": [
+            "AuthMeReloaded"
+          ]
+        },
+        {
+          "zu": "PermissionsEx",
+          "namen": [
+            "PEX"
+          ]
+        },
+        {
+          "zu": "PlaceholderAPI",
+          "namen": [
+            "PAPI"
+          ]
+        },
+        {
+          "zu": "Jobs Reborn",
+          "namen": [
+            "Jobs"
+          ]
+        },
+        {
+          "zu": "Multiverse",
+          "namen": [
+            "Multiverse-Portals",
+            "Multiverse-Inventories"
+          ]
+        }
+      ],
+      "bedenken": [
+        "„HolographicDisplays|DecentHolograms“ fasst zwei eigenständige Plugins in einem Eintrag zusammen (laut Spiget-/Modrinth-Listen ist DecentHolograms ein eigenes Projekt, kein neuer Name).",
+        "„Waterfall“ ist laut Admincraft-Wiki am Ende des Supports (PaperMC empfiehlt Velocity). Als Antwort weiterhin gültig.",
+        "„Cauldron|KCauldron“ und „Thermos“ sind historische Hybrid-Server; als Antworten in Ordnung."
+      ],
+      "gestrichen": [
+        {
+          "was": "Pterodactyl, AMP, PufferPanel",
+          "grund": "allgemeine Game-Server-Panels, nicht Minecraft-spezifisch"
+        },
+        {
+          "was": "MCSManager",
+          "grund": "laut Suchtreffer Panel für Minecraft und Steam-Spiele, nicht klar Minecraft-spezifisch"
+        },
+        {
+          "was": "Challenge-Plugin, CityBuild-System, BanSystem, LobbySystem, ServerSystem, BuildSystem, Varo-Plugin",
+          "grund": "Gattungsbegriffe, die viele verschiedene Plugins tragen"
+        },
+        {
+          "was": "Plan, Carbon, Nova als bloßes Wort",
+          "grund": "gewöhnliche Wörter; Plan und Carbon nur mit Zusatz aufgenommen, Nova weggelassen"
+        },
+        {
+          "was": "JourneyMap, Emotecraft, WorldEdit CUI, Axiom",
+          "grund": "in erster Linie Client-Mods"
+        },
+        {
+          "was": "Iris",
+          "grund": "als bloßes „Iris“ der Client-Shader-Mod, nur „Iris Dimension Engine“ aufgenommen"
+        },
+        {
+          "was": "Hydraulic, Carpet",
+          "grund": "serverseitige Mods, weder Server-Software noch Plugin"
+        },
+        {
+          "was": "LabyMod Server API",
+          "grund": "Schnittstelle zum Client-Mod, keine eigene Server-Software"
+        },
+        {
+          "was": "Shulker, OgCloud, Blockwerk, BlueCloud, DyCloud",
+          "grund": "sehr kleine oder laut Beschreibung unfertige Cloud-Projekte"
+        },
+        {
+          "was": "Spawnery",
+          "grund": "nur beiläufig in einer README genannt, Suche fand nichts"
+        },
+        {
+          "was": "Reflex, Wraith, AntiAura",
+          "grund": "Anti-Cheat selbst nicht belegt, nur Addons bzw. Namensgleichheit"
+        },
+        {
+          "was": "Torch, Origami, Purplane, Jettpack, Mirai, Suki, Hearse, Moka und weitere alte Forks",
+          "grund": "historische Kleinst-Forks, die kaum jemand tippt"
+        },
+        {
+          "was": "Modrinth, Hangar, SpigotMC",
+          "grund": "Download-Plattformen, keine Server-Software"
+        },
+        {
+          "was": "MLGRush, GunGame, KnockIt, SkyPvP, TTT",
+          "grund": "Spielmodi; viele verschiedene Plugins ohne eindeutigen Namen"
+        },
+        {
+          "was": "Oxidized",
+          "grund": "sehr junges Kleinstprojekt"
+        },
+        {
+          "was": "Hawk Anticheat, Horizon Anticheat, Kauri Anticheat",
+          "grund": "in den Abrufdaten nur gleichlautende andere Ressourcen, kein Anti-Cheat dieses Namens belegt"
+        },
+        {
+          "was": "Movecraft",
+          "grund": "Nachprüfung: Das bloße „Minecraft“ wäre per Tippfehlerkorrektur als Movecraft gezählt worden."
+        },
+        {
+          "was": "PlugMan",
+          "grund": "Nachprüfung: Das bloße „Plugin“ wäre per Tippfehlerkorrektur als PlugMan gezählt worden."
+        },
+        {
+          "was": "EmpireCraft",
+          "grund": "Nachprüfung: Das bloße „Minecraft“ wäre per Tippfehlerkorrektur als seltenste Antwort gezählt worden."
+        },
+        {
+          "was": "Minecraft Forge (Schreibweise)",
+          "grund": "Nachprüfung: Das bloße „Minecraft“ wäre als Forge ergänzt worden; „Minecraft Forge“ zählt über das Wort „Forge“ trotzdem."
+        }
+      ],
+      "notiz": "Listenbelege (Modrinth, Spiget, Hangar, bStats) zeigen den Namen und eine Kurzbeschreibung bzw. nur den Titel; die Einordnung als Server-Plugin folgt aus der Quelle selbst (Plugin-Verzeichnis). Stufen sind Schätzungen. Belege, die mit „Suchtreffer“ beginnen, wurden nicht als Seite abgerufen. Nischen-Einträge stehen auf tief, krill nur fünfmal. Nicht geklärt: deutsche Citybuild-spezifische Plugins (kaum belastbare Quellen), LeafMC-ähnliche Neuheiten nach Sommer 2026 nur stichprobenhaft gesucht."
+    }
+  ]
+}

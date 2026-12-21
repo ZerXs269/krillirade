@@ -1,0 +1,1185 @@
+{
+  "stand": "2026-12-21",
+  "fragen": [
+    {
+      "text": "Nenne einen Begriff aus der Technik-Szene von Minecraft (Redstone-Bauten, Farmen, Tricks).",
+      "quellen": [
+        "https://de.minecraft.wiki/w/Technik",
+        "https://de.minecraft.wiki/w/Schaltkreise",
+        "https://de.minecraft.wiki/w/Technik:Logikgatter_(Redstone)",
+        "https://de.minecraft.wiki/w/Technik:Speicherzelle_(Redstone)",
+        "https://de.minecraft.wiki/w/Technik:Impulsgeber_(Redstone)",
+        "https://de.minecraft.wiki/w/Technik:Kolben-Verl%C3%A4ngerung_(Redstone)",
+        "https://de.minecraft.wiki/w/Technik:T%C3%BCr-_und_Toranlage_(Redstone)",
+        "https://de.minecraft.wiki/w/Technik:Aufzug_(Redstone)",
+        "https://de.minecraft.wiki/w/Technik:Drop-Aufzug_(Redstone)",
+        "https://de.minecraft.wiki/w/Technik:Zufallsgenerator_(Redstone)",
+        "https://de.minecraft.wiki/w/Technik:Kabellose_Signal%C3%BCbertragung_(Redstone)",
+        "https://de.minecraft.wiki/w/Technik:Braumaschine_(Redstone)",
+        "https://de.minecraft.wiki/w/Technik:Lagermaschine_(Redstone)",
+        "https://de.minecraft.wiki/w/Technik:Ofenmaschine_(Redstone)",
+        "https://de.minecraft.wiki/w/Technik:Sortiermaschine_(Redstone)",
+        "https://de.minecraft.wiki/w/Technik:Schleimfahrzeug_(Redstone)",
+        "https://de.minecraft.wiki/w/Technik:M%C3%BClleimer_(Redstone)",
+        "https://de.minecraft.wiki/w/Technik:Blockupdate-Sensor_(Redstone)",
+        "https://de.minecraft.wiki/w/Technik:Monster-Dropfarm_(Mechanik)",
+        "https://de.minecraft.wiki/w/Redstone-Signal",
+        "https://de.minecraft.wiki/w/Blockupdate",
+        "https://de.minecraft.wiki/w/Chunk",
+        "https://de.minecraft.wiki/w/Tick",
+        "https://de.minecraft.wiki/w/Spawn",
+        "https://de.minecraft.wiki/w/Geysir",
+        "https://minecraft.wiki/w/Redstone_circuits",
+        "https://de.minecraft.wiki/w/Nether",
+        "https://minecraft.wiki/w/Redstone_circuits/Memory",
+        "https://minecraft.wiki/w/Tutorials",
+        "https://minecraft.wiki/w/Tutorials/Mechanisms",
+        "https://minecraft.wiki/w/Tick",
+        "https://minecraft.wiki/w/Chunk",
+        "https://minecraft.wiki/w/Breaking",
+        "https://minecraft.wiki/w/Stasis_chamber",
+        "https://minecraft.wiki/w/Tutorial:Mob_switch",
+        "https://minecraft.wiki/w/Tutorial:Mob_grinder",
+        "https://minecraft.wiki/w/Tutorial:Minecarts",
+        "https://minecraft.wiki/w/Tutorial:Item_transportation",
+        "https://minecraft.wiki/w/Tutorial:Shulker_box_storage",
+        "https://minecraft.wiki/w/Tutorial:Flying_machines",
+        "https://minecraft.wiki/w/Tutorial:Piston_door",
+        "https://minecraft.wiki/w/Tutorial:Glossary",
+        "https://mcdf.wiki.gg/wiki/Java_Edition:Update_suppression",
+        "https://techmcdocs.github.io/pages/Other/Perimeters",
+        "https://techmcdocs.github.io/pages/Other/CarpetMod",
+        "https://techmcdocs.github.io/pages/BugsAndExploits/",
+        "https://dtar-github.github.io/redstone/dictionary",
+        "https://www.4netplayers.com/de/blog/minecraft/wie-man-einen-nether-hub-baut-schneller-reisen-minecraft",
+        "https://www.4netplayers.com/de/blog/minecraft/minecraft-kupfergolem-item-sortierung-ohne-redstone",
+        "https://www.antwort.net/a/tutorial/wie-man-eine-automatische-tuer-in-minecraft-baut-schritt-fuer-schritt-anleitung.html",
+        "https://beebom.com/how-to-make-geyser-in-minecraft/",
+        "https://gamever.io/knowledge-base/how-to-use-redstone-with-shelves-for-hotbar-swapping-in-minecraft-the-copper-age",
+        "https://www.shulkr.com/en/schematics/Zs8FLWtkggDW",
+        "https://www.curseforge.com/minecraft/bukkit-plugins/void-trading",
+        "https://extreme.pcgameshardware.de/threads/minecraft-projekt-chungus-2-minecraft-cpu-mit-1-hz-takt-256-byte-speicher.614038/",
+        "https://www.4netplayers.com/de/blog/minecraft/minecraft-flugmaschinen-transport-farmen-tnt/",
+        "https://www.curseforge.com/minecraft/search?search=schematica&class=mc-mods&sortBy=total+downloads"
+      ],
+      "neu": [
+        {
+          "namen": [
+            "Automatische Tür",
+            "Redstone-Tür",
+            "Automatic Door",
+            "Automatic Double Doors",
+            "Türanlage"
+          ],
+          "stufe": "schwarm",
+          "quelle": "https://www.antwort.net/a/tutorial/wie-man-eine-automatische-tuer-in-minecraft-baut-schritt-fuer-schritt-anleitung.html",
+          "beleg": "Suchtreffer: deutsche Bauanleitung im Titel 'automatische Tür'; heute fälschlich als Autofarm bzw. Redstone-Uhr gewertet."
+        },
+        {
+          "namen": [
+            "Logikgatter",
+            "Logic Gate",
+            "Gatter"
+          ],
+          "stufe": "rar",
+          "quelle": "https://de.minecraft.wiki/w/Technik:Logikgatter_(Redstone)",
+          "beleg": "Eigene Wiki-Seite zu Logikgattern als Redstone-Schaltkreis."
+        },
+        {
+          "namen": [
+            "Redstone-Schaltung",
+            "Schaltung",
+            "Schaltkreis",
+            "Redstone-Schaltkreis",
+            "Redstone Circuit"
+          ],
+          "stufe": "rar",
+          "quelle": "https://de.minecraft.wiki/w/Schaltkreise",
+          "beleg": "Übersichtsseite der Redstone-Schaltkreise."
+        },
+        {
+          "namen": [
+            "Mobcap",
+            "Mob Cap",
+            "Mob-Limit",
+            "Spawn-Limit",
+            "Spawning-Obergrenze"
+          ],
+          "stufe": "rar",
+          "quelle": "https://minecraft.wiki/w/Tutorial:Mob_switch",
+          "beleg": "Mob cap als Obergrenze pro Kategorie; deutsche Seite Spawn nennt 'Spawning-Obergrenze'."
+        },
+        {
+          "namen": [
+            "Chunk",
+            "Chunks",
+            "Chunkgrenze",
+            "Chunk-Grenze",
+            "Chunk Border"
+          ],
+          "stufe": "rar",
+          "quelle": "https://de.minecraft.wiki/w/Chunk",
+          "beleg": "Grundbegriff der Spielmechanik samt Chunkgrenze; 'Chunk Border' wird heute als Chunkloader gewertet."
+        },
+        {
+          "namen": [
+            "Spawn-Chunks"
+          ],
+          "stufe": "rar",
+          "quelle": "https://de.minecraft.wiki/w/Chunk",
+          "beleg": "Beschreibt die Spawn-Chunks (mit 1.21.9 entfernt), in der Technik-Szene weiterhin ein Begriff."
+        },
+        {
+          "namen": [
+            "Tick",
+            "Spieltick",
+            "Gametick",
+            "Game Tick",
+            "Block-Tick"
+          ],
+          "stufe": "rar",
+          "quelle": "https://de.minecraft.wiki/w/Tick",
+          "beleg": "Tick bzw. Spieltick als Grundeinheit des Spiels."
+        },
+        {
+          "namen": [
+            "Redstone-Tick"
+          ],
+          "stufe": "rar",
+          "quelle": "https://de.minecraft.wiki/w/Tick",
+          "beleg": "Eigener Abschnitt Redstone-Ticks; heute fälschlich als Redstone-Uhr gewertet."
+        },
+        {
+          "namen": [
+            "Zufallsgenerator",
+            "Randomizer",
+            "Zufallsschaltung"
+          ],
+          "stufe": "rar",
+          "quelle": "https://de.minecraft.wiki/w/Technik:Zufallsgenerator_(Redstone)",
+          "beleg": "Eigene Seite zum Zufallsgenerator als Redstone-Schaltung."
+        },
+        {
+          "namen": [
+            "Braumaschine",
+            "Auto-Brauer",
+            "Auto Brewer",
+            "Trankbrauanlage"
+          ],
+          "stufe": "rar",
+          "quelle": "https://de.minecraft.wiki/w/Technik:Braumaschine_(Redstone)",
+          "beleg": "Redstone-Maschine, die Tränke automatisch braut; heute als Lag Machine bzw. Autocrafter gewertet."
+        },
+        {
+          "namen": [
+            "Netherhub",
+            "Nether-Hub"
+          ],
+          "stufe": "rar",
+          "quelle": "https://www.4netplayers.com/de/blog/minecraft/wie-man-einen-nether-hub-baut-schneller-reisen-minecraft",
+          "beleg": "Deutscher Artikel 'Wie man einen Nether-Hub baut'."
+        },
+        {
+          "namen": [
+            "Stasis Chamber",
+            "Stasiskammer",
+            "Ender Pearl Stasis Chamber",
+            "Ender Pearl Stasis",
+            "Pearl Stasis",
+            "Enderperlen-Stasis"
+          ],
+          "stufe": "rar",
+          "quelle": "https://minecraft.wiki/w/Stasis_chamber",
+          "beleg": "Weiterleitung 'Stasis chamber'; Transportmethode 'Ender pearl stasis chamber'."
+        },
+        {
+          "namen": [
+            "Tür 2x2",
+            "2x2 Tür",
+            "2x2 Tor",
+            "2x2 Piston Door"
+          ],
+          "stufe": "rar",
+          "quelle": "https://de.minecraft.wiki/w/Technik:T%C3%BCr-_und_Toranlage_(Redstone)",
+          "beleg": "Seite führt das 2x2 Tor mit Kolben; 'Tür 2x2' wird heute als Tür 3x3 gewertet."
+        },
+        {
+          "namen": [
+            "Kupfergolem-Sortierer",
+            "Kupfergolem-Sortiersystem",
+            "Copper Golem Sorter",
+            "Kupfergolem-Lager"
+          ],
+          "stufe": "tief",
+          "quelle": "https://www.4netplayers.com/de/blog/minecraft/minecraft-kupfergolem-item-sortierung-ohne-redstone",
+          "beleg": "Neu seit 1.21.9: Artikel beschreibt das Kupfergolem-Sortiersystem."
+        },
+        {
+          "namen": [
+            "Hotbar-Swapping",
+            "Hotbar-Wechsler"
+          ],
+          "stufe": "tief",
+          "quelle": "https://gamever.io/knowledge-base/how-to-use-redstone-with-shelves-for-hotbar-swapping-in-minecraft-the-copper-age",
+          "beleg": "Suchtreffer: 'hotbar swapping' mit per Redstone versorgten Regalen (neu seit 1.21.9)."
+        },
+        {
+          "namen": [
+            "Geysir-Aufzug",
+            "Geyser Elevator"
+          ],
+          "stufe": "tief",
+          "quelle": "https://beebom.com/how-to-make-geyser-in-minecraft/",
+          "beleg": "Neu seit 26.2: Geysire aus reaktivem Schwefel als Aufzug genutzt; 'Geysir' steht auf de.minecraft.wiki."
+        },
+        {
+          "namen": [
+            "Signalstärke",
+            "Signal Strength"
+          ],
+          "stufe": "tief",
+          "quelle": "https://de.minecraft.wiki/w/Redstone-Signal",
+          "beleg": "Seite definiert die Signalstärke."
+        },
+        {
+          "namen": [
+            "Wireless Redstone",
+            "Kabelloses Redstone",
+            "Kabellose Signalübertragung"
+          ],
+          "stufe": "tief",
+          "quelle": "https://de.minecraft.wiki/w/Technik:Kabellose_Signal%C3%BCbertragung_(Redstone)",
+          "beleg": "Seite zur kabellosen Signalübertragung, englisch 'wireless redstone'."
+        },
+        {
+          "namen": [
+            "Impulsgeber",
+            "Pulse Generator",
+            "Pulsgeber",
+            "Monoflop",
+            "Monostable Circuit"
+          ],
+          "stufe": "tief",
+          "quelle": "https://de.minecraft.wiki/w/Technik:Impulsgeber_(Redstone)",
+          "beleg": "Schaltkreis, der Signallängen umformt; englisch 'monostable circuit / pulse generator'."
+        },
+        {
+          "namen": [
+            "Edge Detector",
+            "Flankendetektor",
+            "Flankenerkennung",
+            "Flanken-Gatter",
+            "Rising Edge Detector"
+          ],
+          "stufe": "tief",
+          "quelle": "https://minecraft.wiki/w/Redstone_circuits",
+          "beleg": "Pulsschaltung 'edge detector'; deutsche Logikgatter-Seite führt das Flanken-Gatter."
+        },
+        {
+          "namen": [
+            "XNOR-Gatter",
+            "XNOR Gate",
+            "XNOR",
+            "Äquivalenz-Gatter",
+            "Exklusiv-Nicht-Oder-Gatter"
+          ],
+          "stufe": "tief",
+          "quelle": "https://de.minecraft.wiki/w/Technik:Logikgatter_(Redstone)",
+          "beleg": "Eigener Abschnitt Exklusiv-Nicht-Oder-Gatter (XNOR); heute fälschlich als XOR gewertet."
+        },
+        {
+          "namen": [
+            "Comparator Update Detector",
+            "CUD",
+            "Blockobjektupdate-Sensor"
+          ],
+          "stufe": "tief",
+          "quelle": "https://de.minecraft.wiki/w/Technik:Blockupdate-Sensor_(Redstone)",
+          "beleg": "Seite nennt CUD als erweiterte Form des BUD; Seite Blockupdate nennt den Blockobjektupdate-Sensor."
+        },
+        {
+          "namen": [
+            "Kolben-Verlängerung",
+            "Piston Extender",
+            "Triple Piston Extender",
+            "Triple-Extender"
+          ],
+          "stufe": "tief",
+          "quelle": "https://de.minecraft.wiki/w/Technik:Kolben-Verl%C3%A4ngerung_(Redstone)",
+          "beleg": "Oberbegriff Kolben-Verlängerung (Piston-Extender), auch Triple-Extender."
+        },
+        {
+          "namen": [
+            "Addierer",
+            "Adder",
+            "Volladdierer",
+            "Halbaddierer",
+            "Half Adder",
+            "Addierwerk"
+          ],
+          "stufe": "tief",
+          "quelle": "https://de.minecraft.wiki/w/Technik",
+          "beleg": "Technik-Liste führt Halbaddierer, Volladdierer und Addierwerk."
+        },
+        {
+          "namen": [
+            "Dekodierer",
+            "Decoder",
+            "Kodierer"
+          ],
+          "stufe": "tief",
+          "quelle": "https://de.minecraft.wiki/w/Technik",
+          "beleg": "Schaltnetz 'Kodierer und Dekodierer' in der Technik-Liste."
+        },
+        {
+          "namen": [
+            "ROM",
+            "Nur-Lese-Speicher"
+          ],
+          "stufe": "tief",
+          "quelle": "https://de.minecraft.wiki/w/Technik",
+          "beleg": "Schaltnetz 'Nur-Lese-Speicher' in der Technik-Liste."
+        },
+        {
+          "namen": [
+            "Calculator",
+            "Taschenrechner",
+            "Redstone-Rechner",
+            "Rechner",
+            "Zahlenrechner"
+          ],
+          "stufe": "tief",
+          "quelle": "https://minecraft.wiki/w/Tutorials",
+          "beleg": "Redstone-Tutorial 'Calculator'; deutsche Technik-Liste führt 'Zahlenrechner'."
+        },
+        {
+          "namen": [
+            "Random Tick",
+            "Zufallstick",
+            "Zufälliger Block-Tick"
+          ],
+          "stufe": "tief",
+          "quelle": "https://minecraft.wiki/w/Tick",
+          "beleg": "Random tick als eigener Tick-Typ; deutsche Seite 'Zufällige Block-Ticks'."
+        },
+        {
+          "namen": [
+            "TPS",
+            "Ticks pro Sekunde"
+          ],
+          "stufe": "tief",
+          "quelle": "https://minecraft.wiki/w/Tick",
+          "beleg": "Seite definiert TPS."
+        },
+        {
+          "namen": [
+            "MSPT"
+          ],
+          "stufe": "tief",
+          "quelle": "https://minecraft.wiki/w/Tick",
+          "beleg": "Seite definiert MSPT (Millisekunden je Tick)."
+        },
+        {
+          "namen": [
+            "Simulation Distance",
+            "Simulationsdistanz"
+          ],
+          "stufe": "tief",
+          "quelle": "https://minecraft.wiki/w/Chunk",
+          "beleg": "Einstellung, die den verarbeiteten Bereich um den Spieler bestimmt."
+        },
+        {
+          "namen": [
+            "Lazy Chunks",
+            "Lazy Chunk"
+          ],
+          "stufe": "tief",
+          "quelle": "https://minecraft.wiki/w/Chunk",
+          "beleg": "Seite nennt Block-Ticking-Chunks 'lazy chunks'."
+        },
+        {
+          "namen": [
+            "Push Limit",
+            "Schiebelimit",
+            "12-Block-Limit"
+          ],
+          "stufe": "tief",
+          "quelle": "https://minecraft.wiki/w/Tutorial:Flying_machines",
+          "beleg": "Nennt das 12-Block-'push limit' der Kolben."
+        },
+        {
+          "namen": [
+            "Mob Switch"
+          ],
+          "stufe": "tief",
+          "quelle": "https://minecraft.wiki/w/Tutorial:Mob_switch",
+          "beleg": "Anlage, die durch Füllen des Mobcaps das Spawnen abschaltet."
+        },
+        {
+          "namen": [
+            "Perimeter"
+          ],
+          "stufe": "tief",
+          "quelle": "https://techmcdocs.github.io/pages/Other/Perimeters",
+          "beleg": "Großflächig ausgeräumtes Gebiet als Großprojekt der Technik-Szene."
+        },
+        {
+          "namen": [
+            "World Eater",
+            "Weltfresser",
+            "Weltenfresser"
+          ],
+          "stufe": "tief",
+          "quelle": "https://techmcdocs.github.io/pages/Other/Perimeters",
+          "beleg": "World Eater als Maschine zum Ausräumen von Perimetern."
+        },
+        {
+          "namen": [
+            "Quarry",
+            "Steinbruch",
+            "Steinbruchmaschine"
+          ],
+          "stufe": "tief",
+          "quelle": "https://www.shulkr.com/en/schematics/Zs8FLWtkggDW",
+          "beleg": "Suchtreffer: 'Quarry Trencher' als Abbaumaschine; deutsche Technik-Liste führt 'Steinbruch-System'."
+        },
+        {
+          "namen": [
+            "Trencher"
+          ],
+          "stufe": "tief",
+          "quelle": "https://www.shulkr.com/en/schematics/Zs8FLWtkggDW",
+          "beleg": "Suchtreffer: Trencher als Maschine, die Gelände in Bahnen abträgt."
+        },
+        {
+          "namen": [
+            "TNT-Bomber"
+          ],
+          "stufe": "tief",
+          "quelle": "https://www.4netplayers.com/de/blog/minecraft/minecraft-flugmaschinen-transport-farmen-tnt/",
+          "beleg": "Technik-Überblick nennt TNT-Bomber."
+        },
+        {
+          "namen": [
+            "Netherdecke",
+            "Netherdach"
+          ],
+          "stufe": "tief",
+          "quelle": "https://de.minecraft.wiki/w/Nether",
+          "beleg": "Deutsche Seite nennt die 'Netherdecke', auf der man in der Java Edition bauen kann."
+        },
+        {
+          "namen": [
+            "Nether-Autobahn",
+            "Eisautobahn",
+            "Eisstraße",
+            "Ice Highway",
+            "Ice Road"
+          ],
+          "stufe": "tief",
+          "quelle": "https://www.4netplayers.com/de/blog/minecraft/wie-man-einen-nether-hub-baut-schneller-reisen-minecraft",
+          "beleg": "Deutscher Artikel nennt 'Nether-Autobahnen' und die Straße aus Eis mit Boot."
+        },
+        {
+          "namen": [
+            "Ender Pearl Cannon",
+            "Pearl Cannon",
+            "Enderperlen-Kanone",
+            "Perlenkanone"
+          ],
+          "stufe": "tief",
+          "quelle": "https://minecraft.wiki/w/Stasis_chamber",
+          "beleg": "Transportmethode 'Ender pearl cannon'."
+        },
+        {
+          "namen": [
+            "Elytra-Launcher",
+            "Elytren-Abschussrampe",
+            "Elytra-Katapult"
+          ],
+          "stufe": "tief",
+          "quelle": "https://de.minecraft.wiki/w/Technik",
+          "beleg": "Verkehrsanlage 'Elytren-Abschussrampe' in der Technik-Liste."
+        },
+        {
+          "namen": [
+            "Lorenaufzug"
+          ],
+          "stufe": "tief",
+          "quelle": "https://de.minecraft.wiki/w/Technik:Aufzug_(Redstone)",
+          "beleg": "Eigene Aufzugsart; heute fälschlich als Kolbenaufzug gewertet."
+        },
+        {
+          "namen": [
+            "Rolltreppe",
+            "Treppen-Aufzug"
+          ],
+          "stufe": "tief",
+          "quelle": "https://de.minecraft.wiki/w/Technik",
+          "beleg": "Verkehrsanlagen 'Rolltreppe' und 'Treppen-Aufzug'."
+        },
+        {
+          "namen": [
+            "Weiche",
+            "Gleisweiche",
+            "Rail Switch"
+          ],
+          "stufe": "tief",
+          "quelle": "https://de.minecraft.wiki/w/Technik",
+          "beleg": "Schienenverkehrsanlage 'Weiche'."
+        },
+        {
+          "namen": [
+            "Lorenbahnhof",
+            "Bahnhof",
+            "Train Station",
+            "Güterbahnhof",
+            "Rangierbahnhof"
+          ],
+          "stufe": "tief",
+          "quelle": "https://de.minecraft.wiki/w/Technik",
+          "beleg": "Mehrere Bahnhofsarten als Schienenanlagen."
+        },
+        {
+          "namen": [
+            "Piston Bolt"
+          ],
+          "stufe": "tief",
+          "quelle": "https://minecraft.wiki/w/Tutorial:Minecarts",
+          "beleg": "Abschnitt 'Piston bolt' (Loren per Kolben antreiben)."
+        },
+        {
+          "namen": [
+            "Water Stream",
+            "Wasserstrom",
+            "Item Stream"
+          ],
+          "stufe": "tief",
+          "quelle": "https://minecraft.wiki/w/Tutorial:Item_transportation",
+          "beleg": "Abschnitt 'Water streams' als Item-Transport."
+        },
+        {
+          "namen": [
+            "Förderband",
+            "Item-Förderband",
+            "Drop-Förderband",
+            "Conveyor Belt"
+          ],
+          "stufe": "tief",
+          "quelle": "https://de.minecraft.wiki/w/Technik",
+          "beleg": "Maschine 'Drop-Förderband'."
+        },
+        {
+          "namen": [
+            "Box Loader",
+            "Shulker Unloader"
+          ],
+          "stufe": "tief",
+          "quelle": "https://minecraft.wiki/w/Tutorial:Shulker_box_storage",
+          "beleg": "Loader und Unloader für Shulkerkisten; 'Shulker Loader' wird als Tippfehler erkannt."
+        },
+        {
+          "namen": [
+            "Mülleimer",
+            "Item-Vernichter",
+            "Müllschlucker",
+            "Trash Can"
+          ],
+          "stufe": "tief",
+          "quelle": "https://de.minecraft.wiki/w/Technik:M%C3%BClleimer_(Redstone)",
+          "beleg": "Vorrichtung, die Gegenstände vernichtet."
+        },
+        {
+          "namen": [
+            "Vending Machine",
+            "Verkaufsautomat",
+            "Tauschmaschine"
+          ],
+          "stufe": "tief",
+          "quelle": "https://minecraft.wiki/w/Tutorials/Mechanisms",
+          "beleg": "Mechanismus 'Vending machine'; 'Vending Machine' wird heute als Flying Machine gewertet."
+        },
+        {
+          "namen": [
+            "Glücksspielmaschine",
+            "Glücksspielautomat",
+            "Slot Machine"
+          ],
+          "stufe": "tief",
+          "quelle": "https://de.minecraft.wiki/w/Technik",
+          "beleg": "Maschine 'Glücksspielmaschine' in der Technik-Liste."
+        },
+        {
+          "namen": [
+            "Rube Goldberg Machine",
+            "Rube-Goldberg-Maschine"
+          ],
+          "stufe": "tief",
+          "quelle": "https://minecraft.wiki/w/Tutorials",
+          "beleg": "Redstone-Tutorial 'Rube Goldberg machine' (Kettenreaktions-Bau)."
+        },
+        {
+          "namen": [
+            "Musikanlage",
+            "Redstone-Musik",
+            "Redstone Music"
+          ],
+          "stufe": "tief",
+          "quelle": "https://de.minecraft.wiki/w/Technik",
+          "beleg": "Anlage 'Musikanlage'; englisches Tutorial 'Redstone music'."
+        },
+        {
+          "namen": [
+            "Doorbell",
+            "Türklingel"
+          ],
+          "stufe": "tief",
+          "quelle": "https://minecraft.wiki/w/Tutorials",
+          "beleg": "Redstone-Tutorial 'Doorbell'."
+        },
+        {
+          "namen": [
+            "Schleusentür",
+            "Schleuse",
+            "Airlock"
+          ],
+          "stufe": "tief",
+          "quelle": "https://de.minecraft.wiki/w/Technik",
+          "beleg": "Anlage 'Schleusentür'; englisches Tutorial 'Airlock'."
+        },
+        {
+          "namen": [
+            "Jeb Door",
+            "Jeb-Tür"
+          ],
+          "stufe": "tief",
+          "quelle": "https://minecraft.wiki/w/Tutorial:Piston_door",
+          "beleg": "Benannter Türentwurf 'Jeb door' (bündige 2x2-Kolbentür)."
+        },
+        {
+          "namen": [
+            "Vault Door",
+            "Tresortür"
+          ],
+          "stufe": "tief",
+          "quelle": "https://minecraft.wiki/w/Tutorial:Piston_door",
+          "beleg": "Türtyp 'Vault door'."
+        },
+        {
+          "namen": [
+            "Trident Killer",
+            "Dreizack-Killer"
+          ],
+          "stufe": "tief",
+          "quelle": "https://minecraft.wiki/w/Tutorial:Mob_grinder",
+          "beleg": "Tötungsmechanik 'Trident killer' (Bedrock)."
+        },
+        {
+          "namen": [
+            "Spear Killer",
+            "Speer-Killer"
+          ],
+          "stufe": "tief",
+          "quelle": "https://minecraft.wiki/w/Tutorial:Mob_grinder",
+          "beleg": "Neuere Tötungsmechanik 'Spear killer' mit Speeren."
+        },
+        {
+          "namen": [
+            "Entity Cramming"
+          ],
+          "stufe": "tief",
+          "quelle": "https://minecraft.wiki/w/Tutorial:Mob_grinder",
+          "beleg": "Tötungsmechanik durch Überfüllung."
+        },
+        {
+          "namen": [
+            "Lava Blade"
+          ],
+          "stufe": "tief",
+          "quelle": "https://minecraft.wiki/w/Tutorial:Mob_grinder",
+          "beleg": "Variante 'lava blade' beim Grinder."
+        },
+        {
+          "namen": [
+            "Instant Mining",
+            "Instamine",
+            "Instant Breaking"
+          ],
+          "stufe": "tief",
+          "quelle": "https://minecraft.wiki/w/Breaking",
+          "beleg": "Abschnitt 'Instant breaking' mit Verweis auf 'Instant mining'."
+        },
+        {
+          "namen": [
+            "Void Trading"
+          ],
+          "stufe": "tief",
+          "quelle": "https://www.curseforge.com/minecraft/bukkit-plugins/void-trading",
+          "beleg": "Suchtreffer: Trick, durch Entladen des Villager-Chunks unbegrenzt zu handeln."
+        },
+        {
+          "namen": [
+            "Item Shadowing",
+            "Shadow Item"
+          ],
+          "stufe": "tief",
+          "quelle": "https://mcdf.wiki.gg/wiki/Java_Edition:Update_suppression",
+          "beleg": "Seite definiert 'item shadowing (shadow item)'."
+        },
+        {
+          "namen": [
+            "Instant Repeater"
+          ],
+          "stufe": "tief",
+          "quelle": "https://minecraft.wiki/w/Tutorials",
+          "beleg": "Redstone-Tutorial 'Instant repeaters'."
+        },
+        {
+          "namen": [
+            "Instant Wire"
+          ],
+          "stufe": "tief",
+          "quelle": "https://minecraft.wiki/w/Tutorials",
+          "beleg": "Tutorial 'Instant wire' (unter veralteten Vorrichtungen)."
+        },
+        {
+          "namen": [
+            "Litematica"
+          ],
+          "stufe": "tief",
+          "quelle": "https://www.curseforge.com/minecraft/search?search=schematica&class=mc-mods&sortBy=total+downloads",
+          "beleg": "CurseForge-Liste: Litematica als Schematic-Mod."
+        },
+        {
+          "namen": [
+            "Schematic",
+            "Schematics"
+          ],
+          "stufe": "tief",
+          "quelle": "https://www.shulkr.com/en/schematics/Zs8FLWtkggDW",
+          "beleg": "Seite zu einem Minecraft-Schematic."
+        },
+        {
+          "namen": [
+            "Carpet Mod"
+          ],
+          "stufe": "tief",
+          "quelle": "https://techmcdocs.github.io/pages/Other/CarpetMod",
+          "beleg": "Werkzeug der Technik-Szene zum Testen von Farmen."
+        },
+        {
+          "namen": [
+            "IMPLY-Gatter",
+            "IMPLY Gate",
+            "Implikation",
+            "Wenn-Dann-Gatter"
+          ],
+          "stufe": "krill",
+          "quelle": "https://de.minecraft.wiki/w/Technik:Logikgatter_(Redstone)",
+          "beleg": "Eigener Abschnitt Wenn-Dann-Gatter (Implikation)."
+        },
+        {
+          "namen": [
+            "Hipster Door",
+            "Hipster-Tür"
+          ],
+          "stufe": "krill",
+          "quelle": "https://dtar-github.github.io/redstone/dictionary",
+          "beleg": "Redstone-Wörterbuch: Tür mit der ganzen Technik unter dem Boden."
+        },
+        {
+          "namen": [
+            "Headless Piston",
+            "Headless Pistons",
+            "Kopfloser Kolben"
+          ],
+          "stufe": "krill",
+          "quelle": "https://minecraft.wiki/w/Tutorials",
+          "beleg": "Fortgeschrittenen-Tutorial 'Headless pistons'."
+        },
+        {
+          "namen": [
+            "Light Suppression"
+          ],
+          "stufe": "krill",
+          "quelle": "https://techmcdocs.github.io/pages/BugsAndExploits/",
+          "beleg": "Unterseite 'Light suppression' im Technical-Minecraft-Wiki."
+        },
+        {
+          "namen": [
+            "Update Skipping"
+          ],
+          "stufe": "krill",
+          "quelle": "https://minecraft.wiki/w/Tutorial:Glossary",
+          "beleg": "Glossar: Überspringen von Blockupdates ab einer langen Kette."
+        }
+      ],
+      "aliase": [
+        {
+          "zu": "Mob-Grinder",
+          "namen": [
+            "Mobfarm",
+            "Monsterfarm",
+            "Monster-Dropfarm"
+          ]
+        },
+        {
+          "zu": "Mobfalle",
+          "namen": [
+            "Monsterfalle"
+          ]
+        },
+        {
+          "zu": "Item-Sorter",
+          "namen": [
+            "Sortiermaschine",
+            "Sortiersystem",
+            "Sortierer",
+            "Trichter-Sortierer"
+          ]
+        },
+        {
+          "zu": "Item-Filter",
+          "namen": [
+            "Trichterfilter",
+            "Filtertrichter"
+          ]
+        },
+        {
+          "zu": "Flying Machine",
+          "namen": [
+            "Schleimfahrzeug",
+            "Schleimflugmaschine",
+            "Schleimantrieb"
+          ]
+        },
+        {
+          "zu": "Piston-Tür",
+          "namen": [
+            "Kolbentür"
+          ]
+        },
+        {
+          "zu": "Tür 3x3",
+          "namen": [
+            "3x3 Tor",
+            "3x3 Tür"
+          ]
+        },
+        {
+          "zu": "Zero-Tick",
+          "namen": [
+            "0-Tick",
+            "Nulltick",
+            "Zero-Ticking",
+            "Nulltick-Generator"
+          ]
+        },
+        {
+          "zu": "Redstone-Uhr",
+          "namen": [
+            "Redstone-Timer"
+          ]
+        },
+        {
+          "zu": "Hopper-Clock",
+          "namen": [
+            "Trichter-Taktgeber",
+            "Etho Clock",
+            "Etho Hopper Clock",
+            "Hopper-Timer"
+          ]
+        },
+        {
+          "zu": "Komparator-Uhr",
+          "namen": [
+            "Komparator-Taktgeber"
+          ]
+        },
+        {
+          "zu": "Duper",
+          "namen": [
+            "Duplikation",
+            "Duplication",
+            "Dupe-Glitch"
+          ]
+        },
+        {
+          "zu": "Sandduper",
+          "namen": [
+            "Gravity Block Duper"
+          ]
+        },
+        {
+          "zu": "Auto-Smelter",
+          "namen": [
+            "Ofenmaschine",
+            "Super Smelter",
+            "Superschmelzer",
+            "Ofenanlage"
+          ]
+        },
+        {
+          "zu": "Aufzug",
+          "namen": [
+            "Paternoster",
+            "Kabinenaufzug"
+          ]
+        },
+        {
+          "zu": "Item-Aufzug",
+          "namen": [
+            "Drop-Aufzug",
+            "Dropper Elevator"
+          ]
+        },
+        {
+          "zu": "Wasseraufzug",
+          "namen": [
+            "Bubble Elevator",
+            "Blasensäulen-Aufzug",
+            "Blasenaufzug"
+          ]
+        },
+        {
+          "zu": "Geheimtür",
+          "namen": [
+            "Flush Door"
+          ]
+        },
+        {
+          "zu": "Redstone-Computer",
+          "namen": [
+            "CPU",
+            "Redstone-CPU",
+            "Prozessor"
+          ]
+        },
+        {
+          "zu": "RAM",
+          "namen": [
+            "Speicherzelle",
+            "Memory Cell"
+          ]
+        },
+        {
+          "zu": "Flip-Flop",
+          "namen": [
+            "D-Flip-Flop",
+            "JK-Flip-Flop"
+          ]
+        },
+        {
+          "zu": "RS-Latch",
+          "namen": [
+            "SR-Latch",
+            "NOR-Latch"
+          ]
+        },
+        {
+          "zu": "Pulsverlängerer",
+          "namen": [
+            "Impulsverlängerer",
+            "Impulsverlängerung"
+          ]
+        },
+        {
+          "zu": "Pulsbegrenzer",
+          "namen": [
+            "Impulsverkürzer",
+            "Impulsverkürzung",
+            "Pulse Shortener"
+          ]
+        },
+        {
+          "zu": "Binärzähler",
+          "namen": [
+            "Zähler",
+            "Counter",
+            "Redstone-Zähler"
+          ]
+        },
+        {
+          "zu": "NICHT-Gatter",
+          "namen": [
+            "Inverter"
+          ]
+        },
+        {
+          "zu": "NAND-Gatter",
+          "namen": [
+            "Nicht-Und-Gatter"
+          ]
+        },
+        {
+          "zu": "NOR-Gatter",
+          "namen": [
+            "Nicht-Oder-Gatter"
+          ]
+        },
+        {
+          "zu": "XOR-Gatter",
+          "namen": [
+            "Exklusiv-Oder-Gatter"
+          ]
+        },
+        {
+          "zu": "Falle",
+          "namen": [
+            "Pfeilfalle",
+            "Lavafalle",
+            "Fallgrube"
+          ]
+        },
+        {
+          "zu": "Handelshalle",
+          "namen": [
+            "Villager Trading Hall",
+            "Villager-Halle",
+            "Villager-Handelshalle"
+          ]
+        },
+        {
+          "zu": "Lagersystem",
+          "namen": [
+            "Lagermaschine",
+            "Lageranlage",
+            "Silo",
+            "Storage Silo"
+          ]
+        },
+        {
+          "zu": "Schienensystem",
+          "namen": [
+            "Lorensystem"
+          ]
+        },
+        {
+          "zu": "Slime-Chunk",
+          "namen": [
+            "Schleim-Chunk"
+          ]
+        },
+        {
+          "zu": "Spieler-Detektor",
+          "namen": [
+            "Bewegungsmelder",
+            "Bewegungssensor"
+          ]
+        },
+        {
+          "zu": "Bedrock-Breaker",
+          "namen": [
+            "Breaking Bedrock",
+            "Bedrock abbauen"
+          ]
+        }
+      ],
+      "bedenken": [
+        "Die Eingabe 'Redstone' allein wird per Tippfehlerkorrektur als Redstone-Uhr gewertet.",
+        "'Pulse Divider' wird als Pulsbegrenzer gewertet, ist aber eine andere Schaltung.",
+        "'D-Latch' wird als RS-Latch gewertet, laut Wiki ist das ein eigener Speichertyp.",
+        "Die Spawn-Chunks wurden laut de.minecraft.wiki mit 1.21.9 entfernt; der neue Eintrag ist nur noch ein historischer Begriff."
+      ],
+      "gestrichen": [
+        {
+          "was": "Blockupdate",
+          "grund": "Wird heute als BUD derselben Stufe anerkannt; ein eigener Eintrag würde diese Ergänzung stillschweigend umlenken."
+        },
+        {
+          "was": "Redstone",
+          "grund": "Steht schon im Fragetext und ist ein Material, keine Technik."
+        },
+        {
+          "was": "Eisenfarm, Raidfarm, XP-Farm, Baumfarm und andere Farmtypen",
+          "grund": "Gehören zur eigenen Farm-Frage."
+        },
+        {
+          "was": "Lag",
+          "grund": "Allgemeiner Spiel- und Netzbegriff, kein Technik-Szene-Begriff."
+        },
+        {
+          "was": "Glitch, Exploit, Bug",
+          "grund": "Zu allgemein."
+        },
+        {
+          "was": "MLG, Clutch, Speedbridging",
+          "grund": "Bewegungstricks, nicht Technik-Szene."
+        },
+        {
+          "was": "Lavacast",
+          "grund": "Griefing-Trick, keine Technik-Szene."
+        },
+        {
+          "was": "Teleporter",
+          "grund": "Mehrdeutig; die Wiki-Liste nennt nur ein nicht beschriebenes System."
+        },
+        {
+          "was": "Sculk-Sensor, Beobachter, Repeater",
+          "grund": "Einzelne Blöcke."
+        },
+        {
+          "was": "Leafstone, Soundstone, Wallstone, Skydoor, Piston Feed Tape",
+          "grund": "Nur in einem privaten Redstone-Wörterbuch belegt, sehr speziell."
+        },
+        {
+          "was": "Redcoder, Block Event Delay, Update Order, Rail Budding, Hopper Hashing",
+          "grund": "Zu speziell für ein Ratespiel."
+        },
+        {
+          "was": "Soft Inversion, Block Dropping",
+          "grund": "Sehr speziell; Definition nicht ausreichend geprüft."
+        },
+        {
+          "was": "Subtrahierwerk, Multiplizierwerk, Dividierwerk, Analog-Digital-Wandler",
+          "grund": "Reine Wiki-Systematik, die kaum jemand tippt."
+        },
+        {
+          "was": "Teppich-Duper, String-Duper",
+          "grund": "Werden schon als Duper erkannt."
+        },
+        {
+          "was": "Bankautomat, Kartenleser, Zollstelle, Labyrinth-Generator, Sprungfeld",
+          "grund": "Nur als Titel in der Technik-Liste, kaum Szene-Begriffe."
+        },
+        {
+          "was": "Chungus 2 und andere Einzelbauten",
+          "grund": "Eigenname eines Baus, kein Technik-Begriff."
+        },
+        {
+          "was": "Multi-Item-Sorter (MIS)",
+          "grund": "Keine Quelle gefunden."
+        },
+        {
+          "was": "QC",
+          "grund": "Zwei-Buchstaben-Kürzel."
+        },
+        {
+          "was": "Repeater-Clock, Torch Clock, Piston Clock als eigene Antworten",
+          "grund": "Zählen schon als Redstone-Uhr; eigene Einträge ließen die Blocknamen Repeater oder Fackel als Antwort durchrutschen."
+        },
+        {
+          "was": "Despawnen",
+          "grund": "Die Eingabe 'Spawn' oder 'Spawnen' wäre per Tippfehlerkorrektur durchgegangen."
+        },
+        {
+          "was": "Wither Cage",
+          "grund": "Die bloße Eingabe 'Wither' wäre als Anfang ergänzt worden."
+        },
+        {
+          "was": "Hopper Line / Trichterkette",
+          "grund": "Keine deutsche Quelle; der englische Name hätte die bisherige Ergänzung 'Hopper' zu Hopper-Clock aufgehoben."
+        },
+        {
+          "was": "Nether Roof (Schreibweise)",
+          "grund": "Die bloße Eingabe 'Nether' wäre per Tippfehlerkorrektur durchgegangen; Netherdecke ist drin."
+        },
+        {
+          "was": "Slimestone (Schreibweise)",
+          "grund": "'Slimes' wäre als Flying Machine ergänzt worden."
+        }
+      ],
+      "notiz": "Stasis Chamber und World Eater ohne deutsche Quelle, daher englischer Anzeigename. Einige Schreibweisen (Full Adder, Encoder, Cramming, Droppervator u. a.) fehlen absichtlich, weil sie in der Autokorrektur fremde Wörter eingefangen hätten. Leichte Restunschärfe: 'Kupfergolem', 'Dreizack', 'Trident', 'Geysir' und 'Carpet' werden als Anfang zum jeweiligen Technik-Eintrag ergänzt."
+    }
+  ]
+}

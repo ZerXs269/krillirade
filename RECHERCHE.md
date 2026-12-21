@@ -1,6 +1,6 @@
 # Recherche: Antwortlisten gegen Quellen prüfen
 
-**Stand:** 19.12.2026 · **Status:** erste Runde eingepflegt (42 Fragen), der größere Teil steht noch aus
+**Stand:** 21.12.2026 · **Status:** zwei Runden eingepflegt (55 Fragen); Spielinhalt der Krillmirade und die offenen Listen der Krilliarde stehen noch aus
 
 ## Worum es geht
 
@@ -92,10 +92,73 @@ Dabei aufgefallen und behoben:
 Bewusst so gelassen: Wortanfänge, die jetzt wirklich mehrdeutig sind („Goldener“, „Weiße“, „Netheritener“, „Geschnittener“).
 Dort fragt das Spiel nach oder erkennt nichts, statt zu raten.
 
+## Erledigt: Runde 2 (Dezember 2026)
+
+Community, Szene und Technik der Krillmirade, 13 Fragen: **1.332 neue Antworten und 359 neue Schreibweisen** zu schon
+vorhandenen. Die Krillmirade wächst von 4.513 auf 5.845 Antworten, die Krilliarde ist unverändert. Die Dateien liegen
+ebenfalls in [`recherche/2026-12/`](recherche/2026-12/).
+
+| Datei | Antworten vorher → nachher | Inhalt |
+|---|---|---|
+| `minecraft-server.json` | 36 → 93 | Server und Netzwerke |
+| `minecraft-youtuber.json` | 67 → 166 | YouTuber und Streamer |
+| `minecraft-minigames.json` | 72 → 171 | Server-Minigames |
+| `minecraft-community-sprache.json` | 79 → 223 | Community-Begriffe |
+| `minecraft-memes.json` | 27 → 63 | Memes, Legenden, Community-Songs |
+| `minecraft-personen.json` | 27 → 74 | Personen hinter Minecraft |
+| `minecraft-speedrunning.json` | 54 → 203 | Speedrunning |
+| `minecraft-shader.json` | 25 → 64 | Shaderpacks |
+| `minecraft-texturenpakete.json` | 32 → 78 | Texturenpakete |
+| `minecraft-plattformen.json` | 33 → 35 | Plattformen |
+| `minecraft-server-software.json` | 64 → 357 | Server-Software und Plugins |
+| `minecraft-technik-szene.json` | 66 → 143 | Technik-Szene |
+| `minecraft-mods.json` | 104 → 348 | Mods |
+| `nachpruefung-runde2.json` | – | 18 Schreibweisen, die erst die Nachprüfung aufgedeckt hat |
+
+### Wie in Runde 2 gearbeitet wurde
+
+* Regeln wie in Runde 1: nur ergänzt, Stufe nach Bekanntheit bei deutschsprachigen Spielern. Von den neuen Antworten liegen 1.151 in der Tiefsee, 122 in der Rarität, 46 bei Krill und 13 im Schwarm.
+* **Belege:** Ein Ausschnitt aus der Suchmaschine reicht nicht. 75 Antworten standen zunächst nur darauf; ihre Seiten wurden
+  nachträglich geöffnet. Fünf weitere Quellen hatten den Abruf abgewiesen und wurden genauso nachgeprüft. Wo sich keine tragfähige Seite fand,
+  ist die Antwort gestrichen (Kohi, Choke, Thin BT, 2 Week Minecraft Phase, Giant Alex, Origins SMP). Schwach belegt bleiben
+  „Minecraft Loot Drop“ (nur ein Videotitel) und „Like an Enderman“ (eine Nutzer-Playlist).
+* **Seiten, die automatische Abrufe verweigern** (knowyourmeme.com, Fandom, speedrun.com, tvtropes.org, fanlore.org,
+  texture-packs.com, sportskeeda.com u. a.), wurden nicht umgangen. Ein erster, abgebrochener Lauf hatte das mit dem
+  eingebauten Browser getan; dieses Material ist verworfen.
+* Bei Server-Software stammen die meisten Namen aus den öffentlichen Schnittstellen von Spiget, Modrinth und Hangar
+  (Rangliste nach Downloads). Die Stufen dort sind geschätzt: Deutsche Zahlen dazu gibt es nicht.
+* 222 Vorschläge sind herausgefallen, jeweils mit Grund im Feld `gestrichen`.
+
+* **Stichprobe danach:** 16 zufällig gezogene neue Antworten wurden unabhängig gegen ihre Quelle gehalten. 12 standen klar
+  auf der Seite, „Enchanten“ nicht (die Quelle ist eine englische Wortliste), „Wichtiger Pack“ heißt dort „Wichtiger 5K [64x]“,
+  zwei Seiten („Uppercut“, „SethBling“) waren zu lang, um sie ganz zu lesen. Wer die Belege härten will, fängt bei den
+  Community-Begriffen an.
+
+* **Ein alter Fehler ist behoben:** „Kingbdogz“ stand bei Nir Vaknin und zählt jetzt als Brandon Pearce (gleiche Stufe, gleiche Punkte).
+
+### Nachprüfung in Runde 2
+
+1. **Alle 2.632 neuen Schreibweisen:** 122 davon zählten vorher als andere Antwort, keine davon exakt oder per
+   Ergänzung – nur per Tippfehler oder Einzelwort.
+2. **Rund 28.000 Tippfehler der alten Antworten:** 273 landen jetzt anders: 146 waren vorher unbekannt und werden jetzt erkannt, 57 sind
+   nicht mehr eindeutig, 70 gehen an eine andere Antwort.
+
+Daraus folgte:
+
+* **Zurückgenommen, weil sie ein Allerweltswort oder eine alte Ergänzung an sich zogen:** „Minceraft“ und „In Minecraft“
+  (das bloße „Minecraft“), „Movecraft“, „EmpireCraft“, „PlugMan“ (das bloße „Plugin“), „Red Steve“ („Redstone“), „4rena“
+  („Arena“), dazu die Schreibweisen „Minecraft Guy“, „MineZ“, „MinecraftChick“, „Minecraft Forge“, „Serverteam“.
+* **Als Schreibweise festgehalten, damit sie weiter gleich zählen:** „Creeper“, „Survival“, „Capture“, „Inventory“,
+  „Just Enough“, „Not Enough“, „Industrial“, „Lucky“, „Glitch“, „RS NOR“, „Oculus“, „Discord“. Neu dazu, weil sie sonst
+  falsch gezählt hätten: „Construct“, „Agriculture“, „XOR“, „Quasi“.
+* **Bewusst so gelassen:** abgebrochene Wörter („build ba“, „xaeros w“, „chunkl“, „craftb“) und jetzt wirklich
+  mehrdeutige Anfänge („Speed“, „Battle“, „Dragon“, „Automatische“, „Block“).
+
 ## Offen: Bedenken zu bestehenden Einträgen
 
 Die Recherche hat Einträge gefunden, die falsch oder schief wirken. Sie stehen noch drin, weil Streichen und Umstufen
-vergangene Spieltage verändert und deshalb eine eigene Entscheidung ist. Alle 56 Hinweise stehen im Feld `bedenken` der Dateien.
+vergangene Spieltage verändert und deshalb eine eigene Entscheidung ist. Alle Hinweise stehen im Feld `bedenken` der Dateien
+(56 aus Runde 1, 36 aus Runde 2).
 Die wichtigsten:
 
 | Frage | Eintrag | Bedenken |
@@ -109,44 +172,32 @@ Die wichtigsten:
 | Client oder Launcher | PojavLauncher | eingestellt (Nachfolger Amethyst), Stufe wirkt zu hoch |
 | Brauzutat, Wurf-Item | Eiskugel | heißt im Spiel „Eisball“ (als Schreibweise ergänzt, Anzeigename noch der alte) |
 | Gesteinsblock | Gemeißelter Seelenfels | heißt im Spiel „Gemeißelter Seelenschiefer“ (als Schreibweise ergänzt) |
+| Community-Sprache | Dirt-Haus, Noob-Hütte | dasselbe, zählt als zwei Antworten |
+| Server-Software | HolographicDisplays / DecentHolograms | zwei eigenständige Plugins in einem Eintrag |
+| YouTuber | Bastighg | steht in der Tiefsee, ist laut Streamscharts aber sehr bekannt |
+| Technik-Szene | Spawn-Chunks | mit 1.21.9 entfernt, nur noch historisch |
 
 Dazu Eingaben, die per Autokorrektur zählen, obwohl sie falsch sind, und die sich nicht durch Ergänzen beheben lassen:
 „Avengers: Secret Wars“ und „Frozen 3“ (noch nicht erschienen), „Indiana Jones 5“ bei Spielberg (Regie: James Mangold),
 „Tintenfisch“ beim Angeln (wird zu Tropenfisch), „Netherrack“ in der Netherfestung (wird zu Netherziegel),
 „Kuchen“ beim Füttern (wird zu Knochen), „Lohenrute“ beim Brauen (wird zu Böenrute).
-Dafür bräuchte das Spiel eine Sperrliste je Frage („das ist bewusst keine Antwort“) – die gibt es noch nicht.
+Aus Runde 2 dazu: „RLCraft“ (wird zu Railcraft), „Minecraft“ bei den Mods (Vivecraft), „Crazy Craft“ (JurassiCraft),
+„Wither“ (Witchery), „Technic“ (Tectonic), „Skyblock“ (Skyblocker), „Nintendo DS“ und „Nintendo“ (3DS), „Apple“ (Apple TV),
+„Iris Shaders“ (Bliss Shaders), „GLSL Shaders“ (BSL Shaders), „Default“ (Default 3D), „Redstone“ bei der Technik
+(Redstone-Uhr), „D-Latch“ (RS-Latch).
+
+Dafür bräuchte das Spiel eine Sperrliste je Frage („das ist bewusst keine Antwort“) – die gibt es noch nicht. Zwei kleine
+Regeln im Spielkern würden viel davon abfangen: Wörter aus dem Fragetext nie per Tippfehler oder Ergänzung werten, und ein
+angehängtes „Mod“ vor dem Vergleich abschneiden („Ender IO Mod“ wird heute oft nicht erkannt).
 
 ## Offen: noch nicht recherchiert
 
-Die Reihenfolge nach Dringlichkeit. Zahlen in Klammern: Antworten heute.
+Die Reihenfolge nach Dringlichkeit.
 
-**1. Krillmirade, Community und Szene** – hier ist die Lücke am größten, und die erste Runde hat diesen Block nicht geschafft:
-
-| Frage | Antworten |
-|---|---|
-| Nenne einen bekannten Minecraft-Server oder ein Servernetzwerk. | 36 |
-| Nenne einen bekannten Minecraft-YouTuber oder -Streamer. | 67 |
-| Nenne ein Server-Minigame. | 72 |
-| Nenne einen Begriff aus der Minecraft-Community-Sprache. | 79 |
-| Nenne ein Minecraft-Meme, eine Legende der Community oder einen Community-Song. | 27 |
-| Nenne eine Person, die an Minecraft mitgewirkt hat. | 27 |
-| Nenne einen Begriff aus dem Minecraft-Speedrunning. | 54 |
-
-**2. Krillmirade, Technik rund ums Spiel:**
-
-| Frage | Antworten |
-|---|---|
-| Nenne einen bekannten Shader (Shaderpack) für Minecraft. | 25 |
-| Nenne ein Texturenpaket (Resource Pack) für Minecraft. | 32 |
-| Nenne eine Plattform, auf der man Minecraft spielen kann. | 33 |
-| Nenne eine Server-Software oder ein Server-Plugin für Minecraft. | 64 |
-| Nenne einen Begriff aus der Technik-Szene von Minecraft. | 66 |
-| Nenne eine bekannte Minecraft-Mod. | 104 |
-
-**3. Krillmirade, Spielinhalt:** Mobs, Biome, Strukturen, Verzauberungen, Tränke, Fortschritte und die übrigen Item-Fragen
+**1. Krillmirade, Spielinhalt:** Mobs, Biome, Strukturen, Verzauberungen, Tränke, Fortschritte und die übrigen Item-Fragen
 gegen das Wiki abgleichen (deutsche und englische Namen, Spielstand 26.4).
 
-**4. Krilliarde, offene Listen:** alles, was von Popkultur, Marken, Games, Musik und Personen lebt. Noch nicht angefasst sind
+**2. Krilliarde, offene Listen:** alles, was von Popkultur, Marken, Games, Musik und Personen lebt. Noch nicht angefasst sind
 unter anderem die deutsche Szene jenseits von YouTube (Rapper, Bands, Fernsehen, Memes, Jugendwörter), weitere Spiele
 (Pokémon, Mario Kart, Fortnite …), Serien und Streaming, K-Pop, ESC, Formel 1, Bundesliga, Politik.
 Geschlossene Listen (Bundesländer, Länder mit „L“) sind unkritisch.
@@ -168,7 +219,8 @@ Dazu kommt, was Spieler selbst melden: Im Logbuch unter **Vermisste Antworten** 
    `node tools/ergaenze.js recherche/<Ordner>/*.json`, danach mit `--schreibe`.
 6. Prüfen: `node tools/pruefe-fragen.js` (0 FEHLER) und `node tools/test.js` (43 Tests).
 7. Gegenproben: ähnlich klingende alte Antworten mit `--teste` ausprobieren, vor allem dort, wo alle Antworten gleich enden
-   („…farm“, „… Client“, „… 2“).
+   („…farm“, „… Client“, „… 2“). Außerdem die Wörter aus dem Fragetext („Minecraft“, „Server“, „Plugin“) eingeben:
+   Neue Antworten ziehen sie leicht an sich.
 
 ### Stolpersteine
 
@@ -179,10 +231,12 @@ Dazu kommt, was Spieler selbst melden: Im Logbuch unter **Vermisste Antworten** 
   Bindestrichen, Leerzeichen oder einem Artikel davor unterscheiden – das gleicht das Spiel selbst aus.
 * **Kurze Schreibweisen** (zwei, drei Buchstaben) und bloße Vornamen ziehen Fehleingaben an. Lieber weglassen.
 * **Das eigene Gedächtnis ist keine Quelle** – genau daran sind die Listen gescheitert. Alles aus den letzten zwei Jahren nachschlagen.
+  Ein Suchtreffer-Ausschnitt ist auch keine: die Seite öffnen.
+* **Verweigert eine Website den Abruf, eine andere Quelle nehmen** – keine Spiegelseiten, Proxys oder der Browser als Umweg.
 
 ## Erledigt, wenn
 
-* die Blöcke 1 und 2 oben mit Quellen abgeglichen sind,
-* die Blöcke 3 und 4 gesichtet und die offenen Listen ergänzt sind,
+* die Blöcke „Community und Szene“ und „Technik rund ums Spiel“ mit Quellen abgeglichen sind (erledigt in Runde 2),
+* die beiden offenen Blöcke gesichtet und die offenen Listen ergänzt sind,
 * über die Bedenken zu bestehenden Einträgen entschieden ist,
 * dieser Zettel den Stand festhält oder gelöscht ist.

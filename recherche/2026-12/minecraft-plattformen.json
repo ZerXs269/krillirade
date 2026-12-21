@@ -1,0 +1,239 @@
+{
+  "stand": "2026-12-21",
+  "fragen": [
+    {
+      "text": "Nenne eine Plattform, auf der man Minecraft spielen kann.",
+      "quellen": [
+        "https://minecraft.wiki/w/Bedrock_Edition",
+        "https://minecraft.wiki/w/Bedrock_Edition?action=raw",
+        "https://minecraft.wiki/w/Java_Edition",
+        "https://minecraft.wiki/w/PlayStation_Vita_Edition",
+        "https://minecraft.wiki/w/New_Nintendo_3DS_Edition",
+        "https://minecraft.wiki/w/Fire_TV_Edition",
+        "https://minecraft.wiki/w/Legacy_Console_Edition",
+        "https://www.engadget.com/2012/09/16/minecraft-pocket-edition-available-on-kindle-fire-via-amazon-app/",
+        "https://minecraft.wiki/w/Virtual_reality",
+        "https://minecraft.wiki/w/Pocket_Edition"
+      ],
+      "neu": [
+        {
+          "namen": [
+            "VR-Brille",
+            "VR",
+            "Virtual Reality",
+            "VR-Headset",
+            "Meta Quest",
+            "Oculus Quest"
+          ],
+          "stufe": "rar",
+          "quelle": "https://minecraft.wiki/w/Virtual_reality",
+          "beleg": "Minecraft unterstützte offiziell mehrere VR-Headsets (Rift, Gear VR, Windows Mixed Reality, PS VR), inzwischen eingestellt"
+        },
+        {
+          "namen": [
+            "Xperia Play",
+            "Sony Xperia Play",
+            "Xperia"
+          ],
+          "stufe": "krill",
+          "quelle": "https://minecraft.wiki/w/Pocket_Edition",
+          "beleg": "Pocket Edition erschien am 16. August 2011 zuerst exklusiv auf dem Xperia Play"
+        }
+      ],
+      "aliase": [
+        {
+          "zu": "PC",
+          "namen": [
+            "Computer",
+            "Laptop",
+            "Notebook",
+            "Rechner",
+            "Desktop",
+            "Desktop-PC",
+            "Gaming-PC",
+            "Win10",
+            "Win11"
+          ]
+        },
+        {
+          "zu": "Mac",
+          "namen": [
+            "MacBook",
+            "iMac",
+            "Macintosh",
+            "Apple Mac",
+            "OS X",
+            "Mac Mini"
+          ]
+        },
+        {
+          "zu": "Linux",
+          "namen": [
+            "Ubuntu",
+            "Debian"
+          ]
+        },
+        {
+          "zu": "Raspberry Pi",
+          "namen": [
+            "Raspi"
+          ]
+        },
+        {
+          "zu": "Wii U",
+          "namen": [
+            "Nintendo Wii U"
+          ]
+        },
+        {
+          "zu": "Xbox Series X",
+          "namen": [
+            "Series X",
+            "Series S"
+          ]
+        },
+        {
+          "zu": "PS4",
+          "namen": [
+            "PS4 Pro"
+          ]
+        },
+        {
+          "zu": "PS5",
+          "namen": [
+            "PS5 Pro"
+          ]
+        },
+        {
+          "zu": "PS Vita",
+          "namen": [
+            "PlayStation TV",
+            "PS TV"
+          ]
+        },
+        {
+          "zu": "iOS",
+          "namen": [
+            "iPod touch",
+            "iPod"
+          ]
+        },
+        {
+          "zu": "Nintendo 3DS",
+          "namen": [
+            "New 3DS",
+            "New 3DS XL",
+            "3DS XL",
+            "2DS XL",
+            "New 2DS XL"
+          ]
+        },
+        {
+          "zu": "Fire OS",
+          "namen": [
+            "Kindle Fire",
+            "Fire HD",
+            "Kindle Fire HD",
+            "Amazon Kindle Fire",
+            "Fire Phone",
+            "Amazon Fire Phone",
+            "Amazon Fire Tablet"
+          ]
+        },
+        {
+          "zu": "Fire TV",
+          "namen": [
+            "Amazon Fire TV"
+          ]
+        },
+        {
+          "zu": "Konsole",
+          "namen": [
+            "Spielekonsole",
+            "Spielkonsole",
+            "Videospielkonsole"
+          ]
+        },
+        {
+          "zu": "Handy",
+          "namen": [
+            "Telefon",
+            "Mobiltelefon",
+            "Mobilgerät"
+          ]
+        },
+        {
+          "zu": "Webbrowser",
+          "namen": [
+            "Internetbrowser"
+          ]
+        }
+      ],
+      "bedenken": [
+        "Autokorrektur: „Nintendo DS“ wird als „Nintendo 3DS“ gewertet, für den DS ist aber keine offizielle Fassung belegt.",
+        "Autokorrektur macht aus Firmennamen seltene Plattformen: „Nintendo“ → Nintendo 3DS, „Apple“ → Apple TV, „Samsung“ → Gear VR, „Amazon“ → Fire OS.",
+        "„Nintendo Wii“ wird heute als Nintendo 3DS gewertet und mit der neuen Schreibweise „Nintendo Wii U“ als Wii U; für die Wii ist keine Fassung belegt.",
+        "Durch „Kindle Fire“ ergänzt das Spiel auch ein bloßes „Kindle“ zu Fire OS."
+      ],
+      "gestrichen": [
+        {
+          "was": "Steam Deck, SteamOS, Steam",
+          "grund": "keine offizielle Unterstützung oder Steam-Fassung gefunden (Suchtreffer); Java läuft dort nur über Linux-Umwege"
+        },
+        {
+          "was": "GeForce NOW",
+          "grund": "nur eine Absichtserklärung von 2023, tatsächliche Verfügbarkeit nicht belegt"
+        },
+        {
+          "was": "Cloud Gaming, xCloud",
+          "grund": "nur ein Drittblog behauptet es, die Xbox-Spielseite nennt keine Cloud; „Xbox Cloud Gaming“ zählt ohnehin als Xbox"
+        },
+        {
+          "was": "HoloLens",
+          "grund": "laut Wiki nur Demos und Entwicklung, keine Veröffentlichung"
+        },
+        {
+          "was": "PS VR2, Apple Vision Pro",
+          "grund": "in keiner Quelle als unterstützt genannt"
+        },
+        {
+          "was": "Wii, PSP, PS2, Nintendo DS",
+          "grund": "keine offizielle Fassung in der Editionsliste"
+        },
+        {
+          "was": "2DS (Ur-Modell)",
+          "grund": "laut Wiki nicht mit der New-3DS-Edition kompatibel; „2DS XL“ als Schreibweise aufgenommen"
+        },
+        {
+          "was": "Fire TV Stick",
+          "grund": "die Seite zur Fire-TV-Edition nennt den Stick nicht"
+        },
+        {
+          "was": "Smart TV, Fernseher, Android TV",
+          "grund": "keine allgemeine Fernseher-Fassung belegt"
+        },
+        {
+          "was": "Internet",
+          "grund": "keine Plattform, würde sonst die Krill-Antwort Webbrowser auslösen"
+        },
+        {
+          "was": "Samsung Galaxy Store",
+          "grund": "Verkaufsladen, keine Plattform"
+        },
+        {
+          "was": "Samsung Galaxy (als Android)",
+          "grund": "würde die heutige Wertung von „Samsung“ als Gear VR aufheben"
+        },
+        {
+          "was": "Handheld",
+          "grund": "zu allgemein"
+        },
+        {
+          "was": "Game Pass",
+          "grund": "Abo-Dienst für Xbox und PC, nicht eindeutig"
+        }
+      ],
+      "notiz": "Ermessensfrage: Wer auch inoffiziell spielbare Geräte zählen will, könnte „Steam Deck“ als Schreibweise von Linux aufnehmen."
+    }
+  ]
+}

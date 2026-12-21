@@ -1,0 +1,2370 @@
+{
+  "stand": "2026-12-21",
+  "fragen": [
+    {
+      "text": "Nenne eine bekannte Minecraft-Mod.",
+      "quellen": [
+        "https://www.curseforge.com/minecraft/search?page=3&pageSize=50&sortBy=total+downloads&class=mc-mods",
+        "https://de.minecraft.wiki/w/Modifikation",
+        "https://earlygame.com/de/guides/gaming/alte-minecraft-projekte-die-wir-immer-noch-lieben",
+        "https://www.curseforge.com/minecraft/search?page=4&pageSize=50&sortBy=total+downloads&class=mc-mods",
+        "https://www.curseforge.com/minecraft/search?search=jurassicraft&class=mc-mods&sortBy=total+downloads",
+        "https://www.curseforge.com/minecraft/modpacks/into-the-woods-classic",
+        "https://www.curseforge.com/minecraft/search?search=computercraft&class=mc-mods&sortBy=total+downloads",
+        "https://www.curseforge.com/minecraft/search?search=treecapitator&class=mc-mods&sortBy=total+downloads",
+        "https://www.curseforge.com/minecraft/search?search=veinminer&class=mc-mods&sortBy=total+downloads",
+        "https://www.curseforge.com/minecraft/search?search=mutant&class=mc-mods&sortBy=total+downloads",
+        "https://www.curseforge.com/minecraft/search?search=tnt&class=mc-mods&sortBy=total+downloads",
+        "https://www.curseforge.com/minecraft/search?search=ars+magica&class=mc-mods&sortBy=total+downloads",
+        "https://www.curseforge.com/minecraft/search?search=divinerpg&class=mc-mods&sortBy=total+downloads",
+        "https://www.curseforge.com/minecraft/search?search=advent+of+ascension&class=mc-mods&sortBy=total+downloads",
+        "https://www.curseforge.com/minecraft/search?search=terrafirmacraft&class=mc-mods&sortBy=total+downloads",
+        "https://www.curseforge.com/minecraft/search?search=tropicraft&class=mc-mods&sortBy=total+downloads",
+        "https://www.curseforge.com/minecraft/search?page=21&pageSize=50&sortBy=total+downloads&class=mc-mods",
+        "https://www.curseforge.com/minecraft/search?page=11&pageSize=50&sortBy=total+downloads&class=mc-mods",
+        "https://www.curseforge.com/minecraft/search?page=5&pageSize=50&sortBy=total+downloads&class=mc-mods",
+        "https://www.hostinger.com/de/tutorials/?p=10404",
+        "https://www.curseforge.com/minecraft/modpacks/nostalgia-craft",
+        "https://www.curseforge.com/minecraft/search?search=ships&class=mc-mods&sortBy=total+downloads",
+        "https://api.modrinth.com/v2/search?query=valkyrien skies&limit=4&facets=[[\"project_type:mod\"]]",
+        "https://api.modrinth.com/v2/search?query=immersive portals&limit=3&facets=[[\"project_type:mod\"]]",
+        "https://zap-hosting.com/de/blog/2024/12/die-besten-minecraft-mods-um-euer-erlebnis-zu-verbessern/",
+        "https://www.curseforge.com/minecraft/search?search=immersive+railroading&class=mc-mods&sortBy=total+downloads",
+        "https://www.curseforge.com/minecraft/search?search=vehicle&class=mc-mods&sortBy=total+downloads",
+        "https://www.curseforge.com/minecraft/search?search=ultimate+car&class=mc-mods&sortBy=total+downloads",
+        "https://www.curseforge.com/minecraft/search?page=17&pageSize=50&sortBy=total+downloads&class=mc-mods",
+        "https://www.curseforge.com/minecraft/search?search=guns&class=mc-mods&sortBy=total+downloads",
+        "https://www.curseforge.com/minecraft/search?search=superb+warfare&class=mc-mods&sortBy=total+downloads",
+        "https://www.curseforge.com/minecraft/search?search=gravity+gun&class=mc-mods&sortBy=total+downloads",
+        "https://www.curseforge.com/minecraft/search?page=22&pageSize=50&sortBy=total+downloads&class=mc-mods",
+        "https://beebom.com/best-minecraft-mods/amp/",
+        "https://stealthygaming.com/best-minecraft-mods-2026/",
+        "https://www.curseforge.com/minecraft/search?search=littletiles&class=mc-mods&sortBy=total+downloads",
+        "https://www.curseforge.com/minecraft/search?page=15&pageSize=50&sortBy=total+downloads&class=mc-mods",
+        "https://www.curseforge.com/minecraft/search?search=player+models&class=mc-mods&sortBy=total+downloads",
+        "https://www.curseforge.com/minecraft/search?search=damage+indicators&class=mc-mods&sortBy=total+downloads",
+        "https://www.curseforge.com/minecraft/search?page=13&pageSize=50&sortBy=total+downloads&class=mc-mods",
+        "https://www.curseforge.com/minecraft/search?page=12&pageSize=50&sortBy=total+downloads&class=mc-mods",
+        "https://www.curseforge.com/minecraft/search?page=7&pageSize=50&sortBy=total+downloads&class=mc-mods",
+        "https://www.curseforge.com/minecraft/search?search=smart+moving&class=mc-mods&sortBy=total+downloads",
+        "https://www.curseforge.com/minecraft/search?page=18&pageSize=50&sortBy=total+downloads&class=mc-mods",
+        "https://www.curseforge.com/minecraft/search?page=20&pageSize=50&sortBy=total+downloads&class=mc-mods",
+        "https://www.curseforge.com/minecraft/search?search=fossils&class=mc-mods&sortBy=total+downloads",
+        "https://www.curseforge.com/minecraft/search?search=lord+of+the+rings&class=mc-mods&sortBy=total+downloads",
+        "https://www.curseforge.com/minecraft/search?search=dragon+block&class=mc-mods&sortBy=total+downloads",
+        "https://www.curseforge.com/minecraft/mc-mods/mine-mine-no-mi",
+        "https://www.curseforge.com/minecraft/search?search=superheroes&class=mc-mods&sortBy=total+downloads",
+        "https://api.modrinth.com/v2/search?query=mine little pony&limit=2&facets=[[\"project_type:mod\"]]",
+        "https://www.curseforge.com/minecraft/search?search=vampirism&class=mc-mods&sortBy=total+downloads",
+        "https://www.curseforge.com/minecraft/search?search=parcool&class=mc-mods&sortBy=total+downloads",
+        "https://www.curseforge.com/minecraft/search?search=cold+sweat&class=mc-mods&sortBy=total+downloads",
+        "https://www.curseforge.com/minecraft/search?search=herobrine&class=mc-mods&sortBy=total+downloads",
+        "https://www.curseforge.com/minecraft/search?search=horror&class=mc-mods&sortBy=total+downloads",
+        "https://www.curseforge.com/minecraft/search?search=dweller&class=mc-mods&sortBy=total+downloads",
+        "https://api.modrinth.com/v2/search?query=the broken script&limit=3&facets=[[\"project_type:mod\"]]",
+        "https://www.curseforge.com/minecraft/search?search=parasites&class=mc-mods&sortBy=total+downloads",
+        "https://www.curseforge.com/minecraft/search?search=gregtech&class=mc-mods&sortBy=total+downloads",
+        "https://www.curseforge.com/minecraft/search?search=powersuits&class=mc-mods&sortBy=total+downloads",
+        "https://www.curseforge.com/minecraft/search?search=minefactory&class=mc-mods&sortBy=total+downloads",
+        "https://www.curseforge.com/minecraft/search?search=logistics+pipes&class=mc-mods&sortBy=total+downloads",
+        "https://www.curseforge.com/minecraft/search?search=car&class=mc-mods&sortBy=total+downloads",
+        "https://www.curseforge.com/minecraft/search?search=big+reactors&class=mc-mods&sortBy=total+downloads",
+        "https://www.curseforge.com/minecraft/search?page=6&pageSize=50&sortBy=total+downloads&class=mc-mods",
+        "https://www.curseforge.com/minecraft/search?page=8&pageSize=50&sortBy=total+downloads&class=mc-mods",
+        "https://www.curseforge.com/minecraft/search?page=19&pageSize=50&sortBy=total+downloads&class=mc-mods",
+        "https://www.curseforge.com/minecraft/search?page=10&pageSize=50&sortBy=total+downloads&class=mc-mods",
+        "https://www.curseforge.com/minecraft/search?page=1&pageSize=50&sortBy=total+downloads&class=mc-mods",
+        "https://blog.curseforge.com/celebrating-300k-minecraft-mods-15-iconic-mods-that-shaped-the-community/",
+        "https://www.techradar.com/gaming/best-minecraft-mods",
+        "https://www.curseforge.com/minecraft/search?search=epic+fight&class=mc-mods&sortBy=total+downloads",
+        "https://blog.curseforge.com/top-25-most-popular-minecraft-mods-on-curseforge/",
+        "https://www.curseforge.com/minecraft/search?page=2&pageSize=50&sortBy=total+downloads&class=mc-mods",
+        "https://api.modrinth.com/v2/search?facets=[[\"project_type:mod\"]]&index=downloads&limit=100",
+        "https://www.hostinger.com/my/tutorials/best-minecraft-mods/",
+        "https://api.modrinth.com/v2/search?query=emotecraft&limit=3&facets=[[\"project_type:mod\"]]",
+        "https://api.modrinth.com/v2/search?query=figura&limit=3&facets=[[\"project_type:mod\"]]",
+        "https://api.modrinth.com/v2/search?query=plasmo voice&limit=3&facets=[[\"project_type:mod\"]]",
+        "https://api.modrinth.com/v2/search?facets=[[\"project_type:mod\"]]&index=downloads&limit=100&offset=100",
+        "https://www.redbull.com/ch-de/minecraft-besten-mods",
+        "https://www.curseforge.com/minecraft/search?search=optifabric&class=mc-mods&sortBy=total+downloads",
+        "https://api.modrinth.com/v2/search?query=nvidium&limit=2&facets=[[\"project_type:mod\"]]",
+        "https://api.modrinth.com/v2/search?query=vulkanmod&limit=2&facets=[[\"project_type:mod\"]]",
+        "https://api.modrinth.com/v2/search?facets=[[\"project_type:mod\"],[\"created_timestamp>1704067200\"],[\"created_timestamp<1735689600\"]]&index=downloads&limit=60",
+        "https://api.modrinth.com/v2/search?query=vivecraft&limit=3&facets=[[\"project_type:mod\"]]",
+        "https://api.modrinth.com/v2/search?query=viafabricplus&limit=3&facets=[[\"project_type:mod\"]]",
+        "https://api.modrinth.com/v2/search?query=do a barrel roll&limit=2&facets=[[\"project_type:mod\"]]",
+        "https://www.curseforge.com/minecraft/search?search=schematica&class=mc-mods&sortBy=total+downloads",
+        "https://github.com/Pokechu22/WorldDownloader",
+        "https://github.com/cabaletta/baritone",
+        "https://www.ouiheberg.com/de/blog/beste-minecraft-mods",
+        "https://api.modrinth.com/v2/search?query=skyhanni&limit=3&facets=[[\"project_type:mod\"]]",
+        "https://api.modrinth.com/v2/search?query=skyblock&limit=8&facets=[[\"project_type:mod\"]]&index=downloads",
+        "https://api.modrinth.com/v2/search?query=notenoughupdates&limit=3&facets=[[\"project_type:mod\"]]",
+        "https://api.modrinth.com/v2/search?query=wynntils&limit=2&facets=[[\"project_type:mod\"]]",
+        "https://api.modrinth.com/v2/search?facets=[[\"project_type:mod\"],[\"created_timestamp>1735689600\"]]&index=downloads&limit=60",
+        "https://www.curseforge.com/minecraft/search?page=9&pageSize=50&sortBy=total+downloads&class=mc-mods",
+        "https://www.curseforge.com/minecraft/search?page=16&pageSize=50&sortBy=total+downloads&class=mc-mods",
+        "https://www.curseforge.com/minecraft/search?search=jujutsu&class=mc-mods&sortBy=total+downloads",
+        "https://www.curseforge.com/minecraft/search?search=demon+slayer&class=mc-mods&sortBy=total+downloads",
+        "https://www.curseforge.com/minecraft/search?search=naruto&class=mc-mods&sortBy=total+downloads",
+        "https://www.curseforge.com/minecraft/search?search=clay+soldiers&class=mc-mods&sortBy=total+downloads",
+        "https://www.curseforge.com/minecraft/search?search=secret+rooms&class=mc-mods&sortBy=total+downloads",
+        "https://www.curseforge.com/minecraft/search?search=dalek&class=mc-mods&sortBy=total+downloads",
+        "https://www.netzwelt.de/download/16237-single-player-commands-spc.html",
+        "https://shadersmods.com/shaders-mod",
+        "https://blog.curseforge.com/mods-that-shaped-minecrafts-modding-today/",
+        "https://www.planetminecraft.com/mod/zans-minimap/"
+      ],
+      "neu": [
+        {
+          "namen": [
+            "Refined Storage"
+          ],
+          "stufe": "rar",
+          "quelle": "https://www.curseforge.com/minecraft/search?page=3&pageSize=50&sortBy=total+downloads&class=mc-mods",
+          "beleg": "CurseForge: 161,2M Downloads; StealthyGaming: Netzwerklager mit Autocrafting"
+        },
+        {
+          "namen": [
+            "Portal Gun",
+            "Portal Gun Mod"
+          ],
+          "stufe": "rar",
+          "quelle": "https://de.minecraft.wiki/w/Modifikation",
+          "beleg": "Deutsches Minecraft-Wiki fuehrt die 'Portal Gun Mod'; CurseForge 44,5M"
+        },
+        {
+          "namen": [
+            "Morph",
+            "Morph Mod",
+            "Morphing Mod"
+          ],
+          "stufe": "rar",
+          "quelle": "https://earlygame.com/de/guides/gaming/alte-minecraft-projekte-die-wir-immer-noch-lieben",
+          "beleg": "earlygame.de: Morph-Mod im YouTuber-Projekt Galaxy; CurseForge 'Morph' 26,1M"
+        },
+        {
+          "namen": [
+            "MrCrayfish's Furniture Mod",
+            "MrCrayfish Furniture",
+            "Furniture Mod",
+            "Möbel Mod",
+            "MrCrayfish",
+            "Crayfish Furniture Mod"
+          ],
+          "stufe": "rar",
+          "quelle": "https://www.curseforge.com/minecraft/search?page=4&pageSize=50&sortBy=total+downloads&class=mc-mods",
+          "beleg": "CurseForge: Legacy-Version 123,2M Downloads, Moebel-Mod"
+        },
+        {
+          "namen": [
+            "JurassiCraft",
+            "Jurassic Craft",
+            "Jurassic Park Mod"
+          ],
+          "stufe": "rar",
+          "quelle": "https://www.curseforge.com/minecraft/search?search=jurassicraft&class=mc-mods&sortBy=total+downloads",
+          "beleg": "CurseForge: JurassiCraft bringt Jurassic Park ins Spiel, 8,1M"
+        },
+        {
+          "namen": [
+            "OreSpawn",
+            "OreSpawn Mod"
+          ],
+          "stufe": "rar",
+          "quelle": "https://www.curseforge.com/minecraft/modpacks/into-the-woods-classic",
+          "beleg": "Modpack-Beschreibung nennt OreSpawn Legacy; Modrinth: Chaos Awakens ist ein Neubau von Orespawn"
+        },
+        {
+          "namen": [
+            "ComputerCraft",
+            "CC: Tweaked"
+          ],
+          "stufe": "rar",
+          "quelle": "https://www.curseforge.com/minecraft/search?search=computercraft&class=mc-mods&sortBy=total+downloads",
+          "beleg": "CurseForge: ComputerCraft (23,7M) und Fork CC: Tweaked (81,3M), programmierbare Computer"
+        },
+        {
+          "namen": [
+            "X-Ray",
+            "XRay Mod",
+            "Advanced XRay"
+          ],
+          "stufe": "rar",
+          "quelle": "https://de.minecraft.wiki/w/Modifikation",
+          "beleg": "Deutsches Minecraft-Wiki fuehrt X-Ray unter den Mods"
+        },
+        {
+          "namen": [
+            "Treecapitator",
+            "Treecapitator Mod"
+          ],
+          "stufe": "rar",
+          "quelle": "https://www.curseforge.com/minecraft/search?search=treecapitator&class=mc-mods&sortBy=total+downloads",
+          "beleg": "CurseForge: Treecapitator faellt ganze Baeume mit einem Block, 5,7M"
+        },
+        {
+          "namen": [
+            "VeinMiner"
+          ],
+          "stufe": "tief",
+          "quelle": "https://www.curseforge.com/minecraft/search?search=veinminer&class=mc-mods&sortBy=total+downloads",
+          "beleg": "CurseForge: VeinMiner 20,3M, baut ganze Erzadern ab"
+        },
+        {
+          "namen": [
+            "Witchery",
+            "Witchery Mod"
+          ],
+          "stufe": "tief",
+          "quelle": "https://www.curseforge.com/minecraft/modpacks/into-the-woods-classic",
+          "beleg": "Modpack-Beschreibung nennt Witchery als legendaere Mod; auch Nostalgia Craft"
+        },
+        {
+          "namen": [
+            "Mutant Creatures",
+            "Mutant Monsters",
+            "Mutant Beasts",
+            "Mutant Mobs"
+          ],
+          "stufe": "tief",
+          "quelle": "https://www.curseforge.com/minecraft/search?search=mutant&class=mc-mods&sortBy=total+downloads",
+          "beleg": "CurseForge: Mutant Monsters 52,5M, Mutant Beasts 18,2M, Mutant Creatures Mod 5,6M"
+        },
+        {
+          "namen": [
+            "Cracker's Wither Storm Mod",
+            "Wither Storm",
+            "Wither Storm Mod",
+            "Cracker's Wither Storm"
+          ],
+          "stufe": "tief",
+          "quelle": "https://www.curseforge.com/minecraft/search?search=mutant&class=mc-mods&sortBy=total+downloads",
+          "beleg": "CurseForge: ueberarbeiteter riesiger Wither, 11,8M"
+        },
+        {
+          "namen": [
+            "Lucky TNT Mod",
+            "Too Much TNT",
+            "Too Much TNT Mod",
+            "Lucky TNT"
+          ],
+          "stufe": "tief",
+          "quelle": "https://www.curseforge.com/minecraft/search?search=tnt&class=mc-mods&sortBy=total+downloads",
+          "beleg": "CurseForge: Lucky TNT Mod (Too Much TNT), ueber 200 TNT-Sorten, 3,1M"
+        },
+        {
+          "namen": [
+            "Ars Magica 2",
+            "Ars Magica"
+          ],
+          "stufe": "tief",
+          "quelle": "https://www.curseforge.com/minecraft/search?search=ars+magica&class=mc-mods&sortBy=total+downloads",
+          "beleg": "CurseForge: Magie-Mod, 4,8M; CurseForge-Blog zaehlt sie zu den 15 praegenden Mods"
+        },
+        {
+          "namen": [
+            "DivineRPG"
+          ],
+          "stufe": "tief",
+          "quelle": "https://www.curseforge.com/minecraft/search?search=divinerpg&class=mc-mods&sortBy=total+downloads",
+          "beleg": "CurseForge: acht Dimensionen, Mobs und Bosse, 3,8M"
+        },
+        {
+          "namen": [
+            "Advent of Ascension",
+            "Nevermine"
+          ],
+          "stufe": "tief",
+          "quelle": "https://www.curseforge.com/minecraft/search?search=advent+of+ascension&class=mc-mods&sortBy=total+downloads",
+          "beleg": "CurseForge: RPG-Mod Advent of Ascension (Nevermine), 7,7M"
+        },
+        {
+          "namen": [
+            "TerraFirmaCraft"
+          ],
+          "stufe": "tief",
+          "quelle": "https://www.curseforge.com/minecraft/search?search=terrafirmacraft&class=mc-mods&sortBy=total+downloads",
+          "beleg": "CurseForge: Total Conversion des Survival-Modus, 5,0M"
+        },
+        {
+          "namen": [
+            "Tropicraft"
+          ],
+          "stufe": "tief",
+          "quelle": "https://www.curseforge.com/minecraft/search?search=tropicraft&class=mc-mods&sortBy=total+downloads",
+          "beleg": "CurseForge: tropische Insel-Mod, 14,3M"
+        },
+        {
+          "namen": [
+            "The Betweenlands"
+          ],
+          "stufe": "tief",
+          "quelle": "https://www.curseforge.com/minecraft/search?page=21&pageSize=50&sortBy=total+downloads&class=mc-mods",
+          "beleg": "CurseForge: The Betweenlands 27,3M; im Modpack Into the Woods als Highlight"
+        },
+        {
+          "namen": [
+            "The Undergarden"
+          ],
+          "stufe": "tief",
+          "quelle": "https://www.curseforge.com/minecraft/search?page=11&pageSize=50&sortBy=total+downloads&class=mc-mods",
+          "beleg": "CurseForge: The Undergarden 54,3M; englische Wikipedia: Dimensions-Mod"
+        },
+        {
+          "namen": [
+            "Deeper and Darker"
+          ],
+          "stufe": "tief",
+          "quelle": "https://www.curseforge.com/minecraft/search?page=5&pageSize=50&sortBy=total+downloads&class=mc-mods",
+          "beleg": "CurseForge: Deeper and Darker 98,4M"
+        },
+        {
+          "namen": [
+            "The Lost Cities"
+          ],
+          "stufe": "tief",
+          "quelle": "https://www.hostinger.com/de/tutorials/?p=10404",
+          "beleg": "Hostinger (deutsch): verlassene ueberwucherte Staedte; CurseForge 94,3M"
+        },
+        {
+          "namen": [
+            "Archimedes' Ships",
+            "Davincis Vessels"
+          ],
+          "stufe": "tief",
+          "quelle": "https://www.curseforge.com/minecraft/modpacks/nostalgia-craft",
+          "beleg": "Modpack nennt Archimedes' Ships aus alten YouTube-Videos; CurseForge: Davincis Vessels, frueher Archimedes Ships Plus"
+        },
+        {
+          "namen": [
+            "Small Ships",
+            "Small Ships Mod"
+          ],
+          "stufe": "tief",
+          "quelle": "https://www.curseforge.com/minecraft/search?search=ships&class=mc-mods&sortBy=total+downloads",
+          "beleg": "CurseForge: Schiffe mit Kanonen, 50,5M"
+        },
+        {
+          "namen": [
+            "Valkyrien Skies",
+            "Eureka Ships",
+            "Valkyrien Skies 2"
+          ],
+          "stufe": "tief",
+          "quelle": "https://api.modrinth.com/v2/search?query=valkyrien skies&limit=4&facets=[[\"project_type:mod\"]]",
+          "beleg": "Modrinth: Physik-Mod fuer Schiffe, 6,3M; Addon Eureka! Ships!"
+        },
+        {
+          "namen": [
+            "Immersive Portals"
+          ],
+          "stufe": "tief",
+          "quelle": "https://api.modrinth.com/v2/search?query=immersive portals&limit=3&facets=[[\"project_type:mod\"]]",
+          "beleg": "Modrinth: durch Portale sehen und nahtlos teleportieren, 1,9M"
+        },
+        {
+          "namen": [
+            "Immersive Aircraft"
+          ],
+          "stufe": "tief",
+          "quelle": "https://zap-hosting.com/de/blog/2024/12/die-besten-minecraft-mods-um-euer-erlebnis-zu-verbessern/",
+          "beleg": "Zap-Hosting (deutsch): Flugzeuge zum Reisen; CurseForge 52,6M"
+        },
+        {
+          "namen": [
+            "Immersive Railroading"
+          ],
+          "stufe": "tief",
+          "quelle": "https://www.curseforge.com/minecraft/search?search=immersive+railroading&class=mc-mods&sortBy=total+downloads",
+          "beleg": "CurseForge: Eisenbahn in Originalgroesse, 4,6M"
+        },
+        {
+          "namen": [
+            "Immersive Vehicles"
+          ],
+          "stufe": "tief",
+          "quelle": "https://www.curseforge.com/minecraft/search?search=vehicle&class=mc-mods&sortBy=total+downloads",
+          "beleg": "CurseForge: Immersive Vehicles (MTS), realistische Flugzeuge und Autos, 8,9M"
+        },
+        {
+          "namen": [
+            "Ultimate Car Mod",
+            "Car Mod",
+            "Auto Mod"
+          ],
+          "stufe": "tief",
+          "quelle": "https://www.curseforge.com/minecraft/search?search=ultimate+car&class=mc-mods&sortBy=total+downloads",
+          "beleg": "CurseForge: Ultimate Car Mod von henkelmax, Autos und Strassen, 18,3M"
+        },
+        {
+          "namen": [
+            "MrCrayfish's Vehicle Mod",
+            "Vehicle Mod",
+            "MrCrayfish Vehicle Mod"
+          ],
+          "stufe": "tief",
+          "quelle": "https://www.curseforge.com/minecraft/search?search=vehicle&class=mc-mods&sortBy=total+downloads",
+          "beleg": "CurseForge: fahrbare Fahrzeuge, 14,0M"
+        },
+        {
+          "namen": [
+            "MrCrayfish's Gun Mod",
+            "Gun Mod",
+            "MrCrayfish Gun Mod"
+          ],
+          "stufe": "tief",
+          "quelle": "https://www.curseforge.com/minecraft/search?page=17&pageSize=50&sortBy=total+downloads&class=mc-mods",
+          "beleg": "CurseForge: MrCrayfish's Gun Mod 35,1M"
+        },
+        {
+          "namen": [
+            "TaCZ",
+            "Timeless and Classics Zero",
+            "Timeless and Classics",
+            "Timeless and Classics Guns"
+          ],
+          "stufe": "tief",
+          "quelle": "https://www.curseforge.com/minecraft/search?search=guns&class=mc-mods&sortBy=total+downloads",
+          "beleg": "CurseForge: moderne Waffen-Mod TaCZ, 42,4M (Kuerzel ist der gaengige Name)"
+        },
+        {
+          "namen": [
+            "Superb Warfare"
+          ],
+          "stufe": "tief",
+          "quelle": "https://www.curseforge.com/minecraft/search?search=superb+warfare&class=mc-mods&sortBy=total+downloads",
+          "beleg": "CurseForge: Waffen, Kanonen und Fahrzeuge, 6,6M"
+        },
+        {
+          "namen": [
+            "Techguns"
+          ],
+          "stufe": "tief",
+          "quelle": "https://www.curseforge.com/minecraft/search?search=guns&class=mc-mods&sortBy=total+downloads",
+          "beleg": "CurseForge: Techguns, Waffen und Ruestungen, 11,0M"
+        },
+        {
+          "namen": [
+            "Gravity Gun",
+            "Gravity Gun Mod"
+          ],
+          "stufe": "tief",
+          "quelle": "https://www.curseforge.com/minecraft/search?search=gravity+gun&class=mc-mods&sortBy=total+downloads",
+          "beleg": "CurseForge: Gravity Gun aus Half-Life 2, 6,0M"
+        },
+        {
+          "namen": [
+            "Decocraft"
+          ],
+          "stufe": "tief",
+          "quelle": "https://www.hostinger.com/de/tutorials/?p=10404",
+          "beleg": "Hostinger (deutsch): Deko-Moebel; CurseForge 50,9M"
+        },
+        {
+          "namen": [
+            "Carpenter's Blocks"
+          ],
+          "stufe": "tief",
+          "quelle": "https://www.curseforge.com/minecraft/search?page=22&pageSize=50&sortBy=total+downloads&class=mc-mods",
+          "beleg": "CurseForge: Carpenter's Blocks 25,3M; Bau-Mod im Modpack Into the Woods"
+        },
+        {
+          "namen": [
+            "Macaw's Mods",
+            "Macaw's",
+            "Macaw's Furniture",
+            "Macaw's Bridges",
+            "Macaw's Doors",
+            "Macaw's Windows",
+            "Macaw's Roofs"
+          ],
+          "stufe": "tief",
+          "quelle": "https://beebom.com/best-minecraft-mods/amp/",
+          "beleg": "Beebom: Macaw's Mods (Fenster, Daecher, Bruecken, Moebel); CurseForge je 90-160M"
+        },
+        {
+          "namen": [
+            "Chipped"
+          ],
+          "stufe": "tief",
+          "quelle": "https://stealthygaming.com/best-minecraft-mods-2026/",
+          "beleg": "StealthyGaming: tausende Deko-Block-Varianten; CurseForge 136,8M"
+        },
+        {
+          "namen": [
+            "LittleTiles"
+          ],
+          "stufe": "tief",
+          "quelle": "https://www.curseforge.com/minecraft/search?search=littletiles&class=mc-mods&sortBy=total+downloads",
+          "beleg": "CurseForge: LittleTiles von CreativeMD, 16,2M"
+        },
+        {
+          "namen": [
+            "Mo' Bends"
+          ],
+          "stufe": "tief",
+          "quelle": "https://www.curseforge.com/minecraft/search?page=15&pageSize=50&sortBy=total+downloads&class=mc-mods",
+          "beleg": "CurseForge: Mo' Bends 37,6M"
+        },
+        {
+          "namen": [
+            "More Player Models"
+          ],
+          "stufe": "tief",
+          "quelle": "https://www.curseforge.com/minecraft/search?search=player+models&class=mc-mods&sortBy=total+downloads",
+          "beleg": "CurseForge: Charaktereditor und Animationen, 9,1M"
+        },
+        {
+          "namen": [
+            "SecurityCraft"
+          ],
+          "stufe": "tief",
+          "quelle": "https://www.curseforge.com/minecraft/search?page=4&pageSize=50&sortBy=total+downloads&class=mc-mods",
+          "beleg": "CurseForge: Security Craft 111,8M"
+        },
+        {
+          "namen": [
+            "Damage Indicators",
+            "Damage Indicator",
+            "ToroHealth Damage Indicators",
+            "Damage Indicators Mod"
+          ],
+          "stufe": "tief",
+          "quelle": "https://www.curseforge.com/minecraft/search?search=damage+indicators&class=mc-mods&sortBy=total+downloads",
+          "beleg": "CurseForge: Lebensanzeige fuer Mobs (ToroHealth 29,4M, Damage Indicators Mod 4,9M)"
+        },
+        {
+          "namen": [
+            "Better Foliage"
+          ],
+          "stufe": "tief",
+          "quelle": "https://www.curseforge.com/minecraft/search?page=13&pageSize=50&sortBy=total+downloads&class=mc-mods",
+          "beleg": "CurseForge: Better Foliage 45,3M"
+        },
+        {
+          "namen": [
+            "Dynamic Trees"
+          ],
+          "stufe": "tief",
+          "quelle": "https://www.curseforge.com/minecraft/search?page=12&pageSize=50&sortBy=total+downloads&class=mc-mods",
+          "beleg": "CurseForge: Dynamic Trees 50,1M"
+        },
+        {
+          "namen": [
+            "Dynamic Surroundings"
+          ],
+          "stufe": "tief",
+          "quelle": "https://www.curseforge.com/minecraft/search?page=7&pageSize=50&sortBy=total+downloads&class=mc-mods",
+          "beleg": "CurseForge: Dynamic Surroundings 76,4M"
+        },
+        {
+          "namen": [
+            "Smart Moving",
+            "Smart Moving Mod"
+          ],
+          "stufe": "tief",
+          "quelle": "https://www.curseforge.com/minecraft/search?search=smart+moving&class=mc-mods&sortBy=total+downloads",
+          "beleg": "CurseForge: Projekte Smart Moving Reboot und Smart Moving 2019"
+        },
+        {
+          "namen": [
+            "Custom NPCs"
+          ],
+          "stufe": "tief",
+          "quelle": "https://www.curseforge.com/minecraft/search?page=21&pageSize=50&sortBy=total+downloads&class=mc-mods",
+          "beleg": "CurseForge: Custom NPCs 27,8M"
+        },
+        {
+          "namen": [
+            "Grappling Hook Mod",
+            "Grappling Hook"
+          ],
+          "stufe": "tief",
+          "quelle": "https://www.curseforge.com/minecraft/search?page=18&pageSize=50&sortBy=total+downloads&class=mc-mods",
+          "beleg": "CurseForge: Grappling Hook Mod 31,7M"
+        },
+        {
+          "namen": [
+            "Doggy Talents"
+          ],
+          "stufe": "tief",
+          "quelle": "https://www.curseforge.com/minecraft/search?page=18&pageSize=50&sortBy=total+downloads&class=mc-mods",
+          "beleg": "CurseForge: Doggy Talents 31,6M"
+        },
+        {
+          "namen": [
+            "Dragon Mounts"
+          ],
+          "stufe": "tief",
+          "quelle": "https://www.curseforge.com/minecraft/modpacks/nostalgia-craft",
+          "beleg": "Modpack nennt Dragon Mounts aus alten Technic-Packs; CurseForge: Dragon Mounts Legacy 34,3M"
+        },
+        {
+          "namen": [
+            "Inventory Pets"
+          ],
+          "stufe": "tief",
+          "quelle": "https://www.curseforge.com/minecraft/search?page=13&pageSize=50&sortBy=total+downloads&class=mc-mods",
+          "beleg": "CurseForge: Inventory Pets 46,4M"
+        },
+        {
+          "namen": [
+            "Lycanites Mobs"
+          ],
+          "stufe": "tief",
+          "quelle": "https://www.curseforge.com/minecraft/search?page=20&pageSize=50&sortBy=total+downloads&class=mc-mods",
+          "beleg": "CurseForge: Lycanites Mobs 29,6M"
+        },
+        {
+          "namen": [
+            "Infernal Mobs"
+          ],
+          "stufe": "tief",
+          "quelle": "https://www.curseforge.com/minecraft/search?page=13&pageSize=50&sortBy=total+downloads&class=mc-mods",
+          "beleg": "CurseForge: AtomicStryker's Infernal Mobs 47,5M"
+        },
+        {
+          "namen": [
+            "Battle Towers"
+          ],
+          "stufe": "tief",
+          "quelle": "https://www.curseforge.com/minecraft/search?page=17&pageSize=50&sortBy=total+downloads&class=mc-mods",
+          "beleg": "CurseForge: AtomicStryker's Battle Towers 33,2M"
+        },
+        {
+          "namen": [
+            "Fossils and Archeology",
+            "Fossils and Archaeology",
+            "Fossils & Archeology",
+            "Fossil Archeology Mod",
+            "Fossils Mod"
+          ],
+          "stufe": "tief",
+          "quelle": "https://www.curseforge.com/minecraft/search?search=fossils&class=mc-mods&sortBy=total+downloads",
+          "beleg": "CurseForge: Urzeittiere und Archaeologie, 10,0M; im Modpack Into the Woods"
+        },
+        {
+          "namen": [
+            "Lord of the Rings Mod",
+            "LOTR Mod",
+            "Herr der Ringe Mod"
+          ],
+          "stufe": "tief",
+          "quelle": "https://www.curseforge.com/minecraft/search?search=lord+of+the+rings&class=mc-mods&sortBy=total+downloads",
+          "beleg": "CurseForge: The Lord of the Rings Mod (Legacy und Renewed), Mittelerde"
+        },
+        {
+          "namen": [
+            "Dragon Block C",
+            "Dragon Ball Mod"
+          ],
+          "stufe": "tief",
+          "quelle": "https://www.curseforge.com/minecraft/search?search=dragon+block&class=mc-mods&sortBy=total+downloads",
+          "beleg": "CurseForge: JinGames Dragon Block C, Dragon-Ball-Mod, 3,4M"
+        },
+        {
+          "namen": [
+            "Mine Mine no Mi",
+            "One Piece Mod"
+          ],
+          "stufe": "tief",
+          "quelle": "https://www.curseforge.com/minecraft/mc-mods/mine-mine-no-mi",
+          "beleg": "CurseForge: Abenteuer-Mod nach One Piece, 7,3M"
+        },
+        {
+          "namen": [
+            "Fisk's Superheroes"
+          ],
+          "stufe": "tief",
+          "quelle": "https://www.curseforge.com/minecraft/search?search=superheroes&class=mc-mods&sortBy=total+downloads",
+          "beleg": "CurseForge: ueber 60 Superhelden-Anzuege, 5,6M"
+        },
+        {
+          "namen": [
+            "Mine Little Pony"
+          ],
+          "stufe": "tief",
+          "quelle": "https://api.modrinth.com/v2/search?query=mine little pony&limit=2&facets=[[\"project_type:mod\"]]",
+          "beleg": "Modrinth: macht Spieler und Mobs zu Ponys"
+        },
+        {
+          "namen": [
+            "Vampirism",
+            "Vampirism Mod",
+            "Vampir Mod",
+            "Vampire Mod"
+          ],
+          "stufe": "tief",
+          "quelle": "https://www.curseforge.com/minecraft/search?search=vampirism&class=mc-mods&sortBy=total+downloads",
+          "beleg": "CurseForge: Vampir werden, 22,9M"
+        },
+        {
+          "namen": [
+            "ParCool",
+            "Parcool Mod"
+          ],
+          "stufe": "tief",
+          "quelle": "https://www.curseforge.com/minecraft/search?search=parcool&class=mc-mods&sortBy=total+downloads",
+          "beleg": "CurseForge: Parkour-Bewegungen, 23,5M"
+        },
+        {
+          "namen": [
+            "Cold Sweat"
+          ],
+          "stufe": "tief",
+          "quelle": "https://www.curseforge.com/minecraft/search?search=cold+sweat&class=mc-mods&sortBy=total+downloads",
+          "beleg": "CurseForge: Temperatur-System fuer Survival, 9,7M"
+        },
+        {
+          "namen": [
+            "Serene Seasons"
+          ],
+          "stufe": "tief",
+          "quelle": "https://www.curseforge.com/minecraft/search?page=4&pageSize=50&sortBy=total+downloads&class=mc-mods",
+          "beleg": "CurseForge: Serene Seasons 121,3M"
+        },
+        {
+          "namen": [
+            "Paragliders",
+            "Paraglider Mod"
+          ],
+          "stufe": "tief",
+          "quelle": "https://www.curseforge.com/minecraft/search?page=15&pageSize=50&sortBy=total+downloads&class=mc-mods",
+          "beleg": "CurseForge: Paragliders 39,5M"
+        },
+        {
+          "namen": [
+            "From The Fog",
+            "Herobrine Mod"
+          ],
+          "stufe": "tief",
+          "quelle": "https://www.curseforge.com/minecraft/search?search=herobrine&class=mc-mods&sortBy=total+downloads",
+          "beleg": "CurseForge: From The Fog bringt Herobrine ins Spiel, 18,7M"
+        },
+        {
+          "namen": [
+            "The Man From The Fog"
+          ],
+          "stufe": "tief",
+          "quelle": "https://www.curseforge.com/minecraft/search?search=horror&class=mc-mods&sortBy=total+downloads",
+          "beleg": "CurseForge: Horror-Mod mit verfolgendem Wesen, 18,9M"
+        },
+        {
+          "namen": [
+            "Cave Dweller",
+            "Cave Dweller Reimagined",
+            "Cave Dweller Mod"
+          ],
+          "stufe": "tief",
+          "quelle": "https://www.curseforge.com/minecraft/search?search=dweller&class=mc-mods&sortBy=total+downloads",
+          "beleg": "CurseForge: Cave Dweller Reimagined 16,1M; PCGamesN nennt Cave Dweller"
+        },
+        {
+          "namen": [
+            "The Broken Script"
+          ],
+          "stufe": "tief",
+          "quelle": "https://api.modrinth.com/v2/search?query=the broken script&limit=3&facets=[[\"project_type:mod\"]]",
+          "beleg": "Modrinth: Horror-Mod von 2025, 3,5M"
+        },
+        {
+          "namen": [
+            "Scape and Run: Parasites",
+            "Scape and Run",
+            "Parasites Mod",
+            "Parasiten Mod"
+          ],
+          "stufe": "tief",
+          "quelle": "https://www.curseforge.com/minecraft/search?search=parasites&class=mc-mods&sortBy=total+downloads",
+          "beleg": "CurseForge: Parasiten-Monster, 22,2M"
+        },
+        {
+          "namen": [
+            "GregTech",
+            "GregTech CEu",
+            "GTCEu"
+          ],
+          "stufe": "tief",
+          "quelle": "https://www.curseforge.com/minecraft/search?search=gregtech&class=mc-mods&sortBy=total+downloads",
+          "beleg": "CurseForge: GregTech CEu Modern 9,2M und GregTech CE"
+        },
+        {
+          "namen": [
+            "Modular Powersuits"
+          ],
+          "stufe": "tief",
+          "quelle": "https://www.curseforge.com/minecraft/search?search=powersuits&class=mc-mods&sortBy=total+downloads",
+          "beleg": "CurseForge: erweiterbare Hightech-Ruestung, 14,5M"
+        },
+        {
+          "namen": [
+            "MineFactory Reloaded"
+          ],
+          "stufe": "tief",
+          "quelle": "https://www.curseforge.com/minecraft/search?search=minefactory&class=mc-mods&sortBy=total+downloads",
+          "beleg": "CurseForge: Automatisierungs-Mod, 23,8M"
+        },
+        {
+          "namen": [
+            "Logistics Pipes",
+            "Logistic Pipes"
+          ],
+          "stufe": "tief",
+          "quelle": "https://www.curseforge.com/minecraft/search?search=logistics+pipes&class=mc-mods&sortBy=total+downloads",
+          "beleg": "CurseForge: Erweiterung der BuildCraft-Rohre, 13,8M"
+        },
+        {
+          "namen": [
+            "Steve's Carts",
+            "Steve's Carts Reborn"
+          ],
+          "stufe": "tief",
+          "quelle": "https://www.curseforge.com/minecraft/search?search=car&class=mc-mods&sortBy=total+downloads",
+          "beleg": "CurseForge: Steve's Carts Reborn, Minecart-Mod, 37,4M"
+        },
+        {
+          "namen": [
+            "OpenComputers"
+          ],
+          "stufe": "tief",
+          "quelle": "https://www.curseforge.com/minecraft/search?page=11&pageSize=50&sortBy=total+downloads&class=mc-mods",
+          "beleg": "CurseForge: OpenComputers 53,3M"
+        },
+        {
+          "namen": [
+            "Big Reactors",
+            "Extreme Reactors",
+            "Bigger Reactors"
+          ],
+          "stufe": "tief",
+          "quelle": "https://www.curseforge.com/minecraft/search?search=big+reactors&class=mc-mods&sortBy=total+downloads",
+          "beleg": "CurseForge: Big Reactors (1.7.10) und Nachfolger Extreme Reactors 101,5M"
+        },
+        {
+          "namen": [
+            "PneumaticCraft",
+            "PneumaticCraft: Repressurized"
+          ],
+          "stufe": "tief",
+          "quelle": "https://www.hostinger.com/de/tutorials/?p=10404",
+          "beleg": "Hostinger (deutsch): Druckluft-Technik; CurseForge 82,8M"
+        },
+        {
+          "namen": [
+            "Industrial Foregoing"
+          ],
+          "stufe": "tief",
+          "quelle": "https://www.curseforge.com/minecraft/search?page=3&pageSize=50&sortBy=total+downloads&class=mc-mods",
+          "beleg": "CurseForge: Industrial Foregoing 154,6M"
+        },
+        {
+          "namen": [
+            "Actually Additions"
+          ],
+          "stufe": "tief",
+          "quelle": "https://www.curseforge.com/minecraft/search?page=5&pageSize=50&sortBy=total+downloads&class=mc-mods",
+          "beleg": "CurseForge: Actually Additions 99,3M"
+        },
+        {
+          "namen": [
+            "Cyclic"
+          ],
+          "stufe": "tief",
+          "quelle": "https://www.curseforge.com/minecraft/search?page=6&pageSize=50&sortBy=total+downloads&class=mc-mods",
+          "beleg": "CurseForge: Cyclic 86,0M"
+        },
+        {
+          "namen": [
+            "Compact Machines"
+          ],
+          "stufe": "tief",
+          "quelle": "https://www.curseforge.com/minecraft/search?page=5&pageSize=50&sortBy=total+downloads&class=mc-mods",
+          "beleg": "CurseForge: Compact Machines 101,5M"
+        },
+        {
+          "namen": [
+            "Ender Storage"
+          ],
+          "stufe": "tief",
+          "quelle": "https://www.hostinger.com/de/tutorials/?p=10404",
+          "beleg": "Hostinger (deutsch): vernetzte farbcodierte Truhen; CurseForge 148,6M"
+        },
+        {
+          "namen": [
+            "Tech Reborn"
+          ],
+          "stufe": "tief",
+          "quelle": "https://www.hostinger.com/de/tutorials/?p=10404",
+          "beleg": "Hostinger (deutsch): klassische Industrietechnik; CurseForge 39,6M"
+        },
+        {
+          "namen": [
+            "Integrated Dynamics"
+          ],
+          "stufe": "tief",
+          "quelle": "https://www.curseforge.com/minecraft/search?page=4&pageSize=50&sortBy=total+downloads&class=mc-mods",
+          "beleg": "CurseForge: Integrated Dynamics 119,1M"
+        },
+        {
+          "namen": [
+            "Flux Networks"
+          ],
+          "stufe": "tief",
+          "quelle": "https://www.curseforge.com/minecraft/search?page=3&pageSize=50&sortBy=total+downloads&class=mc-mods",
+          "beleg": "CurseForge: Flux Networks 141,5M"
+        },
+        {
+          "namen": [
+            "XNet",
+            "XNet Mod"
+          ],
+          "stufe": "tief",
+          "quelle": "https://www.curseforge.com/minecraft/search?page=3&pageSize=50&sortBy=total+downloads&class=mc-mods",
+          "beleg": "CurseForge: XNet 129,9M"
+        },
+        {
+          "namen": [
+            "Powah"
+          ],
+          "stufe": "tief",
+          "quelle": "https://www.curseforge.com/minecraft/search?page=8&pageSize=50&sortBy=total+downloads&class=mc-mods",
+          "beleg": "CurseForge: Powah! (Rearchitected) 70,3M"
+        },
+        {
+          "namen": [
+            "Modern Industrialization"
+          ],
+          "stufe": "tief",
+          "quelle": "https://www.curseforge.com/minecraft/search?page=19&pageSize=50&sortBy=total+downloads&class=mc-mods",
+          "beleg": "CurseForge: Modern Industrialization 31,3M"
+        },
+        {
+          "namen": [
+            "Building Gadgets"
+          ],
+          "stufe": "tief",
+          "quelle": "https://www.curseforge.com/minecraft/search?page=3&pageSize=50&sortBy=total+downloads&class=mc-mods",
+          "beleg": "CurseForge: Building Gadgets 161,2M"
+        },
+        {
+          "namen": [
+            "AgriCraft"
+          ],
+          "stufe": "tief",
+          "quelle": "https://www.curseforge.com/minecraft/search?page=17&pageSize=50&sortBy=total+downloads&class=mc-mods",
+          "beleg": "CurseForge: AgriCraft 34,8M; im Modpack Into the Woods"
+        },
+        {
+          "namen": [
+            "Tom's Simple Storage",
+            "Tom's Storage",
+            "Toms Simple Storage Mod"
+          ],
+          "stufe": "tief",
+          "quelle": "https://www.curseforge.com/minecraft/search?page=10&pageSize=50&sortBy=total+downloads&class=mc-mods",
+          "beleg": "CurseForge: Tom's Simple Storage Mod 57,9M"
+        },
+        {
+          "namen": [
+            "CraftTweaker"
+          ],
+          "stufe": "tief",
+          "quelle": "https://www.curseforge.com/minecraft/search?page=1&pageSize=50&sortBy=total+downloads&class=mc-mods",
+          "beleg": "CurseForge: CraftTweaker 232,6M, Skript-Werkzeug fuer Modpacks"
+        },
+        {
+          "namen": [
+            "FTB Quests"
+          ],
+          "stufe": "tief",
+          "quelle": "https://www.curseforge.com/minecraft/search?page=1&pageSize=50&sortBy=total+downloads&class=mc-mods",
+          "beleg": "CurseForge: FTB Quests 237,1M"
+        },
+        {
+          "namen": [
+            "FTB Chunks"
+          ],
+          "stufe": "tief",
+          "quelle": "https://www.curseforge.com/minecraft/search?page=3&pageSize=50&sortBy=total+downloads&class=mc-mods",
+          "beleg": "CurseForge: FTB Chunks 138,7M"
+        },
+        {
+          "namen": [
+            "FTB Ultimine"
+          ],
+          "stufe": "tief",
+          "quelle": "https://www.curseforge.com/minecraft/search?page=4&pageSize=50&sortBy=total+downloads&class=mc-mods",
+          "beleg": "CurseForge: FTB Ultimine 124,4M"
+        },
+        {
+          "namen": [
+            "Avaritia"
+          ],
+          "stufe": "tief",
+          "quelle": "https://www.curseforge.com/minecraft/search?page=17&pageSize=50&sortBy=total+downloads&class=mc-mods",
+          "beleg": "CurseForge: Avaritia 1.1x 34,1M"
+        },
+        {
+          "namen": [
+            "Iron's Spells 'n Spellbooks",
+            "Iron's Spells",
+            "Irons Spellbooks",
+            "Iron's Spells and Spellbooks"
+          ],
+          "stufe": "tief",
+          "quelle": "https://stealthygaming.com/best-minecraft-mods-2026/",
+          "beleg": "StealthyGaming und Hostinger: RPG-Magie mit Zauberbuechern; CurseForge 74,8M"
+        },
+        {
+          "namen": [
+            "Astral Sorcery"
+          ],
+          "stufe": "tief",
+          "quelle": "https://www.curseforge.com/minecraft/search?page=8&pageSize=50&sortBy=total+downloads&class=mc-mods",
+          "beleg": "CurseForge: Astral Sorcery 75,0M"
+        },
+        {
+          "namen": [
+            "Occultism"
+          ],
+          "stufe": "tief",
+          "quelle": "https://www.curseforge.com/minecraft/search?page=8&pageSize=50&sortBy=total+downloads&class=mc-mods",
+          "beleg": "CurseForge: Occultism 71,1M"
+        },
+        {
+          "namen": [
+            "Apotheosis"
+          ],
+          "stufe": "tief",
+          "quelle": "https://blog.curseforge.com/celebrating-300k-minecraft-mods-15-iconic-mods-that-shaped-the-community/",
+          "beleg": "CurseForge-Blog (August 2026): RPG-Ueberarbeitung, eine von 15 praegenden Mods"
+        },
+        {
+          "namen": [
+            "Aquaculture",
+            "Aquaculture 2"
+          ],
+          "stufe": "tief",
+          "quelle": "https://blog.curseforge.com/celebrating-300k-minecraft-mods-15-iconic-mods-that-shaped-the-community/",
+          "beleg": "CurseForge-Blog: Angel-Mod Aquaculture 2; TechRadar ebenso"
+        },
+        {
+          "namen": [
+            "Artifacts",
+            "Artifacts Mod"
+          ],
+          "stufe": "tief",
+          "quelle": "https://www.curseforge.com/minecraft/search?page=3&pageSize=50&sortBy=total+downloads&class=mc-mods",
+          "beleg": "CurseForge: Artifacts 154,8M"
+        },
+        {
+          "namen": [
+            "Blue Skies"
+          ],
+          "stufe": "tief",
+          "quelle": "https://www.curseforge.com/minecraft/search?page=8&pageSize=50&sortBy=total+downloads&class=mc-mods",
+          "beleg": "CurseForge: Blue Skies 71,4M"
+        },
+        {
+          "namen": [
+            "L_Ender's Cataclysm",
+            "Cataclysm"
+          ],
+          "stufe": "tief",
+          "quelle": "https://www.curseforge.com/minecraft/search?page=4&pageSize=50&sortBy=total+downloads&class=mc-mods",
+          "beleg": "CurseForge: L_Ender's Cataclysm 124,7M"
+        },
+        {
+          "namen": [
+            "When Dungeons Arise"
+          ],
+          "stufe": "tief",
+          "quelle": "https://stealthygaming.com/best-minecraft-mods-2026/",
+          "beleg": "StealthyGaming und TechRadar: grosse Tuerme und Palaeste; CurseForge 117,5M"
+        },
+        {
+          "namen": [
+            "YUNG's Better Dungeons",
+            "YUNG's Better Mineshafts",
+            "YUNG's Better Strongholds",
+            "YUNG's",
+            "YUNG's Better Structures"
+          ],
+          "stufe": "tief",
+          "quelle": "https://stealthygaming.com/best-minecraft-mods-2026/",
+          "beleg": "StealthyGaming: YUNG's Better Dungeons; CurseForge je 70-170M"
+        },
+        {
+          "namen": [
+            "Regions Unexplored"
+          ],
+          "stufe": "tief",
+          "quelle": "https://stealthygaming.com/best-minecraft-mods-2026/",
+          "beleg": "StealthyGaming: neue Biome; CurseForge 51,4M"
+        },
+        {
+          "namen": [
+            "Tectonic"
+          ],
+          "stufe": "tief",
+          "quelle": "https://stealthygaming.com/best-minecraft-mods-2026/",
+          "beleg": "StealthyGaming: grosse Gebirge und Kontinente; CurseForge 37,0M"
+        },
+        {
+          "namen": [
+            "BetterEnd"
+          ],
+          "stufe": "tief",
+          "quelle": "https://www.techradar.com/gaming/best-minecraft-mods",
+          "beleg": "TechRadar: neue End-Biome"
+        },
+        {
+          "namen": [
+            "BetterNether"
+          ],
+          "stufe": "tief",
+          "quelle": "https://stealthygaming.com/best-minecraft-mods-2026/",
+          "beleg": "StealthyGaming: erweiterte Nether-Biome; CurseForge 60,6M"
+        },
+        {
+          "namen": [
+            "Naturalist"
+          ],
+          "stufe": "tief",
+          "quelle": "https://stealthygaming.com/best-minecraft-mods-2026/",
+          "beleg": "StealthyGaming: Tiere im Vanilla-Stil; CurseForge 58,7M"
+        },
+        {
+          "namen": [
+            "Croptopia"
+          ],
+          "stufe": "tief",
+          "quelle": "https://zap-hosting.com/de/blog/2024/12/die-besten-minecraft-mods-um-euer-erlebnis-zu-verbessern/",
+          "beleg": "Zap-Hosting (deutsch): viele neue Lebensmittel; CurseForge 59,0M"
+        },
+        {
+          "namen": [
+            "Ad Astra"
+          ],
+          "stufe": "tief",
+          "quelle": "https://www.curseforge.com/minecraft/search?page=13&pageSize=50&sortBy=total+downloads&class=mc-mods",
+          "beleg": "CurseForge: Ad Astra 44,3M (Weltraum-Mod)"
+        },
+        {
+          "namen": [
+            "Epic Fight"
+          ],
+          "stufe": "tief",
+          "quelle": "https://www.curseforge.com/minecraft/search?search=epic+fight&class=mc-mods&sortBy=total+downloads",
+          "beleg": "CurseForge: Souls-artiges Kampfsystem, 31,1M"
+        },
+        {
+          "namen": [
+            "Epic Knights"
+          ],
+          "stufe": "tief",
+          "quelle": "https://www.curseforge.com/minecraft/search?search=epic+fight&class=mc-mods&sortBy=total+downloads",
+          "beleg": "CurseForge: Epic Knights, mittelalterliche Ruestungen, 31,2M"
+        },
+        {
+          "namen": [
+            "Simply Swords"
+          ],
+          "stufe": "tief",
+          "quelle": "https://www.hostinger.com/de/tutorials/?p=10404",
+          "beleg": "Hostinger (deutsch): viele Schwerter; CurseForge 57,4M"
+        },
+        {
+          "namen": [
+            "Sophisticated Storage"
+          ],
+          "stufe": "tief",
+          "quelle": "https://www.curseforge.com/minecraft/search?page=5&pageSize=50&sortBy=total+downloads&class=mc-mods",
+          "beleg": "CurseForge: Sophisticated Storage 100,9M"
+        },
+        {
+          "namen": [
+            "Traveler's Backpack"
+          ],
+          "stufe": "tief",
+          "quelle": "https://beebom.com/best-minecraft-mods/amp/",
+          "beleg": "Beebom: ausbaubare Rucksaecke; CurseForge 59,1M"
+        },
+        {
+          "namen": [
+            "Cooking for Blockheads"
+          ],
+          "stufe": "tief",
+          "quelle": "https://blog.curseforge.com/top-25-most-popular-minecraft-mods-on-curseforge/",
+          "beleg": "CurseForge-Top-25: Kuechensystem"
+        },
+        {
+          "namen": [
+            "Controlling"
+          ],
+          "stufe": "tief",
+          "quelle": "https://blog.curseforge.com/top-25-most-popular-minecraft-mods-on-curseforge/",
+          "beleg": "CurseForge-Top-25 Platz 4: Tastenbelegung durchsuchen, 406M"
+        },
+        {
+          "namen": [
+            "Clumps"
+          ],
+          "stufe": "tief",
+          "quelle": "https://blog.curseforge.com/top-25-most-popular-minecraft-mods-on-curseforge/",
+          "beleg": "CurseForge-Top-25: XP-Kugeln buendeln, 385M"
+        },
+        {
+          "namen": [
+            "Enchantment Descriptions"
+          ],
+          "stufe": "tief",
+          "quelle": "https://blog.curseforge.com/top-25-most-popular-minecraft-mods-on-curseforge/",
+          "beleg": "CurseForge-Top-25: Erklaerungen zu Verzauberungen, 307M"
+        },
+        {
+          "namen": [
+            "Just Enough Resources"
+          ],
+          "stufe": "tief",
+          "quelle": "https://blog.curseforge.com/top-25-most-popular-minecraft-mods-on-curseforge/",
+          "beleg": "CurseForge-Top-25: JEI-Zusatz mit Drop-Raten, 249M"
+        },
+        {
+          "namen": [
+            "Better Advancements"
+          ],
+          "stufe": "tief",
+          "quelle": "https://blog.curseforge.com/top-25-most-popular-minecraft-mods-on-curseforge/",
+          "beleg": "CurseForge-Top-25: Fortschritte-Bildschirm, 264M"
+        },
+        {
+          "namen": [
+            "Comforts"
+          ],
+          "stufe": "tief",
+          "quelle": "https://blog.curseforge.com/top-25-most-popular-minecraft-mods-on-curseforge/",
+          "beleg": "CurseForge-Top-25: Schlafsaecke und Haengematten, 261M"
+        },
+        {
+          "namen": [
+            "Torchmaster"
+          ],
+          "stufe": "tief",
+          "quelle": "https://beebom.com/best-minecraft-mods/amp/",
+          "beleg": "Beebom: Mega-Fackel gegen Spawns; CurseForge 171,5M"
+        },
+        {
+          "namen": [
+            "Carry On"
+          ],
+          "stufe": "tief",
+          "quelle": "https://stealthygaming.com/best-minecraft-mods-2026/",
+          "beleg": "StealthyGaming: Truhen und Tiere tragen; CurseForge 230,6M"
+        },
+        {
+          "namen": [
+            "Corpse"
+          ],
+          "stufe": "tief",
+          "quelle": "https://stealthygaming.com/best-minecraft-mods-2026/",
+          "beleg": "StealthyGaming und Beebom: Inventar bleibt in Leiche; CurseForge 140,8M"
+        },
+        {
+          "namen": [
+            "GraveStone Mod",
+            "Gravestone",
+            "Grabstein Mod"
+          ],
+          "stufe": "tief",
+          "quelle": "https://www.curseforge.com/minecraft/search?page=6&pageSize=50&sortBy=total+downloads&class=mc-mods",
+          "beleg": "CurseForge: GraveStone Mod 94,8M"
+        },
+        {
+          "namen": [
+            "Tombstone",
+            "Corail Tombstone"
+          ],
+          "stufe": "tief",
+          "quelle": "https://www.curseforge.com/minecraft/search?page=5&pageSize=50&sortBy=total+downloads&class=mc-mods",
+          "beleg": "CurseForge: Corail Tombstone 100,3M"
+        },
+        {
+          "namen": [
+            "Lootr",
+            "Lootr Mod"
+          ],
+          "stufe": "tief",
+          "quelle": "https://www.curseforge.com/minecraft/search?page=2&pageSize=50&sortBy=total+downloads&class=mc-mods",
+          "beleg": "CurseForge: Lootr 179,3M"
+        },
+        {
+          "namen": [
+            "FallingTree"
+          ],
+          "stufe": "tief",
+          "quelle": "https://www.curseforge.com/minecraft/search?page=8&pageSize=50&sortBy=total+downloads&class=mc-mods",
+          "beleg": "CurseForge: FallingTree 73,5M"
+        },
+        {
+          "namen": [
+            "Easy Villagers"
+          ],
+          "stufe": "tief",
+          "quelle": "https://beebom.com/best-minecraft-mods/amp/",
+          "beleg": "Beebom: transportable Dorfbewohner; CurseForge 73,5M"
+        },
+        {
+          "namen": [
+            "Guard Villagers"
+          ],
+          "stufe": "tief",
+          "quelle": "https://www.curseforge.com/minecraft/search?page=5&pageSize=50&sortBy=total+downloads&class=mc-mods",
+          "beleg": "CurseForge: Guard Villagers 95,8M"
+        },
+        {
+          "namen": [
+            "Inventory HUD+"
+          ],
+          "stufe": "tief",
+          "quelle": "https://www.curseforge.com/minecraft/search?page=6&pageSize=50&sortBy=total+downloads&class=mc-mods",
+          "beleg": "CurseForge: Inventory HUD+ 91,0M"
+        },
+        {
+          "namen": [
+            "Inventory Profiles Next",
+            "Inventory Profiles"
+          ],
+          "stufe": "tief",
+          "quelle": "https://www.curseforge.com/minecraft/search?page=15&pageSize=50&sortBy=total+downloads&class=mc-mods",
+          "beleg": "CurseForge: Inventory Profiles Next 39,4M"
+        },
+        {
+          "namen": [
+            "Shulker Box Tooltip"
+          ],
+          "stufe": "tief",
+          "quelle": "https://api.modrinth.com/v2/search?facets=[[\"project_type:mod\"]]&index=downloads&limit=100",
+          "beleg": "Modrinth-Top-Liste: Shulker Box Tooltip 44M"
+        },
+        {
+          "namen": [
+            "Chat Heads"
+          ],
+          "stufe": "tief",
+          "quelle": "https://www.curseforge.com/minecraft/search?page=4&pageSize=50&sortBy=total+downloads&class=mc-mods",
+          "beleg": "CurseForge: Chat Heads 125,0M"
+        },
+        {
+          "namen": [
+            "3D Skin Layers",
+            "Skin Layers 3D",
+            "3D Skin Layer"
+          ],
+          "stufe": "tief",
+          "quelle": "https://www.hostinger.com/my/tutorials/best-minecraft-mods/",
+          "beleg": "Hostinger: Tiefe fuer Spielerskins; CurseForge 123,3M"
+        },
+        {
+          "namen": [
+            "Not Enough Animations"
+          ],
+          "stufe": "tief",
+          "quelle": "https://www.curseforge.com/minecraft/search?page=2&pageSize=50&sortBy=total+downloads&class=mc-mods",
+          "beleg": "CurseForge: Not Enough Animations 176,0M"
+        },
+        {
+          "namen": [
+            "Emotecraft"
+          ],
+          "stufe": "tief",
+          "quelle": "https://api.modrinth.com/v2/search?query=emotecraft&limit=3&facets=[[\"project_type:mod\"]]",
+          "beleg": "Modrinth: eigene Emotes, 8,3M"
+        },
+        {
+          "namen": [
+            "Figura"
+          ],
+          "stufe": "tief",
+          "quelle": "https://api.modrinth.com/v2/search?query=figura&limit=3&facets=[[\"project_type:mod\"]]",
+          "beleg": "Modrinth: Spielermodelle anpassen, 1,8M"
+        },
+        {
+          "namen": [
+            "Essential",
+            "Essential Mod"
+          ],
+          "stufe": "tief",
+          "quelle": "https://www.curseforge.com/minecraft/search?page=4&pageSize=50&sortBy=total+downloads&class=mc-mods",
+          "beleg": "CurseForge: Essential Mod 118,9M"
+        },
+        {
+          "namen": [
+            "No Chat Reports"
+          ],
+          "stufe": "tief",
+          "quelle": "https://api.modrinth.com/v2/search?facets=[[\"project_type:mod\"]]&index=downloads&limit=100",
+          "beleg": "Modrinth-Top-Liste: No Chat Reports 64M"
+        },
+        {
+          "namen": [
+            "Plasmo Voice",
+            "Plasmo"
+          ],
+          "stufe": "tief",
+          "quelle": "https://api.modrinth.com/v2/search?query=plasmo voice&limit=3&facets=[[\"project_type:mod\"]]",
+          "beleg": "Modrinth: Proximity-Voice-Chat, 4,3M"
+        },
+        {
+          "namen": [
+            "Sound Physics Remastered",
+            "Sound Physics"
+          ],
+          "stufe": "tief",
+          "quelle": "https://www.curseforge.com/minecraft/search?page=3&pageSize=50&sortBy=total+downloads&class=mc-mods",
+          "beleg": "CurseForge: Sound Physics Remastered 161,7M"
+        },
+        {
+          "namen": [
+            "AmbientSounds"
+          ],
+          "stufe": "tief",
+          "quelle": "https://www.curseforge.com/minecraft/search?page=3&pageSize=50&sortBy=total+downloads&class=mc-mods",
+          "beleg": "CurseForge: AmbientSounds 6 139,0M"
+        },
+        {
+          "namen": [
+            "Presence Footsteps"
+          ],
+          "stufe": "tief",
+          "quelle": "https://www.curseforge.com/minecraft/search?page=18&pageSize=50&sortBy=total+downloads&class=mc-mods",
+          "beleg": "CurseForge: Presence Footsteps 31,7M"
+        },
+        {
+          "namen": [
+            "Falling Leaves"
+          ],
+          "stufe": "tief",
+          "quelle": "https://www.curseforge.com/minecraft/search?page=8&pageSize=50&sortBy=total+downloads&class=mc-mods",
+          "beleg": "CurseForge: Falling Leaves 72,7M"
+        },
+        {
+          "namen": [
+            "Visuality"
+          ],
+          "stufe": "tief",
+          "quelle": "https://www.hostinger.com/my/tutorials/best-minecraft-mods/",
+          "beleg": "Hostinger: Partikeleffekte; CurseForge 43,7M"
+        },
+        {
+          "namen": [
+            "Physics Mod",
+            "Physik Mod"
+          ],
+          "stufe": "tief",
+          "quelle": "https://beebom.com/best-minecraft-mods/amp/",
+          "beleg": "Beebom: Bloecke zerbrechen in Stuecke"
+        },
+        {
+          "namen": [
+            "Freecam"
+          ],
+          "stufe": "tief",
+          "quelle": "https://api.modrinth.com/v2/search?facets=[[\"project_type:mod\"]]&index=downloads&limit=100&offset=100",
+          "beleg": "Modrinth-Top-Liste: Freecam 24M"
+        },
+        {
+          "namen": [
+            "Zoomify"
+          ],
+          "stufe": "tief",
+          "quelle": "https://www.curseforge.com/minecraft/search?page=13&pageSize=50&sortBy=total+downloads&class=mc-mods",
+          "beleg": "CurseForge: Zoomify 45,4M"
+        },
+        {
+          "namen": [
+            "Continuity"
+          ],
+          "stufe": "tief",
+          "quelle": "https://www.hostinger.com/my/tutorials/best-minecraft-mods/",
+          "beleg": "Hostinger: verbundene Texturen; CurseForge 69,0M"
+        },
+        {
+          "namen": [
+            "Bobby"
+          ],
+          "stufe": "tief",
+          "quelle": "https://stealthygaming.com/best-minecraft-mods-2026/",
+          "beleg": "StealthyGaming und Beebom: Chunks ueber Serverweite hinaus"
+        },
+        {
+          "namen": [
+            "ImmediatelyFast"
+          ],
+          "stufe": "tief",
+          "quelle": "https://stealthygaming.com/best-minecraft-mods-2026/",
+          "beleg": "StealthyGaming: schnelleres Rendern; CurseForge 205,6M"
+        },
+        {
+          "namen": [
+            "ModernFix"
+          ],
+          "stufe": "tief",
+          "quelle": "https://stealthygaming.com/best-minecraft-mods-2026/",
+          "beleg": "StealthyGaming: schnelleres Laden; CurseForge 265,5M"
+        },
+        {
+          "namen": [
+            "Dynamic FPS"
+          ],
+          "stufe": "tief",
+          "quelle": "https://stealthygaming.com/best-minecraft-mods-2026/",
+          "beleg": "StealthyGaming: spart Leistung im Hintergrund; CurseForge 57,9M"
+        },
+        {
+          "namen": [
+            "Entity Texture Features"
+          ],
+          "stufe": "tief",
+          "quelle": "https://www.curseforge.com/minecraft/search?page=2&pageSize=50&sortBy=total+downloads&class=mc-mods",
+          "beleg": "CurseForge: Entity Texture Features 171,3M"
+        },
+        {
+          "namen": [
+            "Entity Model Features"
+          ],
+          "stufe": "tief",
+          "quelle": "https://www.curseforge.com/minecraft/search?page=3&pageSize=50&sortBy=total+downloads&class=mc-mods",
+          "beleg": "CurseForge: Entity Model Features 157,0M"
+        },
+        {
+          "namen": [
+            "Sodium Extra"
+          ],
+          "stufe": "tief",
+          "quelle": "https://www.curseforge.com/minecraft/search?page=7&pageSize=50&sortBy=total+downloads&class=mc-mods",
+          "beleg": "CurseForge: Sodium Extra 79,3M (eigene Mod, zaehlt bisher als Sodium)"
+        },
+        {
+          "namen": [
+            "Rubidium"
+          ],
+          "stufe": "tief",
+          "quelle": "https://www.curseforge.com/minecraft/search?page=10&pageSize=50&sortBy=total+downloads&class=mc-mods",
+          "beleg": "CurseForge: Rubidium 56,8M; ouiheberg nennt Sodium / Rubidium"
+        },
+        {
+          "namen": [
+            "Oculus"
+          ],
+          "stufe": "tief",
+          "quelle": "https://www.redbull.com/ch-de/minecraft-besten-mods",
+          "beleg": "Red Bull (deutsch): Oculus als OptiFine-Alternative; CurseForge 185,3M"
+        },
+        {
+          "namen": [
+            "OptiFabric"
+          ],
+          "stufe": "tief",
+          "quelle": "https://www.curseforge.com/minecraft/search?search=optifabric&class=mc-mods&sortBy=total+downloads",
+          "beleg": "CurseForge: OptiFine auf Fabric, 10,0M"
+        },
+        {
+          "namen": [
+            "BetterFps"
+          ],
+          "stufe": "tief",
+          "quelle": "https://www.curseforge.com/minecraft/search?page=5&pageSize=50&sortBy=total+downloads&class=mc-mods",
+          "beleg": "CurseForge: BetterFps 103,3M"
+        },
+        {
+          "namen": [
+            "FoamFix"
+          ],
+          "stufe": "tief",
+          "quelle": "https://www.curseforge.com/minecraft/search?page=4&pageSize=50&sortBy=total+downloads&class=mc-mods",
+          "beleg": "CurseForge: FoamFix 114,3M"
+        },
+        {
+          "namen": [
+            "Nvidium"
+          ],
+          "stufe": "tief",
+          "quelle": "https://api.modrinth.com/v2/search?query=nvidium&limit=2&facets=[[\"project_type:mod\"]]",
+          "beleg": "Modrinth: NVIDIA-Renderer fuer Sodium, 7,7M"
+        },
+        {
+          "namen": [
+            "VulkanMod"
+          ],
+          "stufe": "tief",
+          "quelle": "https://api.modrinth.com/v2/search?query=vulkanmod&limit=2&facets=[[\"project_type:mod\"]]",
+          "beleg": "Modrinth: Vulkan-Renderer, 5,6M"
+        },
+        {
+          "namen": [
+            "Voxy"
+          ],
+          "stufe": "tief",
+          "quelle": "https://api.modrinth.com/v2/search?facets=[[\"project_type:mod\"],[\"created_timestamp>1704067200\"],[\"created_timestamp<1735689600\"]]&index=downloads&limit=60",
+          "beleg": "Modrinth: LOD-Weitsicht-Mod seit 2024, 8,5M"
+        },
+        {
+          "namen": [
+            "Vivecraft",
+            "VR Mod"
+          ],
+          "stufe": "tief",
+          "quelle": "https://api.modrinth.com/v2/search?query=vivecraft&limit=3&facets=[[\"project_type:mod\"]]",
+          "beleg": "Modrinth: VR-Mod, 3,2M"
+        },
+        {
+          "namen": [
+            "ViaFabricPlus"
+          ],
+          "stufe": "tief",
+          "quelle": "https://api.modrinth.com/v2/search?query=viafabricplus&limit=3&facets=[[\"project_type:mod\"]]",
+          "beleg": "Modrinth: allen Serverversionen beitreten, 8,7M"
+        },
+        {
+          "namen": [
+            "Do a Barrel Roll"
+          ],
+          "stufe": "tief",
+          "quelle": "https://api.modrinth.com/v2/search?query=do a barrel roll&limit=2&facets=[[\"project_type:mod\"]]",
+          "beleg": "Modrinth: Elytra wie Flugsimulator, 12,1M"
+        },
+        {
+          "namen": [
+            "Flashback",
+            "Flashback Mod"
+          ],
+          "stufe": "tief",
+          "quelle": "https://api.modrinth.com/v2/search?facets=[[\"project_type:mod\"],[\"created_timestamp>1704067200\"],[\"created_timestamp<1735689600\"]]&index=downloads&limit=60",
+          "beleg": "Modrinth: Aufnehmen und Wiedergeben von Spielszenen, seit 2024, 13,8M"
+        },
+        {
+          "namen": [
+            "Axiom",
+            "Axiom Mod"
+          ],
+          "stufe": "tief",
+          "quelle": "https://stealthygaming.com/best-minecraft-mods-2026/",
+          "beleg": "StealthyGaming und Beebom: visueller Editor fuer Builder"
+        },
+        {
+          "namen": [
+            "Schematica"
+          ],
+          "stufe": "tief",
+          "quelle": "https://www.curseforge.com/minecraft/search?search=schematica&class=mc-mods&sortBy=total+downloads",
+          "beleg": "CurseForge: Geisterbloecke fuer Bauplaene, 8,8M"
+        },
+        {
+          "namen": [
+            "World Downloader"
+          ],
+          "stufe": "tief",
+          "quelle": "https://github.com/Pokechu22/WorldDownloader",
+          "beleg": "GitHub: Minecraft-Mod zum Sichern von Multiplayer-Welten"
+        },
+        {
+          "namen": [
+            "Baritone"
+          ],
+          "stufe": "tief",
+          "quelle": "https://github.com/cabaletta/baritone",
+          "beleg": "GitHub: Pathfinder-Bot als Mod-Jar fuer Forge, Fabric, NeoForge"
+        },
+        {
+          "namen": [
+            "Chunky"
+          ],
+          "stufe": "tief",
+          "quelle": "https://www.ouiheberg.com/de/blog/beste-minecraft-mods",
+          "beleg": "ouiheberg (deutsch): Welt vorgenerieren; CurseForge 44,1M"
+        },
+        {
+          "namen": [
+            "spark"
+          ],
+          "stufe": "tief",
+          "quelle": "https://www.hostinger.com/my/tutorials/best-minecraft-mods/",
+          "beleg": "Hostinger: Lag-Profiler; CurseForge 226,5M"
+        },
+        {
+          "namen": [
+            "SkyHanni"
+          ],
+          "stufe": "tief",
+          "quelle": "https://api.modrinth.com/v2/search?query=skyhanni&limit=3&facets=[[\"project_type:mod\"]]",
+          "beleg": "Modrinth: Hypixel-SkyBlock-Mod, 5,3M"
+        },
+        {
+          "namen": [
+            "Skyblocker"
+          ],
+          "stufe": "tief",
+          "quelle": "https://api.modrinth.com/v2/search?query=skyblock&limit=8&facets=[[\"project_type:mod\"]]&index=downloads",
+          "beleg": "Modrinth: Hypixel-SkyBlock-Mod, 5,4M"
+        },
+        {
+          "namen": [
+            "NotEnoughUpdates"
+          ],
+          "stufe": "tief",
+          "quelle": "https://api.modrinth.com/v2/search?query=notenoughupdates&limit=3&facets=[[\"project_type:mod\"]]",
+          "beleg": "Modrinth: 1.8.9-Forge-Mod fuer Hypixel SkyBlock, 1,6M"
+        },
+        {
+          "namen": [
+            "Wynntils"
+          ],
+          "stufe": "tief",
+          "quelle": "https://api.modrinth.com/v2/search?query=wynntils&limit=2&facets=[[\"project_type:mod\"]]",
+          "beleg": "Modrinth: Wynncraft-Mod, 1,9M"
+        },
+        {
+          "namen": [
+            "Create Aeronautics",
+            "Aeronautics"
+          ],
+          "stufe": "tief",
+          "quelle": "https://api.modrinth.com/v2/search?facets=[[\"project_type:mod\"],[\"created_timestamp>1735689600\"]]&index=downloads&limit=60",
+          "beleg": "Modrinth: seit April 2026, Luftschiffe und Fahrzeuge bauen, 10,2M"
+        },
+        {
+          "namen": [
+            "Create: Steam 'n' Rails",
+            "Steam and Rails"
+          ],
+          "stufe": "tief",
+          "quelle": "https://www.curseforge.com/minecraft/search?page=9&pageSize=50&sortBy=total+downloads&class=mc-mods",
+          "beleg": "CurseForge: Create: Steam 'n' Rails 67,6M (eigene Mod, zaehlt bisher als Create)"
+        },
+        {
+          "namen": [
+            "Create Big Cannons",
+            "Big Cannons"
+          ],
+          "stufe": "tief",
+          "quelle": "https://www.curseforge.com/minecraft/search?page=22&pageSize=50&sortBy=total+downloads&class=mc-mods",
+          "beleg": "CurseForge: Create Big Cannons 25,8M (eigene Mod)"
+        },
+        {
+          "namen": [
+            "Ore Excavation"
+          ],
+          "stufe": "tief",
+          "quelle": "https://www.curseforge.com/minecraft/search?page=4&pageSize=50&sortBy=total+downloads&class=mc-mods",
+          "beleg": "CurseForge: Ore Excavation 109,9M, Veinminer-Alternative"
+        },
+        {
+          "namen": [
+            "Spartan Weaponry"
+          ],
+          "stufe": "tief",
+          "quelle": "https://www.curseforge.com/minecraft/search?page=9&pageSize=50&sortBy=total+downloads&class=mc-mods",
+          "beleg": "CurseForge: Spartan Weaponry 64,8M; Hostinger (deutsch): neue Waffen"
+        },
+        {
+          "namen": [
+            "Mine and Slash",
+            "Mine & Slash"
+          ],
+          "stufe": "tief",
+          "quelle": "https://www.hostinger.com/de/tutorials/?p=10404",
+          "beleg": "Hostinger (deutsch): Hack-and-Slash-RPG"
+        },
+        {
+          "namen": [
+            "FancyMenu"
+          ],
+          "stufe": "tief",
+          "quelle": "https://www.curseforge.com/minecraft/search?page=1&pageSize=50&sortBy=total+downloads&class=mc-mods",
+          "beleg": "CurseForge: FancyMenu 240,1M, Hauptmenue anpassen"
+        },
+        {
+          "namen": [
+            "Cosmetic Armor Reworked",
+            "Cosmetic Armor"
+          ],
+          "stufe": "tief",
+          "quelle": "https://www.curseforge.com/minecraft/search?page=2&pageSize=50&sortBy=total+downloads&class=mc-mods",
+          "beleg": "CurseForge: Cosmetic Armor Reworked 209,9M"
+        },
+        {
+          "namen": [
+            "Crafting Tweaks"
+          ],
+          "stufe": "tief",
+          "quelle": "https://beebom.com/best-minecraft-mods/amp/",
+          "beleg": "Beebom: Tasten zum Verwalten des Craftingfelds; CurseForge 183,0M"
+        },
+        {
+          "namen": [
+            "Toast Control"
+          ],
+          "stufe": "tief",
+          "quelle": "https://zap-hosting.com/de/blog/2024/12/die-besten-minecraft-mods-um-euer-erlebnis-zu-verbessern/",
+          "beleg": "Zap-Hosting (deutsch): Pop-up-Benachrichtigungen anpassen; CurseForge 199,4M"
+        },
+        {
+          "namen": [
+            "Fast Leaf Decay"
+          ],
+          "stufe": "tief",
+          "quelle": "https://www.curseforge.com/minecraft/search?page=2&pageSize=50&sortBy=total+downloads&class=mc-mods",
+          "beleg": "CurseForge: Fast Leaf Decay 197,1M"
+        },
+        {
+          "namen": [
+            "OpenBlocks",
+            "OpenBlocks Elevator"
+          ],
+          "stufe": "tief",
+          "quelle": "https://www.curseforge.com/minecraft/search?page=8&pageSize=50&sortBy=total+downloads&class=mc-mods",
+          "beleg": "CurseForge: OpenBlocks 73,6M; OpenBlocks Elevator 185,1M"
+        },
+        {
+          "namen": [
+            "Target Dummy",
+            "MmmMmmMmmMmm"
+          ],
+          "stufe": "tief",
+          "quelle": "https://www.curseforge.com/minecraft/search?page=2&pageSize=50&sortBy=total+downloads&class=mc-mods",
+          "beleg": "CurseForge: MmmMmmMmmMmm (Target Dummy) 175,2M"
+        },
+        {
+          "namen": [
+            "TrashSlot"
+          ],
+          "stufe": "tief",
+          "quelle": "https://www.curseforge.com/minecraft/search?page=3&pageSize=50&sortBy=total+downloads&class=mc-mods",
+          "beleg": "CurseForge: TrashSlot 134,3M"
+        },
+        {
+          "namen": [
+            "Morpheus",
+            "Morpheus Mod"
+          ],
+          "stufe": "tief",
+          "quelle": "https://www.curseforge.com/minecraft/search?page=3&pageSize=50&sortBy=total+downloads&class=mc-mods",
+          "beleg": "CurseForge: Morpheus 127,8M"
+        },
+        {
+          "namen": [
+            "Mob Grinding Utils"
+          ],
+          "stufe": "tief",
+          "quelle": "https://www.curseforge.com/minecraft/search?page=4&pageSize=50&sortBy=total+downloads&class=mc-mods",
+          "beleg": "CurseForge: Mob Grinding Utils 123,5M"
+        },
+        {
+          "namen": [
+            "Baubles",
+            "Baubles Mod"
+          ],
+          "stufe": "tief",
+          "quelle": "https://www.curseforge.com/minecraft/search?page=4&pageSize=50&sortBy=total+downloads&class=mc-mods",
+          "beleg": "CurseForge: Baubles 119,0M, Schmuck-Slots"
+        },
+        {
+          "namen": [
+            "Handcrafted"
+          ],
+          "stufe": "tief",
+          "quelle": "https://www.curseforge.com/minecraft/search?page=4&pageSize=50&sortBy=total+downloads&class=mc-mods",
+          "beleg": "CurseForge: Handcrafted 118,4M, Moebel-Mod"
+        },
+        {
+          "namen": [
+            "Explorer's Compass"
+          ],
+          "stufe": "tief",
+          "quelle": "https://www.curseforge.com/minecraft/search?page=5&pageSize=50&sortBy=total+downloads&class=mc-mods",
+          "beleg": "CurseForge: Explorer's Compass 107,2M"
+        },
+        {
+          "namen": [
+            "Iron Furnaces"
+          ],
+          "stufe": "tief",
+          "quelle": "https://www.curseforge.com/minecraft/search?page=5&pageSize=50&sortBy=total+downloads&class=mc-mods",
+          "beleg": "CurseForge: Iron Furnaces 101,2M"
+        },
+        {
+          "namen": [
+            "Spice of Life",
+            "Spice of Life: Carrot Edition"
+          ],
+          "stufe": "tief",
+          "quelle": "https://www.curseforge.com/minecraft/search?page=5&pageSize=50&sortBy=total+downloads&class=mc-mods",
+          "beleg": "CurseForge: Spice of Life: Carrot Edition 100,2M"
+        },
+        {
+          "namen": [
+            "The One Probe",
+            "One Probe Mod"
+          ],
+          "stufe": "tief",
+          "quelle": "https://www.curseforge.com/minecraft/search?page=5&pageSize=50&sortBy=total+downloads&class=mc-mods",
+          "beleg": "CurseForge: The One Probe 99,9M"
+        },
+        {
+          "namen": [
+            "Better Builder's Wands",
+            "Builders Wand",
+            "Construction Wand"
+          ],
+          "stufe": "tief",
+          "quelle": "https://www.curseforge.com/minecraft/search?page=5&pageSize=50&sortBy=total+downloads&class=mc-mods",
+          "beleg": "CurseForge: Better Builder's Wands 98,1M; Construction Wand 92,5M"
+        },
+        {
+          "namen": [
+            "FramedBlocks"
+          ],
+          "stufe": "tief",
+          "quelle": "https://www.curseforge.com/minecraft/search?page=5&pageSize=50&sortBy=total+downloads&class=mc-mods",
+          "beleg": "CurseForge: FramedBlocks 96,4M"
+        },
+        {
+          "namen": [
+            "Creeper Overhaul"
+          ],
+          "stufe": "tief",
+          "quelle": "https://www.curseforge.com/minecraft/search?page=6&pageSize=50&sortBy=total+downloads&class=mc-mods",
+          "beleg": "CurseForge: Creeper Overhaul 90,3M"
+        },
+        {
+          "namen": [
+            "Natura"
+          ],
+          "stufe": "tief",
+          "quelle": "https://www.curseforge.com/minecraft/search?page=9&pageSize=50&sortBy=total+downloads&class=mc-mods",
+          "beleg": "CurseForge: Natura 63,6M"
+        },
+        {
+          "namen": [
+            "Iron Backpacks"
+          ],
+          "stufe": "tief",
+          "quelle": "https://www.curseforge.com/minecraft/search?page=10&pageSize=50&sortBy=total+downloads&class=mc-mods",
+          "beleg": "CurseForge: Iron Backpacks 59,7M"
+        },
+        {
+          "namen": [
+            "Chance Cubes"
+          ],
+          "stufe": "tief",
+          "quelle": "https://www.curseforge.com/minecraft/search?page=10&pageSize=50&sortBy=total+downloads&class=mc-mods",
+          "beleg": "CurseForge: Chance Cubes 58,2M"
+        },
+        {
+          "namen": [
+            "Immersive Petroleum"
+          ],
+          "stufe": "tief",
+          "quelle": "https://www.curseforge.com/minecraft/search?page=10&pageSize=50&sortBy=total+downloads&class=mc-mods",
+          "beleg": "CurseForge: Immersive Petroleum 58,3M"
+        },
+        {
+          "namen": [
+            "Random Things"
+          ],
+          "stufe": "tief",
+          "quelle": "https://www.curseforge.com/minecraft/search?page=11&pageSize=50&sortBy=total+downloads&class=mc-mods",
+          "beleg": "CurseForge: Random Things 53,1M"
+        },
+        {
+          "namen": [
+            "Productive Bees"
+          ],
+          "stufe": "tief",
+          "quelle": "https://www.curseforge.com/minecraft/search?page=11&pageSize=50&sortBy=total+downloads&class=mc-mods",
+          "beleg": "CurseForge: Productive Bees 52,3M"
+        },
+        {
+          "namen": [
+            "Better Questing"
+          ],
+          "stufe": "tief",
+          "quelle": "https://www.curseforge.com/minecraft/search?page=12&pageSize=50&sortBy=total+downloads&class=mc-mods",
+          "beleg": "CurseForge: Better Questing 48,8M"
+        },
+        {
+          "namen": [
+            "Simply Jetpacks",
+            "Simply Jetpacks 2",
+            "Jetpack Mod"
+          ],
+          "stufe": "tief",
+          "quelle": "https://www.curseforge.com/minecraft/search?page=11&pageSize=50&sortBy=total+downloads&class=mc-mods",
+          "beleg": "CurseForge: Simply Jetpacks 2 55,4M"
+        },
+        {
+          "namen": [
+            "Antique Atlas"
+          ],
+          "stufe": "tief",
+          "quelle": "https://www.curseforge.com/minecraft/search?page=13&pageSize=50&sortBy=total+downloads&class=mc-mods",
+          "beleg": "CurseForge: Antique Atlas 44,4M"
+        },
+        {
+          "namen": [
+            "NuclearCraft"
+          ],
+          "stufe": "tief",
+          "quelle": "https://www.curseforge.com/minecraft/search?page=15&pageSize=50&sortBy=total+downloads&class=mc-mods",
+          "beleg": "CurseForge: NuclearCraft 38,5M"
+        },
+        {
+          "namen": [
+            "Immersive Armors"
+          ],
+          "stufe": "tief",
+          "quelle": "https://www.curseforge.com/minecraft/search?page=15&pageSize=50&sortBy=total+downloads&class=mc-mods",
+          "beleg": "CurseForge: Immersive Armors 39,5M"
+        },
+        {
+          "namen": [
+            "Backpacked"
+          ],
+          "stufe": "tief",
+          "quelle": "https://www.curseforge.com/minecraft/search?page=16&pageSize=50&sortBy=total+downloads&class=mc-mods",
+          "beleg": "CurseForge: Backpacked 36,4M; Beebom: Rucksack-Mod"
+        },
+        {
+          "namen": [
+            "Better Archeology",
+            "Better Archaeology"
+          ],
+          "stufe": "tief",
+          "quelle": "https://www.curseforge.com/minecraft/search?page=15&pageSize=50&sortBy=total+downloads&class=mc-mods",
+          "beleg": "CurseForge: Better Archeology 37,9M"
+        },
+        {
+          "namen": [
+            "Born in Chaos"
+          ],
+          "stufe": "tief",
+          "quelle": "https://www.curseforge.com/minecraft/search?page=18&pageSize=50&sortBy=total+downloads&class=mc-mods",
+          "beleg": "CurseForge: Born in Chaos 32,6M"
+        },
+        {
+          "namen": [
+            "First Aid"
+          ],
+          "stufe": "tief",
+          "quelle": "https://www.curseforge.com/minecraft/search?page=19&pageSize=50&sortBy=total+downloads&class=mc-mods",
+          "beleg": "CurseForge: First Aid 30,9M"
+        },
+        {
+          "namen": [
+            "Open Modular Turrets",
+            "Modular Turrets"
+          ],
+          "stufe": "tief",
+          "quelle": "https://www.curseforge.com/minecraft/search?page=21&pageSize=50&sortBy=total+downloads&class=mc-mods",
+          "beleg": "CurseForge: Open Modular Turrets 27,9M"
+        },
+        {
+          "namen": [
+            "Binnie's Mods"
+          ],
+          "stufe": "tief",
+          "quelle": "https://www.curseforge.com/minecraft/search?page=21&pageSize=50&sortBy=total+downloads&class=mc-mods",
+          "beleg": "CurseForge: Binnie's Mods 27,1M"
+        },
+        {
+          "namen": [
+            "Camera Mod",
+            "Kamera Mod"
+          ],
+          "stufe": "tief",
+          "quelle": "https://www.curseforge.com/minecraft/search?page=21&pageSize=50&sortBy=total+downloads&class=mc-mods",
+          "beleg": "CurseForge: Camera Mod 28,0M"
+        },
+        {
+          "namen": [
+            "ChocoCraft"
+          ],
+          "stufe": "tief",
+          "quelle": "https://www.curseforge.com/minecraft/modpacks/into-the-woods-classic",
+          "beleg": "Modpack-Beschreibung nennt ChocoCraft unter den Kreaturen-Mods"
+        },
+        {
+          "namen": [
+            "Jujutsu Craft",
+            "Jujutsu Kaisen Mod"
+          ],
+          "stufe": "tief",
+          "quelle": "https://www.curseforge.com/minecraft/search?search=jujutsu&class=mc-mods&sortBy=total+downloads",
+          "beleg": "CurseForge: Jujutsu Craft (Sorcery Fight), Anime-Mod, 11,4M"
+        },
+        {
+          "namen": [
+            "Demon Slayer Mod",
+            "Kimetsu no Yaiba"
+          ],
+          "stufe": "tief",
+          "quelle": "https://www.curseforge.com/minecraft/search?search=demon+slayer&class=mc-mods&sortBy=total+downloads",
+          "beleg": "CurseForge: Kimetsu no Yaiba (Demon Slayer), 11,3M"
+        },
+        {
+          "namen": [
+            "Naruto Mod",
+            "Naruto ShinobiCraft"
+          ],
+          "stufe": "tief",
+          "quelle": "https://www.curseforge.com/minecraft/search?search=naruto&class=mc-mods&sortBy=total+downloads",
+          "beleg": "CurseForge: mehrere Naruto-Mods (ShinobiCraft, Sekwah41's Naruto Mod), je 1-2M"
+        },
+        {
+          "namen": [
+            "Clay Soldiers Mod",
+            "Clay Soldiers"
+          ],
+          "stufe": "tief",
+          "quelle": "https://www.curseforge.com/minecraft/search?search=clay+soldiers&class=mc-mods&sortBy=total+downloads",
+          "beleg": "CurseForge: Tonfiguren, die gegeneinander kaempfen, 1,5M"
+        },
+        {
+          "namen": [
+            "Secret Rooms Mod",
+            "Secret Rooms"
+          ],
+          "stufe": "tief",
+          "quelle": "https://www.curseforge.com/minecraft/search?search=secret+rooms&class=mc-mods&sortBy=total+downloads",
+          "beleg": "CurseForge: SecretRoomsMod, getarnte Bloecke, 13,8M"
+        },
+        {
+          "namen": [
+            "Dalek Mod",
+            "Doctor Who Mod"
+          ],
+          "stufe": "tief",
+          "quelle": "https://www.curseforge.com/minecraft/search?search=dalek&class=mc-mods&sortBy=total+downloads",
+          "beleg": "CurseForge: Daleks und TARDIS aus Doctor Who, 1,1M"
+        },
+        {
+          "namen": [
+            "Hats",
+            "Hats Mod",
+            "Hat Mod"
+          ],
+          "stufe": "tief",
+          "quelle": "https://www.curseforge.com/minecraft/search?page=16&pageSize=50&sortBy=total+downloads&class=mc-mods",
+          "beleg": "CurseForge: Hats 36,2M"
+        },
+        {
+          "namen": [
+            "Single Player Commands"
+          ],
+          "stufe": "tief",
+          "quelle": "https://www.netzwelt.de/download/16237-single-player-commands-spc.html",
+          "beleg": "Suchtreffer: netzwelt und Softpedia fuehren Single Player Commands als Minecraft-Mod mit Befehlen"
+        },
+        {
+          "namen": [
+            "GLSL Shaders Mod",
+            "GLSL Shaders"
+          ],
+          "stufe": "tief",
+          "quelle": "https://shadersmods.com/shaders-mod",
+          "beleg": "Suchtreffer: GLSL Shaders Mod von karyonix (Mod zum Laden von Shadern, kein Shaderpaket)"
+        },
+        {
+          "namen": [
+            "GeckoLib"
+          ],
+          "stufe": "tief",
+          "quelle": "https://www.curseforge.com/minecraft/search?page=1&pageSize=50&sortBy=total+downloads&class=mc-mods",
+          "beleg": "CurseForge: GeckoLib 444M, Animations-Bibliothek"
+        },
+        {
+          "namen": [
+            "Cloth Config",
+            "Cloth Config API"
+          ],
+          "stufe": "tief",
+          "quelle": "https://www.curseforge.com/minecraft/search?page=1&pageSize=50&sortBy=total+downloads&class=mc-mods",
+          "beleg": "CurseForge: Cloth Config API 395M"
+        },
+        {
+          "namen": [
+            "Curios API",
+            "Curios"
+          ],
+          "stufe": "tief",
+          "quelle": "https://www.curseforge.com/minecraft/search?page=1&pageSize=50&sortBy=total+downloads&class=mc-mods",
+          "beleg": "CurseForge: Curios API 330M; Red Bull (deutsch) nennt Curios"
+        }
+      ],
+      "aliase": [
+        {
+          "zu": "IndustrialCraft",
+          "namen": [
+            "IC2"
+          ]
+        },
+        {
+          "zu": "Tinkers' Construct",
+          "namen": [
+            "Tinkers",
+            "Tinkers Mod"
+          ]
+        },
+        {
+          "zu": "JEI",
+          "namen": [
+            "JEI Mod"
+          ]
+        },
+        {
+          "zu": "REI",
+          "namen": [
+            "REI Mod"
+          ]
+        },
+        {
+          "zu": "EMI",
+          "namen": [
+            "EMI Mod"
+          ]
+        },
+        {
+          "zu": "Not Enough Items",
+          "namen": [
+            "NEI Mod"
+          ]
+        },
+        {
+          "zu": "Simple Voice Chat",
+          "namen": [
+            "Voice Chat",
+            "Voice Chat Mod"
+          ]
+        },
+        {
+          "zu": "Lucky Block",
+          "namen": [
+            "Lucky Block Mod"
+          ]
+        },
+        {
+          "zu": "Ice and Fire",
+          "namen": [
+            "Ice and Fire Mod",
+            "Ice and Fire: Dragons"
+          ]
+        },
+        {
+          "zu": "Minecraft Comes Alive",
+          "namen": [
+            "Comes Alive",
+            "MCA Reborn",
+            "Minecraft Comes Alive Reborn"
+          ]
+        },
+        {
+          "zu": "Pixelmon",
+          "namen": [
+            "Pokemon Mod"
+          ]
+        },
+        {
+          "zu": "Biomes You'll Go",
+          "namen": [
+            "Oh The Biomes You'll Go",
+            "Oh The Biomes We've Gone",
+            "Biomes We've Gone"
+          ]
+        },
+        {
+          "zu": "Xaero's Minimap",
+          "namen": [
+            "Xaeros",
+            "Xaero",
+            "Xaeros Mod"
+          ]
+        },
+        {
+          "zu": "VoxelMap",
+          "namen": [
+            "Zan's Minimap"
+          ]
+        },
+        {
+          "zu": "Thermal Expansion",
+          "namen": [
+            "Thermal Dynamics",
+            "Thermal Foundation"
+          ]
+        }
+      ],
+      "bedenken": [
+        "Schon heute falsch gewertet: 'RLCraft'/'RL Craft' (Modpack) als Railcraft, 'Minecraft' als Mystcraft, 'Skyblock' als Lucky Block.",
+        "Nebenwirkungen der Nachtraege laut Simulation: 'Crazy Craft' (Modpack) zaehlt als JurassiCraft, 'Wither' (Boss) als Witchery, 'Technic' (Launcher) als Tectonic, 'Essentials'/'EssentialsX' (Server-Plugin) als Essential, 'Minecraft' dann als Vivecraft statt Mystcraft, 'Skyblock' als Skyblocker. Bei Bedarf in der Pruef-Logik sperren.",
+        "'X Mod' wird bei mehrwortigen Namen oft nicht erkannt (z. B. 'Alex's Mobs Mod', 'Blood Magic Mod', 'Ender IO Mod', 'Iron Chests Mod'). Besser einmal in der Pruef-Logik loesen (Zusatz 'Mod' abschneiden) als mit vielen Schreibweisen."
+      ],
+      "gestrichen": [
+        {
+          "was": "LabyMod",
+          "grund": "steht in der Client-Frage; Clients sind hier ausgeschlossen. Deutsche Spieler tippen es aber vermutlich auch hier - bitte selbst entscheiden."
+        },
+        {
+          "was": "The 5zig Mod",
+          "grund": "steht in der Client-Frage als '5zig'; gleiche Abwaegung wie bei LabyMod (Quelle: https://github.com/5zig-reborn/The-5zig-Mod)."
+        },
+        {
+          "was": "RLCraft",
+          "grund": "Modpack (eigene Frage)"
+        },
+        {
+          "was": "Tekkit, Hexxit, FTB, All the Mods, Better MC, SkyFactory",
+          "grund": "Modpacks (eigene Frage)"
+        },
+        {
+          "was": "EssentialsX, Dynmap, BlueMap, Geyser, ViaVersion, Bukkit, Spigot",
+          "grund": "Server-Plugins bzw. Server-Software"
+        },
+        {
+          "was": "BSL, Complementary, Fresh Animations",
+          "grund": "Shader bzw. Texturenpaket"
+        },
+        {
+          "was": "BetterF3",
+          "grund": "belegt (CurseForge 82,9M), aber 'Better MC' (Modpack) wuerde dann per Tippfehlerkorrektur als BetterF3 zaehlen"
+        },
+        {
+          "was": "Shaders Mod / Shader Mod als Schreibweise",
+          "grund": "das blosse Wort 'Shader' wuerde dann per Autovervollstaendigung als Mod zaehlen"
+        },
+        {
+          "was": "Waffen Mod, Parkour Mod, Superhelden Mod, Elevator Mod, Dummy Mod als Schreibweisen",
+          "grund": "Gattungswoerter: das blosse Wort zaehlte dann mit bzw. 'EMI Mod' landete falsch"
+        },
+        {
+          "was": "Keystrokes, Toggle Sprint, CPS-Anzeige",
+          "grund": "Funktionen, die viele verschiedene kleine Mods liefern; keine einzelne bekannte Mod belegt"
+        },
+        {
+          "was": "Better PvP",
+          "grund": "keine Quelle gefunden"
+        },
+        {
+          "was": "Bookshelf, Placebo, Moonlight Lib, Balm, Collective, Puzzles Lib, Patchouli, YetAnotherConfigLib, CreativeCore, Citadel, Mantle, Kotlin for Forge, Sable",
+          "grund": "reine Bibliotheken, zu wenig bekannt (nur GeckoLib, Cloth Config, Curios API aufgenommen)"
+        },
+        {
+          "was": "Touhou Little Maid, Yes Steve Model, Vista, Saints Dragons, Slabbed, Punchy!, Kaleidoscope Cookery",
+          "grund": "neu, aber im deutschsprachigen Raum vermutlich kaum bekannt"
+        }
+      ],
+      "notiz": "Basis: Suchtreffer und Abrufe eines frueheren Laufs plus wenige eigene Abrufe (CurseForge-Suche, WebSearch). Stufen sind Schaetzungen der deutschen Bekanntheit; die Downloadzahlen stammen von CurseForge/Modrinth. Fuer deutsche YouTuber fand sich ausser Morph (earlygame.de) kaum Belegbares. LambDynamicLights, Lithium usw. waren schon vorhanden."
+    }
+  ]
+}

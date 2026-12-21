@@ -15,7 +15,7 @@ Es gibt zwei Welten, jede mit **eigenem Tagesgang** und eigener Rangliste:
 | Thema | Allgemeinwissen in 42 Kategorien: Geografie, Geschichte, Wissenschaft, Musik, Filme, Literatur, Games, Anime, Essen, Tiere, Alltag … | alles rund um Minecraft |
 | Täglich | Tagestauchgang (7 Fragen) | Tagesgrabung (7 Fragen) |
 | Fragen | 340 (ab 21.12.2026 alle im Tagesplan) | 97 |
-| Antworten | über 37.000 hinterlegt | über 4.500, gegen die Spieldaten geprüft |
+| Antworten | über 37.000 hinterlegt | über 5.800, gegen die Spieldaten geprüft |
 | Look | Abtauchen in die Tiefsee | sich durch Blöcke nach unten graben |
 
 | Stufe 🌊 | Stufe ⛏️ | Tiefe |
@@ -253,7 +253,7 @@ Wer dort etwas streicht, muss es also auch aus der Fragen-Datei nehmen (und umge
 
 ## Aufbau für Bastler
 
-> **Offene Baustelle:** Die Antwortlisten sind aus dem Gedächtnis entstanden und haben Lücken. 42 Fragen sind inzwischen mit
+> **Offene Baustelle:** Die Antwortlisten sind aus dem Gedächtnis entstanden und haben Lücken. 55 Fragen sind inzwischen mit
 > Quellen nachgeprüft (`recherche/`), der Rest steht noch aus – Stand und Reihenfolge in [`RECHERCHE.md`](RECHERCHE.md).
 
 | Datei | Aufgabe |

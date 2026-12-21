@@ -1,0 +1,152 @@
+{
+  "stand": "2026-12-21",
+  "fragen": [
+    {
+      "text": "Nenne ein Minecraft-Meme, eine Legende der Community oder einen Community-Song.",
+      "quellen": [],
+      "neu": [],
+      "aliase": [
+        {
+          "zu": "Creeper Aw Man",
+          "namen": [
+            "Creeper",
+            "Creeper Aw"
+          ]
+        }
+      ]
+    },
+    {
+      "text": "Nenne ein Server-Minigame.",
+      "quellen": [],
+      "neu": [],
+      "aliase": [
+        {
+          "zu": "Hunger Games",
+          "namen": [
+            "Survival"
+          ]
+        },
+        {
+          "zu": "Capture the Flag",
+          "namen": [
+            "Capture",
+            "Capture the"
+          ]
+        }
+      ]
+    },
+    {
+      "text": "Nenne eine bekannte Minecraft-Mod.",
+      "quellen": [],
+      "neu": [],
+      "aliase": [
+        {
+          "zu": "Inventory Tweaks",
+          "namen": [
+            "Inventory"
+          ]
+        },
+        {
+          "zu": "JEI",
+          "namen": [
+            "Just Enough"
+          ]
+        },
+        {
+          "zu": "Not Enough Items",
+          "namen": [
+            "Not Enough"
+          ]
+        },
+        {
+          "zu": "IndustrialCraft",
+          "namen": [
+            "Industrial"
+          ]
+        },
+        {
+          "zu": "Lucky Block",
+          "namen": [
+            "Lucky"
+          ]
+        },
+        {
+          "zu": "Tinkers' Construct",
+          "namen": [
+            "Construct"
+          ]
+        },
+        {
+          "zu": "Mystical Agriculture",
+          "namen": [
+            "Agriculture"
+          ]
+        }
+      ]
+    },
+    {
+      "text": "Nenne einen Begriff aus dem Minecraft-Speedrunning.",
+      "quellen": [],
+      "neu": [],
+      "aliase": [
+        {
+          "zu": "Glitchless",
+          "namen": [
+            "Glitch"
+          ]
+        }
+      ]
+    },
+    {
+      "text": "Nenne einen Begriff aus der Technik-Szene von Minecraft (Redstone-Bauten, Farmen, Tricks).",
+      "quellen": [],
+      "neu": [],
+      "aliase": [
+        {
+          "zu": "RS-Latch",
+          "namen": [
+            "RS NOR"
+          ]
+        },
+        {
+          "zu": "XOR-Gatter",
+          "namen": [
+            "XOR"
+          ]
+        },
+        {
+          "zu": "Quasi-Konnektivität",
+          "namen": [
+            "Quasi"
+          ]
+        }
+      ]
+    },
+    {
+      "text": "Nenne eine Plattform, auf der man Minecraft spielen kann.",
+      "quellen": [],
+      "neu": [],
+      "aliase": [
+        {
+          "zu": "Oculus Rift",
+          "namen": [
+            "Oculus"
+          ]
+        }
+      ]
+    },
+    {
+      "text": "Nenne eine Server-Software oder ein Server-Plugin für Minecraft.",
+      "quellen": [],
+      "neu": [],
+      "aliase": [
+        {
+          "zu": "DiscordSRV",
+          "namen": [
+            "Discord"
+          ]
+        }
+      ]
+    }
+  ]
+}
