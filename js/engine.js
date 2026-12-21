@@ -112,6 +112,19 @@ window.K = window.K || {};
     return s.replace(/[^a-z0-9]/g, "");
   }
   function buchstaben(s) { return String(s).normalize("NFC").replace(/[^\p{L}]/gu, "").length; }
+  const endzahl = k => (/\d+$/.exec(k) || [""])[0];
+  const zahlen = k => k.match(/\d+/g) || [];
+  // Hört die Eingabe an einer Wortgrenze eines Namens auf? („Mecklenburg|-Vorpommern“, nicht „Skyblock|er“)
+  const wortanfang = (e, n) => e.names.some(x => {
+    const w = x.split(/[\s\-]+/);
+    return w.some((_, i) => i > 0 && norm(w.slice(0, i).join(" ")) === n);
+  });
+  // Wörter eines Fragetexts, bei Bindestrich-Wörtern auch die Teile („Minecraft-Mod“: minecraftmod, minecraft, mod)
+  function fragewoerter(text) {
+    const w = new Set();
+    String(text).split(/[^\p{L}\p{N}-]+/u).forEach(t => [t, ...t.split("-")].forEach(x => { const k = norm(x); if (k.length >= 3) w.add(k); }));
+    return w;
+  }
 
   // Tippfehler-Distanz (Levenshtein + Buchstabendreher), bricht früh ab
   function lev(a, b, max) {
@@ -224,6 +237,9 @@ window.K = window.K || {};
     f.v = (q && q.v) || 1;
     f.aus = (q && q.aus) || 0;
     f.index = new Map();
+    f.fragewoerter = fragewoerter(f.text);
+    if (f.welt === "mine") f.fragewoerter.add("minecraft"); // steckt in jeder Krillmirade-Frage, auch ungeschrieben
+    f.modFrage = /\bMod\b(?!-)/.test(f.text);               // „Minecraft-Mod“, nicht „Mod-Loader“ oder „Modell“
     f.locker = new Map();
     f.eintraege.forEach((e, i) => {
       e.anzeige = e.names[0];
@@ -295,6 +311,18 @@ window.K = window.K || {};
     K.EIGENE.forEach(q => alle.push(baueEigene(q)));
     (K.MINE_FRAGEN || []).forEach(q => alle.push(baueEigene(Object.assign({ welt: "mine" }, q))));
     K.ALLE_FRAGEN = alle;
+    // Jede Schreibweise → alle Schreibweisen derselben Sache und die Welten, in denen sie vorkommt.
+    // Damit weiß K.pruefe, dass „Netherrack“ ein echtes Wort ist und kein vertipptes „Netherziegel“.
+    K.BEKANNT = new Map();
+    alle.forEach(f => f.eintraege.forEach(e => {
+      const schreibweisen = e.names.map(norm).filter(Boolean);
+      schreibweisen.forEach(k => {
+        let b = K.BEKANNT.get(k);
+        if (!b) K.BEKANNT.set(k, b = { namen: new Set(), welten: new Set() });
+        b.welten.add(f.welt);
+        schreibweisen.forEach(x => b.namen.add(x));
+      });
+    }));
     K.NACH_ID = new Map();
     alle.forEach(f => { if (!K.NACH_ID.has(f.id)) K.NACH_ID.set(f.id, f); });
     return alle;
@@ -308,7 +336,9 @@ window.K = window.K || {};
   /* ---------------- Antwort prüfen (mit Autokorrektur) ----------------
      Stufen: exakt → Lautschrift (ph/f, ck/k, y/i, Doppelbuchstaben …) → Mehrzahl/Endungen
      → Tippfehler (Levenshtein + Buchstabendreher) → Autovervollständigen → einzelnes Wort.
-     Knapp daneben gibt's ein „Meintest du …?“. Bei Gleichstand gewinnt die häufigere Antwort. */
+     Knapp daneben gibt's ein „Meintest du …?“. Bei Gleichstand gewinnt die häufigere Antwort.
+     Die letzten drei Stufen raten. Geraten wird nicht bei Wörtern aus dem Fragetext, bei Eingaben, die
+     anderswo im Spiel genau so eine Antwort sind, und an einer Nummer am Ende vorbei. */
   function locker(n) {
     return n
       .replace(/sch/g, "sh").replace(/ph/g, "f").replace(/th/g, "t").replace(/ck/g, "k").replace(/qu/g, "kw")
@@ -316,7 +346,7 @@ window.K = window.K || {};
       .replace(/ey|ay|ai/g, "ei").replace(/ie/g, "i").replace(/y/g, "i")
       .replace(/ae/g, "e").replace(/oe/g, "o").replace(/ue/g, "u")
       .replace(/([aeiou])h(?![aeiou])/g, "$1")
-      .replace(/(.)\1+/g, "$1");
+      .replace(/(\D)\1+/g, "$1"); // Ziffern bleiben: „PS55“ ist nicht „PS5“
   }
   const ENDUNGEN = ["innen", "in", "en", "es", "er", "n", "e", "s"];
   // Kurze Wörter (bis 4 Buchstaben) werden nicht still korrigiert: ein Buchstabe daneben ist dort meist ein
@@ -324,7 +354,25 @@ window.K = window.K || {};
   function maxFehler(len) { return len <= 4 ? 0 : len <= 6 ? 1 : len <= 10 ? 2 : 3; }
   function besser(a, b) { return !b || a.d < b.d || (a.d === b.d && a.e.nr < b.e.nr); }
 
+  // Steht die Eingabe anderswo als Antwort, ist sie ein echtes Wort. Aus der anderen Welt zählt das erst
+  // ab 6 Zeichen: Wer in Minecraft „eder“ tippt, meint Leder und nicht den Fluss.
+  function echtesWort(frage, n) {
+    const b = K.BEKANNT && K.BEKANNT.get(n);
+    return b && (b.welten.has(frage.welt) || n.length >= 6) ? b.namen : null;
+  }
+
   K.pruefe = function (frage, eingabe) {
+    const voll = String(eingabe || "").trim();
+    // „Ender IO Mod“ bei den Mods: ohne das angehängte Wort vergleichen, wenn die lange Form nicht in der Liste steht
+    const ohne = frage.modFrage ? voll.replace(/[\s-]+mods?$/i, "") : voll;
+    const b = suche(frage, voll);
+    if (ohne === voll || (b.ok && (!b.art || b.art === "laut" || b.art === "mehrzahl"))) return b;
+    const a = suche(frage, ohne), kern = norm(ohne);
+    // Ist schon der Kern ein echtes anderes Wort („Wither Mod“), wird auch an der langen Form nicht geraten
+    if (a.ok || (kern && (frage.fragewoerter.has(kern) || echtesWort(frage, kern)))) return a;
+    return b.ok || a.grund !== "fast" ? b : a;
+  };
+  function suche(frage, eingabe) {
     const n = norm(eingabe);
     if (!n) return { ok: false, grund: "leer" };
     if (frage.buchstabe && !n.startsWith(norm(frage.buchstabe))) return { ok: false, grund: "buchstabe" };
@@ -345,6 +393,13 @@ window.K = window.K || {};
         if (e) return treffer(e, "mehrzahl");
       }
     }
+    // Ab hier wird geraten – und nicht alles darf geraten werden:
+    const fragewort = frage.fragewoerter.has(n);          // „Minecraft“ bei den Mods ist kein vertipptes „Vivecraft“
+    const bekannt = echtesWort(frage, n);                 // gesetzt: die Eingabe ist anderswo genau so eine Antwort …
+    const nr = endzahl(n);
+    const gleicheSache = e => !bekannt || e.names.some(x => bekannt.has(norm(x))); // … dann nur für dieselbe Sache
+    const darf = e => !fragewort && gleicheSache(e)
+      && (!nr || e.names.some(x => zahlen(norm(x)).includes(nr))); // „Frozen 3“ ist nicht „Frozen“
     // 4. Tippfehler (auf normaler Schreibung und auf Lautschrift, das Bessere zählt)
     let best = null, knapp = null;
     const pruefeMap = (map, wort) => {
@@ -352,7 +407,7 @@ window.K = window.K || {};
         const max = maxFehler(key.length);
         if (Math.abs(key.length - wort.length) > max + 1) continue;
         const d = lev(wort, key, max + 1);
-        if (d <= max) { if (besser({ d, e: ent }, best)) best = { d, e: ent }; }
+        if (d <= max) { if (besser({ d, e: ent }, best) && darf(ent)) best = { d, e: ent }; }
         else if (d === max + 1 && key.length >= 4 && besser({ d, e: ent }, knapp)) knapp = { d, e: ent };
       }
     };
@@ -365,26 +420,30 @@ window.K = window.K || {};
     if (genau && (!best || genau.d <= best.d)) best = genau;
     if (best) return treffer(best.e, "tippfehler");
     // 5. Autovervollständigen: eindeutiger Anfang eines langen Namens („Mecklenburg“ → Mecklenburg-Vorpommern)
-    if (n.length >= 5) {
+    if (n.length >= 5 && !fragewort) {
       // Nur wenn der Anfang eindeutig ist: „Golden“ kann Golden Retriever oder Goldendoodle sein, da wird nichts ergänzt.
       // Eindeutig heißt: Alles, was so anfängt, ist dieselbe Antwort oder bloß eine Verlängerung ihres Namens
       // („Black Panth“ → Black Panther, auch wenn es „Black Panther: Wakanda Forever“ gibt).
       let basis = null, bKey = null;
       const passend = [];
       for (const [key, ent] of frage.index) if (key.startsWith(n)) { passend.push([key, ent]); if (!bKey || key.length < bKey.length) { bKey = key; basis = ent; } }
-      if (basis && n.length >= bKey.length * 0.5 && passend.every(([key, ent]) => ent === basis || key.startsWith(bKey))) return treffer(basis, "ergaenzt");
+      // Ein echtes Wort wird nur ergänzt, wenn es im Namen ein ganzes Wort ist
+      if (basis && n.length >= bKey.length * 0.5 && (gleicheSache(basis) || wortanfang(basis, n)) && passend.every(([key, ent]) => ent === basis || key.startsWith(bKey))) return treffer(basis, "ergaenzt");
     }
     // 6. Mehrere Wörter: ein Wort ist eine gültige Antwort („Super Mario“ → Mario)
     const roh = String(eingabe).split(/[\s\-\/,+]+/).filter(Boolean);
-    const woerter = roh.map(norm).filter(w => w.length >= 4);
-    if (roh.length > 1 && woerter.length) {
+    // Ein Fragewort zählt auch hier nur, wenn es selbst in der Liste steht. Titel mit Doppelpunkt sind ein Ganzes:
+    // „Avengers: Secret Wars“ ist nicht „The Avengers“.
+    const woerter = roh.map(norm).filter(w => w.length >= 4 && (!frage.fragewoerter.has(w) || frage.index.has(w)));
+    if (roh.length > 1 && woerter.length && !/:\s/.test(eingabe)) {
       let wb = null;
-      woerter.forEach(w => { const x = frage.index.get(w) || frage.locker.get(locker(w)); if (x && (!wb || x.nr < wb.nr)) wb = x; });
+      woerter.forEach(w => { const x = frage.index.get(w) || frage.locker.get(locker(w)); if (x && darf(x) && (!wb || x.nr < wb.nr)) wb = x; });
       if (wb) return treffer(wb, "wort");
     }
-    if (knapp) return { ok: false, grund: "fast", vorschlag: knapp.e };
+    // Keine Rückfrage zu echten Wörtern. Nur bei ganz kurzen bleibt sie („Nemo“ – meintest du Nero?).
+    if (knapp && (n.length <= 4 || darf(knapp.e))) return { ok: false, grund: "fast", vorschlag: knapp.e };
     return { ok: false, grund: "unbekannt" };
-  };
+  }
 
   /* Beispiele für "noch tiefer wäre gewesen" */
   K.tiefereBeispiele = function (frage, ausser, r) {

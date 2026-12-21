@@ -137,8 +137,21 @@ Das Spiel ist großzügig beim Tippen:
 * **Sonderzeichen-Namen** wie `C++`, `C#` oder `F#` werden richtig erkannt.
 * **Anfang reicht**, wenn er eindeutig ist (`Mecklenburg` → Mecklenburg-Vorpommern). Fangen zwei Antworten so an
   (`Golden` → Golden Retriever oder Goldendoodle), wird nichts ergänzt. Gängige Kurzformen trägt man als Schreibweise ein.
-* **Ganze Sätze:** `Feuerzeug von Oma` → Feuerzeug.
+* **Ganze Sätze:** `Feuerzeug von Oma` → Feuerzeug. Titel mit Doppelpunkt bleiben ein Ganzes
+  (`Avengers: Secret Wars` ist nicht „The Avengers“).
+* **„Mod“ am Ende** stört bei der Frage nach Minecraft-Mods nicht (`Ender IO Mod` → Ender IO).
 * Knapp daneben? Dann fragt das Spiel **„Meintest du …?“**. Ein Klick oder noch einmal Enter übernimmt den Vorschlag.
+
+Damit nichts Falsches Punkte bringt, wird in drei Fällen nicht geraten (weder korrigiert noch nachgefragt).
+Hinterlegte Schreibweisen zählen immer.
+
+* **Wörter aus dem Fragetext** (bei Krillmirade immer auch „Minecraft“): `Minecraft` bei den Mods ist kein vertipptes Vivecraft.
+* **Echte Wörter:** Ist die Eingabe bei einer anderen Frage eine Antwort für etwas anderes, hat sich niemand vertippt
+  (`Netherrack` ist nicht Netherziegel, `Kuchen` nicht Knochen). Ergänzt wird so ein Wort nur, wenn es im Namen ganz
+  vorkommt (`Mecklenburg` ja, `Skyblock` → Skyblocker nein). Aus der jeweils anderen Welt zählt das erst ab 6 Zeichen.
+  Wer eine neue Antwort einträgt, sperrt sie damit auch als Vertipper bei allen anderen Fragen.
+  Bei Wörtern bis 4 Buchstaben bleibt die Rückfrage (`Nemo` → Nero?).
+* **Nummern am Ende** müssen im Namen vorkommen: `Frozen 3` ist nicht Frozen.
 
 Eine korrigierte Antwort wird bei der Auflösung angezeigt („✏️ Autokorrektur: Brandenbrug → Brandenburg“) und zählt voll.
 

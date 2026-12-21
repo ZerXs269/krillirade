@@ -395,6 +395,66 @@ test("Tippfehler: bei gleichem Abstand gewinnt die Schreibung, nicht die Lautsch
   gleich(antwort("Land, das auf „-ien“ endet", "rmenien"), "Armenien");
 });
 
+/* ---------- Autokorrektur: was nicht geraten werden darf ---------- */
+const zaehltNicht = (teil, eingabe) => wahr(antwort(teil, eingabe).startsWith("✗"), `„${eingabe}“ zählt bei „${teil}“ als „${antwort(teil, eingabe)}“`);
+
+test("Wörter aus dem Fragetext werden nicht zu einer Antwort verbogen", () => {
+  zaehltNicht("bekannte Minecraft-Mod", "Minecraft");        // war: Vivecraft
+  zaehltNicht("Modpack oder einen Mod-Loader", "Minecraft"); // war: ergänzt zu Forge
+  zaehltNicht("Technik-Szene", "Redstone");                  // war: Redstone-Uhr
+  zaehltNicht("Plattform, auf der man Minecraft", "Plattform");
+  // Steht das Wort selbst in der Liste, zählt es weiter
+  gleich(antwort("Figur aus dem Mario-Universum", "Mario"), "Mario");
+});
+test("ein echtes Wort, das woanders eine Antwort ist, gilt nicht als Vertipper", () => {
+  [["man mit der Angel fangen", "Tintenfisch"], ["in einer Netherfestung", "Netherrack"], ["ein Tier füttern", "Kuchen"],
+    ["Zutat zum Brauen", "Lohenrute"], ["bekannte Minecraft-Mod", "RLCraft"], ["bekannte Minecraft-Mod", "Crazy Craft"],
+    ["bekannte Minecraft-Mod", "Technic"], ["bekannte Minecraft-Mod", "Skyblock"],
+    ["Plattform, auf der man Minecraft", "Nintendo"], ["Plattform, auf der man Minecraft", "Nintendo DS"],
+    ["Plattform, auf der man Minecraft", "Apple"], ["Shader (Shaderpack)", "Iris Shaders"], ["Shader (Shaderpack)", "GLSL Shaders"],
+    ["Texturenpaket", "Default"]].forEach(([teil, eingabe]) => {
+    zaehltNicht(teil, eingabe);
+    gleich(antwort(teil, eingabe), "✗unbekannt", `keine Rückfrage zu „${eingabe}“`); // sonst: zweimal Enter, doch Punkte
+  });
+  // „Anfang reicht“ bleibt, wenn das echte Wort im Namen ein ganzes Wort ist (vorher ging „Wither“ an Witchery)
+  gleich(antwort("bekannte Minecraft-Mod", "Wither"), "Cracker's Wither Storm Mod");
+  gleich(antwort("deutsches Bundesland", "Mecklenburg"), "Mecklenburg-Vorpommern");
+  // Kurze Wörter der anderen Welt zählen weiter als Vertipper (der Fluss Eder gegen „Leder“)
+  gleich(antwort("in generierten Truhen", "eder"), "Leder");
+  // Dort, wo das Wort hingehört, zählt es wie bisher
+  gleich(antwort("Modpack oder einen Mod-Loader", "RLCraft"), "RLCraft");
+  gleich(antwort("friedlichen Mob", "Tintenfisch"), "Tintenfisch");
+});
+test("eine Nummer am Ende ist kein Tippfehler", () => {
+  zaehltNicht("Disney oder Pixar", "Frozen 3");              // war: Die Eiskönigin
+  zaehltNicht("Steven Spielberg", "Indiana Jones 5");        // Regie: James Mangold
+  zaehltNicht("Plattform, auf der man Minecraft", "PS55");   // die Lautschrift zog „55“ zu „5“ zusammen
+  gleich(antwort("Steven Spielberg", "Indianna Jones 2"), "Indiana Jones und der Tempel des Todes");
+  gleich(antwort("Waffe oder Granate aus Counter-Strike", "M4A1"), "M4A1-S"); // Nummer steckt im Namen
+});
+test("ein Titel mit Doppelpunkt wird nicht auf ein einzelnes Wort gekürzt", () => {
+  zaehltNicht("Marvel Cinematic Universe", "Avengers: Secret Wars"); // war: The Avengers
+  gleich(antwort("„-zeug“ endet", "Feuerzeug von Oma"), "Feuerzeug");
+  gleich(antwort("man mit der Angel fangen", "Angel halt"), "Angel"); // Fragewort, das selbst eine Antwort ist
+});
+test("ein angehängtes „Mod“ stört bei der Mod-Frage nicht", () => {
+  gleich(antwort("bekannte Minecraft-Mod", "Ender IO Mod"), "Ender IO");
+  gleich(antwort("bekannte Minecraft-Mod", "Thaumcraft-Mod"), "Thaumcraft");
+  gleich(antwort("bekannte Minecraft-Mod", "Ender OI Mod"), "Ender IO");
+  gleich(antwort("bekannte Minecraft-Mod", "VR Mod"), "Vivecraft"); // so hinterlegt, bleibt
+  zaehltNicht("bekannte Minecraft-Mod", "Minecraft Mod");
+  zaehltNicht("bekannte Minecraft-Mod", "Netherrack Mod");
+  gleich(antwort("bekannte Minecraft-Mod", "Pokemon Mods"), "Pixelmon"); // Mehrzahl einer hinterlegten Schreibweise
+  zaehltNicht("Modpack oder einen Mod-Loader", "Create Mod");     // eine Mod ist kein Modpack
+});
+test("echte Tippfehler zählen neben den Sperren weiter", () => {
+  gleich(antwort("bekannte Minecraft-Mod", "Wichery"), "Witchery");
+  gleich(antwort("in einer Netherfestung", "Netherzigel"), "Netherziegel");
+  gleich(antwort("man mit der Angel fangen", "Tropenfsch"), "Tropenfisch");
+  gleich(antwort("Plattform, auf der man Minecraft", "Nintendo 3SD"), "Nintendo 3DS");
+  gleich(antwort("Technik-Szene", "RS-Lacth"), "RS-Latch");
+});
+
 /* ---------- Recherche-Nachträge (recherche/, eingetragen mit tools/ergaenze.js) ---------- */
 test("Recherche-Nachträge stehen in den Listen und treffen genau", () => {
   const fs = require("fs"), path = require("path");

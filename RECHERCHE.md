@@ -186,9 +186,16 @@ Aus Runde 2 dazu: „RLCraft“ (wird zu Railcraft), „Minecraft“ bei den Mod
 „Iris Shaders“ (Bliss Shaders), „GLSL Shaders“ (BSL Shaders), „Default“ (Default 3D), „Redstone“ bei der Technik
 (Redstone-Uhr), „D-Latch“ (RS-Latch).
 
-Dafür bräuchte das Spiel eine Sperrliste je Frage („das ist bewusst keine Antwort“) – die gibt es noch nicht. Zwei kleine
-Regeln im Spielkern würden viel davon abfangen: Wörter aus dem Fragetext nie per Tippfehler oder Ergänzung werten, und ein
-angehängtes „Mod“ vor dem Vergleich abschneiden („Ender IO Mod“ wird heute oft nicht erkannt).
+**Behoben im Spielkern** (`js/engine.js`, Beschreibung im README unter „Autokorrektur“): Geraten wird nicht mehr bei Wörtern
+aus dem Fragetext, bei echten Wörtern, die anderswo eine Antwort sind, an einer Nummer am Ende vorbei und bei Titeln mit
+Doppelpunkt per Einzelwort. Ein angehängtes „Mod“ stört bei den Mods nicht mehr. Die Beispiele oben zählen damit nicht
+mehr, bis auf zwei, die bewusst so bleiben:
+
+* „Wither“ wird nicht mehr zu Witchery, sondern über „Anfang reicht“ zu Cracker's Wither Storm Mod („Wither Storm“).
+  Dieselbe Ergänzung trägt „Mecklenburg“ oder „Copper“ (Farm).
+* „D-Latch“ zählt weiter als RS-Latch. Es ist selbst ein Technik-Begriff; sauber wäre ein eigener Eintrag mit Quelle.
+
+Ohne Doppelpunkt („Avengers Secret Wars“) greift weiter die Regel für ganze Sätze und zählt „The Avengers“.
 
 ## Offen: noch nicht recherchiert
 
@@ -217,7 +224,7 @@ Dazu kommt, was Spieler selbst melden: Im Logbuch unter **Vermisste Antworten** 
    (`neu` mit `namen`, `stufe`, `quelle`; `aliase` mit `zu`, `namen`; dazu `quellen`, `bedenken`, `gestrichen`).
 5. Trockenlauf ansehen, dann eintragen:
    `node tools/ergaenze.js recherche/<Ordner>/*.json`, danach mit `--schreibe`.
-6. Prüfen: `node tools/pruefe-fragen.js` (0 FEHLER) und `node tools/test.js` (43 Tests).
+6. Prüfen: `node tools/pruefe-fragen.js` (0 FEHLER) und `node tools/test.js` (49 Tests).
 7. Gegenproben: ähnlich klingende alte Antworten mit `--teste` ausprobieren, vor allem dort, wo alle Antworten gleich enden
    („…farm“, „… Client“, „… 2“). Außerdem die Wörter aus dem Fragetext („Minecraft“, „Server“, „Plugin“) eingeben:
    Neue Antworten ziehen sie leicht an sich.
