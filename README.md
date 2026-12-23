@@ -15,7 +15,7 @@ Es gibt zwei Welten, jede mit **eigenem Tagesgang** und eigener Rangliste:
 | Thema | Allgemeinwissen in 42 Kategorien: Geografie, Geschichte, Wissenschaft, Musik, Filme, Literatur, Games, Anime, Essen, Tiere, Alltag … | alles rund um Minecraft |
 | Täglich | Tagestauchgang (7 Fragen) | Tagesgrabung (7 Fragen) |
 | Fragen | 340 (ab 21.12.2026 alle im Tagesplan) | 97 |
-| Antworten | über 37.000 hinterlegt | über 5.800, gegen die Spieldaten geprüft |
+| Antworten | über 36.500 hinterlegt | über 5.900, gegen die Spieldaten geprüft |
 | Look | Abtauchen in die Tiefsee | sich durch Blöcke nach unten graben |
 
 | Stufe 🌊 | Stufe ⛏️ | Tiefe |
@@ -37,6 +37,8 @@ Es läuft **ohne Server**: nur HTML, CSS und JavaScript, gehostet auf GitHub Pag
 |---|---|
 | 🗓️ **Tagesgang** | jeden Tag 7 Fragen, für alle dieselben. Ergebnis teilen, Rangliste mit Freunden. |
 | ⚔️ **Duell** | eigene Runde mit 7 Zufallsfragen, per Link an Freunde. |
+| 🏆 **Wochenwertung** | alle Tagesgänge von Montag bis Sonntag zusammengezählt, je Welt. Ein Link gleicht die ganze Woche mit Freunden ab. |
+| 🖼️ **Ergebnis als Bild** | auf der Ergebnis-Seite: dein Weg durch die Zonen als Bild zum Teilen, Kopieren oder Speichern, ohne die Antworten zu verraten. |
 | ♾️ **Endlos** | so viele Runden, wie du willst. |
 | 🎯 **Themenrunde** | such dir Kategorien aus (z. B. nur Anime und Essen), auch als Duell. Die Auswahl wird gemerkt. |
 | 🎣 **Fischzug** / 💰 **Goldrausch** | eine Frage, 60 Sekunden, so viele Antworten wie möglich. Rekord pro Welt und Frage, Herausforderung per Link. |
@@ -108,14 +110,20 @@ Wer ihn öffnet, übernimmt sie in seinen Browser und landet automatisch in der 
 
 An den Welt-Tabs zeigt ein ✓, ob du den heutigen Tagesgang dort schon gespielt hast.
 
+### 🏆 Wochenwertung
+Auf der Startseite und unter der Tagesrangliste steht, wie die laufende Woche aussieht. Ein Tipp darauf zeigt die Rangliste
+mit allen sieben Tagen, auch für vergangene Wochen. **Wochenstand teilen** packt alle bekannten Tagesergebnisse der Woche in einen Link:
+Wer mal einen Tages-Link verpasst hat, ist damit wieder auf Stand. Im Link stehen nur Namen und Stufen, keine Antworten.
+
 ### ⚔️ Duell (eigene Runde mit 7 Zufallsfragen)
 * Auf der Startseite auf **Duell mit Freunden** tippen. Das Duell spielt in der Welt, die gerade ausgewählt ist.
   Du kannst sofort den **Einladungslink** verschicken oder erst selbst spielen und vorlegen.
 * Wer den Link öffnet, sieht „Lena fordert dich heraus!“ samt Lenas Tiefe, spielt dieselben 7 Fragen und bekommt danach die Rangliste.
 * Auch eine Endlos-Runde kann man nachträglich mit **Freunde herausfordern** zum Duell machen.
-* Unter **Deine Duelle** auf der Startseite findest du alle laufenden Duelle beider Welten mit deinem aktuellen Platz.
+* Unter **Deine Duelle** auf der Startseite findest du alle laufenden Duelle beider Welten mit deinem aktuellen Platz (ab dem neunten über **weitere anzeigen**).
 
-> Einziger Haken ohne Server: Die Rangliste aktualisiert sich nur, wenn jemand seinen Link teilt.
+> Einziger Haken ohne Server: Die Rangliste aktualisiert sich nur, wenn jemand seinen Link teilt. Am bequemsten geht das
+> einmal pro Woche mit dem Wochen-Link.
 > Ergebnisse werden pro Browser gespeichert. Wer auf dem Handy spielt, sieht am PC nichts davon,
 > außer er zieht seinen Spielstand über das Logbuch um (**Spielstand sichern**).
 
@@ -151,7 +159,11 @@ Hinterlegte Schreibweisen zählen immer.
   vorkommt (`Mecklenburg` ja, `Skyblock` → Skyblocker nein). Aus der jeweils anderen Welt zählt das erst ab 6 Zeichen.
   Wer eine neue Antwort einträgt, sperrt sie damit auch als Vertipper bei allen anderen Fragen.
   Bei Wörtern bis 4 Buchstaben bleibt die Rückfrage (`Nemo` → Nero?).
-* **Nummern am Ende** müssen im Namen vorkommen: `Frozen 3` ist nicht Frozen.
+* **Nummern am Ende** zählen bei Reihen: Führt die Liste `Frozen 2`, ist `Frozen 3` weder das noch Frozen.
+  Wo keine nummerierte Reihe in der Liste steht, ist die Nummer eine Version (`Windows 11`, `Python 3` zählen).
+
+Eine Sonderregel gilt bei den Fragen nach Mauern und Treppen: Dort enden Dutzende Antworten gleich, deshalb zählen
+Tippfehler nur im Teil davor (`Bruchstienmauer` → Bruchstein, aber `Schneetreppe` ist keine Schwefeltreppe).
 
 Eine korrigierte Antwort wird bei der Auflösung angezeigt („✏️ Autokorrektur: Brandenbrug → Brandenburg“) und zählt voll.
 
@@ -266,7 +278,7 @@ Wer dort etwas streicht, muss es also auch aus der Fragen-Datei nehmen (und umge
 
 ## Aufbau für Bastler
 
-> **Offene Baustelle:** Die Antwortlisten sind aus dem Gedächtnis entstanden und haben Lücken. 55 Fragen sind inzwischen mit
+> **Offene Baustelle:** Die Antwortlisten sind aus dem Gedächtnis entstanden und haben Lücken. 77 Fragen sind inzwischen mit
 > Quellen nachgeprüft (`recherche/`), der Rest steht noch aus – Stand und Reihenfolge in [`RECHERCHE.md`](RECHERCHE.md).
 
 | Datei | Aufgabe |
@@ -279,6 +291,8 @@ Wer dort etwas streicht, muss es also auch aus der Fragen-Datei nehmen (und umge
 | `js/profil.js` + `css/profil.css` | Logbuch: Statistik, Serie, Erfolge, Sammlung, Spielstand |
 | `js/extras.js` + `css/extras.css` | Alle Antworten, Archiv, Themenrunde, Profil der Zonen mit Replay-Rennen |
 | `js/fischzug.js` + `css/fischzug.css` | Fischzug / Goldrausch: der 60-Sekunden-Modus mit Rekorden und Herausforderungs-Link |
+| `js/woche.js` + `css/woche.css` | Wochenwertung aus den Tagesergebnissen und der Wochen-Link |
+| `js/bild.js` | Ergebnis als Bild (1080 × 1350, auf einer Leinwand gezeichnet) |
 | `js/vermisst.js` + `css/vermisst.css` | Merkliste für Eingaben, die das Spiel nicht kannte |
 | `js/regie.js` + `css/regie.css` | die Szene vor der Auflösung (das Wort sinkt an den Stufen vorbei) und die herausfallenden Buchstaben bei Fehlversuchen |
 | `js/schwarm.js` + `css/schwarm.css` | der Krill-Schwarm: Schrift aus Krill und die Bildzeichen auf der Startseite |
@@ -293,7 +307,10 @@ Die Zusatz-Module hängen nur über Ereignisse am Kern. `K.an("antwort", daten =
 (aktuelle Welt, Zahlen formatieren, Stufen- und Zonennamen des gewählten Skins), holt es sich über `K.ui`.
 Speichert ein Modul etwas Eigenes, meldet es seinen Schlüssel samt Prüf-Funktion in `K.speicherFormate` an –
 dann wandert es bei **Spielstand sichern** mit und wird beim Einspielen geprüft.
+Ist der Speicher des Browsers voll oder gesperrt, hält `js/duell.js` den Stand bis zum Schließen der Seite im Kopf und sagt Bescheid.
 Ein kaputtes Modul hält die anderen nicht auf, und ohne Logbuch und Extras läuft das Grundspiel weiter.
+Damit die Seite schnell da ist, zerlegt `js/engine.js` eine Antwortliste erst, wenn sie gebraucht wird. Das Verzeichnis aller
+Antworten (für „ist das ein echtes Wort?“) entsteht nach dem Start in Leerlaufpausen (`K.vorbereiten`).
 Die Regie ist reine Schau: Die Antwort ist schon gespeichert, bevor die Szene beginnt, und ohne `js/regie.js` kommt die Auflösung sofort.
 
 ---
@@ -303,7 +320,7 @@ Die Regie ist reine Schau: Die Antwort ist schon gespeichert, bevor die Szene be
 * **Seltenheit** heißt hier: so selten, wie die Liste es einschätzt. Was ihr wirklich eingebt, wird nicht gezählt, dafür bräuchte man einen Server.
 * **Archiv:** über die Kachel auf der Startseite oder direkt mit `…/krillirade/?tag=3`.
 * Fortschritt, Name, Logbuch und Ranglisten werden nur im eigenen Browser gespeichert (localStorage). Neu laden während einer Frage zählt als „Luft alle“. 😉
-* **Offline:** Nach dem ersten Besuch läuft das Spiel auch ohne Netz. Solange Internet da ist, kommt immer die frische Version vom Server.
+* **Offline:** Nach dem ersten Besuch läuft das Spiel auch ohne Netz. Solange Internet da ist, kommt immer die frische Version vom Server. Hängt das Netz, kommt die ganze Seite aus der gemerkten Kopie, nie halb neu und halb alt.
 * **Sound** lässt sich oben rechts mit 🔊/🔇 abschalten. Die Effekte sind ohne Audiodateien direkt im Browser erzeugt.
 * Die Szene nach einer Antwort lässt sich mit jeder Taste oder einem Klick überspringen.
 * Wer im Betriebssystem „Bewegung reduzieren“ eingestellt hat, bekommt ein ruhiges Bild ohne Partikel, Wackeln, Szenen und Schwarm.

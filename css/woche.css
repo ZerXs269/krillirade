@@ -1,0 +1,43 @@
+/* KRILLIARDE – Wochenwertung (js/woche.js) und Ergebnis-Bild (js/bild.js) */
+
+/* Zeile auf der Startseite und unter der Tages-Rangliste */
+.wo-start:empty, .wo-erg:empty { display: none; }
+.wo-start { margin-top: 14px; text-align: center; }
+.wo-erg { margin-top: 12px; text-align: center; }
+.wo-zeile {
+  display: inline-flex; align-items: center; gap: 8px; max-width: 100%; min-height: 40px; padding: 6px 12px; cursor: pointer; text-align: left;
+  font-family: var(--ui); font-size: 16px; font-weight: 600; line-height: 1.25; color: var(--mittel);
+  background: rgba(2, 12, 24, .55); border: 2px solid var(--rand);
+}
+.wo-zeile b { color: var(--gold); font-weight: 700; }
+.wo-zeile .wo-mehr { font-size: 22px; line-height: 1; }
+.wo-zeile:hover { border-color: var(--gold); }
+.wo-zeile:focus-visible, .wo-pfeil:focus-visible { outline: 3px dashed var(--gold); outline-offset: 2px; }
+body[data-welt="mine"] .wo-zeile { background: rgba(18, 13, 8, .7); }
+
+/* Dialog */
+.wo-kopf { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 12px; text-align: center; }
+.wo-kopf b { display: block; font-family: var(--ui); font-size: 19px; line-height: 1.2; color: var(--hell); }
+.wo-kopf span { font-size: 14.5px; color: var(--mittel); }
+.wo-pfeil {
+  flex: none; width: 44px; height: 44px; padding: 0 0 4px; cursor: pointer;
+  font-family: var(--ui); font-size: 28px; line-height: 1; color: var(--hell); background: rgba(255,255,255,.08); border: 3px solid var(--rand);
+}
+.wo-pfeil:hover:not(:disabled) { border-color: var(--gold); color: var(--gold); }
+.wo-pfeil:disabled { opacity: .3; cursor: default; }
+.wo-dialog .rang li { margin: 0 0 6px; }
+.rang .wo-info { font-size: 14px; letter-spacing: 0; color: var(--mittel); }
+.wo-rahmen { overflow-x: auto; margin: 14px 0 12px; scrollbar-color: var(--rand) transparent; }
+.wo-tab { width: 100%; border-collapse: collapse; font-size: 14px; font-variant-numeric: tabular-nums; }
+.wo-tab caption { caption-side: bottom; padding-top: 6px; font-size: 13px; color: var(--mittel); text-align: center; }
+.wo-tab th, .wo-tab td { padding: 6px 3px; text-align: center; border-bottom: 2px solid rgba(255,255,255,.08); }
+.wo-tab thead th { font-family: var(--ui); font-weight: 600; color: var(--mittel); }
+.wo-tab thead th.heute { color: var(--gold); }
+.wo-tab tbody th { max-width: 92px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; text-align: left; font-weight: 700; }
+.wo-tab tr.ich th[scope="row"] { color: var(--gold); }
+.wo-tab td.leer { color: var(--mittel); opacity: .6; }
+.wo-tab td.sieg { background: var(--gold); color: var(--tinte); font-weight: 800; }
+
+/* Bild-Vorschau */
+.bild-vorschau { display: block; width: auto; max-width: 100%; height: auto; max-height: 58vh; margin: 0 auto; border: 3px solid var(--rand); }
+.bild-dialog .ex-fuss { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 0 10px; }

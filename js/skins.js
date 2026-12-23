@@ -237,7 +237,7 @@ window.K = window.K || {};
           const mx = mk.x - kam;
           if (mx < -60 || mx > W + 60) return;
           th.marker(cx, mx, by, mk, u);
-          if (mk.alter < 1.8) {
+          if (mk.alter < 1.8 && !G.ruhig) { // ohne Animationen bliebe die Zahl stehen; die Meter zeigt schon die Kopfzeile
             cx.globalAlpha = Math.max(0, 1 - mk.alter / 1.8);
             cx.font = `700 ${u <= 3 ? 16 : 19}px ${FONT}`;
             cx.fillStyle = "#020c18"; cx.fillText("+" + mk.delta.toLocaleString("de-DE"), mx + 2, by - 52 - mk.alter * 26 + 2);
@@ -922,6 +922,10 @@ window.K = window.K || {};
   const instanzen = {};
   let aktiv = null;
   const liste = welt => K.SKINS[welt] || K.SKINS.meer;
+  // damit „Spielstand sichern“ (js/profil.js) die Skin-Wahl mitnimmt und beim Einspielen prüft
+  K.speicherFormate = K.speicherFormate || {};
+  ["meer", "mine"].forEach(w => { K.speicherFormate["skin:" + w] = v => (K.SKINS[w].some(s => s.id === v) ? v : undefined); });
+  K.speicherFormate.skinsGesehen = v => (typeof v === "boolean" ? v : undefined);
   K.Skins = {
     liste,
     aktuell(welt) {

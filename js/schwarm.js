@@ -528,6 +528,12 @@
       [8, 11].forEach((y, j) => [2, 6, 10].forEach((x, i) => { if (j === 1 && i === 1) g.rechteck(x, y - 1, 3, 2, 1); else g.linie(x, y, x + 1, y, 1); }));
       return g;
     } },
+    fisch: { bau() {
+      const g = gitter(19, 13);
+      g.kreis(7, 6, 5.2, false, 1.1).kreis(5, 5, .6, true);
+      g.linie(12, 6, 17, 2, 1).linie(12, 6, 17, 10, 1).linie(17, 2, 17, 10, 1);
+      return g;
+    } },
     ziel: { bau() {
       const g = gitter(19, 19);
       g.kreis(8, 10, 7.5, false, 1.1).kreis(8, 10, 3.9, false, 1.1).kreis(8, 10, .9, true);
@@ -811,7 +817,7 @@
   }
 
   /* ---------- Zeiger, Fokus, Schockwelle ---------- */
-  const KNOEPFE = "#btnTag,#btnDuell,#btnEndlos,#btnRegeln,#btnLogbuch,#btnArchiv,#btnThemen,#btnTon,#btnSkin,.welt-tab";
+  const KNOEPFE = "#btnTag,#btnDuell,#btnEndlos,#btnFischzug,#btnRegeln,#btnLogbuch,#btnArchiv,#btnThemen,#btnTon,#btnSkin,.welt-tab";
   function piktoFuer(el) {
     if (!el || !el.closest) return null;
     const k = el.closest(KNOEPFE);
@@ -821,6 +827,7 @@
       case "btnTag": { let art = "tiefe"; try { art = K.ui.skin().art; } catch (e) { /* Vorgabe */ } return art === "hoehe" ? "pfeilHoch" : art === "weite" ? "pfeilRechts" : "pfeil"; }
       case "btnDuell": return "schwerter";
       case "btnEndlos": return "unendlich";
+      case "btnFischzug": return weltId() === "mine" ? "hacke" : "fisch";
       case "btnRegeln": return "frage";
       case "btnLogbuch": return "buch";
       case "btnArchiv": return "kalender";

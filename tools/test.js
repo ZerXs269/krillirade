@@ -5,7 +5,7 @@
    ========================================================================= */
 "use strict";
 const { lade } = require("./lade.js");
-const { K, fehler, speicher } = lade();
+const { K, fehler, speicher, localStorage } = lade();
 
 let ok = 0, kaputt = 0;
 function test(name, fn) {
@@ -326,6 +326,69 @@ test("Fischzug: beide Welten haben ihre Texte", () => {
   gleich(Object.keys(F.texte("mine")).sort(), felder);
 });
 
+/* ---------- Wochenwertung (js/woche.js) ---------- */
+const tagErgebnis = (g, leute) => speicher.set("krilliarde:gruppe:" + g, JSON.stringify({ leute }));
+const person = (n, s) => ({ n, s, w: ["a", "b", "c", "d", "e", "f", "g"] });
+test("Wochenwertung: Woche geht von Montag bis Sonntag", () => {
+  const W = K.woche;
+  gleich(W.tageVon(0), [null, null, null, null, 1, 2, 3]);   // Tag #1 war Freitag, der 18.12.2026
+  gleich(W.tageVon(1), [4, 5, 6, 7, 8, 9, 10]);
+  gleich([1, 3, 4, 10, 11].map(W.wocheVon), [0, 0, 1, 1, 2]);
+  gleich(W.zeitraum(1), "21.12. – 27.12.2026");
+  gleich(W.zeitraum(2), "28.12. – 03.01.2027");
+});
+test("Wochenwertung: Summe, Tagessiege, Gleichstand, nur Tage bis heute", () => {
+  speicher.clear();
+  const ich = K.ich().id;
+  tagErgebnis("t4", { lena1: person("Lena", "kkkkkkk"), tom11: person("Tom", "ppppppp") });
+  tagErgebnis("t5", { lena1: person("Lena B.", "ppppppp"), tom11: person("Tom", "kkkkkkk") });
+  tagErgebnis("t6", { lena1: person("Lena B.", "nnnnnnn") });
+  tagErgebnis("t7", { tom11: person("Tom", "kkkkkkk") });   // noch nicht dran
+  tagErgebnis("m5", { tom11: person("Tom", "kkkkkkk") });   // andere Welt
+  speicher.set("krilliarde:tag:6", JSON.stringify({ antworten: Array(7).fill({ stufe: "rar", anzeige: "x" }), fertig: true }));
+  const s = K.woche.stand("meer", 1, 6);
+  gleich(s.leute.map(p => [p.id, p.n, p.m, p.gespielt, p.siege, p.platz]),
+    [["lena1", "Lena B.", 7700, 3, 1, 1], ["tom11", "Tom", 7700, 2, 1, 1], [ich, "", 4200, 1, 1, 3]]);
+  gleich(K.woche.stand("meer", 0, 6).leute, []);
+});
+test("Wochen-Link: hin und zurück, vorhandene Antworten bleiben, eigenes Ergebnis nicht", () => {
+  speicher.clear();
+  const ich = K.ich().id;
+  tagErgebnis("t4", { lena1: person("Lena", "kkkkkkk"), tom11: person("Tom", "ppppppp") });
+  tagErgebnis("t5", { lena1: person("Lena", "sssssss"), [ich]: person("Ich selbst", "kkkkkkk") });
+  const code = K.woche.link("meer", 1, 6).split("?woche=")[1];
+  wahr(!Buffer.from(code, "base64url").toString().includes('"a"'), "Antworten stehen im Wochen-Link");
+  speicher.clear();
+  speicher.set("krilliarde:ich", JSON.stringify({ id: "tom11", name: "Tom" }));
+  tagErgebnis("t5", { lena1: person("Leni", "sssssss") });
+  gleich(K.woche.empfange(code, 6), { welt: "meer", woche: 1, leute: ["Lena"], ergebnisse: 1 });
+  gleich(Object.keys(K.gruppe("t4").leute), ["lena1"]);       // Tom bin ich, das gilt nur aus dem eigenen Browser
+  gleich(K.gruppe("t5").leute.lena1, { n: "Lena", s: "sssssss", w: ["a", "b", "c", "d", "e", "f", "g"] });
+  gleich(K.woche.empfange(code, 6).ergebnisse, 0);             // zweites Öffnen bringt nichts doppelt
+});
+test("Wochen-Link: 6 Leute, 7 Tage passen in eine Chat-Nachricht", () => {
+  speicher.clear();
+  for (let t = 4; t <= 10; t++) tagErgebnis("m" + t, Object.fromEntries([..."abcdef"].map(c => [c.repeat(8), person("Mitspieler " + c, "psrtkbn")])));
+  const url = K.woche.link("mine", 1, 10);
+  wahr(url.length < 1700, "Link ist " + url.length + " Zeichen lang");
+  gleich(K.woche.empfange(url.split("?woche=")[1], 10).welt, "mine");
+});
+test("Wochen-Link: Schrott fliegt raus", () => {
+  speicher.clear();
+  const ok = { v: 1, w: "meer", l: [["lena1", "Lena"]], t: [[4, [0, "kkkkkkk"]]] };
+  const lies = d => K.woche.empfange(b64url(JSON.stringify(Object.assign({}, ok, d))), 6);
+  [{ v: 2 }, { w: "luft" }, { w: "constructor" }, { l: "x" }, { t: [] }, { t: "x" }, { t: [[99, [0, "kkkkkkk"]]] }, { t: [[0, [0, "kkkkkkk"]]] }, { t: [["4", [0, "kkkkkkk"]]] }]
+    .forEach(d => gleich(lies(d), null, JSON.stringify(d)));
+  ["%%%", "", null, "A".repeat(30000)].forEach(c => gleich(K.woche.empfange(c, 6), null));
+  // Struktur stimmt, einzelne Einträge nicht: die fallen still weg
+  [[[4, [0, "kkk"]]], [[4, [0, "xxxxxxx"]]], [[4, [5, "kkkkkkk"]]], [[4, ["__proto__", "kkkkkkk"]]], [[4, "x", null]]].forEach(t => gleich(lies({ t }).ergebnisse, 0));
+  gleich(lies({ l: [["<b>", "x"]] }).ergebnisse, 0);
+  gleich(speicher.has("krilliarde:gruppe:t4"), false);
+  // Tage aus einer anderen Woche als der ersten werden nicht untergeschoben
+  gleich(lies({ t: [[4, [0, "kkkkkkk"]], [3, [0, "kkkkkkk"]]] }).ergebnisse, 1);
+  wahr(lies({ l: [["tom11", "T".repeat(300)]] }).leute[0].length <= 20);
+});
+
 /* ---------- Vermisste Antworten (js/vermisst.js) ---------- */
 test("Vermisste Antworten: merken, nicht doppelt, wieder entfernen", () => {
   speicher.clear();
@@ -432,6 +495,26 @@ test("eine Nummer am Ende ist kein Tippfehler", () => {
   gleich(antwort("Steven Spielberg", "Indianna Jones 2"), "Indiana Jones und der Tempel des Todes");
   gleich(antwort("Waffe oder Granate aus Counter-Strike", "M4A1"), "M4A1-S"); // Nummer steckt im Namen
 });
+test("Mauern und Treppen: der Name des Bauteils zählt, die gemeinsame Endung verzeiht keine Vertipper", () => {
+  gleich(antwort("Block, den es auch als Mauer", "Bruchsteinmauer"), "Bruchstein");
+  gleich(antwort("Block, den es auch als Mauer", "Bruchstienmauer"), "Bruchstein");
+  gleich(antwort("Block, den es auch als Mauer", "Ziegelmauer"), "Ziegelsteine");      // nicht die Harzziegelmauer
+  gleich(antwort("Block, den es auch als Treppe", "Quarztreppe"), "Quarzblock");
+  gleich(antwort("Block, den es auch als Treppe", "Porpurtreppe"), "Purpurblock");
+  ["Steinmauer", "Schneemauer", "Quarzziegelmauer"].forEach(x => zaehltNicht("Block, den es auch als Mauer", x));
+  ["Eistreppe", "Schneetreppe", "Endsteintreppe"].forEach(x => zaehltNicht("Block, den es auch als Treppe", x));
+  gleich(antwort("im Ofen als Brennstoff", "Holtreppe"), "Holztreppe");                 // wenige Treppen: normale Nachsicht
+});
+
+test("Versionsangaben zählen, wo die Liste keine nummerierte Reihe führt", () => {
+  gleich(antwort("Betriebssystem (auch einzelne", "Windows 11"), "Windows");
+  gleich(antwort("Betriebssystem (auch einzelne", "Android 14"), "Android");
+  gleich(antwort("Nenne eine Programmiersprache", "Python 3"), "Python");
+  gleich(antwort("Nenne eine Programmiersprache", "Java 8"), "Java");
+  gleich(antwort("eine Tech-Firma, eine Hardware-Marke", "PlayStation 5"), "PlayStation");
+  gleich(antwort("Nenne ein Open-World-Spiel", "Minecraft 1.8"), "Minecraft");
+  zaehltNicht("Disney oder Pixar", "Toy Story 9");                  // Reihe mit Nummern: bleibt gesperrt
+});
 test("ein Titel mit Doppelpunkt wird nicht auf ein einzelnes Wort gekürzt", () => {
   zaehltNicht("Marvel Cinematic Universe", "Avengers: Secret Wars"); // war: The Avengers
   gleich(antwort("„-zeug“ endet", "Feuerzeug von Oma"), "Feuerzeug");
@@ -489,6 +572,50 @@ test("Recherche-Nachträge stehen in den Listen und treffen genau", () => {
     wahr(neueKrill === 0 || f.eintraege.filter(e => e.stufe === "krill").length <= 13, `„${q.text}“: zu viele Krill-Antworten`);
   }));
   wahr(nNeu >= 600 && nAlias >= 500, `zu wenig geprüft: ${nNeu} Antworten, ${nAlias} Schreibweisen`);
+});
+
+/* ---------------- Behobene Fehler ---------------- */
+test("Geerbte Namen wie „constructor“ sind weder Welt noch Stufe", () => {
+  ["constructor", "toString", "__proto__", "hasOwnProperty"].forEach(x => { wahr(!K.WELTEN[x], "Welt " + x); wahr(!K.STUFEN[x], "Stufe " + x); });
+  gleich(K.welt("constructor").name, K.welt("meer").name);
+  const b64 = s => Buffer.from(s, "utf8").toString("base64url");
+  const q = K.pool("meer", 3).slice(0, 7).map(f => f.id);
+  gleich(K.empfange(b64(JSON.stringify({ v: 1, g: "dzzyyx2", q, w: "constructor", e: [] }))).g, "dzzyyx2");
+  gleich(K.weltVon("dzzyyx2"), "meer");
+});
+
+test("Speicher voll oder gesperrt: Duelle klappen bis zum Schließen der Seite", () => {
+  const echt = localStorage.setItem;
+  localStorage.setItem = () => { throw new Error("QuotaExceededError"); };
+  let g;
+  try {
+    g = K.neuesDuell(K.pool("meer", 3).slice(0, 7), null, "meer");
+    gleich(K.fragenVon(g).length, 7);
+    K.merkeGruppe(g, { geteilt: true });
+    wahr(K.duelle().some(d => d.g === g), "fehlt in der Duell-Liste");
+    wahr(K.speicher.fluechtig().some(x => x[0] === "gruppe:" + g), "Hinweis bliebe aus");
+  } finally { localStorage.setItem = echt; }
+  K.merkeGruppe(g, { geteilt: true });                                // Speicher geht wieder
+  gleich(K.speicher.fluechtig().filter(x => x[0] === "gruppe:" + g).length, 0);
+  wahr(K.gruppe(g).geteilt && K.gruppe(g).q.length === 7, "Stand ging beim Übergang verloren");
+});
+
+test("Themenrunde als Duell merkt sich ihre Themen, der Link verrät sie nicht", () => {
+  const kat = K.pool("meer", 3)[0].kat, g = K.neuesDuell(K.zufallsFragen("meer", { kats: [kat] }), null, "meer", [kat]);
+  gleich(K.gruppe(g).kats.join(), kat);
+  wahr(!("kats" in K.gruppe(K.neuesDuell(K.zufallsFragen("meer"), null, "meer"))), "Duell ohne Themen hat trotzdem welche");
+});
+
+test("Merkliste: ein abgeschnittenes Emoji macht die Meldung nicht kaputt", () => {
+  const V = K.vermisst, f = frage("Giftpflanze");
+  V.leere();
+  V.merke(f, "a".repeat(59) + "🦐🦐");
+  wahr(V.meldeUrl().includes("https://"), "keine Adresse");
+  gleich(Array.from(V.liste()[0].e).length, 60);
+  K.speicher.schreib("vermisst", [{ w: "meer", q: f.id, f: f.text, e: "Tollkirsche\ud83e", t: 1 }]); // Altlast aus der Zeit davor
+  gleich(V.liste()[0].e, "Tollkirsche");
+  V.meldeUrl();
+  V.leere();
 });
 
 console.log(`\n${ok} Tests bestanden, ${kaputt} fehlgeschlagen`);

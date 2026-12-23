@@ -1,9 +1,15 @@
 /* =========================================================================
    KRILLIARDE – Tiefsee-Pixel-Look
    ========================================================================= */
+/* In Pixelify Sans sieht die 5 aus wie ein S („+1S0 m“). Ziffern kommen deshalb aus Nunito (dieselbe Datei, die
+   der Lesetext ohnehin lädt), Buchstaben bleiben Pixelify. */
+@font-face {
+  font-family: "Klare Ziffern"; font-weight: 200 1000; font-display: swap; unicode-range: U+30-39;
+  src: url("https://cdn.jsdelivr.net/npm/@fontsource-variable/nunito@5/files/nunito-latin-wght-normal.woff2") format("woff2");
+}
 :root {
   --pixel: "Press Start 2P", ui-monospace, monospace;          /* nur Logo & große Zahlen */
-  --ui: "Pixelify Sans Variable", "Pixelify Sans", system-ui, sans-serif; /* Knöpfe, Labels, Titel */
+  --ui: "Klare Ziffern", "Pixelify Sans Variable", "Pixelify Sans", system-ui, sans-serif; /* Knöpfe, Labels, Titel */
   --text: "Nunito Variable", "Nunito", system-ui, -apple-system, "Segoe UI", sans-serif; /* Lesetext */
   --hell: #eaf6ff;
   --mittel: #9fc3df;
@@ -16,9 +22,10 @@
   --licht: 1;    /* Sichtbarkeit der Lichtstrahlen */
 }
 
-* { box-sizing: border-box; }
+/* Ohne Ligaturen: Pixelify Sans zieht „fi“ zu einem Zeichen zusammen, das wie ein A aussieht („SchwarmAsch“) */
+* { box-sizing: border-box; font-variant-ligatures: no-common-ligatures; }
 html, body { margin: 0; min-height: 100%; }
-html { font-synthesis: none; -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+html { overflow-x: hidden; font-synthesis: none; -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
 body {
   font-family: var(--text);
   color: var(--hell);
@@ -26,7 +33,7 @@ body {
   font-size: 17px;
   font-weight: 500;
   line-height: 1.5;
-  overflow-x: hidden;
+  overflow-x: clip;   /* hereinfliegende Karten zählen nicht zur Seitenbreite, sonst zoomt das Handy kurz heraus */
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   text-rendering: optimizeLegibility;
@@ -140,12 +147,18 @@ footer {
   padding: 6px 10px;
 }
 .legende .l svg { flex: 0 0 auto; }
+.legende .l > div { min-width: 0; overflow-wrap: anywhere; hyphens: auto; }   /* „Interkrillentalrakete“ schob sonst am Handy die Seite breit */
 .legende .l b { display: block; font-family: var(--ui); font-size: 16px; font-weight: 700; line-height: 1.2; }
 .legende .l span { color: var(--mittel); font-family: var(--ui); font-size: 14px; font-weight: 500; }
 .legende.in-dialog { margin: 14px 0; }
 
 /* ---------- HUD ---------- */
-.hud { display: flex; justify-content: space-between; align-items: flex-end; gap: 12px; margin: 4px 4px 0; }
+/* Dunkle Platte: Nahe der Oberfläche ist das Wasser fast weiß, ohne sie geht „0 m“ darin unter */
+.hud {
+  display: flex; justify-content: space-between; align-items: flex-end; gap: 12px; margin: 4px 4px 0; padding: 8px 10px;
+  background: rgba(4, 22, 42, .62); box-shadow: 0 0 0 4px rgba(4, 22, 42, .62);
+}
+body[data-welt="mine"] .hud { background: rgba(18, 13, 8, .66); box-shadow: 0 0 0 4px rgba(18, 13, 8, .66); }
 .tiefe-zahl { display: block; font-family: var(--pixel); font-size: clamp(20px, 5.6vw, 28px); color: var(--gold); text-shadow: 3px 3px 0 #020c18; white-space: nowrap; }
 .tiefe-zahl small, .erg-tiefe small { font-size: .5em; letter-spacing: 0; }
 .tiefe-zone { display: block; font-family: var(--ui); font-size: 16px; font-weight: 600; color: var(--hell); margin-top: 6px; text-shadow: 2px 2px 0 #020c18; }
@@ -468,10 +481,24 @@ body[data-welt="mine"] #vignette { box-shadow: inset 0 0 120px 30px rgba(255, 90
   body { font-size: 17px; }
   .welt-tab { font-size: 16px; padding: 10px 4px; }
   .karte { padding: 18px 14px; }
-  .legende { grid-template-columns: 1fr; }
+  /* Zwei Spalten auch am Handy, sonst ist die Startseite halb Legende */
+  .legende { gap: 6px; }
+  .legende .l { gap: 8px; padding: 5px 7px; min-width: 0; }
+  .legende .l svg { width: 34px; height: 28px; }
+  .legende .l b { font-size: 14.5px; }
 }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }
+}
+
+/* Niedrige Bildschirme: Kopf der Startseite enger, damit der Startknopf ohne Scrollen da ist */
+@media (max-width: 690px) and (max-height: 760px) {
+  .logo-krill { margin-top: 8px; }
+  .logo-krill svg { width: 108px; height: auto; }
+  .logo { margin: 8px 0 4px; }
+  .unterzeile { font-size: 15px; line-height: 1.35; margin-bottom: 2px; }
+  .witz { font-size: 13.5px; margin-top: 2px; }
+  .start-karte { margin-top: 12px; padding-top: 14px; }
 }
 
 /* ---------- Skins ---------- */

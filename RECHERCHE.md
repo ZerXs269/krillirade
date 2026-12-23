@@ -1,6 +1,6 @@
 # Recherche: Antwortlisten gegen Quellen prüfen
 
-**Stand:** 21.12.2026 · **Status:** zwei Runden eingepflegt (55 Fragen); Spielinhalt der Krillmirade und die offenen Listen der Krilliarde stehen noch aus
+**Stand:** 23.12.2026 · **Status:** drei Runden (77 Fragen geprüft, 69 davon ergänzt); 34 Fragen zum Spielinhalt der Krillmirade und die offenen Listen der Krilliarde stehen noch aus
 
 ## Worum es geht
 
@@ -154,11 +154,35 @@ Daraus folgte:
 * **Bewusst so gelassen:** abgebrochene Wörter („build ba“, „xaeros w“, „chunkl“, „craftb“) und jetzt wirklich
   mehrdeutige Anfänge („Speed“, „Battle“, „Dragon“, „Automatische“, „Block“).
 
+## Erledigt: Runde 3 (23. Dezember 2026)
+
+Spielinhalt der Krillmirade gegen das deutsche Minecraft Wiki gehalten: **74 neue Antworten und 707 neue Schreibweisen** in
+17 Fragen. Die Krillmirade wächst von 5.845 auf 5.919 Antworten. Alles steht in
+[`minecraft-spielinhalt.json`](recherche/2026-12/minecraft-spielinhalt.json).
+
+Das Ergebnis der Abgleiche: Die Listen selbst waren fast vollständig. Gefehlt haben **Schreibweisen**, die jeder tippt:
+
+* **„Bruchsteinmauer“, „Quarztreppe“** bei den Fragen nach Blöcken, die es auch als Mauer oder Treppe gibt.
+* **Holzarten:** „Eichenholztür“, „Fichtenholzbretter“ oder „Birkensetzling“, wo nur „Tür“, „Holzbretter“ und „Setzling“ standen.
+* **Farben:** „Weißer Farbstoff“ oder „Rote Keramik“ wurden abgelehnt, „Hellblauer Farbstoff“ zählte.
+
+Neue Antworten gab es vor allem bei den Mob-Drops (Bogen, Goldschwert, Armbrust, Trank …), Umhängen, der Antiken Stadt und den Brennstoffen.
+
+Verglichen und ohne echte Lücke: Verzauberungen, Statuseffekte, Biome, Strukturen, friedliche Mobs, Essen, Hintergrundmusik.
+
+**Nachprüfung:** Rund 155.000 Eingaben in den 17 Fragen, alter Stand gegen neuer Stand: Keine wechselt die Stufe. Fünf Wörter wären
+mehrdeutig geworden und sind als Schreibweise festgehalten („Pale Oak“, „Poplar“, „Mangrove“, „Unheilvolle“, „Ominous“). Nicht mehr
+gewertet werden drei bloße Wortreste („Braune“, „Brauner“, „Potion of“). Englische Namen, die bisher eine andere Stufe trafen, blieben
+weg („Zombie Horseman“, „Chest Boat“, „Smooth Quartz Slab“). In allen übrigen Fragen ergab der Vergleich mit rund 103.000 Eingaben null Unterschiede.
+
+**Neue Regel im Spielkern:** Weil jetzt viele Antworten auf „…mauer“ und „…treppe“ enden, hätte die Tippfehler-Hilfe zu viel verziehen
+(„Schneetreppe“ als Schwefel in der seltensten Stufe). In diesen beiden Fragen zählt nur noch der Teil davor.
+
 ## Offen: Bedenken zu bestehenden Einträgen
 
 Die Recherche hat Einträge gefunden, die falsch oder schief wirken. Sie stehen noch drin, weil Streichen und Umstufen
 vergangene Spieltage verändert und deshalb eine eigene Entscheidung ist. Alle Hinweise stehen im Feld `bedenken` der Dateien
-(56 aus Runde 1, 36 aus Runde 2).
+(56 aus Runde 1, 36 aus Runde 2, 2 aus Runde 3).
 Die wichtigsten:
 
 | Frage | Eintrag | Bedenken |
@@ -187,7 +211,7 @@ Aus Runde 2 dazu: „RLCraft“ (wird zu Railcraft), „Minecraft“ bei den Mod
 (Redstone-Uhr), „D-Latch“ (RS-Latch).
 
 **Behoben im Spielkern** (`js/engine.js`, Beschreibung im README unter „Autokorrektur“): Geraten wird nicht mehr bei Wörtern
-aus dem Fragetext, bei echten Wörtern, die anderswo eine Antwort sind, an einer Nummer am Ende vorbei und bei Titeln mit
+aus dem Fragetext, bei echten Wörtern, die anderswo eine Antwort sind, an der Nummer einer Reihe vorbei und bei Titeln mit
 Doppelpunkt per Einzelwort. Ein angehängtes „Mod“ stört bei den Mods nicht mehr. Die Beispiele oben zählen damit nicht
 mehr, bis auf zwei, die bewusst so bleiben:
 
@@ -201,8 +225,9 @@ Ohne Doppelpunkt („Avengers Secret Wars“) greift weiter die Regel für ganze
 
 Die Reihenfolge nach Dringlichkeit.
 
-**1. Krillmirade, Spielinhalt:** Mobs, Biome, Strukturen, Verzauberungen, Tränke, Fortschritte und die übrigen Item-Fragen
-gegen das Wiki abgleichen (deutsche und englische Namen, Spielstand 26.4).
+**1. Krillmirade, Spielinhalt:** die restlichen 34 Fragen gegen das Wiki abgleichen, darunter die Mob-Eigenschaften (zwei Beine,
+züchtbar, untot, fliegend), Nether, End, Ozean, Dorf und Höhlen, Truhenfunde, Optionen und Steuerung, Updates, Editionen sowie die Figuren
+aus dem Film und aus Story Mode.
 
 **2. Krilliarde, offene Listen:** alles, was von Popkultur, Marken, Games, Musik und Personen lebt. Noch nicht angefasst sind
 unter anderem die deutsche Szene jenseits von YouTube (Rapper, Bands, Fernsehen, Memes, Jugendwörter), weitere Spiele
@@ -224,7 +249,7 @@ Dazu kommt, was Spieler selbst melden: Im Logbuch unter **Vermisste Antworten** 
    (`neu` mit `namen`, `stufe`, `quelle`; `aliase` mit `zu`, `namen`; dazu `quellen`, `bedenken`, `gestrichen`).
 5. Trockenlauf ansehen, dann eintragen:
    `node tools/ergaenze.js recherche/<Ordner>/*.json`, danach mit `--schreibe`.
-6. Prüfen: `node tools/pruefe-fragen.js` (0 FEHLER) und `node tools/test.js` (49 Tests).
+6. Prüfen: `node tools/pruefe-fragen.js` (0 FEHLER) und `node tools/test.js` (60 Tests).
 7. Gegenproben: ähnlich klingende alte Antworten mit `--teste` ausprobieren, vor allem dort, wo alle Antworten gleich enden
    („…farm“, „… Client“, „… 2“). Außerdem die Wörter aus dem Fragetext („Minecraft“, „Server“, „Plugin“) eingeben:
    Neue Antworten ziehen sie leicht an sich.

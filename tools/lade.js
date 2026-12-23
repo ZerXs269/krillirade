@@ -40,8 +40,8 @@ function lade(opt) {
 
   const fehler = [];        // Dateien, die nicht geladen werden konnten
   const dateiVon = new Map(); // "welt:text" -> Datei
-  // Daten, Logik und die Module, deren oberer Teil ohne Browser auskommt (vermisst.js, fischzug.js)
-  const dateien = skripte().filter(s => /^js\/(listen|fragen[^/]*|engine|duell|vermisst|fischzug)\.js$/.test(s));
+  // Daten, Logik und die Module, deren oberer Teil ohne Browser auskommt (vermisst.js, fischzug.js, woche.js)
+  const dateien = skripte().filter(s => /^js\/(listen|fragen[^/]*|engine|duell|vermisst|fischzug|woche)\.js$/.test(s));
   for (const datei of dateien) {
     const K = ctx.K || {};
     const vorher = { v: (K.VORLAGEN || []).length, e: (K.EIGENE || []).length, m: (K.MINE_FRAGEN || []).length };
@@ -59,7 +59,7 @@ function lade(opt) {
     (N.EIGENE || []).slice(vorher.e).forEach(q => dateiVon.set((q.welt || "meer") + ":" + q.text, datei));
     (N.MINE_FRAGEN || []).slice(vorher.m).forEach(q => dateiVon.set("mine:" + q.text, datei));
   }
-  return { K: ctx.K, fehler, dateiVon, dateien, speicher, ctx };
+  return { K: ctx.K, fehler, dateiVon, dateien, speicher, ctx, localStorage: ctx.localStorage };
 }
 
 module.exports = { lade, WURZEL, skripte };

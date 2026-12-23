@@ -1,0 +1,2363 @@
+{
+ "stand": "2026-12-23",
+ "notiz": "Dritte Runde: Krillmirade-Spielinhalt gegen das deutsche Minecraft Wiki gehalten. Schwerpunkt Schreibweisen (Mauern, Treppen, Holzarten, Farben), dazu fehlende Drops, Umhänge, Tränke und Fundsachen. „Pale Oak“, „Poplar“, „Mangrove“, „Unheilvolle“ und „Ominous“ sind als Schreibweise festgehalten, weil sie durch die neuen Einträge sonst mehrdeutig geworden wären.",
+ "fragen": [
+  {
+   "text": "Nenne einen Block, den es auch als Mauer gibt.",
+   "neu": [],
+   "aliase": [
+    {
+     "zu": "Bruchstein",
+     "namen": [
+      "Bruchsteinmauer"
+     ]
+    },
+    {
+     "zu": "Bemooster Bruchstein",
+     "namen": [
+      "Bemooste Bruchsteinmauer"
+     ]
+    },
+    {
+     "zu": "Steinziegel",
+     "namen": [
+      "Steinziegelmauer"
+     ]
+    },
+    {
+     "zu": "Bemooste Steinziegel",
+     "namen": [
+      "Bemooste Steinziegelmauer"
+     ]
+    },
+    {
+     "zu": "Ziegelsteine",
+     "namen": [
+      "Ziegelsteinmauer",
+      "Ziegelmauer"
+     ]
+    },
+    {
+     "zu": "Prismarin",
+     "namen": [
+      "Prismarinmauer"
+     ]
+    },
+    {
+     "zu": "Sandstein",
+     "namen": [
+      "Sandsteinmauer"
+     ]
+    },
+    {
+     "zu": "Roter Sandstein",
+     "namen": [
+      "Rote Sandsteinmauer"
+     ]
+    },
+    {
+     "zu": "Granit",
+     "namen": [
+      "Granitmauer"
+     ]
+    },
+    {
+     "zu": "Andesit",
+     "namen": [
+      "Andesitmauer"
+     ]
+    },
+    {
+     "zu": "Diorit",
+     "namen": [
+      "Dioritmauer"
+     ]
+    },
+    {
+     "zu": "Netherziegel",
+     "namen": [
+      "Netherziegelmauer"
+     ]
+    },
+    {
+     "zu": "Rote Netherziegel",
+     "namen": [
+      "Rote Netherziegelmauer"
+     ]
+    },
+    {
+     "zu": "Endsteinziegel",
+     "namen": [
+      "Endsteinziegelmauer"
+     ]
+    },
+    {
+     "zu": "Schwarzstein",
+     "namen": [
+      "Schwarzsteinmauer"
+     ]
+    },
+    {
+     "zu": "Polierter Schwarzstein",
+     "namen": [
+      "Polierte Schwarzsteinmauer"
+     ]
+    },
+    {
+     "zu": "Polierte Schwarzsteinziegel",
+     "namen": [
+      "Polierte Schwarzsteinziegelmauer"
+     ]
+    },
+    {
+     "zu": "Bruchtiefenschiefer",
+     "namen": [
+      "Bruchtiefenschiefermauer"
+     ]
+    },
+    {
+     "zu": "Polierter Tiefenschiefer",
+     "namen": [
+      "Polierte Tiefenschiefermauer"
+     ]
+    },
+    {
+     "zu": "Tiefenschieferziegel",
+     "namen": [
+      "Tiefenschieferziegelmauer"
+     ]
+    },
+    {
+     "zu": "Tiefenschieferfliesen",
+     "namen": [
+      "Tiefenschieferfliesenmauer"
+     ]
+    },
+    {
+     "zu": "Schlammziegel",
+     "namen": [
+      "Schlammziegelmauer"
+     ]
+    },
+    {
+     "zu": "Tuffstein",
+     "namen": [
+      "Tuffsteinmauer"
+     ]
+    },
+    {
+     "zu": "Polierter Tuffstein",
+     "namen": [
+      "Polierte Tuffsteinmauer"
+     ]
+    },
+    {
+     "zu": "Tuffsteinziegel",
+     "namen": [
+      "Tuffsteinziegelmauer"
+     ]
+    },
+    {
+     "zu": "Harzziegel",
+     "namen": [
+      "Harzziegelmauer"
+     ]
+    },
+    {
+     "zu": "Zinnober",
+     "namen": [
+      "Zinnobermauer"
+     ]
+    },
+    {
+     "zu": "Polierter Zinnober",
+     "namen": [
+      "Polierte Zinnobermauer"
+     ]
+    },
+    {
+     "zu": "Zinnoberziegel",
+     "namen": [
+      "Zinnoberziegelmauer"
+     ]
+    },
+    {
+     "zu": "Schwefel",
+     "namen": [
+      "Schwefelmauer"
+     ]
+    },
+    {
+     "zu": "Polierter Schwefel",
+     "namen": [
+      "Polierte Schwefelmauer"
+     ]
+    },
+    {
+     "zu": "Schwefelziegel",
+     "namen": [
+      "Schwefelziegelmauer"
+     ]
+    }
+   ],
+   "quellen": [
+    "https://de.minecraft.wiki/w/Mauer"
+   ]
+  },
+  {
+   "text": "Nenne einen Block, den es auch als Treppe gibt.",
+   "neu": [],
+   "aliase": [
+    {
+     "zu": "Holzbretter",
+     "namen": [
+      "Holztreppe"
+     ]
+    },
+    {
+     "zu": "Eichenholzbretter",
+     "namen": [
+      "Eichenholztreppe"
+     ]
+    },
+    {
+     "zu": "Fichtenholzbretter",
+     "namen": [
+      "Fichtenholztreppe"
+     ]
+    },
+    {
+     "zu": "Birkenholzbretter",
+     "namen": [
+      "Birkenholztreppe"
+     ]
+    },
+    {
+     "zu": "Tropenholzbretter",
+     "namen": [
+      "Tropenholztreppe"
+     ]
+    },
+    {
+     "zu": "Akazienholzbretter",
+     "namen": [
+      "Akazienholztreppe"
+     ]
+    },
+    {
+     "zu": "Schwarzeichenholzbretter",
+     "namen": [
+      "Schwarzeichenholztreppe"
+     ]
+    },
+    {
+     "zu": "Mangrovenholzbretter",
+     "namen": [
+      "Mangrovenholztreppe"
+     ]
+    },
+    {
+     "zu": "Kirschholzbretter",
+     "namen": [
+      "Kirschholztreppe"
+     ]
+    },
+    {
+     "zu": "Blasseichenholzbretter",
+     "namen": [
+      "Blasseichenholztreppe"
+     ]
+    },
+    {
+     "zu": "Pappelholzbretter",
+     "namen": [
+      "Pappelholztreppe"
+     ]
+    },
+    {
+     "zu": "Bambusbretter",
+     "namen": [
+      "Bambustreppe"
+     ]
+    },
+    {
+     "zu": "Karmesinbretter",
+     "namen": [
+      "Karmesintreppe"
+     ]
+    },
+    {
+     "zu": "Wirrbretter",
+     "namen": [
+      "Wirrtreppe"
+     ]
+    },
+    {
+     "zu": "Bambusmosaik",
+     "namen": [
+      "Bambusmosaiktreppe"
+     ]
+    },
+    {
+     "zu": "Stein",
+     "namen": [
+      "Steintreppe"
+     ]
+    },
+    {
+     "zu": "Bruchstein",
+     "namen": [
+      "Bruchsteintreppe"
+     ]
+    },
+    {
+     "zu": "Bemooster Bruchstein",
+     "namen": [
+      "Bemooste Bruchsteintreppe"
+     ]
+    },
+    {
+     "zu": "Steinziegel",
+     "namen": [
+      "Steinziegeltreppe"
+     ]
+    },
+    {
+     "zu": "Bemooste Steinziegel",
+     "namen": [
+      "Bemooste Steinziegeltreppe"
+     ]
+    },
+    {
+     "zu": "Granit",
+     "namen": [
+      "Granittreppe"
+     ]
+    },
+    {
+     "zu": "Polierter Granit",
+     "namen": [
+      "Polierte Granittreppe"
+     ]
+    },
+    {
+     "zu": "Diorit",
+     "namen": [
+      "Diorittreppe"
+     ]
+    },
+    {
+     "zu": "Polierter Diorit",
+     "namen": [
+      "Polierte Diorittreppe"
+     ]
+    },
+    {
+     "zu": "Andesit",
+     "namen": [
+      "Andesittreppe"
+     ]
+    },
+    {
+     "zu": "Polierter Andesit",
+     "namen": [
+      "Polierte Andesittreppe"
+     ]
+    },
+    {
+     "zu": "Bruchtiefenschiefer",
+     "namen": [
+      "Bruchtiefenschiefertreppe"
+     ]
+    },
+    {
+     "zu": "Polierter Tiefenschiefer",
+     "namen": [
+      "Polierte Tiefenschiefertreppe"
+     ]
+    },
+    {
+     "zu": "Tiefenschieferziegel",
+     "namen": [
+      "Tiefenschieferziegeltreppe"
+     ]
+    },
+    {
+     "zu": "Tiefenschieferfliesen",
+     "namen": [
+      "Tiefenschieferfliesentreppe"
+     ]
+    },
+    {
+     "zu": "Tuffstein",
+     "namen": [
+      "Tuffsteintreppe"
+     ]
+    },
+    {
+     "zu": "Polierter Tuffstein",
+     "namen": [
+      "Polierte Tuffsteintreppe"
+     ]
+    },
+    {
+     "zu": "Tuffsteinziegel",
+     "namen": [
+      "Tuffsteinziegeltreppe"
+     ]
+    },
+    {
+     "zu": "Ziegelsteine",
+     "namen": [
+      "Ziegeltreppe",
+      "Ziegelsteintreppe"
+     ]
+    },
+    {
+     "zu": "Schlammziegel",
+     "namen": [
+      "Schlammziegeltreppe"
+     ]
+    },
+    {
+     "zu": "Harzziegel",
+     "namen": [
+      "Harzziegeltreppe"
+     ]
+    },
+    {
+     "zu": "Sandstein",
+     "namen": [
+      "Sandsteintreppe"
+     ]
+    },
+    {
+     "zu": "Glatter Sandstein",
+     "namen": [
+      "Glatte Sandsteintreppe"
+     ]
+    },
+    {
+     "zu": "Roter Sandstein",
+     "namen": [
+      "Rote Sandsteintreppe"
+     ]
+    },
+    {
+     "zu": "Glatter roter Sandstein",
+     "namen": [
+      "Glatte rote Sandsteintreppe"
+     ]
+    },
+    {
+     "zu": "Zinnober",
+     "namen": [
+      "Zinnobertreppe"
+     ]
+    },
+    {
+     "zu": "Polierter Zinnober",
+     "namen": [
+      "Polierte Zinnobertreppe"
+     ]
+    },
+    {
+     "zu": "Zinnoberziegel",
+     "namen": [
+      "Zinnoberziegeltreppe"
+     ]
+    },
+    {
+     "zu": "Schwefel",
+     "namen": [
+      "Schwefeltreppe"
+     ]
+    },
+    {
+     "zu": "Polierter Schwefel",
+     "namen": [
+      "Polierte Schwefeltreppe"
+     ]
+    },
+    {
+     "zu": "Schwefelziegel",
+     "namen": [
+      "Schwefelziegeltreppe"
+     ]
+    },
+    {
+     "zu": "Prismarin",
+     "namen": [
+      "Prismarintreppe"
+     ]
+    },
+    {
+     "zu": "Prismarinziegel",
+     "namen": [
+      "Prismarinziegeltreppe"
+     ]
+    },
+    {
+     "zu": "Dunkler Prismarin",
+     "namen": [
+      "Dunkle Prismarintreppe"
+     ]
+    },
+    {
+     "zu": "Netherziegel",
+     "namen": [
+      "Netherziegeltreppe"
+     ]
+    },
+    {
+     "zu": "Rote Netherziegel",
+     "namen": [
+      "Rote Netherziegeltreppe"
+     ]
+    },
+    {
+     "zu": "Schwarzstein",
+     "namen": [
+      "Schwarzsteintreppe"
+     ]
+    },
+    {
+     "zu": "Polierter Schwarzstein",
+     "namen": [
+      "Polierte Schwarzsteintreppe"
+     ]
+    },
+    {
+     "zu": "Polierte Schwarzsteinziegel",
+     "namen": [
+      "Polierte Schwarzsteinziegeltreppe"
+     ]
+    },
+    {
+     "zu": "Endsteinziegel",
+     "namen": [
+      "Endsteinziegeltreppe"
+     ]
+    },
+    {
+     "zu": "Purpurblock",
+     "namen": [
+      "Purpurtreppe"
+     ]
+    },
+    {
+     "zu": "Quarzblock",
+     "namen": [
+      "Quarztreppe"
+     ]
+    },
+    {
+     "zu": "Glatter Quarzblock",
+     "namen": [
+      "Glatte Quarztreppe"
+     ]
+    },
+    {
+     "zu": "Geschnittener Kupferblock",
+     "namen": [
+      "Geschnittene Kupfertreppe",
+      "Gewachste geschnittene Kupfertreppe",
+      "Angelaufene geschnittene Kupfertreppe",
+      "Gewachste angelaufene geschnittene Kupfertreppe",
+      "Verwitterte geschnittene Kupfertreppe",
+      "Gewachste verwitterte geschnittene Kupfertreppe",
+      "Oxidierte geschnittene Kupfertreppe",
+      "Gewachste oxidierte geschnittene Kupfertreppe"
+     ]
+    },
+    {
+     "zu": "Wolle",
+     "namen": [
+      "Wolltreppe",
+      "Weiße Wolltreppe",
+      "Hellgraue Wolltreppe",
+      "Graue Wolltreppe",
+      "Schwarze Wolltreppe",
+      "Braune Wolltreppe",
+      "Rote Wolltreppe",
+      "Orange Wolltreppe",
+      "Gelbe Wolltreppe",
+      "Hellgrüne Wolltreppe",
+      "Grüne Wolltreppe",
+      "Türkise Wolltreppe",
+      "Hellblaue Wolltreppe",
+      "Blaue Wolltreppe",
+      "Violette Wolltreppe",
+      "Magenta Wolltreppe",
+      "Rosa Wolltreppe"
+     ]
+    },
+    {
+     "zu": "Beton",
+     "namen": [
+      "Betontreppe",
+      "Weiße Betontreppe",
+      "Hellgraue Betontreppe",
+      "Graue Betontreppe",
+      "Schwarze Betontreppe",
+      "Braune Betontreppe",
+      "Rote Betontreppe",
+      "Orange Betontreppe",
+      "Gelbe Betontreppe",
+      "Hellgrüne Betontreppe",
+      "Grüne Betontreppe",
+      "Türkise Betontreppe",
+      "Hellblaue Betontreppe",
+      "Blaue Betontreppe",
+      "Violette Betontreppe",
+      "Magenta Betontreppe",
+      "Rosa Betontreppe"
+     ]
+    },
+    {
+     "zu": "Packeisziegel",
+     "namen": [
+      "Packeisziegeltreppe"
+     ]
+    },
+    {
+     "zu": "Schneeziegel",
+     "namen": [
+      "Schneeziegeltreppe"
+     ]
+    },
+    {
+     "zu": "Kalzit",
+     "namen": [
+      "Kalzittreppe"
+     ]
+    },
+    {
+     "zu": "Polierter Kalzit",
+     "namen": [
+      "Polierte Kalzittreppe"
+     ]
+    },
+    {
+     "zu": "Polierte Kalzitziegel",
+     "namen": [
+      "Polierte Kalzitziegeltreppe"
+     ]
+    }
+   ],
+   "quellen": [
+    "https://de.minecraft.wiki/w/Treppe"
+   ]
+  },
+  {
+   "text": "Nenne einen Block, der aus Holz besteht.",
+   "neu": [
+    {
+     "namen": [
+      "Blasseichenholzbretter",
+      "Blasseichenbretter",
+      "Pale Oak Planks"
+     ],
+     "stufe": "tief",
+     "quelle": "https://de.minecraft.wiki/w/Brennstoff"
+    },
+    {
+     "namen": [
+      "Pappelholzbretter",
+      "Pappelbretter",
+      "Poplar Planks"
+     ],
+     "stufe": "tief",
+     "quelle": "https://de.minecraft.wiki/w/Brennstoff"
+    },
+    {
+     "namen": [
+      "Fichtenholz",
+      "Spruce Wood"
+     ],
+     "stufe": "rar",
+     "quelle": "https://de.minecraft.wiki/w/Brennstoff"
+    },
+    {
+     "namen": [
+      "Birkenholz",
+      "Birch Wood"
+     ],
+     "stufe": "rar",
+     "quelle": "https://de.minecraft.wiki/w/Brennstoff"
+    },
+    {
+     "namen": [
+      "Tropenholz",
+      "Jungle Wood"
+     ],
+     "stufe": "rar",
+     "quelle": "https://de.minecraft.wiki/w/Brennstoff"
+    },
+    {
+     "namen": [
+      "Akazienholz",
+      "Acacia Wood"
+     ],
+     "stufe": "rar",
+     "quelle": "https://de.minecraft.wiki/w/Brennstoff"
+    },
+    {
+     "namen": [
+      "Schwarzeichenholz",
+      "Dark Oak Wood"
+     ],
+     "stufe": "rar",
+     "quelle": "https://de.minecraft.wiki/w/Brennstoff"
+    },
+    {
+     "namen": [
+      "Mangrovenholz",
+      "Mangrove Wood"
+     ],
+     "stufe": "rar",
+     "quelle": "https://de.minecraft.wiki/w/Brennstoff"
+    },
+    {
+     "namen": [
+      "Kirschholz",
+      "Cherry Wood"
+     ],
+     "stufe": "rar",
+     "quelle": "https://de.minecraft.wiki/w/Brennstoff"
+    },
+    {
+     "namen": [
+      "Blasseichenholz",
+      "Pale Oak Wood"
+     ],
+     "stufe": "rar",
+     "quelle": "https://de.minecraft.wiki/w/Brennstoff"
+    },
+    {
+     "namen": [
+      "Pappelholz",
+      "Poplar Wood"
+     ],
+     "stufe": "tief",
+     "quelle": "https://de.minecraft.wiki/w/Brennstoff"
+    }
+   ],
+   "aliase": [
+    {
+     "zu": "Tür",
+     "namen": [
+      "Eichenholztür",
+      "Fichtenholztür",
+      "Birkenholztür",
+      "Tropenholztür",
+      "Akazienholztür",
+      "Schwarzeichenholztür",
+      "Mangrovenholztür",
+      "Kirschholztür",
+      "Blasseichenholztür",
+      "Pappelholztür",
+      "Holztür",
+      "Eichentür",
+      "Birkentür",
+      "Tropentür",
+      "Akazientür",
+      "Pappeltür"
+     ]
+    },
+    {
+     "zu": "Zaun",
+     "namen": [
+      "Eichenholzzaun",
+      "Fichtenholzzaun",
+      "Birkenholzzaun",
+      "Tropenholzzaun",
+      "Akazienholzzaun",
+      "Schwarzeichenholzzaun",
+      "Mangrovenholzzaun",
+      "Kirschholzzaun",
+      "Blasseichenholzzaun",
+      "Pappelholzzaun",
+      "Holzzaun",
+      "Dschungelzaun"
+     ]
+    },
+    {
+     "zu": "Falltür",
+     "namen": [
+      "Eichenholzfalltür",
+      "Fichtenholzfalltür",
+      "Birkenholzfalltür",
+      "Tropenholzfalltür",
+      "Akazienholzfalltür",
+      "Schwarzeichenholzfalltür",
+      "Mangrovenholzfalltür",
+      "Kirschholzfalltür",
+      "Blasseichenholzfalltür",
+      "Pappelholzfalltür",
+      "Holzfalltür",
+      "Dschungelfalltür"
+     ]
+    },
+    {
+     "zu": "Treppe",
+     "namen": [
+      "Blasseichenholztreppe",
+      "Pappelholztreppe",
+      "Wirrtreppe",
+      "Holztreppe",
+      "Tropentreppe"
+     ]
+    },
+    {
+     "zu": "Stufe",
+     "namen": [
+      "Eichenholzstufe",
+      "Fichtenholzstufe",
+      "Birkenholzstufe",
+      "Tropenholzstufe",
+      "Akazienholzstufe",
+      "Schwarzeichenholzstufe",
+      "Mangrovenholzstufe",
+      "Kirschholzstufe",
+      "Blasseichenholzstufe",
+      "Pappelholzstufe",
+      "Holzstufe",
+      "Tropenstufe"
+     ]
+    },
+    {
+     "zu": "Schild",
+     "namen": [
+      "Eichenholzschild",
+      "Fichtenholzschild",
+      "Birkenholzschild",
+      "Tropenholzschild",
+      "Akazienholzschild",
+      "Schwarzeichenholzschild",
+      "Mangrovenholzschild",
+      "Kirschholzschild",
+      "Blasseichenholzschild",
+      "Pappelholzschild",
+      "Holzschild",
+      "Eichenschild",
+      "Birkenschild",
+      "Tropenschild",
+      "Akazienschild",
+      "Pappelschild",
+      "Dschungelschild"
+     ]
+    },
+    {
+     "zu": "Knopf",
+     "namen": [
+      "Eichenholzknopf",
+      "Fichtenholzknopf",
+      "Birkenholzknopf",
+      "Tropenholzknopf",
+      "Akazienholzknopf",
+      "Schwarzeichenholzknopf",
+      "Mangrovenholzknopf",
+      "Kirschholzknopf",
+      "Blasseichenholzknopf",
+      "Pappelholzknopf",
+      "Holzknopf",
+      "Eichenknopf",
+      "Fichtenknopf",
+      "Birkenknopf",
+      "Tropenknopf",
+      "Akazienknopf",
+      "Schwarzeichenknopf",
+      "Mangrovenknopf",
+      "Blasseichenknopf",
+      "Pappelknopf",
+      "Dschungelknopf"
+     ]
+    },
+    {
+     "zu": "Druckplatte",
+     "namen": [
+      "Eichenholzdruckplatte",
+      "Fichtenholzdruckplatte",
+      "Birkenholzdruckplatte",
+      "Tropenholzdruckplatte",
+      "Akazienholzdruckplatte",
+      "Schwarzeichenholzdruckplatte",
+      "Mangrovenholzdruckplatte",
+      "Kirschholzdruckplatte",
+      "Blasseichenholzdruckplatte",
+      "Pappelholzdruckplatte",
+      "Holzdruckplatte",
+      "Eichendruckplatte",
+      "Fichtendruckplatte",
+      "Birkendruckplatte",
+      "Tropendruckplatte",
+      "Akaziendruckplatte",
+      "Schwarzeichendruckplatte",
+      "Mangrovendruckplatte",
+      "Blasseichendruckplatte",
+      "Pappeldruckplatte",
+      "Dschungeldruckplatte"
+     ]
+    },
+    {
+     "zu": "Zauntor",
+     "namen": [
+      "Eichenholzzauntor",
+      "Fichtenholzzauntor",
+      "Birkenholzzauntor",
+      "Tropenholzzauntor",
+      "Akazienholzzauntor",
+      "Schwarzeichenholzzauntor",
+      "Mangrovenholzzauntor",
+      "Kirschholzzauntor",
+      "Blasseichenholzzauntor",
+      "Pappelholzzauntor",
+      "Holzzauntor",
+      "Dschungelzauntor"
+     ]
+    },
+    {
+     "zu": "Blasseichenstamm",
+     "namen": [
+      "Pale Oak"
+     ]
+    },
+    {
+     "zu": "Pappelstamm",
+     "namen": [
+      "Poplar"
+     ]
+    }
+   ],
+   "quellen": [
+    "https://de.minecraft.wiki/w/Brennstoff",
+    "https://de.minecraft.wiki/w/Truhe"
+   ]
+  },
+  {
+   "text": "Nenne etwas, das man im Ofen als Brennstoff verwenden kann.",
+   "neu": [
+    {
+     "namen": [
+      "Truhenboot",
+      "Eichenholztruhenboot",
+      "Fichtenholztruhenboot",
+      "Birkenholztruhenboot",
+      "Tropenholztruhenboot",
+      "Akazienholztruhenboot",
+      "Schwarzeichenholztruhenboot",
+      "Mangrovenholztruhenboot",
+      "Kirschholztruhenboot",
+      "Blasseichenholztruhenboot",
+      "Pappelholztruhenboot"
+     ],
+     "stufe": "tief",
+     "quelle": "https://de.minecraft.wiki/w/Brennstoff"
+    },
+    {
+     "namen": [
+      "Bienenstock",
+      "Beehive"
+     ],
+     "stufe": "tief",
+     "quelle": "https://de.minecraft.wiki/w/Brennstoff"
+    },
+    {
+     "namen": [
+      "Bienennest",
+      "Bee Nest"
+     ],
+     "stufe": "tief",
+     "quelle": "https://de.minecraft.wiki/w/Brennstoff"
+    },
+    {
+     "namen": [
+      "Pilzblock",
+      "Mushroom Block",
+      "Riesenpilz",
+      "Pilzstiel"
+     ],
+     "stufe": "tief",
+     "quelle": "https://de.minecraft.wiki/w/Brennstoff"
+    },
+    {
+     "namen": [
+      "Trockengras",
+      "Hohes Trockengras",
+      "Niedriges Trockengras",
+      "Dry Grass"
+     ],
+     "stufe": "tief",
+     "quelle": "https://de.minecraft.wiki/w/Brennstoff"
+    },
+    {
+     "namen": [
+      "Wollstufe",
+      "Wool Slab"
+     ],
+     "stufe": "tief",
+     "quelle": "https://de.minecraft.wiki/w/Brennstoff"
+    },
+    {
+     "namen": [
+      "Wolltreppe",
+      "Wool Stairs"
+     ],
+     "stufe": "tief",
+     "quelle": "https://de.minecraft.wiki/w/Brennstoff"
+    }
+   ],
+   "aliase": [
+    {
+     "zu": "Holzbretter",
+     "namen": [
+      "Eichenholzbretter",
+      "Fichtenholzbretter",
+      "Birkenholzbretter",
+      "Tropenholzbretter",
+      "Akazienholzbretter",
+      "Schwarzeichenholzbretter",
+      "Mangrovenholzbretter",
+      "Kirschholzbretter",
+      "Blasseichenholzbretter",
+      "Pappelholzbretter",
+      "Eichenbretter",
+      "Fichtenbretter",
+      "Birkenbretter",
+      "Tropenbretter",
+      "Akazienbretter",
+      "Schwarzeichenbretter",
+      "Mangrovenbretter",
+      "Blasseichenbretter",
+      "Pappelbretter",
+      "Dschungelbretter"
+     ]
+    },
+    {
+     "zu": "Holztür",
+     "namen": [
+      "Eichenholztür",
+      "Fichtenholztür",
+      "Birkenholztür",
+      "Tropenholztür",
+      "Akazienholztür",
+      "Schwarzeichenholztür",
+      "Mangrovenholztür",
+      "Kirschholztür",
+      "Blasseichenholztür",
+      "Pappelholztür",
+      "Eichentür",
+      "Birkentür",
+      "Tropentür",
+      "Akazientür",
+      "Pappeltür",
+      "Dschungeltür"
+     ]
+    },
+    {
+     "zu": "Zaun",
+     "namen": [
+      "Eichenholzzaun",
+      "Fichtenholzzaun",
+      "Birkenholzzaun",
+      "Tropenholzzaun",
+      "Akazienholzzaun",
+      "Schwarzeichenholzzaun",
+      "Mangrovenholzzaun",
+      "Kirschholzzaun",
+      "Blasseichenholzzaun",
+      "Pappelholzzaun",
+      "Dschungelzaun"
+     ]
+    },
+    {
+     "zu": "Falltür",
+     "namen": [
+      "Eichenholzfalltür",
+      "Fichtenholzfalltür",
+      "Birkenholzfalltür",
+      "Tropenholzfalltür",
+      "Akazienholzfalltür",
+      "Schwarzeichenholzfalltür",
+      "Mangrovenholzfalltür",
+      "Kirschholzfalltür",
+      "Blasseichenholzfalltür",
+      "Pappelholzfalltür",
+      "Holzfalltür",
+      "Dschungelfalltür"
+     ]
+    },
+    {
+     "zu": "Holztreppe",
+     "namen": [
+      "Eichenholztreppe",
+      "Fichtenholztreppe",
+      "Birkenholztreppe",
+      "Tropenholztreppe",
+      "Akazienholztreppe",
+      "Schwarzeichenholztreppe",
+      "Mangrovenholztreppe",
+      "Kirschholztreppe",
+      "Blasseichenholztreppe",
+      "Pappelholztreppe",
+      "Eichentreppe",
+      "Fichtentreppe",
+      "Birkentreppe",
+      "Tropentreppe",
+      "Akazientreppe",
+      "Schwarzeichentreppe",
+      "Mangroventreppe",
+      "Blasseichentreppe",
+      "Pappeltreppe",
+      "Dschungeltreppe"
+     ]
+    },
+    {
+     "zu": "Holzstufe",
+     "namen": [
+      "Eichenholzstufe",
+      "Fichtenholzstufe",
+      "Birkenholzstufe",
+      "Tropenholzstufe",
+      "Akazienholzstufe",
+      "Schwarzeichenholzstufe",
+      "Mangrovenholzstufe",
+      "Kirschholzstufe",
+      "Blasseichenholzstufe",
+      "Pappelholzstufe",
+      "Tropenstufe",
+      "Dschungelstufe"
+     ]
+    },
+    {
+     "zu": "Schild",
+     "namen": [
+      "Eichenholzschild",
+      "Fichtenholzschild",
+      "Birkenholzschild",
+      "Tropenholzschild",
+      "Akazienholzschild",
+      "Schwarzeichenholzschild",
+      "Mangrovenholzschild",
+      "Kirschholzschild",
+      "Blasseichenholzschild",
+      "Pappelholzschild",
+      "Holzschild",
+      "Eichenschild",
+      "Birkenschild",
+      "Tropenschild",
+      "Akazienschild",
+      "Pappelschild",
+      "Dschungelschild"
+     ]
+    },
+    {
+     "zu": "Holzknopf",
+     "namen": [
+      "Eichenholzknopf",
+      "Fichtenholzknopf",
+      "Birkenholzknopf",
+      "Tropenholzknopf",
+      "Akazienholzknopf",
+      "Schwarzeichenholzknopf",
+      "Mangrovenholzknopf",
+      "Kirschholzknopf",
+      "Blasseichenholzknopf",
+      "Pappelholzknopf",
+      "Eichenknopf",
+      "Fichtenknopf",
+      "Birkenknopf",
+      "Tropenknopf",
+      "Akazienknopf",
+      "Schwarzeichenknopf",
+      "Mangrovenknopf",
+      "Blasseichenknopf",
+      "Pappelknopf",
+      "Dschungelknopf"
+     ]
+    },
+    {
+     "zu": "Holzdruckplatte",
+     "namen": [
+      "Eichenholzdruckplatte",
+      "Fichtenholzdruckplatte",
+      "Birkenholzdruckplatte",
+      "Tropenholzdruckplatte",
+      "Akazienholzdruckplatte",
+      "Schwarzeichenholzdruckplatte",
+      "Mangrovenholzdruckplatte",
+      "Kirschholzdruckplatte",
+      "Blasseichenholzdruckplatte",
+      "Pappelholzdruckplatte",
+      "Eichendruckplatte",
+      "Fichtendruckplatte",
+      "Birkendruckplatte",
+      "Tropendruckplatte",
+      "Akaziendruckplatte",
+      "Schwarzeichendruckplatte",
+      "Mangrovendruckplatte",
+      "Blasseichendruckplatte",
+      "Pappeldruckplatte",
+      "Dschungeldruckplatte"
+     ]
+    },
+    {
+     "zu": "Zauntor",
+     "namen": [
+      "Eichenholzzauntor",
+      "Fichtenholzzauntor",
+      "Birkenholzzauntor",
+      "Tropenholzzauntor",
+      "Akazienholzzauntor",
+      "Schwarzeichenholzzauntor",
+      "Mangrovenholzzauntor",
+      "Kirschholzzauntor",
+      "Blasseichenholzzauntor",
+      "Pappelholzzauntor",
+      "Holzzauntor",
+      "Dschungelzauntor"
+     ]
+    },
+    {
+     "zu": "Boot",
+     "namen": [
+      "Eichenholzboot",
+      "Fichtenholzboot",
+      "Birkenholzboot",
+      "Tropenholzboot",
+      "Akazienholzboot",
+      "Schwarzeichenholzboot",
+      "Mangrovenholzboot",
+      "Kirschholzboot",
+      "Blasseichenholzboot",
+      "Pappelholzboot",
+      "Holzboot",
+      "Eichenboot",
+      "Birkenboot",
+      "Pappelboot",
+      "Dschungelboot"
+     ]
+    },
+    {
+     "zu": "Baumstamm",
+     "namen": [
+      "Eichenholz",
+      "Fichtenholz",
+      "Birkenholz",
+      "Tropenholz",
+      "Akazienholz",
+      "Schwarzeichenholz",
+      "Mangrovenholz",
+      "Kirschholz",
+      "Blasseichenholz",
+      "Pappelholz",
+      "Eichenstamm",
+      "Fichtenstamm",
+      "Birkenstamm",
+      "Tropenbaumstamm",
+      "Akazienstamm",
+      "Schwarzeichenstamm",
+      "Mangrovenstamm",
+      "Kirschstamm",
+      "Blasseichenstamm",
+      "Pappelstamm",
+      "Entrindeter Eichenstamm",
+      "Entrindeter Fichtenstamm",
+      "Entrindeter Birkenstamm",
+      "Entrindeter Tropenbaumstamm",
+      "Entrindeter Akazienstamm",
+      "Entrindeter Schwarzeichenstamm",
+      "Entrindeter Mangrovenstamm",
+      "Entrindeter Kirschstamm",
+      "Entrindeter Blasseichenstamm",
+      "Entrindeter Pappelstamm",
+      "Entrindetes Eichenholz",
+      "Entrindetes Fichtenholz",
+      "Entrindetes Birkenholz",
+      "Entrindetes Tropenholz",
+      "Entrindetes Akazienholz",
+      "Entrindetes Schwarzeichenholz",
+      "Entrindetes Mangrovenholz",
+      "Entrindetes Kirschholz",
+      "Entrindetes Blasseichenholz",
+      "Entrindetes Pappelholz"
+     ]
+    },
+    {
+     "zu": "Setzling",
+     "namen": [
+      "Eichensetzling",
+      "Fichtensetzling",
+      "Birkensetzling",
+      "Tropenbaumsetzling",
+      "Akaziensetzling",
+      "Schwarzeichensetzling",
+      "Kirschsetzling",
+      "Blasseichensetzling",
+      "Pappelsetzling",
+      "Mangroven-Keimling"
+     ]
+    },
+    {
+     "zu": "Mangrovenwurzeln",
+     "namen": [
+      "Mangrove"
+     ]
+    }
+   ],
+   "quellen": [
+    "https://de.minecraft.wiki/w/Brennstoff"
+   ]
+  },
+  {
+   "text": "Nenne eine Redstone-Komponente.",
+   "neu": [],
+   "aliase": [
+    {
+     "zu": "Tür",
+     "namen": [
+      "Eichenholztür",
+      "Fichtenholztür",
+      "Birkenholztür",
+      "Tropenholztür",
+      "Akazienholztür",
+      "Schwarzeichenholztür",
+      "Mangrovenholztür",
+      "Kirschholztür",
+      "Blasseichenholztür",
+      "Pappelholztür"
+     ]
+    },
+    {
+     "zu": "Falltür",
+     "namen": [
+      "Eichenholzfalltür",
+      "Fichtenholzfalltür",
+      "Birkenholzfalltür",
+      "Tropenholzfalltür",
+      "Akazienholzfalltür",
+      "Schwarzeichenholzfalltür",
+      "Mangrovenholzfalltür",
+      "Kirschholzfalltür",
+      "Blasseichenholzfalltür",
+      "Pappelholzfalltür"
+     ]
+    },
+    {
+     "zu": "Zauntor",
+     "namen": [
+      "Eichenholzzauntor",
+      "Fichtenholzzauntor",
+      "Birkenholzzauntor",
+      "Tropenholzzauntor",
+      "Akazienholzzauntor",
+      "Schwarzeichenholzzauntor",
+      "Mangrovenholzzauntor",
+      "Kirschholzzauntor",
+      "Blasseichenholzzauntor",
+      "Pappelholzzauntor",
+      "Holzzauntor"
+     ]
+    },
+    {
+     "zu": "Holzknopf",
+     "namen": [
+      "Eichenholzknopf",
+      "Fichtenholzknopf",
+      "Birkenholzknopf",
+      "Tropenholzknopf",
+      "Akazienholzknopf",
+      "Schwarzeichenholzknopf",
+      "Mangrovenholzknopf",
+      "Kirschholzknopf",
+      "Blasseichenholzknopf",
+      "Pappelholzknopf"
+     ]
+    },
+    {
+     "zu": "Holzdruckplatte",
+     "namen": [
+      "Eichenholzdruckplatte",
+      "Fichtenholzdruckplatte",
+      "Birkenholzdruckplatte",
+      "Tropenholzdruckplatte",
+      "Akazienholzdruckplatte",
+      "Schwarzeichenholzdruckplatte",
+      "Mangrovenholzdruckplatte",
+      "Kirschholzdruckplatte",
+      "Blasseichenholzdruckplatte",
+      "Pappelholzdruckplatte"
+     ]
+    }
+   ],
+   "quellen": [
+    "https://de.minecraft.wiki/w/Redstone-Element",
+    "https://de.minecraft.wiki/w/Brennstoff"
+   ]
+  },
+  {
+   "text": "Nenne eine Pflanze, die man anbauen kann.",
+   "neu": [],
+   "aliase": [
+    {
+     "zu": "Baumsetzling",
+     "namen": [
+      "Eichensetzling",
+      "Fichtensetzling",
+      "Birkensetzling",
+      "Tropenbaumsetzling",
+      "Akaziensetzling",
+      "Schwarzeichensetzling",
+      "Kirschsetzling",
+      "Blasseichensetzling",
+      "Pappelsetzling"
+     ]
+    }
+   ],
+   "quellen": [
+    "https://de.minecraft.wiki/w/Setzling"
+   ]
+  },
+  {
+   "text": "Nenne etwas, das man von Dorfbewohnern oder dem Fahrenden Händler kaufen kann.",
+   "neu": [],
+   "aliase": [
+    {
+     "zu": "Farbstoff",
+     "namen": [
+      "Weißer Farbstoff",
+      "Hellgrauer Farbstoff",
+      "Grauer Farbstoff",
+      "Schwarzer Farbstoff",
+      "Brauner Farbstoff",
+      "Roter Farbstoff",
+      "Oranger Farbstoff",
+      "Gelber Farbstoff",
+      "Hellgrüner Farbstoff",
+      "Grüner Farbstoff",
+      "Türkiser Farbstoff",
+      "Hellblauer Farbstoff",
+      "Blauer Farbstoff",
+      "Violetter Farbstoff",
+      "Magenta Farbstoff",
+      "Rosa Farbstoff"
+     ]
+    },
+    {
+     "zu": "Keramik",
+     "namen": [
+      "Weiße Keramik",
+      "Hellgraue Keramik",
+      "Graue Keramik",
+      "Schwarze Keramik",
+      "Braune Keramik",
+      "Rote Keramik",
+      "Orange Keramik",
+      "Gelbe Keramik",
+      "Hellgrüne Keramik",
+      "Grüne Keramik",
+      "Türkise Keramik",
+      "Hellblaue Keramik",
+      "Blaue Keramik",
+      "Violette Keramik",
+      "Magenta Keramik",
+      "Rosa Keramik"
+     ]
+    },
+    {
+     "zu": "Baumstamm",
+     "namen": [
+      "Fichtenstamm",
+      "Birkenstamm",
+      "Tropenbaumstamm",
+      "Akazienstamm",
+      "Schwarzeichenstamm",
+      "Mangrovenstamm",
+      "Kirschstamm",
+      "Blasseichenstamm"
+     ]
+    },
+    {
+     "zu": "Setzling",
+     "namen": [
+      "Birkensetzling",
+      "Tropenbaumsetzling",
+      "Akaziensetzling",
+      "Schwarzeichensetzling",
+      "Kirschsetzling",
+      "Blasseichensetzling",
+      "Mangroven-Keimling"
+     ]
+    }
+   ],
+   "quellen": [
+    "https://de.minecraft.wiki/w/Handel"
+   ]
+  },
+  {
+   "text": "Nenne etwas, das es in allen 16 Farben gibt.",
+   "neu": [],
+   "aliase": [
+    {
+     "zu": "Farbstoff",
+     "namen": [
+      "Weißer Farbstoff",
+      "Hellgrauer Farbstoff",
+      "Grauer Farbstoff",
+      "Schwarzer Farbstoff",
+      "Brauner Farbstoff",
+      "Roter Farbstoff",
+      "Oranger Farbstoff",
+      "Gelber Farbstoff",
+      "Hellgrüner Farbstoff",
+      "Grüner Farbstoff",
+      "Türkiser Farbstoff",
+      "Hellblauer Farbstoff",
+      "Blauer Farbstoff",
+      "Violetter Farbstoff",
+      "Magenta Farbstoff",
+      "Rosa Farbstoff"
+     ]
+    },
+    {
+     "zu": "Keramik",
+     "namen": [
+      "Weiße Keramik",
+      "Hellgraue Keramik",
+      "Graue Keramik",
+      "Schwarze Keramik",
+      "Braune Keramik",
+      "Rote Keramik",
+      "Orange Keramik",
+      "Gelbe Keramik",
+      "Hellgrüne Keramik",
+      "Grüne Keramik",
+      "Türkise Keramik",
+      "Hellblaue Keramik",
+      "Blaue Keramik",
+      "Violette Keramik",
+      "Magenta Keramik",
+      "Rosa Keramik"
+     ]
+    }
+   ],
+   "quellen": [
+    "https://de.minecraft.wiki/w/Farbstoff",
+    "https://de.minecraft.wiki/w/Brennstoff"
+   ]
+  },
+  {
+   "text": "Nenne etwas, das man im Ofen schmelzen oder garen kann.",
+   "neu": [],
+   "aliase": [
+    {
+     "zu": "Gefärbte Keramik",
+     "namen": [
+      "Weiße Keramik",
+      "Hellgraue Keramik",
+      "Graue Keramik",
+      "Schwarze Keramik",
+      "Braune Keramik",
+      "Rote Keramik",
+      "Orange Keramik",
+      "Gelbe Keramik",
+      "Hellgrüne Keramik",
+      "Grüne Keramik",
+      "Türkise Keramik",
+      "Hellblaue Keramik",
+      "Blaue Keramik",
+      "Violette Keramik",
+      "Magenta Keramik",
+      "Rosa Keramik"
+     ]
+    },
+    {
+     "zu": "Baumstamm",
+     "namen": [
+      "Tropenbaumstamm",
+      "Akazienstamm",
+      "Schwarzeichenstamm",
+      "Mangrovenstamm",
+      "Kirschstamm",
+      "Blasseichenstamm",
+      "Pappelstamm"
+     ]
+    }
+   ],
+   "quellen": [
+    "https://de.minecraft.wiki/w/Brennstoff"
+   ]
+  },
+  {
+   "text": "Nenne einen Block, der in Höhlen vorkommt.",
+   "neu": [],
+   "aliase": [
+    {
+     "zu": "Holzbretter",
+     "namen": [
+      "Eichenholzbretter",
+      "Schwarzeichenholzbretter"
+     ]
+    },
+    {
+     "zu": "Zaun",
+     "namen": [
+      "Eichenholzzaun",
+      "Schwarzeichenholzzaun"
+     ]
+    }
+   ],
+   "quellen": [
+    "https://de.minecraft.wiki/w/Mine"
+   ]
+  },
+  {
+   "text": "Nenne einen feindlichen Mob.",
+   "neu": [
+    {
+     "namen": [
+      "Zombiereiter"
+     ],
+     "stufe": "tief",
+     "quelle": "https://de.minecraft.wiki/w/Zombiereiter"
+    },
+    {
+     "namen": [
+      "Zombienautilusreiter"
+     ],
+     "stufe": "tief",
+     "quelle": "https://de.minecraft.wiki/w/Zombienautilusreiter"
+    },
+    {
+     "namen": [
+      "Räuberhauptmann",
+      "Raid Captain"
+     ],
+     "stufe": "tief",
+     "quelle": "https://de.minecraft.wiki/w/Räuberhauptmann"
+    }
+   ],
+   "aliase": [],
+   "quellen": [
+    "https://de.minecraft.wiki/w/Zombiereiter",
+    "https://de.minecraft.wiki/w/Zombienautilusreiter",
+    "https://de.minecraft.wiki/w/Räuberhauptmann"
+   ]
+  },
+  {
+   "text": "Nenne ein Item, das ein Mob fallen lässt.",
+   "neu": [
+    {
+     "namen": [
+      "Bogen",
+      "Bow"
+     ],
+     "stufe": "schwarm",
+     "quelle": "https://de.minecraft.wiki/w/Drop"
+    },
+    {
+     "namen": [
+      "Goldschwert",
+      "Golden Sword"
+     ],
+     "stufe": "rar",
+     "quelle": "https://de.minecraft.wiki/w/Drop"
+    },
+    {
+     "namen": [
+      "Steinschwert",
+      "Stone Sword"
+     ],
+     "stufe": "rar",
+     "quelle": "https://de.minecraft.wiki/w/Drop"
+    },
+    {
+     "namen": [
+      "Armbrust",
+      "Crossbow"
+     ],
+     "stufe": "rar",
+     "quelle": "https://de.minecraft.wiki/w/Drop"
+    },
+    {
+     "namen": [
+      "Eisenschwert",
+      "Iron Sword"
+     ],
+     "stufe": "rar",
+     "quelle": "https://de.minecraft.wiki/w/Drop"
+    },
+    {
+     "namen": [
+      "Eisenaxt",
+      "Iron Axe"
+     ],
+     "stufe": "rar",
+     "quelle": "https://de.minecraft.wiki/w/Drop"
+    },
+    {
+     "namen": [
+      "Trank",
+      "Potion",
+      "Trank der Heilung",
+      "Trank der Feuerresistenz",
+      "Trank der Schnelligkeit",
+      "Trank der Unterwasseratmung",
+      "Trank der Unsichtbarkeit"
+     ],
+     "stufe": "rar",
+     "quelle": "https://de.minecraft.wiki/w/Drop"
+    },
+    {
+     "namen": [
+      "Rüstung",
+      "Rüstungsteile",
+      "Armor"
+     ],
+     "stufe": "rar",
+     "quelle": "https://de.minecraft.wiki/w/Drop"
+    },
+    {
+     "namen": [
+      "Eisenschaufel",
+      "Iron Shovel"
+     ],
+     "stufe": "tief",
+     "quelle": "https://de.minecraft.wiki/w/Drop"
+    },
+    {
+     "namen": [
+      "Goldaxt",
+      "Golden Axe"
+     ],
+     "stufe": "tief",
+     "quelle": "https://de.minecraft.wiki/w/Drop"
+    },
+    {
+     "namen": [
+      "Angel",
+      "Fishing Rod"
+     ],
+     "stufe": "tief",
+     "quelle": "https://de.minecraft.wiki/w/Drop"
+    },
+    {
+     "namen": [
+      "Unheilvolles Banner",
+      "Banner",
+      "Ominous Banner"
+     ],
+     "stufe": "tief",
+     "quelle": "https://de.minecraft.wiki/w/Drop"
+    },
+    {
+     "namen": [
+      "Geschnitzter Kürbis",
+      "Carved Pumpkin"
+     ],
+     "stufe": "tief",
+     "quelle": "https://de.minecraft.wiki/w/Drop"
+    },
+    {
+     "namen": [
+      "Kürbislaterne",
+      "Jack o'Lantern"
+     ],
+     "stufe": "tief",
+     "quelle": "https://de.minecraft.wiki/w/Drop"
+    },
+    {
+     "namen": [
+      "Rossharnisch",
+      "Pferderüstung",
+      "Horse Armor"
+     ],
+     "stufe": "tief",
+     "quelle": "https://de.minecraft.wiki/w/Drop"
+    },
+    {
+     "namen": [
+      "Teppich",
+      "Carpet"
+     ],
+     "stufe": "tief",
+     "quelle": "https://de.minecraft.wiki/w/Drop"
+    },
+    {
+     "namen": [
+      "Truhe",
+      "Chest"
+     ],
+     "stufe": "tief",
+     "quelle": "https://de.minecraft.wiki/w/Drop"
+    },
+    {
+     "namen": [
+      "Milcheimer",
+      "Milk Bucket"
+     ],
+     "stufe": "tief",
+     "quelle": "https://de.minecraft.wiki/w/Drop"
+    }
+   ],
+   "aliase": [
+    {
+     "zu": "Unheilvolle Flasche",
+     "namen": [
+      "Unheilvolle",
+      "Ominous"
+     ]
+    }
+   ],
+   "quellen": [
+    "https://de.minecraft.wiki/w/Drop"
+   ]
+  },
+  {
+   "text": "Nenne einen Trank.",
+   "neu": [
+    {
+     "namen": [
+      "Trank des Verfalls",
+      "Potion of Decay"
+     ],
+     "stufe": "tief",
+     "quelle": "https://de.minecraft.wiki/w/Trank"
+    },
+    {
+     "namen": [
+      "Nicht braubarer Trank",
+      "Uncraftable Potion"
+     ],
+     "stufe": "krill",
+     "quelle": "https://de.minecraft.wiki/w/Trank"
+    }
+   ],
+   "aliase": [],
+   "quellen": [
+    "https://de.minecraft.wiki/w/Trank"
+   ]
+  },
+  {
+   "text": "Nenne etwas, das man in einer Antiken Stadt findet.",
+   "neu": [
+    {
+     "namen": [
+      "Seelenerde",
+      "Soul Soil"
+     ],
+     "stufe": "tief",
+     "quelle": "https://de.minecraft.wiki/w/Antike_Stätte"
+    },
+    {
+     "namen": [
+      "Schwarzeichenholzbretter",
+      "Schwarzeichenbretter",
+      "Dark Oak Planks"
+     ],
+     "stufe": "tief",
+     "quelle": "https://de.minecraft.wiki/w/Antike_Stätte"
+    },
+    {
+     "namen": [
+      "Redstone",
+      "Redstone-Staub",
+      "Redstone Dust"
+     ],
+     "stufe": "tief",
+     "quelle": "https://de.minecraft.wiki/w/Antike_Stätte"
+    },
+    {
+     "namen": [
+      "Redstone-Fackel",
+      "Redstone Torch"
+     ],
+     "stufe": "tief",
+     "quelle": "https://de.minecraft.wiki/w/Antike_Stätte"
+    },
+    {
+     "namen": [
+      "Redstone-Block",
+      "Block of Redstone"
+     ],
+     "stufe": "tief",
+     "quelle": "https://de.minecraft.wiki/w/Antike_Stätte"
+    },
+    {
+     "namen": [
+      "Lesepult",
+      "Lectern"
+     ],
+     "stufe": "tief",
+     "quelle": "https://de.minecraft.wiki/w/Antike_Stätte"
+    },
+    {
+     "namen": [
+      "Ofen",
+      "Furnace"
+     ],
+     "stufe": "tief",
+     "quelle": "https://de.minecraft.wiki/w/Antike_Stätte"
+    },
+    {
+     "namen": [
+      "Glasscheibe",
+      "Glass Pane"
+     ],
+     "stufe": "tief",
+     "quelle": "https://de.minecraft.wiki/w/Antike_Stätte"
+    },
+    {
+     "namen": [
+      "Eisenfalltür",
+      "Iron Trapdoor"
+     ],
+     "stufe": "tief",
+     "quelle": "https://de.minecraft.wiki/w/Antike_Stätte"
+    },
+    {
+     "namen": [
+      "Steindruckplatte",
+      "Druckplatte",
+      "Stone Pressure Plate"
+     ],
+     "stufe": "tief",
+     "quelle": "https://de.minecraft.wiki/w/Antike_Stätte"
+    },
+    {
+     "namen": [
+      "Wasser",
+      "Water"
+     ],
+     "stufe": "tief",
+     "quelle": "https://de.minecraft.wiki/w/Antike_Stätte"
+    },
+    {
+     "namen": [
+      "Erde",
+      "Dirt"
+     ],
+     "stufe": "tief",
+     "quelle": "https://de.minecraft.wiki/w/Antike_Stätte"
+    },
+    {
+     "namen": [
+      "Grasblock",
+      "Grass Block"
+     ],
+     "stufe": "tief",
+     "quelle": "https://de.minecraft.wiki/w/Antike_Stätte"
+    },
+    {
+     "namen": [
+      "Buch",
+      "Book"
+     ],
+     "stufe": "tief",
+     "quelle": "https://de.minecraft.wiki/w/Antike_Stätte"
+    },
+    {
+     "namen": [
+      "Gemeißelter Seelenschiefer"
+     ],
+     "stufe": "tief",
+     "quelle": "https://de.minecraft.wiki/w/Antike_Stätte"
+    }
+   ],
+   "aliase": [
+    {
+     "zu": "Bruchtiefenschiefer",
+     "namen": [
+      "Bruchtiefenschieferstufe",
+      "Bruchtiefenschiefertreppe",
+      "Bruchtiefenschiefermauer"
+     ]
+    },
+    {
+     "zu": "Polierter Tiefenschiefer",
+     "namen": [
+      "Polierte Tiefenschieferstufe",
+      "Polierte Tiefenschiefertreppe",
+      "Polierte Tiefenschiefermauer"
+     ]
+    },
+    {
+     "zu": "Tiefenschieferziegel",
+     "namen": [
+      "Tiefenschieferziegelstufe",
+      "Tiefenschieferziegeltreppe",
+      "Tiefenschieferziegelmauer"
+     ]
+    },
+    {
+     "zu": "Tiefenschieferfliesen",
+     "namen": [
+      "Tiefenschieferfliesenstufe",
+      "Tiefenschieferfliesentreppe",
+      "Tiefenschieferfliesenmauer"
+     ]
+    },
+    {
+     "zu": "Schallplatte",
+     "namen": [
+      "Schallplatte 13",
+      "Schallplatte cat"
+     ]
+    }
+   ],
+   "quellen": [
+    "https://de.minecraft.wiki/w/Antike_Stätte"
+   ]
+  },
+  {
+   "text": "Nenne etwas, das man in einer Festung (Stronghold) findet.",
+   "neu": [
+    {
+     "namen": [
+      "Tintenbeutel",
+      "Tintensack",
+      "Ink Sac"
+     ],
+     "stufe": "tief",
+     "quelle": "https://de.minecraft.wiki/w/Festung"
+    },
+    {
+     "namen": [
+      "Smaragd",
+      "Emerald"
+     ],
+     "stufe": "tief",
+     "quelle": "https://de.minecraft.wiki/w/Festung"
+    }
+   ],
+   "aliase": [
+    {
+     "zu": "Steinknopf",
+     "namen": [
+      "Knopf"
+     ]
+    }
+   ],
+   "quellen": [
+    "https://de.minecraft.wiki/w/Festung"
+   ]
+  },
+  {
+   "text": "Nenne etwas, das man in einer Bastionsruine findet.",
+   "neu": [
+    {
+     "namen": [
+      "Leuchtsteinstaub",
+      "Glowstone Dust"
+     ],
+     "stufe": "tief",
+     "quelle": "https://de.minecraft.wiki/w/Bastionsruine"
+    },
+    {
+     "namen": [
+      "Sattel",
+      "Saddle"
+     ],
+     "stufe": "tief",
+     "quelle": "https://de.minecraft.wiki/w/Bastionsruine"
+    },
+    {
+     "namen": [
+      "Netherwarze",
+      "Nether Wart"
+     ],
+     "stufe": "tief",
+     "quelle": "https://de.minecraft.wiki/w/Bastionsruine"
+    },
+    {
+     "namen": [
+      "Glatte Quarzstufe",
+      "Quarzstufe"
+     ],
+     "stufe": "tief",
+     "quelle": "https://de.minecraft.wiki/w/Bastionsruine"
+    }
+   ],
+   "aliase": [],
+   "quellen": [
+    "https://de.minecraft.wiki/w/Bastionsruine"
+   ]
+  },
+  {
+   "text": "Nenne einen Standard-Skin oder einen offiziellen Umhang (Cape) aus Minecraft.",
+   "neu": [
+    {
+     "namen": [
+      "Builder-Umhang",
+      "Builder Cape",
+      "Builder"
+     ],
+     "stufe": "rar",
+     "quelle": "https://de.minecraft.wiki/w/Umhang"
+    },
+    {
+     "namen": [
+      "Helden-Umhang",
+      "Hero Cape",
+      "Hero"
+     ],
+     "stufe": "tief",
+     "quelle": "https://de.minecraft.wiki/w/Umhang"
+    },
+    {
+     "namen": [
+      "Verdrehter Umhang",
+      "Twisted Cape",
+      "Twisted"
+     ],
+     "stufe": "tief",
+     "quelle": "https://de.minecraft.wiki/w/Umhang"
+    },
+    {
+     "namen": [
+      "Crafter-Umhang",
+      "Crafter Cape",
+      "Crafter"
+     ],
+     "stufe": "rar",
+     "quelle": "https://de.minecraft.wiki/w/Umhang"
+    },
+    {
+     "namen": [
+      "Aurora-Umhang",
+      "Aurora Cape",
+      "Aurora"
+     ],
+     "stufe": "tief",
+     "quelle": "https://de.minecraft.wiki/w/Umhang"
+    },
+    {
+     "namen": [
+      "Moonlight Trail-Umhang",
+      "Moonlight Trail Cape",
+      "Moonlight Trail"
+     ],
+     "stufe": "tief",
+     "quelle": "https://de.minecraft.wiki/w/Umhang"
+    },
+    {
+     "namen": [
+      "Bauplan-Umhang",
+      "Blueprint Cape"
+     ],
+     "stufe": "tief",
+     "quelle": "https://de.minecraft.wiki/w/Umhang"
+    },
+    {
+     "namen": [
+      "Microsoft Xbox-Umhang",
+      "Xbox-Umhang",
+      "Xbox Cape"
+     ],
+     "stufe": "tief",
+     "quelle": "https://de.minecraft.wiki/w/Umhang"
+    },
+    {
+     "namen": [
+      "The New Year's Cape",
+      "Neujahrs-Umhang",
+      "New Year's Cape"
+     ],
+     "stufe": "tief",
+     "quelle": "https://de.minecraft.wiki/w/Umhang"
+    },
+    {
+     "namen": [
+      "The Christmas Cape 2010",
+      "Weihnachts-Umhang",
+      "Christmas Cape"
+     ],
+     "stufe": "krill",
+     "quelle": "https://de.minecraft.wiki/w/Umhang"
+    },
+    {
+     "namen": [
+      "MrMessiah's Umhang",
+      "MrMessiah's Cape",
+      "MrMessiah"
+     ],
+     "stufe": "krill",
+     "quelle": "https://de.minecraft.wiki/w/Umhang"
+    },
+    {
+     "namen": [
+      "JulianClark's Umhang",
+      "JulianClark's Cape",
+      "JulianClark"
+     ],
+     "stufe": "krill",
+     "quelle": "https://de.minecraft.wiki/w/Umhang"
+    }
+   ],
+   "aliase": [
+    {
+     "zu": "15th Anniversary Cape",
+     "namen": [
+      "Umhang zum 15-jährigen Jubiläum",
+      "Jubiläumsumhang"
+     ]
+    },
+    {
+     "zu": "Common Cape",
+     "namen": [
+      "Gewöhnlicher Umhang"
+     ]
+    },
+    {
+     "zu": "Founder's Cape",
+     "namen": [
+      "Gründerumhang"
+     ]
+    },
+    {
+     "zu": "Kirschblüten-Umhang",
+     "namen": [
+      "Kirschenumhang"
+     ]
+    },
+    {
+     "zu": "Purple Heart Cape",
+     "namen": [
+      "Violetter Herzumhang"
+     ]
+    },
+    {
+     "zu": "Follower's Cape",
+     "namen": [
+      "Anhängerumhang"
+     ]
+    },
+    {
+     "zu": "Menace Cape",
+     "namen": [
+      "Bedrohungsumhang"
+     ]
+    },
+    {
+     "zu": "Home Cape",
+     "namen": [
+      "Heimumhang"
+     ]
+    },
+    {
+     "zu": "Yearn Cape",
+     "namen": [
+      "Sehnsüchtiges Cape",
+      "Sehnsüchtiger Umhang"
+     ]
+    },
+    {
+     "zu": "Zombie Horse Cape",
+     "namen": [
+      "Zombiepferd-Umhang"
+     ]
+    },
+    {
+     "zu": "Pan-Umhang",
+     "namen": [
+      "Pan-Pelerine"
+     ]
+    },
+    {
+     "zu": "Turtle Cape",
+     "namen": [
+      "Schildkröten-Umhang"
+     ]
+    },
+    {
+     "zu": "Birthday Cape",
+     "namen": [
+      "Geburtstags-Umhang"
+     ]
+    },
+    {
+     "zu": "Valentine Cape",
+     "namen": [
+      "Valentins-Umhang"
+     ]
+    },
+    {
+     "zu": "Prismarine Cape",
+     "namen": [
+      "Prismarin-Umhang"
+     ]
+    },
+    {
+     "zu": "Millionth Customer Cape",
+     "namen": [
+      "Millionster Kunde-Umhang"
+     ]
+    },
+    {
+     "zu": "Bacon Cape",
+     "namen": [
+      "Bacon-Umhang"
+     ]
+    },
+    {
+     "zu": "Oxeye Cape",
+     "namen": [
+      "Oxeye-Umhang"
+     ]
+    },
+    {
+     "zu": "Mojira Moderator Cape",
+     "namen": [
+      "Mojira Moderator-Umhang"
+     ]
+    },
+    {
+     "zu": "Realms Mapmaker Cape",
+     "namen": [
+      "Realms Mapmaker's Cape"
+     ]
+    },
+    {
+     "zu": "Scrolls Champion Cape",
+     "namen": [
+      "Scrolls-Umhang"
+     ]
+    },
+    {
+     "zu": "Translator Cape",
+     "namen": [
+      "Crowdin Translator-Umhang",
+      "Chinese Translator-Umhang"
+     ]
+    },
+    {
+     "zu": "Minecraft Experience Cape",
+     "namen": [
+      "Minecraft Experience-Umhang"
+     ]
+    },
+    {
+     "zu": "dB Cape",
+     "namen": [
+      "dannyBstyle's Umhang",
+      "dannyBstyle"
+     ]
+    },
+    {
+     "zu": "Cheapsh0t's Cape",
+     "namen": [
+      "cheapsh0t's Umhang"
+     ]
+    }
+   ],
+   "quellen": [
+    "https://de.minecraft.wiki/w/Umhang"
+   ]
+  }
+ ],
+ "bedenken": [
+  "Tödliche Vergiftung (Statuseffekt der Bedrock Edition) zählt weiter als Vergiftung: Eine eigene Antwort würde eine bisher angenommene Eingabe umstufen.",
+  "4J-Studios-Umhang nicht aufgenommen: Laut Wiki ist offen, ob er je ausgegeben wurde."
+ ]
+}

@@ -198,6 +198,13 @@ window.K = window.K || {};
     return `<svg width="${w * px}" height="${h * px}" viewBox="0 0 ${w} ${h}" shape-rendering="crispEdges" aria-hidden="true">${r}</svg>`;
   };
 
+  // dasselbe Sprite auf eine Leinwand, mittig um x/y und so groß, dass es in ein Quadrat mit dieser Kante passt
+  G.male = function (cx, name, x, y, kante) {
+    const s = SPRITES[name], h = s.px.length, w = s.px[0].length, p = Math.max(1, Math.floor(kante / Math.max(w, h)));
+    const x0 = Math.round(x - w * p / 2), y0 = Math.round(y - h * p / 2);
+    s.px.forEach((zeile, j) => { for (let i = 0; i < w; i++) { const f = s.pal[zeile[i]]; if (f) { cx.fillStyle = f; cx.fillRect(x0 + i * p, y0 + j * p, p, p); } } });
+  };
+
   /* =================== Helfer =================== */
   function hash2(a, b) {
     let h = Math.imul(a | 0, 374761393) ^ Math.imul(b | 0, 668265263);
@@ -877,6 +884,9 @@ window.K = window.K || {};
     const r = el.getBoundingClientRect();
     G.explosion(r.left + r.width / 2, r.top + r.height / 2, opt);
   };
+  // Auf der Leinwand lassen sich Ligaturen nicht abschalten; ein unsichtbares Trennzeichen verhindert sie
+  // (Pixelify Sans macht sonst aus „fl“ und „ff“ ein A, siehe style.css)
+  G.ohneLigatur = s => String(s).replace(/f(?=[fijlt])/g, "f\u200c");
   G.wackeln = function (staerke) { if (!G.ruhig) szene.wackeln = Math.max(szene.wackeln, staerke || 8); };
   G.blitz = function (farbe) {
     if (G.ruhig) return;
@@ -898,6 +908,8 @@ window.K = window.K || {};
     if (m) mine = parseInt(m[1], 16) > parseInt(m[2], 16);
     szene.wechsel = { start: performance.now(), farbe, mitte, erledigt: false, mine, wackelt: false };
   };
+  // Der Vorhang schließt sich noch, das Ziel steht noch nicht. Mit Zeitgrenze, falls die Animation einmal hängt.
+  G.wechselLaeuft = () => !!(szene.wechsel && !szene.wechsel.erledigt && performance.now() - szene.wechsel.start < 1500);
   const BRICK = { cv: null, w: 0, h: 0 };
   function ziegel(bw, bh) {
     if (BRICK.cv && BRICK.w === bw && BRICK.h === bh) return BRICK.cv;
@@ -1537,8 +1549,8 @@ window.K = window.K || {};
       bannerWeg();
       // Der Zonen-Banner hat Vorrang (liegt über #erfolgBanner) und wartet auf nichts.
       const zeige = () => {
-        const sp = $("spiel");
-        if (sp && sp.classList.contains("versteckt")) return; // Runde schon verlassen
+        const offen = id => { const el = $(id); return !!el && !el.classList.contains("versteckt"); };
+        if (!offen("spiel") && !offen("fischzug")) return; // Runde schon verlassen
         void el.offsetWidth;
         el.classList.add("an"); if (G.ruhig) el.classList.add("ruhig");
         bannerTimer = setTimeout(() => el.classList.remove("an", "ruhig"), G.ruhig ? 2400 : 2900);

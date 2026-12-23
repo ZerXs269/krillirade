@@ -7,6 +7,7 @@ window.K = window.K || {};
   "use strict";
 
   K.STUFEN = {
+    __proto__: null,
     plankton: { name: "Plankton",                 pts: 10,  emoji: "🦠", farbe: "#7bd389", text: "Das hätte jeder gesagt." },
     besser:   { name: "Besserwisser",             pts: 15,  emoji: "🤓", farbe: "#f6d743", text: "Die „ausgefallene“ Antwort, die alle kennen." },
     schwarm:  { name: "Schwarmfisch",             pts: 30,  emoji: "🐟", farbe: "#9ec5ea", text: "Solide – aber du schwimmst mit der Masse." },
@@ -27,6 +28,7 @@ window.K = window.K || {};
      neuen Plan-Eintrag ins Spiel – so bleiben schon gespielte Tage für immer gleich.
      schone: n (optional) = Fragen aus den n Tagen vor dem Planwechsel kommen im ersten Durchlauf zuletzt. */
   K.WELTEN = {
+    __proto__: null, // damit „constructor“ & Co. aus einem Link nicht als Welt durchgehen
     meer: {
       id: "meer", name: "Krilliarde", logo: "KRILLIARDE", einheit: "m", icon: "🌊", tagKuerzel: "t",
       plaene: [
@@ -102,8 +104,14 @@ window.K = window.K || {};
 
   /* ---------------- Text-Helfer ---------------- */
   const ARTIKEL = /^(der|die|das|den|dem|des|ein|eine|einen|the)\s+/;
+  const REIN_ASCII = /^[\x00-\x7f]*$/;
   function norm(s) {
-    s = String(s || "").normalize("NFC").toLowerCase().trim();
+    s = String(s || "");
+    if (REIN_ASCII.test(s)) { // kurzer Weg für die meisten Namen: keine Umlaute, keine Akzente
+      s = s.toLowerCase().trim().replace(/\+\+/g, " plusplus ").replace(/#/g, " sharp ").replace(/&/g, " und ");
+      return s.replace(ARTIKEL, "").replace(/[^a-z0-9]+/g, "");
+    }
+    s = s.normalize("NFC").toLowerCase().trim();
     s = s.replace(/\+\+/g, " plusplus ").replace(/#/g, " sharp "); // C++ / C# / F# nicht zu „c“ zerkürzen
     s = s.replace(/&/g, " und ");
     s = s.replace(ARTIKEL, "");
@@ -232,26 +240,51 @@ window.K = window.K || {};
     return { names: s.split("|").map(x => x.trim()).filter(Boolean), bw, forceKrill };
   }
 
-  function fertigeFrage(f, q) {
+  // Feld, das erst beim ersten Zugriff entsteht und dann stehen bleibt. Das Spiel kennt fast 500 Fragen, eine Runde
+  // braucht sieben: Alles auf einmal aufzubauen hielt den Start auf dem Handy sekundenlang auf.
+  function faul(ziel, name, baue) {
+    const setze = value => { Object.defineProperty(ziel, name, { value, writable: true, enumerable: true, configurable: true }); return value; };
+    Object.defineProperty(ziel, name, { get: () => setze(baue()), enumerable: true, configurable: true });
+  }
+
+  // liste = () => [Einträge]; wird erst gerufen, wenn jemand f.eintraege braucht
+  function fertigeFrage(f, q, liste) {
     f.welt = (q && q.welt) || "meer";
     f.v = (q && q.v) || 1;
     f.aus = (q && q.aus) || 0;
-    f.index = new Map();
-    f.fragewoerter = fragewoerter(f.text);
-    if (f.welt === "mine") f.fragewoerter.add("minecraft"); // steckt in jeder Krillmirade-Frage, auch ungeschrieben
     f.modFrage = /\bMod\b(?!-)/.test(f.text);               // „Minecraft-Mod“, nicht „Mod-Loader“ oder „Modell“
-    f.locker = new Map();
-    f.eintraege.forEach((e, i) => {
-      e.anzeige = e.names[0];
-      e.nr = i;
-      e.names.forEach(n => {
-        const k = norm(n);
-        if (!k) return;
-        if (!f.index.has(k)) f.index.set(k, e);
-        const l = locker(k);
-        if (l && !f.locker.has(l)) f.locker.set(l, e);
+    faul(f, "eintraege", () => {
+      const l = liste();
+      l.forEach((e, i) => {
+        e.anzeige = e.names[0];
+        e.nr = i;
+        e.welt = f.welt;
+        faul(e, "keys", () => e.names.map(norm).filter(Boolean)); // die Schreibweisen, wie der Vergleich sie sieht
       });
+      return l;
     });
+    faul(f, "fragewoerter", () => {
+      const w = fragewoerter(f.text);
+      if (f.welt === "mine") w.add("minecraft"); // steckt in jeder Krillmirade-Frage, auch ungeschrieben
+      return w;
+    });
+    faul(f, "index", () => {
+      const m = new Map();
+      f.eintraege.forEach(e => e.keys.forEach(k => { if (!m.has(k)) m.set(k, e); }));
+      return m;
+    });
+    faul(f, "locker", () => {
+      const m = new Map();
+      f.eintraege.forEach(e => e.keys.forEach(k => { const l = locker(k); if (l && !m.has(l)) m.set(l, e); }));
+      return m;
+    });
+    // Reihen, die diese Frage mit Nummern führt („frozen“, wegen „Frozen 2“): dort zählt keine andere Nummer
+    faul(f, "serien", () => {
+      const s = new Set();
+      f.eintraege.forEach(e => e.keys.forEach(k => { const m = /^(.*\D)\d+$/.exec(k); if (m) s.add(m[1]); }));
+      return s;
+    });
+    faul(f, "vieleBauteile", () => f.welt === "mine" && f.eintraege.reduce((z, e) => z + e.keys.filter(k => BAUTEIL.test(k)).length, 0) >= 30);
     // Welt "meer" behält die alten IDs (Duell-Links & Tagespläne bleiben gültig)
     f.id = hash(f.welt === "meer" ? f.text : f.welt + ":" + f.text).toString(36);
     return f;
@@ -276,11 +309,15 @@ window.K = window.K || {};
       const bw = it.bw || !!(tags && it.bwTags && tags.some(t => it.bwTags.includes(t)));
       eintraege.push({ names, bw, forceKrill: false });
     }
+    if (eintraege.length < 5) return null;
     stufenAuto(eintraege);
-    return fertigeFrage({ kat: v.kat, text: v.text, buchstabe: v.buchstabe || null, eintraege }, v);
+    return fertigeFrage({ kat: v.kat, text: v.text, buchstabe: v.buchstabe || null }, v, () => eintraege);
   }
 
   function baueEigene(q) {
+    return fertigeFrage({ kat: q.kat, text: q.text, buchstabe: q.buchstabe || null }, q, () => liesAntworten(q));
+  }
+  function liesAntworten(q) {
     const roh = q.a.replace(/\s+/g, " ").trim();
     const gruppen = roh.split("||");
     let eintraege = [];
@@ -297,7 +334,7 @@ window.K = window.K || {};
       eintraege = roh.split(";").map(s => s.trim()).filter(Boolean).map(parseAntwort);
       stufenAuto(eintraege);
     }
-    return fertigeFrage({ kat: q.kat, text: q.text, buchstabe: q.buchstabe || null, eintraege }, q);
+    return eintraege;
   }
 
   // Reihenfolge ist wichtig: Vorlagen, dann eigene Fragen, dann Minecraft.
@@ -307,26 +344,34 @@ window.K = window.K || {};
     const D = baueDaten();
     K.DATEN = D;
     const alle = [];
-    K.VORLAGEN.forEach(v => { const f = baueVorlage(v, D); if (f.eintraege.length >= 5) alle.push(f); else console.warn("Zu wenig Antworten:", v.text); });
+    K.VORLAGEN.forEach(v => { const f = baueVorlage(v, D); if (f) alle.push(f); else console.warn("Zu wenig Antworten:", v.text); });
     K.EIGENE.forEach(q => alle.push(baueEigene(q)));
     (K.MINE_FRAGEN || []).forEach(q => alle.push(baueEigene(Object.assign({ welt: "mine" }, q))));
     K.ALLE_FRAGEN = alle;
-    // Jede Schreibweise → alle Schreibweisen derselben Sache und die Welten, in denen sie vorkommt.
-    // Damit weiß K.pruefe, dass „Netherrack“ ein echtes Wort ist und kein vertipptes „Netherziegel“.
-    K.BEKANNT = new Map();
-    alle.forEach(f => f.eintraege.forEach(e => {
-      const schreibweisen = e.names.map(norm).filter(Boolean);
-      schreibweisen.forEach(k => {
-        let b = K.BEKANNT.get(k);
-        if (!b) K.BEKANNT.set(k, b = { namen: new Set(), welten: new Set() });
-        b.welten.add(f.welt);
-        schreibweisen.forEach(x => b.namen.add(x));
-      });
-    }));
     K.NACH_ID = new Map();
     alle.forEach(f => { if (!K.NACH_ID.has(f.id)) K.NACH_ID.set(f.id, f); });
     return alle;
   };
+
+  /* ---------------- Alle Antworten des Spiels ----------------
+     Jede Schreibweise → die Einträge, zu denen sie gehört, quer durch alle Fragen. Damit weiß K.pruefe, dass
+     „Netherrack“ ein echtes Wort ist und kein vertipptes „Netherziegel“. Das Verzeichnis braucht alle Listen, wächst
+     also in Leerlaufpausen (K.vorbereiten); fragt vorher schon jemand danach, wird der Rest sofort nachgeholt. */
+  const BEKANNT = new Map();
+  let bekanntBis = 0; // so viele Fragen stecken schon drin
+  // Baut bis zu ms Millisekunden lang weiter; true, wenn alles fertig ist
+  K.vorbereiten = function (ms) {
+    const alle = K.init(), ende = Date.now() + ms;
+    while (bekanntBis < alle.length) {
+      alle[bekanntBis++].eintraege.forEach(e => e.keys.forEach(k => {
+        const da = BEKANNT.get(k);
+        if (da) da.push(e); else BEKANNT.set(k, [e]);
+      }));
+      if (Date.now() >= ende) break;
+    }
+    return bekanntBis >= alle.length;
+  };
+
   // alle Fragen einer Welt, die in Version v im Spiel sind
   K.pool = function (weltId, v) {
     return K.init().filter(f => f.welt === weltId && f.v <= v && !(f.aus && f.aus <= v));
@@ -352,13 +397,19 @@ window.K = window.K || {};
   // Kurze Wörter (bis 4 Buchstaben) werden nicht still korrigiert: ein Buchstabe daneben ist dort meist ein
   // anderes Wort (Nemo/Nero, Gras/Glas). Bei 4 Buchstaben gibt es stattdessen die Rückfrage „Meintest du …?“.
   function maxFehler(len) { return len <= 4 ? 0 : len <= 6 ? 1 : len <= 10 ? 2 : 3; }
+  // Mauern und Treppen: Auf „…treppe“ enden in manchen Fragen Dutzende Antworten. Mitgezählt würde die gemeinsame
+  // Endung fast jeden Vertipper erlauben („Schneetreppe“ wäre die Schwefeltreppe). Verglichen wird dort darum nur
+  // der Teil davor (normale Schreibung wie Lautschrift).
+  const BAUTEIL = /(?:maue?r|trep+e)$/;
   function besser(a, b) { return !b || a.d < b.d || (a.d === b.d && a.e.nr < b.e.nr); }
 
   // Steht die Eingabe anderswo als Antwort, ist sie ein echtes Wort. Aus der anderen Welt zählt das erst
   // ab 6 Zeichen: Wer in Minecraft „eder“ tippt, meint Leder und nicht den Fluss.
+  // Rückgabe: alle Schreibweisen der Sachen, die so heißen – oder null, wenn es kein echtes Wort ist.
   function echtesWort(frage, n) {
-    const b = K.BEKANNT && K.BEKANNT.get(n);
-    return b && (b.welten.has(frage.welt) || n.length >= 6) ? b.namen : null;
+    K.vorbereiten(Infinity);
+    const b = BEKANNT.get(n);
+    return b && (n.length >= 6 || b.some(e => e.welt === frage.welt)) ? new Set(b.flatMap(e => e.keys)) : null;
   }
 
   K.pruefe = function (frage, eingabe) {
@@ -377,7 +428,7 @@ window.K = window.K || {};
     if (!n) return { ok: false, grund: "leer" };
     if (frage.buchstabe && !n.startsWith(norm(frage.buchstabe))) return { ok: false, grund: "buchstabe" };
     const treffer = (e, art) => ({ ok: true, eintrag: e, korrigiert: !!art, art: art || null,
-      tippfehler: !!art && !e.names.some(x => norm(x) === n) });
+      tippfehler: !!art && !e.keys.includes(n) });
     // 1. exakt
     let e = frage.index.get(n);
     if (e) return treffer(e, null);
@@ -397,18 +448,29 @@ window.K = window.K || {};
     const fragewort = frage.fragewoerter.has(n);          // „Minecraft“ bei den Mods ist kein vertipptes „Vivecraft“
     const bekannt = echtesWort(frage, n);                 // gesetzt: die Eingabe ist anderswo genau so eine Antwort …
     const nr = endzahl(n);
-    const gleicheSache = e => !bekannt || e.names.some(x => bekannt.has(norm(x))); // … dann nur für dieselbe Sache
-    const darf = e => !fragewort && gleicheSache(e)
-      && (!nr || e.names.some(x => zahlen(norm(x)).includes(nr))); // „Frozen 3“ ist nicht „Frozen“
+    const gleicheSache = e => !bekannt || e.keys.some(k => bekannt.has(k)); // … dann nur für dieselbe Sache
+    // „Frozen 3“ ist weder „Frozen 2“ noch „Frozen“. „Windows 11“ oder „Python 3“ meinen dagegen die Sache
+    // selbst – dort führt die Liste keine Nummern.
+    const ohneNr = nr ? n.slice(0, -nr.length) : n;
+    const passtNummer = (e, key) => !nr || e.keys.some(k => zahlen(k).includes(nr))
+      || (!endzahl(key) && !frage.serien.has(ohneNr) && !e.keys.some(k => frage.serien.has(k)));
+    const darf = (e, key) => !fragewort && gleicheSache(e) && passtNummer(e, key);
     // 4. Tippfehler (auf normaler Schreibung und auf Lautschrift, das Bessere zählt)
     let best = null, knapp = null;
+    const teil = frage.vieleBauteile && BAUTEIL.exec(n), stamm = teil ? n.slice(0, teil.index) : "";
+    // „Steinmauer“: Stein gibt es wirklich, also ist die Tuffsteinmauer nicht gemeint
+    const stammBekannt = stamm ? echtesWort(frage, stamm) : null;
     const pruefeMap = (map, wort) => {
+      const ende = teil ? (BAUTEIL.exec(wort) || [""])[0] : "";
       for (const [key, ent] of map) {
-        const max = maxFehler(key.length);
+        const gleich = ende && key.length > ende.length && key.endsWith(ende);
+        if (gleich && stammBekannt && !ent.keys.some(k => stammBekannt.has(k))) continue;
+        const max = maxFehler(gleich ? key.length - ende.length : key.length);
         if (Math.abs(key.length - wort.length) > max + 1) continue;
         const d = lev(wort, key, max + 1);
-        if (d <= max) { if (besser({ d, e: ent }, best) && darf(ent)) best = { d, e: ent }; }
-        else if (d === max + 1 && key.length >= 4 && besser({ d, e: ent }, knapp)) knapp = { d, e: ent };
+        // Die Nummer selbst darf nicht als Vertipper für Buchstaben herhalten („Sims 4“ ist nicht der Simssee)
+        if (d <= max) { if (besser({ d, e: ent }, best) && darf(ent, key) && (!nr || zahlen(key).includes(nr) || lev(ohneNr, key, max) <= max)) best = { d, e: ent }; }
+        else if (!gleich && d === max + 1 && key.length >= 4 && besser({ d, e: ent }, knapp)) knapp = { d, e: ent, key };
       }
     };
     pruefeMap(frage.index, n);
@@ -437,11 +499,11 @@ window.K = window.K || {};
     const woerter = roh.map(norm).filter(w => w.length >= 4 && (!frage.fragewoerter.has(w) || frage.index.has(w)));
     if (roh.length > 1 && woerter.length && !/:\s/.test(eingabe)) {
       let wb = null;
-      woerter.forEach(w => { const x = frage.index.get(w) || frage.locker.get(locker(w)); if (x && darf(x) && (!wb || x.nr < wb.nr)) wb = x; });
+      woerter.forEach(w => { const x = frage.index.get(w) || frage.locker.get(locker(w)); if (x && darf(x, w) && (!wb || x.nr < wb.nr)) wb = x; });
       if (wb) return treffer(wb, "wort");
     }
     // Keine Rückfrage zu echten Wörtern. Nur bei ganz kurzen bleibt sie („Nemo“ – meintest du Nero?).
-    if (knapp && (n.length <= 4 || darf(knapp.e))) return { ok: false, grund: "fast", vorschlag: knapp.e };
+    if (knapp && (n.length <= 4 || darf(knapp.e, knapp.key))) return { ok: false, grund: "fast", vorschlag: knapp.e };
     return { ok: false, grund: "unbekannt" };
   }
 

@@ -87,6 +87,7 @@
     return f || "'Pixelify Sans', sans-serif";
   }
   function wortBitmap(text, px) {
+    text = K.G.ohneLigatur(text);
     const fam = uiSchrift(), m = document.createElement("canvas").getContext("2d");
     const font = s => `800 ${s}px ${fam}`;
     m.font = font(px);
@@ -808,7 +809,7 @@
       cx.fillStyle = "rgba(255,230,150,.3)"; cx.fillRect(0, y - 10, W, 10);
       cx.fillStyle = "#fff3c4"; cx.fillRect(0, y, W, 4);
       cx.font = `800 ${W < 600 ? 15 : 19}px ${uiSchrift()}`; cx.textBaseline = "bottom"; cx.textAlign = "left";
-      const t = "▼ " + z.name, tx = 14, ty = y - 6;
+      const t = K.G.ohneLigatur("▼ " + z.name), tx = 14, ty = y - 6;
       cx.fillStyle = "#06121f"; for (let dx = -2; dx <= 2; dx += 2) for (let dy = -2; dy <= 2; dy += 2) cx.fillText(t, tx + dx, ty + dy);
       cx.fillStyle = "#ffe9a0"; cx.fillText(t, tx, ty);
     }

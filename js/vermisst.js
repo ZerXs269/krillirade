@@ -15,7 +15,10 @@ window.K = window.K || {};
   const MAX_EINTRAEGE = 200, MAX_EINGABE = 60, MAX_FRAGE = 200, MAX_ZEIGEN = 3;
   const MELDE_URL = "https://github.com/ZerXs269/krillirade/issues/new";
   const norm = s => K._intern.norm(s);
-  const kurz = (x, max) => (typeof x === "string" ? x.replace(/[\u0000-\u001f\u007f]/g, " ").replace(/\s+/g, " ").trim().slice(0, max).trim() : "");
+  // Gekürzt wird nach Zeichen. Ein halbes Emoji ließe sich nicht in eine Adresse schreiben (encodeURIComponent
+  // wirft), darum fliegen einzelne Hälften auch aus alten Einträgen raus.
+  const kurz = (x, max) => (typeof x !== "string" ? "" : Array.from(x.replace(/[\u0000-\u001f\u007f]/g, " ").replace(/\s+/g, " ").trim())
+    .filter(z => !/^[\ud800-\udfff]$/.test(z)).slice(0, max).join("").trim());
   const weltName = w => K.welt(w).name;
 
   /* ---------------- Speicher ---------------- */

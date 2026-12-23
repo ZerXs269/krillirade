@@ -573,6 +573,7 @@ window.K = window.K || {};
     if (!dlg) baueDialog();
     zust.welt = gueltigeWelt(K.ui && K.ui.welt ? K.ui.welt() : document.body.dataset.welt);
     zeigeReiter(REITER.some(r => r[0] === reiter) ? reiter : zust.reiter, false);
+    if (dlg.querySelector("#lbSichern").open) fuelleCode(); // noch aufgeklappt vom letzten Mal: der Code dort wäre sonst alt
     if (!dlg.open) { try { dlg.showModal(); } catch (e) { dlg.setAttribute("open", ""); } }
     const t = dlg.querySelector('[role="tab"][aria-selected="true"]');
     if (t) t.focus();
@@ -846,6 +847,7 @@ window.K = window.K || {};
   function erzeugeCode() {
     const d = {};
     alleKeys().forEach(k => { try { const v = localStorage.getItem(k); if (v != null) { JSON.parse(v); d[k] = v; } } catch (e) { /* kaputte Einträge lassen wir weg */ } });
+    K.speicher.fluechtig().forEach(([k, v]) => { d["krilliarde:" + k] = v; }); // Speicher voll: der Code ist dann die Rettung
     return CODE_PRAEFIX + utf8Base64(JSON.stringify({ f: "krilliarde", v: 1, t: Date.now(), d }));
   }
   function meldung(text, fehler) {
@@ -895,7 +897,7 @@ window.K = window.K || {};
      Sonst könnte ein manipulierter Code fremde Schlüssel schreiben oder z. B. mit einer Zahl statt
      Stufen-Kürzeln die Startseite abstürzen lassen. Texte werden nur gekürzt; maskiert wird beim Anzeigen. */
   const SCHLUESSEL_RE = /^krilliarde:(ich|welt|ton|profil|themen:(meer|mine)|(tag|mtag):[1-9]\d{0,4}|duell:[a-z0-9]{4,12}|gruppe:([tm][1-9]\d{0,4}|d[a-z0-9]{4,12}))$/;
-  const kurz = (x, max) => (typeof x === "string" ? x.replace(/[\u0000-\u001f\u007f]/g, "").slice(0, max) : "");
+  const kurz = (x, max) => (typeof x === "string" ? Array.from(x.replace(/[\u0000-\u001f\u007f]/g, "")).slice(0, max).join("") : ""); // nach Zeichen, nicht mitten durch ein Emoji
   const zeitpunkt = x => zahl(x, 1e14) || undefined;
   function saeubereFortschritt(v) {
     v = objekt(v);
@@ -914,6 +916,7 @@ window.K = window.K || {};
     if (zeitpunkt(v.erstellt)) g.erstellt = zeitpunkt(v.erstellt);
     if (zeitpunkt(v.zeit)) g.zeit = zeitpunkt(v.zeit);
     if (v.geteilt === true) g.geteilt = true;
+    if (Array.isArray(v.kats)) g.kats = v.kats.filter(x => typeof x === "string").slice(0, 200).map(x => kurz(x, 60));
     const leute = objekt(v.leute);
     Object.keys(leute).slice(0, 500).forEach(id => {
       const x = objekt(leute[id]);

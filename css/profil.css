@@ -42,6 +42,8 @@
   box-shadow: 0 0 0 3px #020c18, 6px 6px 0 rgba(0,0,0,.45);
 }
 body[data-welt="mine"] .pf-banner { background: #241c14; }
+/* Auf der Ergebnis-Seite nach unten: oben stünde das Banner genau vor der erreichten Tiefe */
+body:has(#ergebnis:not(.versteckt)) .pf-banner { top: auto; bottom: max(14px, env(safe-area-inset-bottom)); right: 12px; }
 .pf-banner.pf-aus { display: none; }
 .pf-banner.pf-rein { animation: pfRein .4s cubic-bezier(.2, 1.4, .4, 1); }
 @keyframes pfRein { from { transform: translateY(-120%); opacity: 0; } to { transform: none; opacity: 1; } }

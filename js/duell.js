@@ -16,9 +16,17 @@ window.K = window.K || {};
 
   /* ---------------- Speicher ---------------- */
   const PRAEFIX = "krilliarde:";
+  // Ist der Speicher gesperrt oder voll, liegt das Neueste hier: Dann klappen Runden, Duelle und Links bis zum
+  // Schließen der Seite. js/spiel.js sagt dazu einmal Bescheid (speicher.fluechtig).
+  const notlager = new Map();
   const speicher = {
-    lies(k) { try { return JSON.parse(localStorage.getItem(PRAEFIX + k)); } catch (e) { return null; } },
-    schreib(k, v) { try { localStorage.setItem(PRAEFIX + k, JSON.stringify(v)); } catch (e) { /* egal */ } },
+    lies(k) { try { return JSON.parse(notlager.has(k) ? notlager.get(k) : localStorage.getItem(PRAEFIX + k)); } catch (e) { return null; } },
+    schreib(k, v) {
+      const t = JSON.stringify(v);
+      if (t === undefined) return;
+      try { localStorage.setItem(PRAEFIX + k, t); notlager.delete(k); } catch (e) { notlager.set(k, t); }
+    },
+    fluechtig: () => [...notlager],   // [[Schlüssel, JSON-Text], …], was nicht dauerhaft gespeichert werden konnte
     schluessel(anfang) {
       const r = [];
       try {
@@ -27,6 +35,7 @@ window.K = window.K || {};
           if (k && k.startsWith(PRAEFIX + anfang)) r.push(k.slice(PRAEFIX.length));
         }
       } catch (e) { /* kein localStorage */ }
+      notlager.forEach((v, k) => { if (k.startsWith(anfang) && !r.includes(k)) r.push(k); });
       return r;
     }
   };
@@ -128,11 +137,14 @@ window.K = window.K || {};
     K.speichereGruppe(g, gr);
   };
 
-  K.neuesDuell = function (fragen, fortschritt, weltId) {
+  // kats: gewählte Themen einer Themenrunde. Bleibt im eigenen Browser (für „Nochmal“ und den Erfolg), nicht im Link.
+  K.neuesDuell = function (fragen, fortschritt, weltId, kats) {
     let g;
     do { g = "d" + zufallsId(6); } while (speicher.lies("gruppe:" + g));
     const jetzt = Date.now();
-    K.speichereGruppe(g, { q: fragen.map(f => f.id), w: weltId || "meer", erstellt: jetzt, zeit: jetzt, leute: {} });
+    const gr = { q: fragen.map(f => f.id), w: weltId || "meer", erstellt: jetzt, zeit: jetzt, leute: {} };
+    if (Array.isArray(kats) && kats.length) gr.kats = kats.slice();
+    K.speichereGruppe(g, gr);
     if (fortschritt) speicher.schreib(K.fortschrittKey(g), fortschritt);
     return g;
   };

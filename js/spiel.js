@@ -95,10 +95,12 @@
   function logoHTML(text) {
     return [...text].map((c, i) => `<span style="--i:${i}">${c}</span>`).join("");
   }
+  // Trennstellen für die langen Stufennamen, sonst passen sie am Handy nicht in den Kasten
+  const trennbar = s => s.replace("Interkrillentalrakete", "Interkrillen&shy;tal&shy;rakete").replace("Langstreckenrakete", "Langstre&shy;cken&shy;rakete").replace("Wasserbombe", "Wasser&shy;bombe");
   function legendeHTML() {
     return ["plankton", "besser", "schwarm", "rar", "tief", "krill"].map(k => {
       const s = st(k);
-      return `<div class="l">${G.sprite(G.spriteName(k, welt), 3)}<div><b style="color:${s.farbe}">${esc(SK.stufeName(welt, k))}</b><span>+${K.meter(K.STUFEN[k].pts).toLocaleString("de-DE")} ${welt === "mine" ? "Bl." : "m"}</span></div></div>`;
+      return `<div class="l">${G.sprite(G.spriteName(k, welt), 3)}<div><b style="color:${s.farbe}">${trennbar(esc(SK.stufeName(welt, k)))}</b><span>+${K.meter(K.STUFEN[k].pts).toLocaleString("de-DE")} ${welt === "mine" ? "Bl." : "m"}</span></div></div>`;
     }).join("");
   }
   function wendeWeltAn(id) {
@@ -134,6 +136,14 @@
     if (da()) return Promise.resolve();
     G.ton("wechsel", id); weltZiel = id; const nr = ++weltNr;
     return weltLauf = new Promise(res => G.ueberblende(id === "mine" ? "#1c140c" : "#03162b", () => { if (nr === weltNr) { weltZiel = null; wendeWeltAn(id); } res(); }));
+  }
+
+  // Speicher gesperrt oder voll? Einmal sagen, sonst wundert man sich beim nächsten Besuch
+  let speicherGesagt = false;
+  function speicherHinweis() {
+    if (speicherGesagt || !speicher.fluechtig || !speicher.fluechtig().length) return;
+    speicherGesagt = true;
+    toast("Dein Browser lässt das Spiel gerade nichts speichern. Du kannst spielen, aber beim Schließen ist dein Stand weg.");
   }
 
   /* ---------------- Startseite ---------------- */
@@ -175,11 +185,14 @@
     });
     duellListe();
     zeige("start");
+    speicherHinweis();
     K.melde("start", { welt, tagNr, heute });
   }
 
+  const DUELLE_KURZ = 8;
+  let alleDuelle = false; // „weitere anzeigen“ angetippt
   function duellListe() {
-    const duelle = K.duelle().slice(0, 8);
+    const alle = K.duelle(), duelle = alleDuelle ? alle : alle.slice(0, DUELLE_KURZ);
     $("duelle").classList.toggle("versteckt", !duelle.length);
     $("duellListe").innerHTML = duelle.map(({ g, angefangen }) => {
       const erg = K.ergebnisse(g), ich = erg.find(p => p.ich), wid = K.weltVon(g);
@@ -188,14 +201,14 @@
       if (ich) status = erg.length < 2 ? "wartet auf Freunde" : (ich.platz === 1 ? "🏆 " : "") + `Platz ${ich.platz}/${erg.length}`;
       const wer = namen.length ? "mit " + namensListe(namen) : "noch ohne Freunde";
       return `<button class="duell-zeile" type="button" data-g="${g}"><span class="d-name">${K.welt(wid).icon} ${esc(wer)}</span><span class="d-status">${status}</span></button>`;
-    }).join("");
+    }).join("") + (alle.length > duelle.length ? `<button class="btn klein" type="button" data-mehr>${alle.length - duelle.length === 1 ? "1 weiteres" : (alle.length - duelle.length) + " weitere"} anzeigen</button>` : "");
   }
 
   /* ---------------- Duell-Lobby ---------------- */
   // opt.kats: Themenrunde (nur diese Kategorien)
   function neuesDuell(opt) {
     G.ton("klick", welt);
-    lobby(K.neuesDuell(K.zufallsFragen(welt, opt), null, welt));
+    lobby(K.neuesDuell(K.zufallsFragen(welt, opt), null, welt, opt && opt.kats));
   }
 
   async function lobby(g) {
@@ -203,6 +216,7 @@
     clearInterval(countdown);
     document.body.classList.remove("knapp");
     await setzeWelt(K.weltVon(g), true);
+    stoppeTimer(); // falls während des Übergangs doch noch etwas losgelaufen ist
     setzeTiefe(0);
     lobbyG = g;
     const w = W();
@@ -243,6 +257,7 @@
     $("btnDuellStart").textContent = fertig ? "Ergebnis & Rangliste" : angefangen ? TX().weiter : TX().los;
     $("btnDuellEinladen").textContent = fertig ? "Ergebnis-Link teilen" : "Einladungslink teilen";
     zeige("duell");
+    speicherHinweis();
   }
 
   function brauchName(inputId, meldungId) {
@@ -272,6 +287,7 @@
   }
 
   /* ---------------- Runde ---------------- */
+  const themenVon = g => { const k = K.gruppe(g).kats; return Array.isArray(k) && k.length ? k : null; };
   async function starteRunde(g) {
     await setzeWelt(K.weltVon(g), true);
     const fragen = K.fragenVon(g);
@@ -290,7 +306,7 @@
     speicher.schreib(key, fs);
     if (!K.istTag(g)) K.merkeGruppe(g);
     S = { modus: K.istTag(g) ? "tag" : "duell", g, key, welt: K.weltVon(g), nr: K.istTag(g) ? K.tagVon(g) : null,
-          fragen, antworten: fs.antworten, idx: fs.antworten.length, m: K.meter(summe(fs.antworten)), gesichert: fs.antworten.length };
+          kats: K.istTag(g) ? null : themenVon(g), fragen, antworten: fs.antworten, idx: fs.antworten.length, m: K.meter(summe(fs.antworten)), gesichert: fs.antworten.length };
     if (nachgeholt) {
       const nr = fs.antworten.length - 1;
       K.melde("antwort", { runde: S, frage: fragen[nr], nr, eintrag: null, stufe: "nix", eingabe: "", korrigiert: false, nachgeholt: true });
@@ -657,6 +673,7 @@
       "Kennt das Spiel deine Antwort nicht, kostet dich das nur Zeit – einfach nochmal probieren. Läuft eine Frage, während du die Seite verlässt oder neu lädst, zählt sie als verpasst: Extrazeit gibt's nicht.",
       "<b>Autokorrektur:</b> Tippfehler, fehlende Umlaute, englische Namen und Mehrzahl werden erkannt. Knapp daneben? Dann fragt das Spiel „Meintest du …?“.",
       `<b>Mit Freunden:</b> Teil deinen Ergebnis-Link in der Gruppe. Wer ihn öffnet, bekommt dieselben Fragen und sieht danach die <b>Rangliste</b>.`,
+      ...(K.woche ? [`<b>🏆 Wochenwertung:</b> Alle Tagesgänge von Montag bis Sonntag zusammengezählt, für jede Welt einzeln. Ein Wochen-Link gleicht die ganze Woche auf einmal ab.`] : []),
       "<b>⚔️ Duell:</b> 7 Zufallsfragen nur für eure Runde. Schickt euch nach dem Spielen gegenseitig den Link – jeder Link bringt alle Ergebnisse mit, die der Absender kennt.",
       `<b>♾️ ${esc(tx.endlos)}:</b> Zufallsfragen zum Üben. Zählt fürs Logbuch, nicht für die Tagesrangliste, und wird nicht zwischengespeichert. Per „Freunde herausfordern“ wird daraus ein Duell.`,
       `<b>🎯 Themenrunde:</b> Such dir deine Lieblingsthemen aus und ${tx.imp} nur dort – allein oder als Duell.`,
@@ -696,6 +713,11 @@
   }
 
   /* ---------------- Verdrahtung ---------------- */
+  // Solange sich der Vorhang beim Welt- oder Skinwechsel schließt, zählt kein Klick: Eine jetzt gestartete Runde
+  // würde vom Ende des Wechsels gleich wieder weggeräumt, und die erste Frage des Tages wäre verloren.
+  ["click", "submit"].forEach(art => document.addEventListener(art, ev => {
+    if (G.wechselLaeuft && G.wechselLaeuft()) { ev.preventDefault(); ev.stopPropagation(); }
+  }, true));
   $("btnSkin").addEventListener("click", skinWahl);
   $("skinListe").addEventListener("click", ev => { const b = ev.target.closest("[data-skin]"); if (b) waehleSkin(b.dataset.skin); });
   $("btnSkinZu").addEventListener("click", () => $("skinWahl").close());
@@ -708,6 +730,12 @@
     startseite();
   }));
   $("duellListe").addEventListener("click", ev => {
+    if (ev.target.closest("[data-mehr]")) {
+      alleDuelle = true; duellListe();
+      const naechstes = $("duellListe").children[DUELLE_KURZ];
+      if (naechstes) naechstes.focus();
+      return;
+    }
     const b = ev.target.closest("[data-g]");
     if (b && K.istGruppe(b.dataset.g)) { G.ton("klick", welt); lobby(b.dataset.g); }
   });
@@ -718,8 +746,8 @@
   $("nameDuell").addEventListener("change", () => K.setzeName($("nameDuell").value));
   $("ergName").addEventListener("change", () => { K.setzeName($("ergName").value); if (S && S.g) rangliste(); });
   $("btnNochmal").addEventListener("click", () => {
-    const opt = S && S.modus === "endlos" && S.kats ? { kats: S.kats } : undefined; // Themenrunde bleibt Themenrunde
-    if (S && S.modus === "duell") neuesDuell(); else starteEndlos(opt);
+    const opt = S && S.modus !== "tag" && S.kats ? { kats: S.kats } : undefined; // Themenrunde bleibt Themenrunde
+    if (S && S.modus === "duell") neuesDuell(opt); else starteEndlos(opt);
   });
   $("btnHome").addEventListener("click", () => { G.ton("klick", welt); startseite(); });
   $("antwortForm").addEventListener("submit", absenden);
@@ -789,6 +817,14 @@
       toast(`Dieser Tag beginnt bei dir erst morgen.${wer ? ` Das Ergebnis von ${wer} ist gemerkt und steht dann in der Rangliste.` : ""}`);
     }
   }
+
+  // Das Verzeichnis aller Antworten (für „ist das ein echtes Wort?“) in Leerlaufpausen aufbauen, damit weder der
+  // Start noch die erste Eingabe darauf wartet.
+  const inPause = window.requestIdleCallback ? fn => window.requestIdleCallback(fn, { timeout: 1500 }) : fn => setTimeout(fn, 60);
+  if (K.vorbereiten) (function vorbereiten(pause) {
+    const frei = pause && pause.timeRemaining ? pause.timeRemaining() : 0;
+    if (!pause || !K.vorbereiten(Math.max(6, Math.min(30, frei - 2)))) inPause(vorbereiten.bind(null));
+  })(null);
 
   // Startseite offen gelassen und der Tag hat gewechselt? Dann nachziehen, sobald man wieder hinschaut.
   function tagGewechselt() {

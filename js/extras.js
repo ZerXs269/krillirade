@@ -103,7 +103,7 @@ window.K = window.K || {};
     zeigeEigene(d.body);
   }
 
-  K.extras = { zeigeAlleAntworten }; // für andere Module (js/fischzug.js)
+  K.extras = { zeigeAlleAntworten, baueDialog, oeffne }; // für andere Module (js/fischzug.js, js/woche.js, js/bild.js)
 
   // In der Auflösung: einklappbar, Inhalt erst beim ersten Aufklappen
   K.an("antwort", d => {

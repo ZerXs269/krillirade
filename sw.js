@@ -4,12 +4,15 @@
    Strategie: "Netz zuerst". Solange Internet da ist, kommt immer die frische
    Version vom Server (wichtig, damit neue Fragen und Tagespläne ankommen).
    Nur ohne Netz (oder wenn es länger als 4 s hängt) wird die gemerkte Kopie
-   benutzt. Es gibt keine feste Dateiliste: Die Seite meldet nach dem Laden
+   benutzt – dann aber für alle Dateien dieses Seitenaufrufs: Alte Seite und
+   neue Skripte gemischt ergäben einen anderen Tagesplan als bei den Freunden.
+   Es gibt keine feste Dateiliste: Die Seite meldet nach dem Laden
    selbst, welche Dateien sie gebraucht hat.
    ========================================================================= */
 "use strict";
 const LAGER = "krilliarde-1";
-const WARTEN_MS = 4000;
+const WARTEN_MS = 4000;         // Seitenaufruf
+const WARTEN_DATEI_MS = 15000;  // einzelne Datei: Kam die Seite frisch vom Netz, sollen es ihre Skripte auch
 
 self.addEventListener("install", () => self.skipWaiting());
 self.addEventListener("activate", ev => {
@@ -31,24 +34,42 @@ function schluessel(req) {
   return u.origin + u.pathname;
 }
 
-async function netzZuerst(req) {
+// Eigene Dateien immer beim Server gegenprüfen lassen (kostet bei unveränderten Dateien nur ein „304“). Sonst
+// nähme der Browser bis zu zehn Minuten lang alte Kopien aus seinem Zwischenspeicher und mischte sie mit neuen.
+async function vomServer(req) {
+  if (new URL(req.url).origin !== self.location.origin) return fetch(req);
+  if (req.mode !== "navigate") return fetch(req, { cache: "no-cache" });
+  // Eine navigate-Anfrage lässt sich nicht überall abwandeln, darum über die Adresse
+  const antwort = await fetch(req.url, { cache: "no-cache", credentials: "same-origin" });
+  return antwort.redirected ? fetch(req) : antwort;
+}
+
+// Seitenaufrufe (client.id), deren index.html aus dem Lager kam
+const ausLagerGeladen = new Set();
+
+// seite: die client.id, die ein Seitenaufruf bekommt (nur bei navigate gesetzt)
+async function netzZuerst(req, seite) {
   const lager = await caches.open(LAGER);
   const key = schluessel(req);
   const ausLager = () => lager.match(key, { ignoreVary: true });
-  let fertig = false;
-  const vomNetz = fetch(req).then(antwort => {
-    if (merkbar(antwort)) lager.put(key, antwort.clone()).catch(() => {});
+  let fertig = false, kopie = null, zuSpaet = false;
+  const ausgeliefert = () => { zuSpaet = true; if (seite) ausLagerGeladen.add(seite); };
+  const vomNetz = vomServer(req).then(antwort => {
+    // Kam die alte Kopie schon zum Zug, bleibt auch das Lager beim alten Stand: sonst läge dort Neu neben Alt
+    if (merkbar(antwort) && !zuSpaet) lager.put(key, antwort.clone()).catch(() => {});
     fertig = true;
     return antwort;
   });
+  vomNetz.catch(() => {}); // kommt die Kopie zuerst, interessiert ein später Fehler niemanden mehr
   // Netz hängt? Nach ein paar Sekunden die gemerkte Kopie nehmen (falls es eine gibt).
-  const notnagel = new Promise(res => setTimeout(async () => { res(fertig ? null : await ausLager()); }, WARTEN_MS));
+  const notnagel = new Promise(res => setTimeout(async () => { if (!fertig) kopie = await ausLager(); res(kopie); }, seite ? WARTEN_MS : WARTEN_DATEI_MS));
   try {
     const erste = await Promise.race([vomNetz, notnagel]);
+    if (erste && erste === kopie) ausgeliefert();
     return erste || await vomNetz;
   } catch (e) {
-    const kopie = await ausLager();
-    if (kopie) return kopie;
+    kopie = await ausLager();
+    if (kopie) { ausgeliefert(); return kopie; }
     throw e;
   }
 }
@@ -58,6 +79,10 @@ self.addEventListener("fetch", ev => {
   if (req.method !== "GET" || !/^https?:/.test(req.url)) return;
   const eigene = new URL(req.url).origin === self.location.origin;
   if (!eigene && !/cdn\.jsdelivr\.net/.test(req.url)) return; // nur das Spiel selbst und seine Schriften
+  if (req.mode === "navigate") return ev.respondWith(netzZuerst(req, ev.resultingClientId));
+  if (eigene && ausLagerGeladen.has(ev.clientId)) {
+    return ev.respondWith(caches.open(LAGER).then(l => l.match(req, { ignoreVary: true })).then(kopie => kopie || netzZuerst(req)));
+  }
   ev.respondWith(netzZuerst(req));
 });
 
